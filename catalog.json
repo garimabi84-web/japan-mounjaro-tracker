@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-28",
+  "updated": "2026-11-29",
   "units": "JPY; 12 pens = 12 weeks; monthly set=4 pens",
   "doses": [
     "2.5",
@@ -2652,7 +2652,7 @@
       "official_checked_at": "2026-11-21T11:14:03+09:00",
       "official_attempts": 1,
       "official_domain": "velvaere-clinic.com",
-      "official_price_audit_status": "passed",
+      "official_price_audit_status": "page_unavailable",
       "official_price_audited_at": "2026-11-28T12:52:10+09:00",
       "price_integrity": "strict_v2",
       "price_evidence": {
@@ -3453,7 +3453,7 @@
       "basis": "공식 출처·SNS·비교 사이트에서 발견된 후보 (검증 전)",
       "url": "https://sushijaro.app/ja/clinic/ace-clinic-osaka?dose=2.5",
       "official_url_hint": "",
-      "notes": "공개 검색에서 발견된 이름으로 실제 의료기관 여부부터 확인해야 합니다.",
+      "notes": "공식 사이트 후보 발견, 병원명 교차 검증 실패: https://dm-rg.net/news/6aeb9a09-0ce0-4208-a40f-10cb9ba4895e",
       "fees": "미확인",
       "status": "candidate",
       "address": "",
@@ -3471,8 +3471,8 @@
       "booking_notes": "공식 예약 경로 확인 전",
       "booking_checked": "",
       "first_seen": "2026-11-21",
-      "official_checked_at": "2026-11-21T11:19:50+09:00",
-      "official_attempts": 1
+      "official_checked_at": "2026-11-29T12:54:14+09:00",
+      "official_attempts": 2
     },
     {
       "id": "found-54040f82e3b6",
@@ -3512,8 +3512,8 @@
       "booking_notes": "공식 예약 경로 확인 전",
       "booking_checked": "",
       "first_seen": "2026-11-21",
-      "official_checked_at": "2026-11-21T11:19:50+09:00",
-      "official_attempts": 1
+      "official_checked_at": "2026-11-29T12:54:17+09:00",
+      "official_attempts": 2
     },
     {
       "id": "found-7afb7188cac6",
@@ -3553,8 +3553,8 @@
       "booking_notes": "공식 예약 경로 확인 전",
       "booking_checked": "",
       "first_seen": "2026-11-21",
-      "official_checked_at": "2026-11-21T11:19:50+09:00",
-      "official_attempts": 1
+      "official_checked_at": "2026-11-29T12:54:17+09:00",
+      "official_attempts": 2
     },
     {
       "id": "found-136546bfb84d",
@@ -3594,8 +3594,8 @@
       "booking_notes": "공식 예약 경로 확인 전",
       "booking_checked": "",
       "first_seen": "2026-11-21",
-      "official_checked_at": "2026-11-21T11:19:51+09:00",
-      "official_attempts": 1
+      "official_checked_at": "2026-11-29T12:54:17+09:00",
+      "official_attempts": 2
     },
     {
       "id": "found-62ce24286605",
@@ -4884,7 +4884,7 @@
         }
       },
       "official_price_audit_status": "passed",
-      "official_price_audited_at": "2026-11-28T12:52:10+09:00",
+      "official_price_audited_at": "2026-11-29T12:55:24+09:00",
       "official_domain": "mame-clinic.net"
     },
     {
@@ -4994,7 +4994,7 @@
       "status": "candidate",
       "address": "",
       "channel": "공식 홈페이지 검색 → 공식 가격 검증",
-      "updated": "2026-11-28",
+      "updated": "2026-11-29",
       "discovery": "auto",
       "price_verified": false,
       "candidate_quality": "name_unverified",
@@ -5109,7 +5109,7 @@
           "method": "3개월 계약 월액 × 3"
         }
       },
-      "official_price_audit_status": "passed",
+      "official_price_audit_status": "page_unavailable",
       "official_price_audited_at": "2026-11-28T12:52:10+09:00",
       "official_domain": "jinai.net"
     },
@@ -6809,24 +6809,24 @@
       "online": "unknown",
       "ship": "unknown",
       "prices": {
-        "2.5": null,
-        "5": null,
-        "7.5": null,
-        "10": null,
-        "12.5": null,
-        "15": null
+        "2.5": 66000,
+        "5": 99000,
+        "7.5": 132000,
+        "10": 165000,
+        "12.5": 198000,
+        "15": 231000
       },
-      "basis": "병원 공식 페이지에서 용량별 수량·계약 기간·금액을 안전하게 대응시키지 못함",
+      "basis": "독립 증거검증: 원문 단위·용량·금액 확인; 12펜 환산 근거는 price_evidence에 용량별 저장",
       "url": "https://akishima-hinyouki.com/%E6%96%99%E9%87%91%E8%A1%A8",
       "official_url_hint": "https://akishima-hinyouki.com/",
-      "notes": "처방 중단 판단이 아니라 가격 자동검증 보류. 실제 공식 판매표는 개별 확인 필요.",
+      "notes": "공식 페이지의 용량·단위가 명확한 금액만 등록. 외국인 처방·배송·12펜 일괄 구매 여부 별도 확인.",
       "fees": "미확인",
-      "status": "candidate",
+      "status": "active",
       "address": "東京都昭島市昭和町２－１－６　ＴＥ昭島ビル４Ｆ",
       "channel": "전국 공개 자료 발견 → 공식 홈페이지 가격 검증",
-      "updated": "2026-11-28",
+      "updated": "2026-11-29",
       "discovery": "national",
-      "price_verified": false,
+      "price_verified": true,
       "identity_conflict": false,
       "mhlw_id": "1322139200189",
       "mhlw_identity_matched": true,
@@ -6839,12 +6839,91 @@
       "booking_notes": "외국인/관광객 여부 미확인",
       "booking_checked": "",
       "first_seen": "2026-11-21",
-      "official_checked_at": "2026-11-23T20:00:42+09:00",
-      "official_attempts": 2,
-      "price_integrity": "unverified",
-      "price_evidence": {},
-      "official_price_audit_status": "removed_unconfirmed",
-      "official_price_audited_at": "2026-11-27T12:55:04+09:00",
+      "official_checked_at": "2026-11-29T12:53:16+09:00",
+      "official_attempts": 3,
+      "price_integrity": "strict_v2",
+      "price_evidence": {
+        "2.5": {
+          "dose": "2.5",
+          "raw_yen": 22000,
+          "pens": 4,
+          "equivalent_12": 66000,
+          "unit_label": "명시된 펜·주수/기간",
+          "source_kind": "official_table",
+          "quote": "2.5mg | 1か月 4本 | 22,000円",
+          "tax": "세금 포함 여부는 병원 안내 확인",
+          "source_url": "https://akishima-hinyouki.com/%E6%96%99%E9%87%91%E8%A1%A8",
+          "source_type": "명시된 펜·주수/기간",
+          "method": "4펜 기준 12펜 환산"
+        },
+        "5": {
+          "dose": "5",
+          "raw_yen": 33000,
+          "pens": 4,
+          "equivalent_12": 99000,
+          "unit_label": "명시된 펜·주수/기간",
+          "source_kind": "official_table",
+          "quote": "5mg | 1か月 4本 | 33,000円",
+          "tax": "세금 포함 여부는 병원 안내 확인",
+          "source_url": "https://akishima-hinyouki.com/%E6%96%99%E9%87%91%E8%A1%A8",
+          "source_type": "명시된 펜·주수/기간",
+          "method": "4펜 기준 12펜 환산"
+        },
+        "7.5": {
+          "dose": "7.5",
+          "raw_yen": 44000,
+          "pens": 4,
+          "equivalent_12": 132000,
+          "unit_label": "명시된 펜·주수/기간",
+          "source_kind": "official_table",
+          "quote": "7.5mg | 1か月 4本 | 44,000円",
+          "tax": "세금 포함 여부는 병원 안내 확인",
+          "source_url": "https://akishima-hinyouki.com/%E6%96%99%E9%87%91%E8%A1%A8",
+          "source_type": "명시된 펜·주수/기간",
+          "method": "4펜 기준 12펜 환산"
+        },
+        "10": {
+          "dose": "10",
+          "raw_yen": 55000,
+          "pens": 4,
+          "equivalent_12": 165000,
+          "unit_label": "명시된 펜·주수/기간",
+          "source_kind": "official_table",
+          "quote": "10mg | 1か月 4本 | 55,000円",
+          "tax": "세금 포함 여부는 병원 안내 확인",
+          "source_url": "https://akishima-hinyouki.com/%E6%96%99%E9%87%91%E8%A1%A8",
+          "source_type": "명시된 펜·주수/기간",
+          "method": "4펜 기준 12펜 환산"
+        },
+        "12.5": {
+          "dose": "12.5",
+          "raw_yen": 66000,
+          "pens": 4,
+          "equivalent_12": 198000,
+          "unit_label": "명시된 펜·주수/기간",
+          "source_kind": "official_table",
+          "quote": "12.5mg | 1か月 4本 | 66,000円",
+          "tax": "세금 포함 여부는 병원 안내 확인",
+          "source_url": "https://akishima-hinyouki.com/%E6%96%99%E9%87%91%E8%A1%A8",
+          "source_type": "명시된 펜·주수/기간",
+          "method": "4펜 기준 12펜 환산"
+        },
+        "15": {
+          "dose": "15",
+          "raw_yen": 77000,
+          "pens": 4,
+          "equivalent_12": 231000,
+          "unit_label": "명시된 펜·주수/기간",
+          "source_kind": "official_table",
+          "quote": "15mg | 1か月 4本 | 77,000円",
+          "tax": "세금 포함 여부는 병원 안내 확인",
+          "source_url": "https://akishima-hinyouki.com/%E6%96%99%E9%87%91%E8%A1%A8",
+          "source_type": "명시된 펜·주수/기간",
+          "method": "4펜 기준 12펜 환산"
+        }
+      },
+      "official_price_audit_status": "passed",
+      "official_price_audited_at": "2026-11-29T12:55:24+09:00",
       "official_domain": "akishima-hinyouki.com"
     },
     {
@@ -7357,7 +7436,7 @@
           "method": "2펜 기준 12펜 환산"
         }
       },
-      "official_price_audit_status": "passed",
+      "official_price_audit_status": "page_unavailable",
       "official_price_audited_at": "2026-11-28T12:52:10+09:00",
       "official_domain": "usuda-naika.com"
     },
@@ -7446,7 +7525,7 @@
         }
       },
       "official_price_audit_status": "passed",
-      "official_price_audited_at": "2026-11-28T12:52:10+09:00",
+      "official_price_audited_at": "2026-11-29T12:55:24+09:00",
       "official_domain": "uraoka-clinic.jp"
     },
     {
@@ -7564,7 +7643,7 @@
         }
       },
       "official_price_audit_status": "passed",
-      "official_price_audited_at": "2026-11-28T12:52:10+09:00",
+      "official_price_audited_at": "2026-11-29T12:55:24+09:00",
       "official_domain": "yokuyukai.jp"
     },
     {
@@ -7793,7 +7872,7 @@
           "method": "2펜 기준 12펜 환산"
         }
       },
-      "official_price_audit_status": "passed",
+      "official_price_audit_status": "page_unavailable",
       "official_price_audited_at": "2026-11-28T12:52:10+09:00",
       "official_domain": "takae-clinic.com"
     },
@@ -7920,7 +7999,7 @@
           "method": "1펜 기준 12펜 환산"
         }
       },
-      "official_price_audit_status": "passed",
+      "official_price_audit_status": "page_unavailable",
       "official_price_audited_at": "2026-11-28T12:52:10+09:00",
       "official_domain": "takeshitaclinic.com"
     },
@@ -8025,7 +8104,7 @@
           "method": "4펜 기준 12펜 환산"
         }
       },
-      "official_price_audit_status": "passed",
+      "official_price_audit_status": "page_unavailable",
       "official_price_audited_at": "2026-11-28T12:52:10+09:00",
       "official_domain": "tsutsuji-cl.com"
     },
@@ -8101,7 +8180,7 @@
         }
       },
       "official_price_audit_status": "passed",
-      "official_price_audited_at": "2026-11-28T12:52:10+09:00",
+      "official_price_audited_at": "2026-11-29T12:55:24+09:00",
       "official_domain": "teradaclinic.net"
     },
     {
@@ -8202,7 +8281,7 @@
         }
       },
       "official_price_audit_status": "passed",
-      "official_price_audited_at": "2026-11-28T12:52:10+09:00",
+      "official_price_audited_at": "2026-11-29T12:55:24+09:00",
       "official_domain": "n-naika.net"
     },
     {
@@ -8590,7 +8669,7 @@
           "method": "2펜 기준 12펜 환산"
         }
       },
-      "official_price_audit_status": "passed",
+      "official_price_audit_status": "page_unavailable",
       "official_price_audited_at": "2026-11-28T12:52:10+09:00",
       "official_domain": "fukurou-ent.com"
     },
@@ -8795,7 +8874,7 @@
         }
       },
       "official_price_audit_status": "passed",
-      "official_price_audited_at": "2026-11-28T12:52:10+09:00",
+      "official_price_audited_at": "2026-11-29T12:55:24+09:00",
       "official_domain": "tokyo-asakusa-hifuka.clinic"
     },
     {
@@ -8971,7 +9050,7 @@
       "official_attempts": 1,
       "official_domain": "yuki-skin.clinic",
       "official_price_audit_status": "passed",
-      "official_price_audited_at": "2026-11-28T12:52:10+09:00",
+      "official_price_audited_at": "2026-11-29T12:55:24+09:00",
       "price_integrity": "strict_v2",
       "price_evidence": {
         "2.5": {
@@ -9099,7 +9178,7 @@
           "method": "1펜 기준 12펜 환산"
         }
       },
-      "official_price_audit_status": "passed",
+      "official_price_audit_status": "page_unavailable",
       "official_price_audited_at": "2026-11-28T12:52:10+09:00",
       "official_domain": "yokoiclinic.jp"
     },
@@ -9360,7 +9439,7 @@
         }
       },
       "official_price_audit_status": "passed",
-      "official_price_audited_at": "2026-11-28T12:52:10+09:00",
+      "official_price_audited_at": "2026-11-29T12:55:24+09:00",
       "official_domain": "willbe-clinic.com"
     },
     {
@@ -9486,7 +9565,7 @@
           "method": "4펜 기준 12펜 환산"
         }
       },
-      "official_price_audit_status": "passed",
+      "official_price_audit_status": "page_unavailable",
       "official_price_audited_at": "2026-11-28T12:52:10+09:00",
       "official_domain": "wellnest-clinic.jp"
     },
@@ -9605,7 +9684,7 @@
         }
       },
       "official_price_audit_status": "passed",
-      "official_price_audited_at": "2026-11-28T12:52:10+09:00",
+      "official_price_audited_at": "2026-11-29T12:55:24+09:00",
       "official_domain": "clear-c.jp"
     },
     {
@@ -9719,7 +9798,7 @@
       "status": "candidate",
       "address": "東京都渋谷区渋谷３丁目８－１１渋谷三丁目ＴＲビル３Ｆ",
       "channel": "공식 홈페이지 검색 → 공식 가격 검증",
-      "updated": "2026-11-28",
+      "updated": "2026-11-29",
       "discovery": "national",
       "price_verified": false,
       "identity_conflict": false,
@@ -9879,7 +9958,7 @@
       "official_checked_at": "2026-11-21T13:03:19+09:00",
       "official_attempts": 1,
       "official_domain": "personalcareclinic.jp",
-      "official_price_audit_status": "passed",
+      "official_price_audit_status": "page_unavailable",
       "official_price_audited_at": "2026-11-28T12:52:10+09:00",
       "price_integrity": "strict_v2",
       "price_evidence": {
@@ -10023,7 +10102,7 @@
           "method": "4펜 기준 12펜 환산"
         }
       },
-      "official_price_audited_at": "2026-11-28T12:52:10+09:00"
+      "official_price_audited_at": "2026-11-29T12:55:24+09:00"
     },
     {
       "id": "national-0e6f83daeedec4",
@@ -10111,7 +10190,7 @@
       "official_checked_at": "2026-11-21T13:03:25+09:00",
       "official_attempts": 1,
       "official_domain": "femuse-clinic.jp",
-      "official_price_audit_status": "passed",
+      "official_price_audit_status": "page_unavailable",
       "official_price_audited_at": "2026-11-28T12:52:10+09:00",
       "price_unit_reviewed_at": "2026-11-23T18:48:31+09:00",
       "price_unit_reviewed_source_url": "https://femuse-clinic.jp/price/",
@@ -10407,7 +10486,7 @@
       "status": "candidate",
       "address": "東京都渋谷区上原１－２４－３　コリドール大川２０１",
       "channel": "공식 홈페이지 검색 → 공식 가격 검증",
-      "updated": "2026-11-28",
+      "updated": "2026-11-29",
       "discovery": "national",
       "price_verified": false,
       "identity_conflict": false,
@@ -10780,7 +10859,7 @@
       "official_attempts": 1,
       "official_domain": "takinogawaclinic.life",
       "official_price_audit_status": "passed",
-      "official_price_audited_at": "2026-11-28T12:52:10+09:00",
+      "official_price_audited_at": "2026-11-29T12:55:24+09:00",
       "price_integrity": "strict_v2",
       "price_evidence": {
         "2.5": {
@@ -10923,7 +11002,7 @@
           "method": "4펜 기준 12펜 환산"
         }
       },
-      "official_price_audited_at": "2026-11-28T12:52:10+09:00"
+      "official_price_audited_at": "2026-11-29T12:55:24+09:00"
     },
     {
       "id": "national-bdc2a47d397df3",
@@ -10996,7 +11075,7 @@
           "method": "4펜 기준 12펜 환산"
         }
       },
-      "official_price_audit_status": "passed",
+      "official_price_audit_status": "page_unavailable",
       "official_price_audited_at": "2026-11-28T12:52:10+09:00",
       "official_domain": "yubt.net"
     },
@@ -11043,7 +11122,7 @@
       "official_checked_at": "2026-11-21T13:04:15+09:00",
       "official_attempts": 1,
       "official_domain": "shimokita-do.jp",
-      "official_price_audit_status": "passed",
+      "official_price_audit_status": "page_unavailable",
       "official_price_audited_at": "2026-11-28T12:52:10+09:00",
       "price_integrity": "strict_v2",
       "price_evidence": {
@@ -11195,7 +11274,7 @@
       "status": "candidate",
       "address": "東京都杉並区久我山２－２８－４　久我山ＭＣビル２Ｆ・３Ｆ",
       "channel": "공식 홈페이지 검색 → 공식 가격 검증",
-      "updated": "2026-11-28",
+      "updated": "2026-11-29",
       "discovery": "national",
       "price_verified": false,
       "identity_conflict": false,
@@ -11317,7 +11396,7 @@
           "method": "4펜 기준 12펜 환산"
         }
       },
-      "official_price_audited_at": "2026-11-28T12:52:10+09:00"
+      "official_price_audited_at": "2026-11-29T12:55:24+09:00"
     },
     {
       "id": "national-2d53276aa390c9",
@@ -11852,7 +11931,7 @@
           "method": "1펜 기준 12펜 환산"
         }
       },
-      "official_price_audited_at": "2026-11-28T12:52:10+09:00"
+      "official_price_audited_at": "2026-11-29T12:55:24+09:00"
     },
     {
       "id": "national-53a5a672df73f0",
@@ -11941,7 +12020,7 @@
       "official_attempts": 1,
       "official_domain": "kiyama-naishikyou.jp",
       "official_price_audit_status": "passed",
-      "official_price_audited_at": "2026-11-28T12:52:10+09:00",
+      "official_price_audited_at": "2026-11-29T12:55:24+09:00",
       "source_pack_pens": 4,
       "source_pack_prices": {
         "2.5": 19800,
@@ -12479,7 +12558,7 @@
       "official_attempts": 1,
       "official_domain": "morigeka.net",
       "official_price_audit_status": "passed",
-      "official_price_audited_at": "2026-11-28T12:52:10+09:00",
+      "official_price_audited_at": "2026-11-29T12:55:24+09:00",
       "price_integrity": "strict_v2",
       "price_evidence": {
         "2.5": {
@@ -12768,7 +12847,7 @@
       "official_checked_at": "2026-11-21T13:13:15+09:00",
       "official_attempts": 1,
       "official_domain": "gutliverclinic.com",
-      "official_price_audit_status": "passed",
+      "official_price_audit_status": "page_unavailable",
       "price_integrity": "strict_v2",
       "price_evidence": {
         "2.5": {
@@ -13192,7 +13271,7 @@
       "status": "candidate",
       "address": "",
       "channel": "공식 홈페이지 검색 → 공식 가격 검증",
-      "updated": "2026-11-28",
+      "updated": "2026-11-29",
       "discovery": "national",
       "price_verified": false,
       "identity_conflict": false,
@@ -13386,7 +13465,7 @@
       "official_checked_at": "2026-11-21T13:13:12+09:00",
       "official_attempts": 1,
       "official_domain": "atsuta-skin-clinic.net",
-      "official_price_audit_status": "passed",
+      "official_price_audit_status": "page_unavailable",
       "official_price_audited_at": "2026-11-28T12:52:10+09:00",
       "price_integrity": "strict_v2",
       "price_evidence": {
@@ -13469,7 +13548,7 @@
       "status": "candidate",
       "address": "茨城県古河市緑町５４－３３",
       "channel": "전국 공개 자료 발견 → 공식 홈페이지 가격 검증",
-      "updated": "2026-11-28",
+      "updated": "2026-11-29",
       "discovery": "national",
       "price_verified": false,
       "identity_conflict": false,
@@ -14162,7 +14241,7 @@
         }
       },
       "official_price_audit_status": "passed",
-      "official_price_audited_at": "2026-11-28T12:52:10+09:00",
+      "official_price_audited_at": "2026-11-29T12:55:24+09:00",
       "official_domain": "ginan-skin-clinic.jp"
     },
     {
@@ -14251,7 +14330,7 @@
           "method": "4펜 기준 12펜 환산"
         }
       },
-      "official_price_audited_at": "2026-11-28T12:52:10+09:00"
+      "official_price_audited_at": "2026-11-29T12:55:24+09:00"
     },
     {
       "id": "national-d13bec99161ca9",
@@ -14644,7 +14723,7 @@
       "official_checked_at": "2026-11-21T13:13:31+09:00",
       "official_attempts": 1,
       "official_domain": "shonaika-clinic.jp",
-      "official_price_audit_status": "passed",
+      "official_price_audit_status": "page_unavailable",
       "official_price_audited_at": "2026-11-28T12:52:10+09:00",
       "price_integrity": "strict_v2",
       "price_evidence": {
@@ -15016,7 +15095,7 @@
       "status": "candidate",
       "address": "茨城県土浦市荒川沖西１－１７－４",
       "channel": "공식 홈페이지 검색 → 공식 가격 검증",
-      "updated": "2026-11-28",
+      "updated": "2026-11-29",
       "discovery": "national",
       "price_verified": false,
       "identity_conflict": false,
@@ -15295,7 +15374,7 @@
         }
       },
       "official_price_audit_status": "passed",
-      "official_price_audited_at": "2026-11-28T12:52:10+09:00",
+      "official_price_audited_at": "2026-11-29T12:55:24+09:00",
       "official_domain": "tokunaga-cl.jp"
     },
     {
@@ -15422,7 +15501,7 @@
         }
       },
       "official_price_audit_status": "passed",
-      "official_price_audited_at": "2026-11-28T12:52:10+09:00",
+      "official_price_audited_at": "2026-11-29T12:55:24+09:00",
       "official_domain": "todakoba-clinic.com"
     },
     {
@@ -15598,7 +15677,7 @@
       "official_attempts": 1,
       "official_domain": "nagao-clinic.jp",
       "official_price_audit_status": "passed",
-      "official_price_audited_at": "2026-11-28T12:52:10+09:00",
+      "official_price_audited_at": "2026-11-29T12:55:24+09:00",
       "price_integrity": "strict_v2",
       "price_evidence": {
         "2.5": {
@@ -15741,7 +15820,7 @@
       "official_checked_at": "2026-11-21T13:28:28+09:00",
       "official_attempts": 1,
       "official_domain": "natori-kumanodo-clinic.jp",
-      "official_price_audit_status": "passed",
+      "official_price_audit_status": "page_unavailable",
       "official_price_audited_at": "2026-11-28T12:52:10+09:00",
       "price_integrity": "strict_v2",
       "price_evidence": {
@@ -15859,7 +15938,7 @@
       "official_checked_at": "2026-11-21T13:28:28+09:00",
       "official_attempts": 1,
       "official_domain": "nishimuranaika-cl.com",
-      "official_price_audit_status": "passed",
+      "official_price_audit_status": "page_unavailable",
       "official_price_audited_at": "2026-11-28T12:52:10+09:00",
       "price_integrity": "strict_v2",
       "price_evidence": {
@@ -16205,7 +16284,7 @@
       "official_checked_at": "2026-11-21T13:28:28+09:00",
       "official_attempts": 1,
       "official_domain": "furusato-naika.com",
-      "official_price_audit_status": "passed",
+      "official_price_audit_status": "page_unavailable",
       "official_price_audited_at": "2026-11-28T12:52:10+09:00",
       "price_integrity": "strict_v2",
       "price_evidence": {
@@ -16908,7 +16987,7 @@
       "official_checked_at": "2026-11-21T13:28:28+09:00",
       "official_attempts": 1,
       "official_domain": "whc-clinic.com",
-      "official_price_audit_status": "passed",
+      "official_price_audit_status": "page_unavailable",
       "official_price_audited_at": "2026-11-28T12:52:10+09:00",
       "price_integrity": "strict_v2",
       "price_evidence": {
@@ -17167,7 +17246,7 @@
         }
       },
       "official_price_audit_status": "passed",
-      "official_price_audited_at": "2026-11-28T12:52:10+09:00",
+      "official_price_audited_at": "2026-11-29T12:55:24+09:00",
       "official_domain": "charme-clinique.jp"
     },
     {
@@ -17213,7 +17292,7 @@
       "official_checked_at": "2026-11-21T13:28:28+09:00",
       "official_attempts": 1,
       "official_domain": "chouchou-c.jp",
-      "official_price_audit_status": "passed",
+      "official_price_audit_status": "page_unavailable",
       "official_price_audited_at": "2026-11-28T12:52:10+09:00",
       "price_integrity": "strict_v2",
       "price_evidence": {
@@ -17430,7 +17509,7 @@
       "official_checked_at": "2026-11-21T13:28:28+09:00",
       "official_attempts": 1,
       "official_domain": "st-rose.to",
-      "official_price_audit_status": "passed",
+      "official_price_audit_status": "page_unavailable",
       "official_price_audited_at": "2026-11-28T12:52:10+09:00",
       "price_integrity": "strict_v2",
       "price_evidence": {
@@ -17615,7 +17694,7 @@
           "method": "4펜 기준 12펜 환산"
         }
       },
-      "official_price_audit_status": "passed",
+      "official_price_audit_status": "page_unavailable",
       "official_price_audited_at": "2026-11-28T12:52:10+09:00",
       "official_domain": "noa-clinic.jp"
     },
@@ -18319,7 +18398,7 @@
         }
       },
       "official_price_audit_status": "passed",
-      "official_price_audited_at": "2026-11-28T12:52:10+09:00",
+      "official_price_audited_at": "2026-11-29T12:55:24+09:00",
       "official_domain": "snow-clinic.jp"
     },
     {
@@ -18538,7 +18617,7 @@
       "official_attempts": 1,
       "official_domain": "keisei.ne.jp",
       "official_price_audit_status": "passed",
-      "official_price_audited_at": "2026-11-28T12:52:10+09:00",
+      "official_price_audited_at": "2026-11-29T12:55:24+09:00",
       "price_integrity": "strict_v2",
       "price_evidence": {
         "2.5": {
@@ -19171,7 +19250,7 @@
       "official_checked_at": "2026-11-21T13:37:23+09:00",
       "official_attempts": 1,
       "official_domain": "metro-c.or.jp",
-      "official_price_audit_status": "passed",
+      "official_price_audit_status": "page_unavailable",
       "official_price_audited_at": "2026-11-28T12:52:10+09:00",
       "price_integrity": "strict_v2",
       "price_evidence": {
@@ -19404,7 +19483,7 @@
         }
       },
       "official_price_audit_status": "passed",
-      "official_price_audited_at": "2026-11-28T12:52:10+09:00",
+      "official_price_audited_at": "2026-11-29T12:55:24+09:00",
       "official_domain": "hanako-cl.com"
     },
     {
@@ -19752,7 +19831,7 @@
       "official_attempts": 1,
       "official_domain": "komuro-biyou.com",
       "official_price_audit_status": "passed",
-      "official_price_audited_at": "2026-11-28T12:52:10+09:00",
+      "official_price_audited_at": "2026-11-29T12:55:24+09:00",
       "price_integrity": "strict_v2",
       "price_evidence": {
         "2.5": {
@@ -20023,7 +20102,7 @@
         }
       },
       "official_price_audit_status": "passed",
-      "official_price_audited_at": "2026-11-28T12:52:10+09:00",
+      "official_price_audited_at": "2026-11-29T12:55:24+09:00",
       "official_domain": "nakamura-cl.com"
     },
     {
@@ -20051,7 +20130,7 @@
       "status": "candidate",
       "address": "大阪府大阪市中央区西心斎橋１－９－２　心斎橋ＯＰＡきれい館２Ｆ",
       "channel": "전국 공개 자료 발견 → 공식 홈페이지 가격 검증",
-      "updated": "2026-11-28",
+      "updated": "2026-11-29",
       "discovery": "national",
       "price_verified": false,
       "identity_conflict": false,
@@ -20160,7 +20239,7 @@
       "official_checked_at": "2026-11-21T13:37:23+09:00",
       "official_attempts": 1,
       "official_domain": "nishiyamaladiesclinic.com",
-      "official_price_audit_status": "passed",
+      "official_price_audit_status": "page_unavailable",
       "official_price_audited_at": "2026-11-28T12:52:10+09:00",
       "price_integrity": "strict_v2",
       "price_evidence": {
@@ -20321,7 +20400,7 @@
       "official_checked_at": "2026-11-21T13:37:23+09:00",
       "official_attempts": 1,
       "official_domain": "ebisu-naika.com",
-      "official_price_audit_status": "passed",
+      "official_price_audit_status": "page_unavailable",
       "official_price_audited_at": "2026-11-28T12:52:10+09:00",
       "price_integrity": "strict_v2",
       "price_evidence": {
@@ -20423,8 +20502,8 @@
       "booking_notes": "외국인/관광객 여부 미확인",
       "booking_checked": "",
       "first_seen": "2026-11-21",
-      "official_checked_at": "2026-11-24T12:53:25+09:00",
-      "official_attempts": 2
+      "official_checked_at": "2026-11-29T12:53:17+09:00",
+      "official_attempts": 3
     },
     {
       "id": "national-18227c904c207b",
@@ -20466,8 +20545,8 @@
       "booking_notes": "외국인/관광객 여부 미확인",
       "booking_checked": "",
       "first_seen": "2026-11-21",
-      "official_checked_at": "2026-11-24T12:53:25+09:00",
-      "official_attempts": 2
+      "official_checked_at": "2026-11-29T12:53:17+09:00",
+      "official_attempts": 3
     },
     {
       "id": "national-45baf0b6fdf982",
@@ -20647,7 +20726,7 @@
       "official_attempts": 1,
       "official_domain": "shokaki-hinyouki.jp",
       "official_price_audit_status": "passed",
-      "official_price_audited_at": "2026-11-28T12:52:10+09:00",
+      "official_price_audited_at": "2026-11-29T12:55:24+09:00",
       "price_integrity": "strict_v2",
       "price_evidence": {
         "2.5": {
@@ -20748,7 +20827,7 @@
       "official_attempts": 1,
       "official_domain": "hinyouki-shokaki.jp",
       "official_price_audit_status": "passed",
-      "official_price_audited_at": "2026-11-28T12:52:10+09:00",
+      "official_price_audited_at": "2026-11-29T12:55:24+09:00",
       "price_integrity": "strict_v2",
       "price_evidence": {
         "2.5": {
@@ -21048,7 +21127,7 @@
           "method": "1펜 기준 12펜 환산"
         }
       },
-      "official_price_audit_status": "passed",
+      "official_price_audit_status": "page_unavailable",
       "official_price_audited_at": "2026-11-28T12:52:10+09:00",
       "official_domain": "wbc.or.jp"
     },
@@ -21225,7 +21304,7 @@
       "official_attempts": 1,
       "official_domain": "inoueclinic-hp.jp",
       "official_price_audit_status": "passed",
-      "official_price_audited_at": "2026-11-28T12:52:10+09:00",
+      "official_price_audited_at": "2026-11-29T12:55:24+09:00",
       "price_integrity": "strict_v2",
       "price_evidence": {
         "2.5": {
@@ -21309,8 +21388,8 @@
       "booking_notes": "외국인/관광객 여부 미확인",
       "booking_checked": "",
       "first_seen": "2026-11-21",
-      "official_checked_at": "2026-11-24T12:53:25+09:00",
-      "official_attempts": 2
+      "official_checked_at": "2026-11-29T12:53:17+09:00",
+      "official_attempts": 3
     },
     {
       "id": "national-0b63747fb23d96",
@@ -21438,8 +21517,8 @@
       "booking_notes": "외국인/관광객 여부 미확인",
       "booking_checked": "",
       "first_seen": "2026-11-21",
-      "official_checked_at": "2026-11-24T12:53:25+09:00",
-      "official_attempts": 2
+      "official_checked_at": "2026-11-29T12:53:16+09:00",
+      "official_attempts": 3
     },
     {
       "id": "national-4ed557ea3ae0c0",
@@ -21598,7 +21677,7 @@
           "method": "1펜 기준 12펜 환산"
         }
       },
-      "official_price_audit_status": "passed",
+      "official_price_audit_status": "page_unavailable",
       "official_price_audited_at": "2026-11-28T12:52:10+09:00",
       "official_domain": "saclinic.net"
     },
@@ -22033,7 +22112,7 @@
       "official_attempts": 1,
       "official_domain": "iwata-clinic.net",
       "official_price_audit_status": "passed",
-      "official_price_audited_at": "2026-11-28T12:52:10+09:00",
+      "official_price_audited_at": "2026-11-29T12:55:24+09:00",
       "price_integrity": "strict_v2",
       "price_evidence": {
         "2.5": {
@@ -22133,7 +22212,7 @@
       "official_checked_at": "2026-11-21T13:37:34+09:00",
       "official_attempts": 1,
       "official_domain": "hayama-naika.com",
-      "official_price_audit_status": "passed",
+      "official_price_audit_status": "page_unavailable",
       "official_price_audited_at": "2026-11-28T12:52:10+09:00",
       "price_integrity": "strict_v2",
       "price_evidence": {
@@ -22209,7 +22288,7 @@
       "official_attempts": 1,
       "official_domain": "moricli.com",
       "official_price_audit_status": "passed",
-      "official_price_audited_at": "2026-11-28T12:52:10+09:00",
+      "official_price_audited_at": "2026-11-29T12:55:24+09:00",
       "price_integrity": "strict_v2",
       "price_evidence": {
         "2.5": {
@@ -22456,7 +22535,7 @@
       "official_attempts": 1,
       "official_domain": "morimoto-clinic.jp",
       "official_price_audit_status": "passed",
-      "official_price_audited_at": "2026-11-28T12:52:10+09:00",
+      "official_price_audited_at": "2026-11-29T12:55:24+09:00",
       "price_integrity": "strict_v2",
       "price_evidence": {
         "2.5": {
@@ -22716,7 +22795,7 @@
       "official_attempts": 1,
       "official_domain": "wclinic-osaka.jp",
       "official_price_audit_status": "passed",
-      "official_price_audited_at": "2026-11-28T12:52:10+09:00",
+      "official_price_audited_at": "2026-11-29T12:55:24+09:00",
       "price_integrity": "strict_v2",
       "price_evidence": {
         "2.5": {
@@ -22791,7 +22870,7 @@
       "official_attempts": 1,
       "official_domain": "amagi-daiichi-clinic.com",
       "official_price_audit_status": "passed",
-      "official_price_audited_at": "2026-11-28T12:52:10+09:00",
+      "official_price_audited_at": "2026-11-29T12:55:24+09:00",
       "price_integrity": "strict_v2",
       "price_evidence": {
         "2.5": {
@@ -22960,7 +23039,7 @@
       "official_checked_at": "2026-11-21T13:37:56+09:00",
       "official_attempts": 1,
       "official_domain": "shiozaki-naika.jp",
-      "official_price_audit_status": "passed",
+      "official_price_audit_status": "page_unavailable",
       "official_price_audited_at": "2026-11-28T12:52:10+09:00",
       "price_integrity": "strict_v2",
       "price_evidence": {
@@ -23383,7 +23462,7 @@
         }
       },
       "official_price_audit_status": "passed",
-      "official_price_audited_at": "2026-11-28T12:52:10+09:00",
+      "official_price_audited_at": "2026-11-29T12:55:24+09:00",
       "official_domain": "kyo-wa.tokyo.jp"
     },
     {
@@ -23626,7 +23705,7 @@
       "status": "candidate",
       "address": "東京都品川区西五反田１－２５－５本杉ビル１階",
       "channel": "전국 공개 자료 발견 → 공식 홈페이지 가격 검증",
-      "updated": "2026-11-28",
+      "updated": "2026-11-29",
       "discovery": "national",
       "price_verified": false,
       "identity_conflict": false,
@@ -23833,7 +23912,7 @@
         }
       },
       "official_price_audit_status": "passed",
-      "official_price_audited_at": "2026-11-28T12:52:10+09:00",
+      "official_price_audited_at": "2026-11-29T12:55:24+09:00",
       "official_domain": "higasiguti.jp"
     },
     {
@@ -23919,8 +23998,8 @@
       "booking_notes": "외국인/관광객 여부 미확인",
       "booking_checked": "",
       "first_seen": "2026-11-21",
-      "official_checked_at": "2026-11-24T12:53:27+09:00",
-      "official_attempts": 2
+      "official_checked_at": "2026-11-29T12:53:17+09:00",
+      "official_attempts": 3
     },
     {
       "id": "national-486e50db1ef5a2",
@@ -23962,8 +24041,8 @@
       "booking_notes": "외국인/관광객 여부 미확인",
       "booking_checked": "",
       "first_seen": "2026-11-21",
-      "official_checked_at": "2026-11-24T12:53:45+09:00",
-      "official_attempts": 2
+      "official_checked_at": "2026-11-29T12:53:17+09:00",
+      "official_attempts": 3
     },
     {
       "id": "national-3e28d944bad688",
@@ -24005,8 +24084,8 @@
       "booking_notes": "외국인/관광객 여부 미확인",
       "booking_checked": "",
       "first_seen": "2026-11-21",
-      "official_checked_at": "2026-11-24T12:53:45+09:00",
-      "official_attempts": 2
+      "official_checked_at": "2026-11-29T12:53:17+09:00",
+      "official_attempts": 3
     },
     {
       "id": "national-17357e526d7f2b",
@@ -24048,8 +24127,8 @@
       "booking_notes": "외국인/관광객 여부 미확인",
       "booking_checked": "",
       "first_seen": "2026-11-21",
-      "official_checked_at": "2026-11-24T12:53:45+09:00",
-      "official_attempts": 2
+      "official_checked_at": "2026-11-29T12:53:17+09:00",
+      "official_attempts": 3
     },
     {
       "id": "national-bd912d528c2aa5",
@@ -24091,8 +24170,8 @@
       "booking_notes": "외국인/관광객 여부 미확인",
       "booking_checked": "",
       "first_seen": "2026-11-21",
-      "official_checked_at": "2026-11-24T12:53:45+09:00",
-      "official_attempts": 2
+      "official_checked_at": "2026-11-29T12:53:17+09:00",
+      "official_attempts": 3
     },
     {
       "id": "national-8c39c18c8f0b2f",
@@ -24134,8 +24213,8 @@
       "booking_notes": "외국인/관광객 여부 미확인",
       "booking_checked": "",
       "first_seen": "2026-11-21",
-      "official_checked_at": "2026-11-24T12:53:45+09:00",
-      "official_attempts": 2
+      "official_checked_at": "2026-11-29T12:53:17+09:00",
+      "official_attempts": 3
     },
     {
       "id": "national-c96591fd412e53",
@@ -24177,8 +24256,8 @@
       "booking_notes": "외국인/관광객 여부 미확인",
       "booking_checked": "",
       "first_seen": "2026-11-21",
-      "official_checked_at": "2026-11-24T12:53:45+09:00",
-      "official_attempts": 2
+      "official_checked_at": "2026-11-29T12:53:17+09:00",
+      "official_attempts": 3
     },
     {
       "id": "national-953b4ce20c7302",
@@ -24220,8 +24299,8 @@
       "booking_notes": "외국인/관광객 여부 미확인",
       "booking_checked": "",
       "first_seen": "2026-11-21",
-      "official_checked_at": "2026-11-24T12:53:45+09:00",
-      "official_attempts": 2
+      "official_checked_at": "2026-11-29T12:53:17+09:00",
+      "official_attempts": 3
     },
     {
       "id": "national-a5434ff9cd1a7b",
@@ -24263,8 +24342,8 @@
       "booking_notes": "외국인/관광객 여부 미확인",
       "booking_checked": "",
       "first_seen": "2026-11-21",
-      "official_checked_at": "2026-11-24T12:53:45+09:00",
-      "official_attempts": 2
+      "official_checked_at": "2026-11-29T12:53:17+09:00",
+      "official_attempts": 3
     },
     {
       "id": "national-91cd9c1e2c9b25",
@@ -24306,8 +24385,8 @@
       "booking_notes": "외국인/관광객 여부 미확인",
       "booking_checked": "",
       "first_seen": "2026-11-21",
-      "official_checked_at": "2026-11-24T12:53:27+09:00",
-      "official_attempts": 2
+      "official_checked_at": "2026-11-29T12:53:17+09:00",
+      "official_attempts": 3
     },
     {
       "id": "national-937b1764306e9b",
@@ -24353,7 +24432,7 @@
       "official_attempts": 1,
       "official_domain": "senzoku-seikei.com",
       "official_price_audit_status": "passed",
-      "official_price_audited_at": "2026-11-28T12:52:10+09:00",
+      "official_price_audited_at": "2026-11-29T12:55:24+09:00",
       "price_integrity": "strict_v2",
       "price_evidence": {
         "5": {
@@ -24553,7 +24632,7 @@
       "official_attempts": 1,
       "official_domain": "akihabara-sincere.com",
       "official_price_audit_status": "passed",
-      "official_price_audited_at": "2026-11-28T12:52:10+09:00",
+      "official_price_audited_at": "2026-11-29T12:55:24+09:00",
       "price_integrity": "strict_v2",
       "price_evidence": {
         "2.5": {
@@ -24777,7 +24856,7 @@
         }
       },
       "official_price_audit_status": "passed",
-      "official_price_audited_at": "2026-11-28T12:52:10+09:00",
+      "official_price_audited_at": "2026-11-29T12:55:24+09:00",
       "official_domain": "natucli.com"
     },
     {
@@ -24909,7 +24988,7 @@
       "official_checked_at": "2026-11-21T13:54:12+09:00",
       "official_attempts": 1,
       "official_domain": "midorino.com",
-      "official_price_audit_status": "passed",
+      "official_price_audit_status": "page_unavailable",
       "official_price_audited_at": "2026-11-28T12:52:10+09:00",
       "price_integrity": "strict_v2",
       "price_evidence": {
@@ -25084,7 +25163,7 @@
       "official_attempts": 1,
       "official_domain": "aiseikai-clinic.com",
       "official_price_audit_status": "passed",
-      "official_price_audited_at": "2026-11-28T12:52:10+09:00",
+      "official_price_audited_at": "2026-11-29T12:55:24+09:00",
       "price_integrity": "strict_v2",
       "price_evidence": {
         "2.5": {
@@ -25254,8 +25333,8 @@
       "booking_notes": "외국인/관광객 여부 미확인",
       "booking_checked": "",
       "first_seen": "2026-11-21",
-      "official_checked_at": "2026-11-24T12:53:24+09:00",
-      "official_attempts": 2
+      "official_checked_at": "2026-11-29T12:53:16+09:00",
+      "official_attempts": 3
     },
     {
       "id": "national-aa41b2c4ab8182",
@@ -25301,7 +25380,7 @@
       "official_attempts": 1,
       "official_domain": "e-clinic.gr.jp",
       "official_price_audit_status": "passed",
-      "official_price_audited_at": "2026-11-28T12:52:10+09:00",
+      "official_price_audited_at": "2026-11-29T12:55:24+09:00",
       "price_integrity": "strict_v2",
       "price_evidence": {
         "2.5": {
@@ -25424,8 +25503,8 @@
       "booking_notes": "외국인/관광객 여부 미확인",
       "booking_checked": "",
       "first_seen": "2026-11-21",
-      "official_checked_at": "2026-11-24T12:53:24+09:00",
-      "official_attempts": 2
+      "official_checked_at": "2026-11-29T12:53:16+09:00",
+      "official_attempts": 3
     },
     {
       "id": "national-f33049dcfc973a",
@@ -25467,8 +25546,8 @@
       "booking_notes": "외국인/관광객 여부 미확인",
       "booking_checked": "",
       "first_seen": "2026-11-21",
-      "official_checked_at": "2026-11-24T12:53:24+09:00",
-      "official_attempts": 2
+      "official_checked_at": "2026-11-29T12:53:16+09:00",
+      "official_attempts": 3
     },
     {
       "id": "national-df3b22dd2bb660",
@@ -25510,8 +25589,8 @@
       "booking_notes": "외국인/관광객 여부 미확인",
       "booking_checked": "",
       "first_seen": "2026-11-21",
-      "official_checked_at": "2026-11-24T12:53:24+09:00",
-      "official_attempts": 2
+      "official_checked_at": "2026-11-29T12:53:16+09:00",
+      "official_attempts": 3
     },
     {
       "id": "national-c154334a912bb5",
@@ -25553,8 +25632,8 @@
       "booking_notes": "외국인/관광객 여부 미확인",
       "booking_checked": "",
       "first_seen": "2026-11-21",
-      "official_checked_at": "2026-11-24T12:53:24+09:00",
-      "official_attempts": 2
+      "official_checked_at": "2026-11-29T12:53:16+09:00",
+      "official_attempts": 3
     },
     {
       "id": "national-7906a0d1686b26",
@@ -25596,8 +25675,8 @@
       "booking_notes": "외국인/관광객 여부 미확인",
       "booking_checked": "",
       "first_seen": "2026-11-21",
-      "official_checked_at": "2026-11-24T12:53:24+09:00",
-      "official_attempts": 2
+      "official_checked_at": "2026-11-29T12:53:16+09:00",
+      "official_attempts": 3
     },
     {
       "id": "national-07ab70d7dac8d3",
@@ -25639,8 +25718,8 @@
       "booking_notes": "외국인/관광객 여부 미확인",
       "booking_checked": "",
       "first_seen": "2026-11-21",
-      "official_checked_at": "2026-11-24T12:53:24+09:00",
-      "official_attempts": 2
+      "official_checked_at": "2026-11-29T12:53:16+09:00",
+      "official_attempts": 3
     },
     {
       "id": "national-aa9ec2d9feb2a7",
@@ -25682,8 +25761,8 @@
       "booking_notes": "외국인/관광객 여부 미확인",
       "booking_checked": "",
       "first_seen": "2026-11-21",
-      "official_checked_at": "2026-11-24T12:53:24+09:00",
-      "official_attempts": 2
+      "official_checked_at": "2026-11-29T12:53:16+09:00",
+      "official_attempts": 3
     },
     {
       "id": "national-b98fc6c0b6541f",
@@ -25725,8 +25804,8 @@
       "booking_notes": "외국인/관광객 여부 미확인",
       "booking_checked": "",
       "first_seen": "2026-11-21",
-      "official_checked_at": "2026-11-24T12:53:24+09:00",
-      "official_attempts": 2
+      "official_checked_at": "2026-11-29T12:53:16+09:00",
+      "official_attempts": 3
     },
     {
       "id": "national-c92261dd6cbd23",
@@ -25772,7 +25851,7 @@
       "official_attempts": 1,
       "official_domain": "shoyuukai.jp",
       "official_price_audit_status": "passed",
-      "official_price_audited_at": "2026-11-28T12:52:10+09:00",
+      "official_price_audited_at": "2026-11-29T12:55:24+09:00",
       "price_integrity": "strict_v2",
       "price_evidence": {
         "2.5": {
@@ -25843,8 +25922,8 @@
       "booking_notes": "외국인/관광객 여부 미확인",
       "booking_checked": "",
       "first_seen": "2026-11-21",
-      "official_checked_at": "2026-11-24T12:53:27+09:00",
-      "official_attempts": 2
+      "official_checked_at": "2026-11-29T12:53:16+09:00",
+      "official_attempts": 3
     },
     {
       "id": "national-e917b56eecb543",
@@ -25886,8 +25965,8 @@
       "booking_notes": "외국인/관광객 여부 미확인",
       "booking_checked": "",
       "first_seen": "2026-11-21",
-      "official_checked_at": "2026-11-24T12:53:30+09:00",
-      "official_attempts": 2
+      "official_checked_at": "2026-11-29T12:53:16+09:00",
+      "official_attempts": 3
     },
     {
       "id": "national-5b6886cde5e75c",
@@ -25929,8 +26008,8 @@
       "booking_notes": "외국인/관광객 여부 미확인",
       "booking_checked": "",
       "first_seen": "2026-11-21",
-      "official_checked_at": "2026-11-24T12:53:34+09:00",
-      "official_attempts": 2
+      "official_checked_at": "2026-11-29T12:53:16+09:00",
+      "official_attempts": 3
     },
     {
       "id": "national-dcc9be862dd9a2",
@@ -25972,8 +26051,8 @@
       "booking_notes": "외국인/관광객 여부 미확인",
       "booking_checked": "",
       "first_seen": "2026-11-21",
-      "official_checked_at": "2026-11-24T12:53:35+09:00",
-      "official_attempts": 2
+      "official_checked_at": "2026-11-29T12:53:16+09:00",
+      "official_attempts": 3
     },
     {
       "id": "national-8ccc035868a02e",
@@ -26015,8 +26094,8 @@
       "booking_notes": "외국인/관광객 여부 미확인",
       "booking_checked": "",
       "first_seen": "2026-11-21",
-      "official_checked_at": "2026-11-24T12:53:36+09:00",
-      "official_attempts": 2
+      "official_checked_at": "2026-11-29T12:53:16+09:00",
+      "official_attempts": 3
     },
     {
       "id": "national-461028b44c57e0",
@@ -26058,8 +26137,8 @@
       "booking_notes": "외국인/관광객 여부 미확인",
       "booking_checked": "",
       "first_seen": "2026-11-21",
-      "official_checked_at": "2026-11-24T12:53:38+09:00",
-      "official_attempts": 2
+      "official_checked_at": "2026-11-29T12:53:16+09:00",
+      "official_attempts": 3
     },
     {
       "id": "national-a3f5cd4a442f00",
@@ -26101,8 +26180,8 @@
       "booking_notes": "외국인/관광객 여부 미확인",
       "booking_checked": "",
       "first_seen": "2026-11-21",
-      "official_checked_at": "2026-11-24T12:53:40+09:00",
-      "official_attempts": 2
+      "official_checked_at": "2026-11-29T12:53:16+09:00",
+      "official_attempts": 3
     },
     {
       "id": "national-6308e156c17995",
@@ -26148,7 +26227,7 @@
       "official_attempts": 1,
       "official_domain": "akala-clinic.jp",
       "official_price_audit_status": "passed",
-      "official_price_audited_at": "2026-11-28T12:52:10+09:00",
+      "official_price_audited_at": "2026-11-29T12:55:24+09:00",
       "price_integrity": "strict_v2",
       "price_evidence": {
         "2.5": {
@@ -26219,8 +26298,8 @@
       "booking_notes": "외국인/관광객 여부 미확인",
       "booking_checked": "",
       "first_seen": "2026-11-21",
-      "official_checked_at": "2026-11-24T12:53:45+09:00",
-      "official_attempts": 2
+      "official_checked_at": "2026-11-29T12:53:16+09:00",
+      "official_attempts": 3
     },
     {
       "id": "national-6dd204c47bbdc1",
@@ -26262,8 +26341,8 @@
       "booking_notes": "외국인/관광객 여부 미확인",
       "booking_checked": "",
       "first_seen": "2026-11-21",
-      "official_checked_at": "2026-11-24T12:53:46+09:00",
-      "official_attempts": 2
+      "official_checked_at": "2026-11-29T12:53:16+09:00",
+      "official_attempts": 3
     },
     {
       "id": "national-db3898da7df897",
@@ -26308,7 +26387,7 @@
       "official_checked_at": "2026-11-21T13:54:23+09:00",
       "official_attempts": 1,
       "official_domain": "kamikuri.jp",
-      "official_price_audit_status": "passed",
+      "official_price_audit_status": "page_unavailable",
       "official_price_audited_at": "2026-11-28T12:52:10+09:00",
       "price_integrity": "strict_v2",
       "price_evidence": {
@@ -26432,8 +26511,8 @@
       "booking_notes": "외국인/관광객 여부 미확인",
       "booking_checked": "",
       "first_seen": "2026-11-21",
-      "official_checked_at": "2026-11-24T12:53:46+09:00",
-      "official_attempts": 2
+      "official_checked_at": "2026-11-29T12:53:16+09:00",
+      "official_attempts": 3
     },
     {
       "id": "national-970b589b70c86b",
@@ -26475,8 +26554,8 @@
       "booking_notes": "외국인/관광객 여부 미확인",
       "booking_checked": "",
       "first_seen": "2026-11-21",
-      "official_checked_at": "2026-11-24T12:53:51+09:00",
-      "official_attempts": 2
+      "official_checked_at": "2026-11-29T12:53:16+09:00",
+      "official_attempts": 3
     },
     {
       "id": "national-e1880aa1476348",
@@ -26518,8 +26597,8 @@
       "booking_notes": "외국인/관광객 여부 미확인",
       "booking_checked": "",
       "first_seen": "2026-11-21",
-      "official_checked_at": "2026-11-24T12:53:53+09:00",
-      "official_attempts": 2
+      "official_checked_at": "2026-11-29T12:53:16+09:00",
+      "official_attempts": 3
     },
     {
       "id": "national-925b6e81771c6e",
@@ -26561,8 +26640,8 @@
       "booking_notes": "외국인/관광객 여부 미확인",
       "booking_checked": "",
       "first_seen": "2026-11-21",
-      "official_checked_at": "2026-11-24T12:53:54+09:00",
-      "official_attempts": 2
+      "official_checked_at": "2026-11-29T12:53:16+09:00",
+      "official_attempts": 3
     },
     {
       "id": "national-df4e37e1a3aa26",
@@ -26604,8 +26683,8 @@
       "booking_notes": "외국인/관광객 여부 미확인",
       "booking_checked": "",
       "first_seen": "2026-11-21",
-      "official_checked_at": "2026-11-24T12:53:59+09:00",
-      "official_attempts": 2
+      "official_checked_at": "2026-11-29T12:53:16+09:00",
+      "official_attempts": 3
     },
     {
       "id": "national-5cded1452b0e46",
@@ -26647,8 +26726,8 @@
       "booking_notes": "외국인/관광객 여부 미확인",
       "booking_checked": "",
       "first_seen": "2026-11-21",
-      "official_checked_at": "2026-11-24T12:54:04+09:00",
-      "official_attempts": 2
+      "official_checked_at": "2026-11-29T12:53:16+09:00",
+      "official_attempts": 3
     },
     {
       "id": "national-650c49512eb547",
@@ -26690,8 +26769,8 @@
       "booking_notes": "외국인/관광객 여부 미확인",
       "booking_checked": "",
       "first_seen": "2026-11-21",
-      "official_checked_at": "2026-11-24T12:54:05+09:00",
-      "official_attempts": 2
+      "official_checked_at": "2026-11-29T12:53:16+09:00",
+      "official_attempts": 3
     },
     {
       "id": "national-3a321ad1749ebf",
@@ -26733,8 +26812,8 @@
       "booking_notes": "외국인/관광객 여부 미확인",
       "booking_checked": "",
       "first_seen": "2026-11-21",
-      "official_checked_at": "2026-11-24T12:54:06+09:00",
-      "official_attempts": 2
+      "official_checked_at": "2026-11-29T12:53:16+09:00",
+      "official_attempts": 3
     },
     {
       "id": "national-ced6964b1fb218",
@@ -26776,8 +26855,8 @@
       "booking_notes": "외국인/관광객 여부 미확인",
       "booking_checked": "",
       "first_seen": "2026-11-21",
-      "official_checked_at": "2026-11-24T12:54:09+09:00",
-      "official_attempts": 2
+      "official_checked_at": "2026-11-29T12:53:16+09:00",
+      "official_attempts": 3
     },
     {
       "id": "national-5009d2fd159d00",
@@ -26819,8 +26898,8 @@
       "booking_notes": "외국인/관광객 여부 미확인",
       "booking_checked": "",
       "first_seen": "2026-11-21",
-      "official_checked_at": "2026-11-24T17:33:37+09:00",
-      "official_attempts": 2
+      "official_checked_at": "2026-11-29T12:53:16+09:00",
+      "official_attempts": 3
     },
     {
       "id": "national-d2f0897b05051e",
@@ -26862,8 +26941,8 @@
       "booking_notes": "외국인/관광객 여부 미확인",
       "booking_checked": "",
       "first_seen": "2026-11-21",
-      "official_checked_at": "2026-11-24T17:33:37+09:00",
-      "official_attempts": 2
+      "official_checked_at": "2026-11-29T12:53:16+09:00",
+      "official_attempts": 3
     },
     {
       "id": "national-24be9e323f2ed6",
@@ -26905,8 +26984,8 @@
       "booking_notes": "외국인/관광객 여부 미확인",
       "booking_checked": "",
       "first_seen": "2026-11-21",
-      "official_checked_at": "2026-11-24T17:33:37+09:00",
-      "official_attempts": 2
+      "official_checked_at": "2026-11-29T12:53:16+09:00",
+      "official_attempts": 3
     },
     {
       "id": "national-f5d3a96fdaaf17",
@@ -26948,8 +27027,8 @@
       "booking_notes": "외국인/관광객 여부 미확인",
       "booking_checked": "",
       "first_seen": "2026-11-21",
-      "official_checked_at": "2026-11-24T17:33:37+09:00",
-      "official_attempts": 2
+      "official_checked_at": "2026-11-29T12:53:16+09:00",
+      "official_attempts": 3
     },
     {
       "id": "national-3b454e7b60d5ab",
@@ -27050,7 +27129,7 @@
           "method": "4펜 기준 12펜 환산"
         }
       },
-      "official_price_audited_at": "2026-11-28T12:52:10+09:00"
+      "official_price_audited_at": "2026-11-29T12:55:24+09:00"
     },
     {
       "id": "national-6da051e9d12299",
@@ -27092,8 +27171,8 @@
       "booking_notes": "외국인/관광객 여부 미확인",
       "booking_checked": "",
       "first_seen": "2026-11-21",
-      "official_checked_at": "2026-11-24T17:33:37+09:00",
-      "official_attempts": 2
+      "official_checked_at": "2026-11-29T12:53:16+09:00",
+      "official_attempts": 3
     },
     {
       "id": "national-c1775268d904da",
@@ -27135,8 +27214,8 @@
       "booking_notes": "외국인/관광객 여부 미확인",
       "booking_checked": "",
       "first_seen": "2026-11-21",
-      "official_checked_at": "2026-11-24T17:33:37+09:00",
-      "official_attempts": 2
+      "official_checked_at": "2026-11-29T12:53:16+09:00",
+      "official_attempts": 3
     },
     {
       "id": "national-d2afab53ab9d0a",
@@ -27222,7 +27301,7 @@
           "method": "4펜 기준 12펜 환산"
         }
       },
-      "official_price_audit_status": "passed",
+      "official_price_audit_status": "page_unavailable",
       "official_price_audited_at": "2026-11-28T12:52:10+09:00",
       "official_domain": "asano-clinic.info"
     },
@@ -27266,8 +27345,8 @@
       "booking_notes": "외국인/관광객 여부 미확인",
       "booking_checked": "",
       "first_seen": "2026-11-21",
-      "official_checked_at": "2026-11-24T17:33:37+09:00",
-      "official_attempts": 2
+      "official_checked_at": "2026-11-29T12:53:16+09:00",
+      "official_attempts": 3
     },
     {
       "id": "national-375b24c3dbd912",
@@ -27309,8 +27388,8 @@
       "booking_notes": "외국인/관광객 여부 미확인",
       "booking_checked": "",
       "first_seen": "2026-11-21",
-      "official_checked_at": "2026-11-24T17:33:37+09:00",
-      "official_attempts": 2
+      "official_checked_at": "2026-11-29T12:53:17+09:00",
+      "official_attempts": 3
     },
     {
       "id": "national-f93f828b6a3daf",
@@ -27352,8 +27431,8 @@
       "booking_notes": "외국인/관광객 여부 미확인",
       "booking_checked": "",
       "first_seen": "2026-11-21",
-      "official_checked_at": "2026-11-24T17:33:37+09:00",
-      "official_attempts": 2
+      "official_checked_at": "2026-11-29T12:53:16+09:00",
+      "official_attempts": 3
     },
     {
       "id": "national-934087e0ef733a",
@@ -27395,8 +27474,8 @@
       "booking_notes": "외국인/관광객 여부 미확인",
       "booking_checked": "",
       "first_seen": "2026-11-21",
-      "official_checked_at": "2026-11-24T17:33:37+09:00",
-      "official_attempts": 2
+      "official_checked_at": "2026-11-29T12:53:16+09:00",
+      "official_attempts": 3
     },
     {
       "id": "national-7fbdccf7b4c8b2",
@@ -27438,8 +27517,8 @@
       "booking_notes": "외국인/관광객 여부 미확인",
       "booking_checked": "",
       "first_seen": "2026-11-21",
-      "official_checked_at": "2026-11-24T17:33:37+09:00",
-      "official_attempts": 2
+      "official_checked_at": "2026-11-29T12:53:16+09:00",
+      "official_attempts": 3
     },
     {
       "id": "national-8ff2bcf54e112d",
@@ -27485,7 +27564,7 @@
       "official_attempts": 1,
       "official_domain": "akabaneheart-clinic.com",
       "official_price_audit_status": "passed",
-      "official_price_audited_at": "2026-11-28T12:52:10+09:00",
+      "official_price_audited_at": "2026-11-29T12:55:24+09:00",
       "price_integrity": "strict_v2",
       "price_evidence": {
         "2.5": {
@@ -27582,8 +27661,8 @@
       "booking_notes": "외국인/관광객 여부 미확인",
       "booking_checked": "",
       "first_seen": "2026-11-21",
-      "official_checked_at": "2026-11-24T17:33:37+09:00",
-      "official_attempts": 2
+      "official_checked_at": "2026-11-29T12:53:16+09:00",
+      "official_attempts": 3
     },
     {
       "id": "national-dfe66da90aef8c",
@@ -27625,8 +27704,8 @@
       "booking_notes": "외국인/관광객 여부 미확인",
       "booking_checked": "",
       "first_seen": "2026-11-21",
-      "official_checked_at": "2026-11-24T17:33:37+09:00",
-      "official_attempts": 2
+      "official_checked_at": "2026-11-29T12:53:16+09:00",
+      "official_attempts": 3
     },
     {
       "id": "national-dd69a2369ecfc8",
@@ -27668,8 +27747,8 @@
       "booking_notes": "외국인/관광객 여부 미확인",
       "booking_checked": "",
       "first_seen": "2026-11-21",
-      "official_checked_at": "2026-11-24T17:33:37+09:00",
-      "official_attempts": 2
+      "official_checked_at": "2026-11-29T12:53:16+09:00",
+      "official_attempts": 3
     },
     {
       "id": "national-403707be8e9051",
@@ -27711,8 +27790,8 @@
       "booking_notes": "외국인/관광객 여부 미확인",
       "booking_checked": "",
       "first_seen": "2026-11-21",
-      "official_checked_at": "2026-11-24T17:33:37+09:00",
-      "official_attempts": 2
+      "official_checked_at": "2026-11-29T12:53:16+09:00",
+      "official_attempts": 3
     },
     {
       "id": "national-cb18f7bac3dd18",
@@ -27754,8 +27833,8 @@
       "booking_notes": "외국인/관광객 여부 미확인",
       "booking_checked": "",
       "first_seen": "2026-11-21",
-      "official_checked_at": "2026-11-24T17:33:41+09:00",
-      "official_attempts": 2
+      "official_checked_at": "2026-11-29T12:53:22+09:00",
+      "official_attempts": 3
     },
     {
       "id": "national-94d23e393a63bc",
@@ -27797,8 +27876,8 @@
       "booking_notes": "외국인/관광객 여부 미확인",
       "booking_checked": "",
       "first_seen": "2026-11-21",
-      "official_checked_at": "2026-11-24T17:33:37+09:00",
-      "official_attempts": 2
+      "official_checked_at": "2026-11-29T12:53:16+09:00",
+      "official_attempts": 3
     },
     {
       "id": "national-fa402396919f88",
@@ -27840,8 +27919,8 @@
       "booking_notes": "외국인/관광객 여부 미확인",
       "booking_checked": "",
       "first_seen": "2026-11-21",
-      "official_checked_at": "2026-11-24T17:33:37+09:00",
-      "official_attempts": 2
+      "official_checked_at": "2026-11-29T12:53:16+09:00",
+      "official_attempts": 3
     },
     {
       "id": "national-2b0ef4b83367e5",
@@ -27883,8 +27962,8 @@
       "booking_notes": "외국인/관광객 여부 미확인",
       "booking_checked": "",
       "first_seen": "2026-11-21",
-      "official_checked_at": "2026-11-24T17:33:37+09:00",
-      "official_attempts": 2
+      "official_checked_at": "2026-11-29T12:53:16+09:00",
+      "official_attempts": 3
     },
     {
       "id": "national-0f814c7c3ab8eb",
@@ -27926,8 +28005,8 @@
       "booking_notes": "외국인/관광객 여부 미확인",
       "booking_checked": "",
       "first_seen": "2026-11-21",
-      "official_checked_at": "2026-11-24T17:33:37+09:00",
-      "official_attempts": 2
+      "official_checked_at": "2026-11-29T12:53:16+09:00",
+      "official_attempts": 3
     },
     {
       "id": "national-a3d7e4d6ce80be",
@@ -27973,7 +28052,7 @@
       "official_attempts": 1,
       "official_domain": "aoshin.net",
       "official_price_audit_status": "passed",
-      "official_price_audited_at": "2026-11-28T12:52:10+09:00",
+      "official_price_audited_at": "2026-11-29T12:55:24+09:00",
       "price_integrity": "strict_v2",
       "price_evidence": {
         "2.5": {
@@ -28100,7 +28179,7 @@
       "official_attempts": 1,
       "official_domain": "koishikawaiin.com",
       "official_price_audit_status": "passed",
-      "official_price_audited_at": "2026-11-28T12:52:10+09:00",
+      "official_price_audited_at": "2026-11-29T12:55:24+09:00",
       "price_integrity": "strict_v2",
       "price_evidence": {
         "2.5": {
@@ -28184,8 +28263,8 @@
       "booking_notes": "외국인/관광객 여부 미확인",
       "booking_checked": "",
       "first_seen": "2026-11-21",
-      "official_checked_at": "2026-11-24T17:33:37+09:00",
-      "official_attempts": 2
+      "official_checked_at": "2026-11-29T12:53:16+09:00",
+      "official_attempts": 3
     },
     {
       "id": "national-92d18bf74bf3f2",
@@ -28227,8 +28306,8 @@
       "booking_notes": "외국인/관광객 여부 미확인",
       "booking_checked": "",
       "first_seen": "2026-11-21",
-      "official_checked_at": "2026-11-24T17:33:37+09:00",
-      "official_attempts": 2
+      "official_checked_at": "2026-11-29T12:53:16+09:00",
+      "official_attempts": 3
     },
     {
       "id": "national-1f7741957bbc1a",
@@ -28274,7 +28353,7 @@
       "official_attempts": 1,
       "official_domain": "veriteclinic.or.jp",
       "official_price_audit_status": "passed",
-      "official_price_audited_at": "2026-11-28T12:52:10+09:00",
+      "official_price_audited_at": "2026-11-29T12:55:24+09:00",
       "price_integrity": "strict_v2",
       "price_evidence": {
         "2.5": {
@@ -28358,8 +28437,8 @@
       "booking_notes": "외국인/관광객 여부 미확인",
       "booking_checked": "",
       "first_seen": "2026-11-21",
-      "official_checked_at": "2026-11-24T17:33:43+09:00",
-      "official_attempts": 2
+      "official_checked_at": "2026-11-29T12:53:24+09:00",
+      "official_attempts": 3
     },
     {
       "id": "national-f4d57a35782302",
@@ -28401,8 +28480,8 @@
       "booking_notes": "외국인/관광객 여부 미확인",
       "booking_checked": "",
       "first_seen": "2026-11-21",
-      "official_checked_at": "2026-11-24T17:33:37+09:00",
-      "official_attempts": 2
+      "official_checked_at": "2026-11-29T12:53:16+09:00",
+      "official_attempts": 3
     },
     {
       "id": "national-64a3c11c814df4",
@@ -28444,8 +28523,8 @@
       "booking_notes": "외국인/관광객 여부 미확인",
       "booking_checked": "",
       "first_seen": "2026-11-21",
-      "official_checked_at": "2026-11-24T17:33:37+09:00",
-      "official_attempts": 2
+      "official_checked_at": "2026-11-29T12:53:16+09:00",
+      "official_attempts": 3
     },
     {
       "id": "national-fe456d86d1dce2",
@@ -28487,8 +28566,8 @@
       "booking_notes": "외국인/관광객 여부 미확인",
       "booking_checked": "",
       "first_seen": "2026-11-21",
-      "official_checked_at": "2026-11-24T17:33:37+09:00",
-      "official_attempts": 2
+      "official_checked_at": "2026-11-29T12:53:16+09:00",
+      "official_attempts": 3
     },
     {
       "id": "national-4fe1fdf184c6eb",
@@ -28530,8 +28609,8 @@
       "booking_notes": "외국인/관광객 여부 미확인",
       "booking_checked": "",
       "first_seen": "2026-11-21",
-      "official_checked_at": "2026-11-24T17:33:37+09:00",
-      "official_attempts": 2
+      "official_checked_at": "2026-11-29T12:53:16+09:00",
+      "official_attempts": 3
     },
     {
       "id": "national-55e59503a4b9c4",
@@ -28604,7 +28683,7 @@
           "method": "4펜 기준 12펜 환산"
         }
       },
-      "official_price_audit_status": "passed",
+      "official_price_audit_status": "page_unavailable",
       "official_price_audited_at": "2026-11-28T12:52:10+09:00",
       "official_domain": "rikkyo-dps.com"
     },
@@ -28651,7 +28730,7 @@
       "official_checked_at": "2026-11-21T14:05:50+09:00",
       "official_attempts": 1,
       "official_domain": "mizutani-hifuka-ks.com",
-      "official_price_audit_status": "passed",
+      "official_price_audit_status": "page_unavailable",
       "official_price_audited_at": "2026-11-28T12:52:10+09:00",
       "price_integrity": "strict_v2",
       "price_evidence": {
@@ -28754,7 +28833,7 @@
           "method": "1펜 기준 12펜 환산"
         }
       },
-      "official_price_audit_status": "passed",
+      "official_price_audit_status": "page_unavailable",
       "official_price_audited_at": "2026-11-28T12:52:10+09:00",
       "official_domain": "m-skincare.com"
     },
@@ -28798,8 +28877,8 @@
       "booking_notes": "외국인/관광객 여부 미확인",
       "booking_checked": "",
       "first_seen": "2026-11-21",
-      "official_checked_at": "2026-11-24T17:33:37+09:00",
-      "official_attempts": 2
+      "official_checked_at": "2026-11-29T12:53:16+09:00",
+      "official_attempts": 3
     },
     {
       "id": "national-f6075bbc5e2a9c",
@@ -28841,8 +28920,8 @@
       "booking_notes": "외국인/관광객 여부 미확인",
       "booking_checked": "",
       "first_seen": "2026-11-21",
-      "official_checked_at": "2026-11-24T17:33:37+09:00",
-      "official_attempts": 2
+      "official_checked_at": "2026-11-29T12:53:16+09:00",
+      "official_attempts": 3
     },
     {
       "id": "national-0f76c32adf787d",
@@ -28884,8 +28963,8 @@
       "booking_notes": "외국인/관광객 여부 미확인",
       "booking_checked": "",
       "first_seen": "2026-11-21",
-      "official_checked_at": "2026-11-24T17:33:37+09:00",
-      "official_attempts": 2
+      "official_checked_at": "2026-11-29T12:53:16+09:00",
+      "official_attempts": 3
     },
     {
       "id": "national-d894a098b6e0d2",
@@ -28927,8 +29006,8 @@
       "booking_notes": "외국인/관광객 여부 미확인",
       "booking_checked": "",
       "first_seen": "2026-11-21",
-      "official_checked_at": "2026-11-24T17:33:37+09:00",
-      "official_attempts": 2
+      "official_checked_at": "2026-11-29T12:53:16+09:00",
+      "official_attempts": 3
     },
     {
       "id": "national-12a5312a53a555",
@@ -28974,7 +29053,7 @@
       "official_attempts": 1,
       "official_domain": "kkclinic-ichihara.com",
       "official_price_audit_status": "passed",
-      "official_price_audited_at": "2026-11-28T12:52:10+09:00",
+      "official_price_audited_at": "2026-11-29T12:55:24+09:00",
       "price_integrity": "strict_v2",
       "price_evidence": {
         "2.5": {
@@ -29049,7 +29128,7 @@
       "official_attempts": 1,
       "official_domain": "kkclinic-nishifuna.com",
       "official_price_audit_status": "passed",
-      "official_price_audited_at": "2026-11-28T12:52:10+09:00",
+      "official_price_audited_at": "2026-11-29T12:55:24+09:00",
       "price_integrity": "strict_v2",
       "price_evidence": {
         "2.5": {
@@ -29120,8 +29199,8 @@
       "booking_notes": "외국인/관광객 여부 미확인",
       "booking_checked": "",
       "first_seen": "2026-11-21",
-      "official_checked_at": "2026-11-24T17:33:37+09:00",
-      "official_attempts": 2
+      "official_checked_at": "2026-11-29T12:53:16+09:00",
+      "official_attempts": 3
     },
     {
       "id": "national-eb92bc22fda75e",
@@ -29163,8 +29242,8 @@
       "booking_notes": "외국인/관광객 여부 미확인",
       "booking_checked": "",
       "first_seen": "2026-11-21",
-      "official_checked_at": "2026-11-24T17:33:37+09:00",
-      "official_attempts": 2
+      "official_checked_at": "2026-11-29T12:53:16+09:00",
+      "official_attempts": 3
     },
     {
       "id": "national-e07eac48802c3a",
@@ -29209,7 +29288,7 @@
       "official_checked_at": "2026-11-21T14:05:50+09:00",
       "official_attempts": 1,
       "official_domain": "yanasegawa-fc.com",
-      "official_price_audit_status": "passed",
+      "official_price_audit_status": "page_unavailable",
       "official_price_audited_at": "2026-11-28T12:52:10+09:00",
       "price_integrity": "strict_v2",
       "price_evidence": {
@@ -29333,8 +29412,8 @@
       "booking_notes": "외국인/관광객 여부 미확인",
       "booking_checked": "",
       "first_seen": "2026-11-21",
-      "official_checked_at": "2026-11-24T17:33:37+09:00",
-      "official_attempts": 2
+      "official_checked_at": "2026-11-29T12:53:16+09:00",
+      "official_attempts": 3
     },
     {
       "id": "national-26de92d504b8ea",
@@ -29376,8 +29455,8 @@
       "booking_notes": "외국인/관광객 여부 미확인",
       "booking_checked": "",
       "first_seen": "2026-11-21",
-      "official_checked_at": "2026-11-24T17:33:37+09:00",
-      "official_attempts": 2
+      "official_checked_at": "2026-11-29T12:53:16+09:00",
+      "official_attempts": 3
     },
     {
       "id": "national-051d1d3748a435",
@@ -29419,8 +29498,8 @@
       "booking_notes": "외국인/관광객 여부 미확인",
       "booking_checked": "",
       "first_seen": "2026-11-21",
-      "official_checked_at": "2026-11-24T17:33:37+09:00",
-      "official_attempts": 2
+      "official_checked_at": "2026-11-29T12:53:16+09:00",
+      "official_attempts": 3
     },
     {
       "id": "national-09e17b031d1461",
@@ -29462,8 +29541,8 @@
       "booking_notes": "외국인/관광객 여부 미확인",
       "booking_checked": "",
       "first_seen": "2026-11-21",
-      "official_checked_at": "2026-11-24T17:33:37+09:00",
-      "official_attempts": 2
+      "official_checked_at": "2026-11-29T12:53:16+09:00",
+      "official_attempts": 3
     },
     {
       "id": "national-80965c905788c4",
@@ -29505,8 +29584,8 @@
       "booking_notes": "외국인/관광객 여부 미확인",
       "booking_checked": "",
       "first_seen": "2026-11-21",
-      "official_checked_at": "2026-11-24T17:33:37+09:00",
-      "official_attempts": 2
+      "official_checked_at": "2026-11-29T12:53:16+09:00",
+      "official_attempts": 3
     },
     {
       "id": "national-0e124539104502",
@@ -29548,8 +29627,8 @@
       "booking_notes": "외국인/관광객 여부 미확인",
       "booking_checked": "",
       "first_seen": "2026-11-21",
-      "official_checked_at": "2026-11-24T17:33:37+09:00",
-      "official_attempts": 2
+      "official_checked_at": "2026-11-29T12:53:16+09:00",
+      "official_attempts": 3
     },
     {
       "id": "national-b7ffcdcbb1594b",
@@ -29595,7 +29674,7 @@
       "official_attempts": 1,
       "official_domain": "wendel-clinic.com",
       "official_price_audit_status": "passed",
-      "official_price_audited_at": "2026-11-28T12:52:10+09:00",
+      "official_price_audited_at": "2026-11-29T12:55:24+09:00",
       "price_integrity": "strict_v2",
       "price_evidence": {
         "2.5": {
@@ -29679,8 +29758,8 @@
       "booking_notes": "외국인/관광객 여부 미확인",
       "booking_checked": "",
       "first_seen": "2026-11-21",
-      "official_checked_at": "2026-11-24T17:33:37+09:00",
-      "official_attempts": 2
+      "official_checked_at": "2026-11-29T12:53:16+09:00",
+      "official_attempts": 3
     },
     {
       "id": "national-4e496943b8fe85",
@@ -29722,8 +29801,8 @@
       "booking_notes": "외국인/관광객 여부 미확인",
       "booking_checked": "",
       "first_seen": "2026-11-21",
-      "official_checked_at": "2026-11-24T17:33:37+09:00",
-      "official_attempts": 2
+      "official_checked_at": "2026-11-29T12:53:16+09:00",
+      "official_attempts": 3
     },
     {
       "id": "national-b9ee04429625b2",
@@ -29765,8 +29844,8 @@
       "booking_notes": "외국인/관광객 여부 미확인",
       "booking_checked": "",
       "first_seen": "2026-11-21",
-      "official_checked_at": "2026-11-24T17:33:37+09:00",
-      "official_attempts": 2
+      "official_checked_at": "2026-11-29T12:53:16+09:00",
+      "official_attempts": 3
     },
     {
       "id": "national-e3842946ba786c",
@@ -29811,7 +29890,7 @@
       "official_checked_at": "2026-11-21T14:05:50+09:00",
       "official_attempts": 1,
       "official_domain": "medicalkiss.com",
-      "official_price_audit_status": "passed",
+      "official_price_audit_status": "page_unavailable",
       "official_price_audited_at": "2026-11-28T12:52:10+09:00",
       "price_integrity": "strict_v2",
       "price_evidence": {
@@ -29883,8 +29962,8 @@
       "booking_notes": "외국인/관광객 여부 미확인",
       "booking_checked": "",
       "first_seen": "2026-11-21",
-      "official_checked_at": "2026-11-24T17:33:37+09:00",
-      "official_attempts": 2
+      "official_checked_at": "2026-11-29T12:53:16+09:00",
+      "official_attempts": 3
     },
     {
       "id": "national-247ea8d42a6f91",
@@ -29926,8 +30005,8 @@
       "booking_notes": "외국인/관광객 여부 미확인",
       "booking_checked": "",
       "first_seen": "2026-11-21",
-      "official_checked_at": "2026-11-24T17:33:37+09:00",
-      "official_attempts": 2
+      "official_checked_at": "2026-11-29T12:53:16+09:00",
+      "official_attempts": 3
     },
     {
       "id": "national-b677d31f0941ba",
@@ -29969,8 +30048,8 @@
       "booking_notes": "외국인/관광객 여부 미확인",
       "booking_checked": "",
       "first_seen": "2026-11-21",
-      "official_checked_at": "2026-11-24T17:33:43+09:00",
-      "official_attempts": 2
+      "official_checked_at": "2026-11-29T12:53:16+09:00",
+      "official_attempts": 3
     },
     {
       "id": "national-5a51eca39dd125",
@@ -30016,7 +30095,7 @@
       "official_attempts": 1,
       "official_domain": "goroudaifc.com",
       "official_price_audit_status": "passed",
-      "official_price_audited_at": "2026-11-28T12:52:10+09:00",
+      "official_price_audited_at": "2026-11-29T12:55:24+09:00",
       "price_integrity": "strict_v2",
       "price_evidence": {
         "2.5": {
@@ -30139,8 +30218,8 @@
       "booking_notes": "외국인/관광객 여부 미확인",
       "booking_checked": "",
       "first_seen": "2026-11-21",
-      "official_checked_at": "2026-11-24T17:33:44+09:00",
-      "official_attempts": 2
+      "official_checked_at": "2026-11-29T12:53:16+09:00",
+      "official_attempts": 3
     },
     {
       "id": "national-808bf4579a8da0",
@@ -30182,8 +30261,8 @@
       "booking_notes": "외국인/관광객 여부 미확인",
       "booking_checked": "",
       "first_seen": "2026-11-21",
-      "official_checked_at": "2026-11-24T17:33:45+09:00",
-      "official_attempts": 2
+      "official_checked_at": "2026-11-29T12:53:16+09:00",
+      "official_attempts": 3
     },
     {
       "id": "national-cfae6844346eb8",
@@ -30225,8 +30304,8 @@
       "booking_notes": "외국인/관광객 여부 미확인",
       "booking_checked": "",
       "first_seen": "2026-11-21",
-      "official_checked_at": "2026-11-24T17:33:46+09:00",
-      "official_attempts": 2
+      "official_checked_at": "2026-11-29T12:53:16+09:00",
+      "official_attempts": 3
     },
     {
       "id": "national-b8ee41b14362c1",
@@ -30300,7 +30379,7 @@
         }
       },
       "official_price_audit_status": "passed",
-      "official_price_audited_at": "2026-11-28T12:52:10+09:00",
+      "official_price_audited_at": "2026-11-29T12:55:24+09:00",
       "official_domain": "kimikoclinic.com"
     },
     {
@@ -30343,8 +30422,8 @@
       "booking_notes": "외국인/관광객 여부 미확인",
       "booking_checked": "",
       "first_seen": "2026-11-21",
-      "official_checked_at": "2026-11-24T17:33:46+09:00",
-      "official_attempts": 2
+      "official_checked_at": "2026-11-29T12:53:16+09:00",
+      "official_attempts": 3
     },
     {
       "id": "national-8b053b0bed7fad",
@@ -30386,8 +30465,8 @@
       "booking_notes": "외국인/관광객 여부 미확인",
       "booking_checked": "",
       "first_seen": "2026-11-21",
-      "official_checked_at": "2026-11-24T17:33:47+09:00",
-      "official_attempts": 2
+      "official_checked_at": "2026-11-29T12:53:16+09:00",
+      "official_attempts": 3
     },
     {
       "id": "national-400ead74e0d1f1",
@@ -30429,8 +30508,8 @@
       "booking_notes": "외국인/관광객 여부 미확인",
       "booking_checked": "",
       "first_seen": "2026-11-21",
-      "official_checked_at": "2026-11-24T17:33:54+09:00",
-      "official_attempts": 2
+      "official_checked_at": "2026-11-29T12:53:24+09:00",
+      "official_attempts": 3
     },
     {
       "id": "national-6a0bd492fe57ea",
@@ -30472,8 +30551,8 @@
       "booking_notes": "외국인/관광객 여부 미확인",
       "booking_checked": "",
       "first_seen": "2026-11-21",
-      "official_checked_at": "2026-11-24T17:33:56+09:00",
-      "official_attempts": 2
+      "official_checked_at": "2026-11-29T12:53:29+09:00",
+      "official_attempts": 3
     },
     {
       "id": "national-bbeeb2b7b355b2",
@@ -30515,8 +30594,8 @@
       "booking_notes": "외국인/관광객 여부 미확인",
       "booking_checked": "",
       "first_seen": "2026-11-21",
-      "official_checked_at": "2026-11-24T17:33:57+09:00",
-      "official_attempts": 2
+      "official_checked_at": "2026-11-29T12:53:30+09:00",
+      "official_attempts": 3
     },
     {
       "id": "national-f4fb2b906c75ef",
@@ -30558,8 +30637,8 @@
       "booking_notes": "외국인/관광객 여부 미확인",
       "booking_checked": "",
       "first_seen": "2026-11-21",
-      "official_checked_at": "2026-11-24T17:33:57+09:00",
-      "official_attempts": 2
+      "official_checked_at": "2026-11-29T12:53:30+09:00",
+      "official_attempts": 3
     },
     {
       "id": "national-e3d1cfc46274a7",
@@ -30601,8 +30680,8 @@
       "booking_notes": "외국인/관광객 여부 미확인",
       "booking_checked": "",
       "first_seen": "2026-11-21",
-      "official_checked_at": "2026-11-24T17:33:58+09:00",
-      "official_attempts": 2
+      "official_checked_at": "2026-11-29T12:53:32+09:00",
+      "official_attempts": 3
     },
     {
       "id": "national-455e363fe9eae7",
@@ -30644,8 +30723,8 @@
       "booking_notes": "외국인/관광객 여부 미확인",
       "booking_checked": "",
       "first_seen": "2026-11-21",
-      "official_checked_at": "2026-11-24T17:34:00+09:00",
-      "official_attempts": 2
+      "official_checked_at": "2026-11-29T12:53:37+09:00",
+      "official_attempts": 3
     },
     {
       "id": "national-bfcaee9f13c810",
@@ -30687,8 +30766,8 @@
       "booking_notes": "외국인/관광객 여부 미확인",
       "booking_checked": "",
       "first_seen": "2026-11-21",
-      "official_checked_at": "2026-11-24T17:34:03+09:00",
-      "official_attempts": 2,
+      "official_checked_at": "2026-11-29T12:53:43+09:00",
+      "official_attempts": 3,
       "official_domain": "mukougaoka-clinic.com",
       "official_price_audit_status": "page_unavailable",
       "official_price_audited_at": "2026-11-23T12:56:12+09:00",
@@ -30739,7 +30818,7 @@
       "official_attempts": 1,
       "official_domain": "tsuwabuki-clinic.com",
       "official_price_audit_status": "passed",
-      "official_price_audited_at": "2026-11-28T12:52:10+09:00",
+      "official_price_audited_at": "2026-11-29T12:55:24+09:00",
       "price_integrity": "strict_v2",
       "price_evidence": {
         "2.5": {
@@ -30862,8 +30941,8 @@
       "booking_notes": "외국인/관광객 여부 미확인",
       "booking_checked": "",
       "first_seen": "2026-11-21",
-      "official_checked_at": "2026-11-24T17:34:05+09:00",
-      "official_attempts": 2
+      "official_checked_at": "2026-11-29T12:53:48+09:00",
+      "official_attempts": 3
     },
     {
       "id": "national-d57d8ae18a058d",
@@ -30909,7 +30988,7 @@
       "official_attempts": 1,
       "official_domain": "shinagawasc.com",
       "official_price_audit_status": "passed",
-      "official_price_audited_at": "2026-11-28T12:52:10+09:00",
+      "official_price_audited_at": "2026-11-29T12:55:24+09:00",
       "price_integrity": "strict_v2",
       "price_evidence": {
         "2.5": {
@@ -30967,8 +31046,8 @@
       "booking_notes": "외국인/관광객 여부 미확인",
       "booking_checked": "",
       "first_seen": "2026-11-21",
-      "official_checked_at": "2026-11-24T17:34:06+09:00",
-      "official_attempts": 2
+      "official_checked_at": "2026-11-29T12:53:48+09:00",
+      "official_attempts": 3
     },
     {
       "id": "national-656e99b5b6a1c4",
@@ -31010,8 +31089,8 @@
       "booking_notes": "외국인/관광객 여부 미확인",
       "booking_checked": "",
       "first_seen": "2026-11-21",
-      "official_checked_at": "2026-11-24T17:34:08+09:00",
-      "official_attempts": 2
+      "official_checked_at": "2026-11-29T12:53:51+09:00",
+      "official_attempts": 3
     },
     {
       "id": "national-7ba04bcac7fb00",
@@ -31056,7 +31135,7 @@
       "official_checked_at": "2026-11-21T14:06:32+09:00",
       "official_attempts": 1,
       "official_domain": "obanaika.com",
-      "official_price_audit_status": "passed",
+      "official_price_audit_status": "page_unavailable",
       "official_price_audited_at": "2026-11-28T12:52:10+09:00",
       "price_integrity": "strict_v2",
       "price_evidence": {
@@ -31180,8 +31259,8 @@
       "booking_notes": "외국인/관광객 여부 미확인",
       "booking_checked": "",
       "first_seen": "2026-11-21",
-      "official_checked_at": "2026-11-24T17:34:09+09:00",
-      "official_attempts": 2
+      "official_checked_at": "2026-11-29T12:53:56+09:00",
+      "official_attempts": 3
     },
     {
       "id": "national-153af6e7b4b24d",
@@ -31223,8 +31302,8 @@
       "booking_notes": "외국인/관광객 여부 미확인",
       "booking_checked": "",
       "first_seen": "2026-11-21",
-      "official_checked_at": "2026-11-24T17:34:12+09:00",
-      "official_attempts": 2
+      "official_checked_at": "2026-11-29T12:53:59+09:00",
+      "official_attempts": 3
     },
     {
       "id": "national-139bfdff150ac3",
@@ -31266,8 +31345,8 @@
       "booking_notes": "외국인/관광객 여부 미확인",
       "booking_checked": "",
       "first_seen": "2026-11-21",
-      "official_checked_at": "2026-11-24T17:34:16+09:00",
-      "official_attempts": 2
+      "official_checked_at": "2026-11-29T12:54:05+09:00",
+      "official_attempts": 3
     },
     {
       "id": "national-f68bd185a28bb7",
@@ -31309,8 +31388,8 @@
       "booking_notes": "외국인/관광객 여부 미확인",
       "booking_checked": "",
       "first_seen": "2026-11-21",
-      "official_checked_at": "2026-11-24T17:34:21+09:00",
-      "official_attempts": 2
+      "official_checked_at": "2026-11-29T12:54:10+09:00",
+      "official_attempts": 3
     },
     {
       "id": "national-d20213a81a3004",
@@ -31352,8 +31431,8 @@
       "booking_notes": "외국인/관광객 여부 미확인",
       "booking_checked": "",
       "first_seen": "2026-11-21",
-      "official_checked_at": "2026-11-24T17:34:22+09:00",
-      "official_attempts": 2
+      "official_checked_at": "2026-11-29T12:54:11+09:00",
+      "official_attempts": 3
     },
     {
       "id": "national-be07ca94b3702c",
@@ -31395,8 +31474,8 @@
       "booking_notes": "외국인/관광객 여부 미확인",
       "booking_checked": "",
       "first_seen": "2026-11-21",
-      "official_checked_at": "2026-11-24T17:34:24+09:00",
-      "official_attempts": 2
+      "official_checked_at": "2026-11-29T12:54:13+09:00",
+      "official_attempts": 3
     },
     {
       "id": "national-8aa1d9fc9ae476",
@@ -31527,7 +31606,7 @@
       "official_checked_at": "2026-11-21T14:06:51+09:00",
       "official_attempts": 1,
       "official_domain": "himejiekimae-clinic.com",
-      "official_price_audit_status": "passed",
+      "official_price_audit_status": "page_unavailable",
       "official_price_audited_at": "2026-11-28T12:52:10+09:00",
       "price_unit_reviewed_at": "2026-11-23T18:48:31+09:00",
       "price_unit_reviewed_source_url": "https://himejiekimae-clinic.com/diet.html",
@@ -31668,7 +31747,7 @@
       "official_attempts": 1,
       "official_domain": "mrc-tamaplaza.jp",
       "official_price_audit_status": "passed",
-      "official_price_audited_at": "2026-11-28T12:52:10+09:00",
+      "official_price_audited_at": "2026-11-29T12:55:24+09:00",
       "price_integrity": "strict_v2",
       "price_evidence": {
         "2.5": {
@@ -32231,7 +32310,7 @@
           "method": "4펜 기준 12펜 환산"
         }
       },
-      "official_price_audit_status": "passed",
+      "official_price_audit_status": "page_unavailable",
       "official_price_audited_at": "2026-11-28T12:52:10+09:00",
       "official_domain": "iwhwc.com"
     },
@@ -32364,7 +32443,7 @@
       "official_checked_at": "2026-11-22T12:47:23+09:00",
       "official_attempts": 1,
       "official_domain": "hiroo-cl.com",
-      "official_price_audit_status": "passed",
+      "official_price_audit_status": "page_unavailable",
       "official_price_audited_at": "2026-11-28T12:52:10+09:00",
       "price_integrity": "strict_v2",
       "price_evidence": {
@@ -32408,7 +32487,7 @@
       "status": "candidate",
       "address": "東京都渋谷区広尾５－２５－５　広尾枡儀アネックスビル１Ｆ２Ｆ",
       "channel": "전국 공개 자료 발견 → 공식 홈페이지 가격 검증",
-      "updated": "2026-11-28",
+      "updated": "2026-11-29",
       "discovery": "national",
       "price_verified": false,
       "identity_conflict": false,
@@ -32604,7 +32683,7 @@
       "official_attempts": 1,
       "official_domain": "aihoku-hc.com",
       "official_price_audit_status": "passed",
-      "official_price_audited_at": "2026-11-28T12:52:10+09:00",
+      "official_price_audited_at": "2026-11-29T12:55:24+09:00",
       "price_integrity": "strict_v2",
       "price_evidence": {
         "5": {
@@ -33448,7 +33527,7 @@
       "official_checked_at": "2026-11-22T12:47:23+09:00",
       "official_attempts": 1,
       "official_domain": "bunkyo-naika.com",
-      "official_price_audit_status": "passed",
+      "official_price_audit_status": "page_unavailable",
       "official_price_audited_at": "2026-11-28T12:52:10+09:00",
       "price_integrity": "strict_v2",
       "price_evidence": {
@@ -33617,7 +33696,7 @@
       "status": "candidate",
       "address": "東京都日野市高幡１５",
       "channel": "전국 공개 자료 발견 → 공식 홈페이지 가격 검증",
-      "updated": "2026-11-28",
+      "updated": "2026-11-29",
       "discovery": "national",
       "price_verified": false,
       "identity_conflict": false,
@@ -33693,7 +33772,7 @@
       "official_attempts": 1,
       "official_domain": "kida-cl.com",
       "official_price_audit_status": "passed",
-      "official_price_audited_at": "2026-11-28T12:52:10+09:00",
+      "official_price_audited_at": "2026-11-29T12:55:24+09:00",
       "price_integrity": "strict_v2",
       "price_evidence": {
         "2.5": {
@@ -34136,7 +34215,7 @@
       "status": "candidate",
       "address": "大阪府大阪市北区曽根崎２丁目６番２号ＳＴ曽根崎ビル２階",
       "channel": "전국 공개 자료 발견 → 공식 홈페이지 가격 검증",
-      "updated": "2026-11-28",
+      "updated": "2026-11-29",
       "discovery": "national",
       "price_verified": false,
       "identity_conflict": false,
@@ -34303,7 +34382,7 @@
           "method": "1펜 기준 12펜 환산"
         }
       },
-      "official_price_audit_status": "passed",
+      "official_price_audit_status": "page_unavailable",
       "official_price_audited_at": "2026-11-28T12:52:10+09:00",
       "official_domain": "mito-biyou.com"
     },
@@ -34565,7 +34644,7 @@
       "official_checked_at": "2026-11-22T12:47:23+09:00",
       "official_attempts": 1,
       "official_domain": "clinic-for-men.com",
-      "official_price_audit_status": "passed",
+      "official_price_audit_status": "page_unavailable",
       "official_price_audited_at": "2026-11-28T12:52:10+09:00",
       "price_integrity": "strict_v2",
       "price_evidence": {
@@ -34635,7 +34714,7 @@
       "status": "candidate",
       "address": "東京都豊島区西池袋１－１１－１　ルミネビル１０Ｆ",
       "channel": "전국 공개 자료 발견 → 공식 홈페이지 가격 검증",
-      "updated": "2026-11-28",
+      "updated": "2026-11-29",
       "discovery": "national",
       "price_verified": false,
       "identity_conflict": false,
@@ -35260,7 +35339,7 @@
       "official_checked_at": "2026-11-22T12:47:23+09:00",
       "official_attempts": 1,
       "official_domain": "ekimae-hifuka.net",
-      "official_price_audit_status": "passed",
+      "official_price_audit_status": "page_unavailable",
       "official_price_audited_at": "2026-11-28T12:52:10+09:00",
       "price_integrity": "strict_v2",
       "price_evidence": {
@@ -35360,7 +35439,7 @@
       "status": "candidate",
       "address": "東京都北区岸町１－１－７　王子新扇屋ビル３階３Ｃ号室",
       "channel": "전국 공개 자료 발견 → 공식 홈페이지 가격 검증",
-      "updated": "2026-11-28",
+      "updated": "2026-11-29",
       "discovery": "national",
       "price_verified": false,
       "identity_conflict": false,
@@ -35728,7 +35807,7 @@
       "official_attempts": 1,
       "official_domain": "towakaiclinic.jp",
       "official_price_audit_status": "passed",
-      "official_price_audited_at": "2026-11-28T12:52:10+09:00",
+      "official_price_audited_at": "2026-11-29T12:55:24+09:00",
       "price_integrity": "strict_v2",
       "price_evidence": {
         "2.5": {
@@ -35843,7 +35922,7 @@
           "method": "1펜 기준 12펜 환산"
         }
       },
-      "official_price_audit_status": "passed",
+      "official_price_audit_status": "page_unavailable",
       "official_price_audited_at": "2026-11-28T12:52:10+09:00",
       "official_domain": "kobe-beauty.jp"
     },
@@ -35890,7 +35969,7 @@
       "official_checked_at": "2026-11-22T12:47:36+09:00",
       "official_attempts": 1,
       "official_domain": "kobe-ed-corona.jp",
-      "official_price_audit_status": "passed",
+      "official_price_audit_status": "page_unavailable",
       "official_price_audited_at": "2026-11-28T12:52:10+09:00",
       "price_unit_reviewed_at": "2026-11-23T18:48:31+09:00",
       "price_unit_reviewed_source_url": "https://kobe-ed-corona.jp/diet.html",
@@ -36003,7 +36082,7 @@
         }
       },
       "official_price_audit_status": "passed",
-      "official_price_audited_at": "2026-11-28T12:52:10+09:00",
+      "official_price_audited_at": "2026-11-29T12:55:24+09:00",
       "official_domain": "k-k-c.com"
     },
     {
@@ -36050,7 +36129,7 @@
       "official_attempts": 1,
       "official_domain": "kandacli.com",
       "official_price_audit_status": "passed",
-      "official_price_audited_at": "2026-11-28T12:52:10+09:00",
+      "official_price_audited_at": "2026-11-29T12:55:24+09:00",
       "price_integrity": "strict_v2",
       "price_evidence": {
         "2.5": {
@@ -36353,7 +36432,7 @@
       "official_attempts": 1,
       "official_domain": "takenotsuka-clinic.jp",
       "official_price_audit_status": "passed",
-      "official_price_audited_at": "2026-11-28T12:52:10+09:00",
+      "official_price_audited_at": "2026-11-29T12:55:24+09:00",
       "price_integrity": "strict_v2",
       "price_evidence": {
         "2.5": {
@@ -36539,7 +36618,7 @@
       "official_checked_at": "2026-11-22T12:47:53+09:00",
       "official_attempts": 1,
       "official_domain": "jiyugaoka-family-hifuka.com",
-      "official_price_audit_status": "passed",
+      "official_price_audit_status": "page_unavailable",
       "official_price_audited_at": "2026-11-28T12:52:10+09:00",
       "price_integrity": "strict_v2",
       "price_evidence": {
@@ -36743,7 +36822,7 @@
       "official_checked_at": "2026-11-22T12:47:56+09:00",
       "official_attempts": 1,
       "official_domain": "kty-clinic.com",
-      "official_price_audit_status": "passed",
+      "official_price_audit_status": "page_unavailable",
       "official_price_audited_at": "2026-11-28T12:52:10+09:00",
       "price_integrity": "strict_v2",
       "price_evidence": {
@@ -36819,7 +36898,7 @@
       "official_attempts": 1,
       "official_domain": "niijukuclinic.com",
       "official_price_audit_status": "passed",
-      "official_price_audited_at": "2026-11-28T12:52:10+09:00",
+      "official_price_audited_at": "2026-11-29T12:55:24+09:00",
       "price_integrity": "strict_v2",
       "price_evidence": {
         "2.5": {
@@ -36875,7 +36954,7 @@
       "status": "candidate",
       "address": "東京都葛飾区東金町１－２２－１０　ニューニチベイビル３Ｆ",
       "channel": "공식 홈페이지 검색 → 공식 가격 검증",
-      "updated": "2026-11-28",
+      "updated": "2026-11-29",
       "discovery": "national",
       "price_verified": false,
       "identity_conflict": false,
@@ -37070,7 +37149,7 @@
       "official_checked_at": "2026-11-22T12:48:16+09:00",
       "official_attempts": 1,
       "official_domain": "wizclinic.jp",
-      "official_price_audit_status": "passed",
+      "official_price_audit_status": "page_unavailable",
       "official_price_audited_at": "2026-11-28T12:52:10+09:00",
       "price_integrity": "strict_v2",
       "price_evidence": {
@@ -37230,7 +37309,7 @@
         }
       },
       "official_price_audit_status": "passed",
-      "official_price_audited_at": "2026-11-28T12:52:10+09:00",
+      "official_price_audited_at": "2026-11-29T12:55:24+09:00",
       "official_domain": "nishiogu-ra.clinic"
     },
     {
@@ -37276,7 +37355,7 @@
       "official_checked_at": "2026-11-22T12:48:20+09:00",
       "official_attempts": 1,
       "official_domain": "suga-hifuka.com",
-      "official_price_audit_status": "passed",
+      "official_price_audit_status": "page_unavailable",
       "official_price_audited_at": "2026-11-28T12:52:10+09:00",
       "price_integrity": "strict_v2",
       "price_evidence": {
@@ -37339,7 +37418,7 @@
       "official_attempts": 1,
       "official_domain": "west-umeda-clinic.com",
       "official_price_audit_status": "passed",
-      "official_price_audited_at": "2026-11-28T12:52:10+09:00",
+      "official_price_audited_at": "2026-11-29T12:55:24+09:00",
       "price_integrity": "strict_v2",
       "price_evidence": {
         "2.5": {
@@ -38041,7 +38120,7 @@
       "official_checked_at": "2026-11-23T12:55:18+09:00",
       "official_attempts": 1,
       "official_domain": "k-ishidacl.com",
-      "official_price_audit_status": "passed",
+      "official_price_audit_status": "page_unavailable",
       "official_price_audited_at": "2026-11-28T12:52:10+09:00",
       "price_integrity": "strict_v2",
       "price_evidence": {
@@ -38428,7 +38507,7 @@
           "method": "2펜 기준 12펜 환산"
         }
       },
-      "official_price_audit_status": "passed",
+      "official_price_audit_status": "page_unavailable",
       "official_price_audited_at": "2026-11-28T12:52:10+09:00",
       "official_domain": "takasaki-eg-cl.jp"
     },
@@ -38561,7 +38640,7 @@
       "official_checked_at": "2026-11-23T12:55:18+09:00",
       "official_attempts": 1,
       "official_domain": "wellness.or.jp",
-      "official_price_audit_status": "passed",
+      "official_price_audit_status": "page_unavailable",
       "official_price_audited_at": "2026-11-28T12:52:10+09:00",
       "price_integrity": "strict_v2",
       "price_evidence": {
@@ -38864,7 +38943,7 @@
       "official_checked_at": "2026-11-23T12:55:18+09:00",
       "official_attempts": 1,
       "official_domain": "aiclinic8128.com",
-      "official_price_audit_status": "passed",
+      "official_price_audit_status": "page_unavailable",
       "official_price_audited_at": "2026-11-28T12:52:10+09:00",
       "price_integrity": "strict_v2",
       "price_evidence": {
@@ -39161,7 +39240,7 @@
           "method": "1펜 기준 12펜 환산"
         }
       },
-      "official_price_audit_status": "passed",
+      "official_price_audit_status": "page_unavailable",
       "official_price_audited_at": "2026-11-28T12:52:10+09:00",
       "official_domain": "amalila.com"
     },
@@ -39294,7 +39373,7 @@
       "official_checked_at": "2026-11-23T12:55:18+09:00",
       "official_attempts": 1,
       "official_domain": "brights-beauty.jp",
-      "official_price_audit_status": "passed",
+      "official_price_audit_status": "page_unavailable",
       "official_price_audited_at": "2026-11-28T12:52:10+09:00",
       "price_integrity": "strict_v2",
       "price_evidence": {
@@ -39392,24 +39471,24 @@
       "online": "unknown",
       "ship": "unknown",
       "prices": {
-        "2.5": null,
-        "5": null,
-        "7.5": null,
+        "2.5": 47520,
+        "5": 89760,
+        "7.5": 142560,
         "10": null,
         "12.5": null,
         "15": null
       },
-      "basis": "병원 공식 페이지에서 용량별 수량·계약 기간·금액을 안전하게 대응시키지 못함",
+      "basis": "독립 증거검증: 원문 단위·용량·금액 확인; 12펜 환산 근거는 price_evidence에 용량별 저장",
       "url": "https://cl7.jp/beauty/medical-diet/",
       "official_url_hint": "https://cl7.jp/",
-      "notes": "처방 중단 판단이 아니라 가격 자동검증 보류. 실제 공식 판매표는 개별 확인 필요.",
+      "notes": "공식 페이지의 용량·단위가 명확한 금액만 등록. 외국인 처방·배송·12펜 일괄 구매 여부 별도 확인.",
       "fees": "미확인",
-      "status": "candidate",
+      "status": "active",
       "address": "愛知県名古屋市中区錦２丁目７－２９ＧＯＴＯ　ＢＬＤ２　２Ｆ",
       "channel": "전국 공개 자료 발견 → 공식 홈페이지 가격 검증",
-      "updated": "2026-11-28",
+      "updated": "2026-11-29",
       "discovery": "national",
-      "price_verified": false,
+      "price_verified": true,
       "identity_conflict": false,
       "mhlw_id": "2322232412470",
       "mhlw_identity_matched": true,
@@ -39422,13 +39501,53 @@
       "booking_notes": "외국인/관광객 여부 미확인",
       "booking_checked": "",
       "first_seen": "2026-11-21",
-      "official_checked_at": "2026-11-23T12:55:18+09:00",
-      "official_attempts": 1,
+      "official_checked_at": "2026-11-29T12:53:16+09:00",
+      "official_attempts": 2,
       "official_domain": "cl7.jp",
-      "official_price_audit_status": "removed_unconfirmed",
-      "official_price_audited_at": "2026-11-27T12:55:04+09:00",
-      "price_integrity": "unverified",
-      "price_evidence": {}
+      "official_price_audit_status": "passed",
+      "official_price_audited_at": "2026-11-29T12:55:24+09:00",
+      "price_integrity": "strict_v2",
+      "price_evidence": {
+        "2.5": {
+          "dose": "2.5",
+          "raw_yen": 3960,
+          "pens": 1,
+          "equivalent_12": 47520,
+          "unit_label": "명시된 펜·주수/기간",
+          "source_kind": "official_table",
+          "quote": "マンジャロ2.5mg 1本 | 費用(税込) | 3,960円",
+          "tax": "세금 포함",
+          "source_url": "https://cl7.jp/beauty/medical-diet/",
+          "source_type": "명시된 펜·주수/기간",
+          "method": "1펜 기준 12펜 환산"
+        },
+        "5": {
+          "dose": "5",
+          "raw_yen": 7480,
+          "pens": 1,
+          "equivalent_12": 89760,
+          "unit_label": "명시된 펜·주수/기간",
+          "source_kind": "official_table",
+          "quote": "マンジャロ5mg 1本 | 費用(税込) | 7,480円",
+          "tax": "세금 포함",
+          "source_url": "https://cl7.jp/beauty/medical-diet/",
+          "source_type": "명시된 펜·주수/기간",
+          "method": "1펜 기준 12펜 환산"
+        },
+        "7.5": {
+          "dose": "7.5",
+          "raw_yen": 11880,
+          "pens": 1,
+          "equivalent_12": 142560,
+          "unit_label": "명시된 펜·주수/기간",
+          "source_kind": "official_table",
+          "quote": "マンジャロ7.5mg 1本 | 費用(税込) | 11,880円",
+          "tax": "세금 포함",
+          "source_url": "https://cl7.jp/beauty/medical-diet/",
+          "source_type": "명시된 펜·주수/기간",
+          "method": "1펜 기준 12펜 환산"
+        }
+      }
     },
     {
       "id": "national-27492619b42906",
@@ -39587,7 +39706,7 @@
         }
       },
       "official_price_audit_status": "passed",
-      "official_price_audited_at": "2026-11-28T12:52:10+09:00",
+      "official_price_audited_at": "2026-11-29T12:55:24+09:00",
       "official_domain": "harmo.clinic"
     },
     {
@@ -39760,7 +39879,7 @@
           "method": "1펜 기준 12펜 환산"
         }
       },
-      "official_price_audit_status": "passed",
+      "official_price_audit_status": "page_unavailable",
       "official_price_audited_at": "2026-11-28T12:52:10+09:00",
       "official_domain": "shin-ei-beauty.com"
     },
@@ -40372,7 +40491,7 @@
       "official_attempts": 1,
       "official_domain": "prism-clinic.com",
       "official_price_audit_status": "passed",
-      "official_price_audited_at": "2026-11-28T12:52:10+09:00",
+      "official_price_audited_at": "2026-11-29T12:55:24+09:00",
       "price_integrity": "strict_v2",
       "price_evidence": {
         "2.5": {
@@ -40581,7 +40700,7 @@
       "official_attempts": 1,
       "official_domain": "solclinic.org",
       "official_price_audit_status": "passed",
-      "official_price_audited_at": "2026-11-28T12:52:10+09:00",
+      "official_price_audited_at": "2026-11-29T12:55:24+09:00",
       "price_integrity": "strict_v2",
       "price_evidence": {
         "2.5": {
@@ -40785,7 +40904,7 @@
       "official_attempts": 1,
       "official_domain": "unmed-clinic.jp",
       "official_price_audit_status": "passed",
-      "official_price_audited_at": "2026-11-28T12:52:10+09:00",
+      "official_price_audited_at": "2026-11-29T12:55:24+09:00",
       "price_integrity": "strict_v2",
       "price_evidence": {
         "2.5": {
@@ -40941,7 +41060,7 @@
       "official_checked_at": "2026-11-23T12:55:18+09:00",
       "official_attempts": 1,
       "official_domain": "eclinic-toyama.jp",
-      "official_price_audit_status": "passed",
+      "official_price_audit_status": "page_unavailable",
       "official_price_audited_at": "2026-11-28T12:52:10+09:00",
       "price_integrity": "strict_v2",
       "price_evidence": {
@@ -41018,7 +41137,7 @@
           "method": "4펜 기준 12펜 환산"
         }
       },
-      "official_price_audit_status": "passed",
+      "official_price_audit_status": "page_unavailable",
       "official_price_audited_at": "2026-11-28T12:52:10+09:00",
       "official_domain": "eclinic-kanazawa.jp"
     },
@@ -41065,7 +41184,7 @@
       "official_checked_at": "2026-11-23T12:55:18+09:00",
       "official_attempts": 1,
       "official_domain": "eatlife-cl.com",
-      "official_price_audit_status": "passed",
+      "official_price_audit_status": "page_unavailable",
       "official_price_audited_at": "2026-11-28T12:52:10+09:00",
       "price_integrity": "strict_v2",
       "price_evidence": {
@@ -41154,7 +41273,7 @@
       "official_attempts": 1,
       "official_domain": "toclinic.jp",
       "official_price_audit_status": "passed",
-      "official_price_audited_at": "2026-11-28T12:52:10+09:00",
+      "official_price_audited_at": "2026-11-29T12:55:24+09:00",
       "price_integrity": "strict_v2",
       "price_evidence": {
         "2.5": {
@@ -41513,7 +41632,7 @@
       "official_attempts": 1,
       "official_domain": "fellez-clinic.com",
       "official_price_audit_status": "passed",
-      "official_price_audited_at": "2026-11-28T12:52:10+09:00",
+      "official_price_audited_at": "2026-11-29T12:55:24+09:00",
       "price_integrity": "strict_v2",
       "price_evidence": {
         "2.5": {
@@ -41643,7 +41762,7 @@
       "official_checked_at": "2026-11-23T12:55:18+09:00",
       "official_attempts": 1,
       "official_domain": "loopclinic.jp",
-      "official_price_audit_status": "passed",
+      "official_price_audit_status": "page_unavailable",
       "official_price_audited_at": "2026-11-28T12:52:10+09:00",
       "price_integrity": "strict_v2",
       "price_evidence": {
@@ -41815,7 +41934,7 @@
           "method": "1펜 기준 12펜 환산"
         }
       },
-      "official_price_audit_status": "passed",
+      "official_price_audit_status": "page_unavailable",
       "official_price_audited_at": "2026-11-28T12:52:10+09:00",
       "official_domain": "mf-beautyclinic.com"
     },
@@ -42034,7 +42153,7 @@
       "official_checked_at": "2026-11-23T12:55:18+09:00",
       "official_attempts": 1,
       "official_domain": "rebirth-clinic.jp",
-      "official_price_audit_status": "passed",
+      "official_price_audit_status": "page_unavailable",
       "official_price_audited_at": "2026-11-28T12:52:10+09:00",
       "price_integrity": "strict_v2",
       "price_evidence": {
@@ -42349,7 +42468,7 @@
         }
       },
       "official_price_audit_status": "passed",
-      "official_price_audited_at": "2026-11-28T12:52:10+09:00",
+      "official_price_audited_at": "2026-11-29T12:55:24+09:00",
       "official_domain": "ubclinic-yokohama.com"
     },
     {
@@ -42774,7 +42893,7 @@
           "method": "4펜 기준 12펜 환산"
         }
       },
-      "official_price_audit_status": "passed",
+      "official_price_audit_status": "page_unavailable",
       "official_price_audited_at": "2026-11-28T12:52:10+09:00",
       "official_domain": "nakanishi-keisei.com"
     },
@@ -42850,7 +42969,7 @@
         }
       },
       "official_price_audit_status": "passed",
-      "official_price_audited_at": "2026-11-28T12:52:10+09:00",
+      "official_price_audited_at": "2026-11-29T12:55:24+09:00",
       "official_domain": "kyoto-skin-cl.com"
     },
     {
@@ -43716,7 +43835,7 @@
           "method": "2펜 기준 12펜 환산"
         }
       },
-      "official_price_audit_status": "passed",
+      "official_price_audit_status": "page_unavailable",
       "official_price_audited_at": "2026-11-28T12:52:10+09:00",
       "official_domain": "pione-beautyclinic.com"
     },
@@ -43835,7 +43954,7 @@
         }
       },
       "official_price_audit_status": "passed",
-      "official_price_audited_at": "2026-11-28T12:52:10+09:00",
+      "official_price_audited_at": "2026-11-29T12:55:24+09:00",
       "official_domain": "femtech-kagoshima.clinic"
     },
     {
@@ -45084,7 +45203,7 @@
         }
       },
       "official_price_audit_status": "passed",
-      "official_price_audited_at": "2026-11-28T12:52:10+09:00",
+      "official_price_audited_at": "2026-11-29T12:55:24+09:00",
       "official_domain": "chibabiyou.com"
     },
     {
@@ -45387,7 +45506,7 @@
         }
       },
       "official_price_audit_status": "passed",
-      "official_price_audited_at": "2026-11-28T12:52:10+09:00",
+      "official_price_audited_at": "2026-11-29T12:55:24+09:00",
       "official_domain": "primemediterrace.jp"
     },
     {
@@ -45904,7 +46023,7 @@
           "method": "2펜 기준 12펜 환산"
         }
       },
-      "official_price_audit_status": "passed",
+      "official_price_audit_status": "page_unavailable",
       "official_price_audited_at": "2026-11-28T12:52:10+09:00",
       "official_domain": "matsui-clinic.net"
     },
@@ -46023,7 +46142,7 @@
         }
       },
       "official_price_audit_status": "passed",
-      "official_price_audited_at": "2026-11-28T12:52:10+09:00",
+      "official_price_audited_at": "2026-11-29T12:55:24+09:00",
       "official_domain": "ueshima-clinic.net"
     },
     {
@@ -46256,7 +46375,7 @@
           "method": "1펜 기준 12펜 환산"
         }
       },
-      "official_price_audit_status": "passed",
+      "official_price_audit_status": "page_unavailable",
       "official_price_audited_at": "2026-11-28T12:52:10+09:00",
       "official_domain": "kawai-biyou.net"
     },
@@ -46504,7 +46623,7 @@
         }
       },
       "official_price_audit_status": "passed",
-      "official_price_audited_at": "2026-11-28T12:52:10+09:00",
+      "official_price_audited_at": "2026-11-29T12:55:24+09:00",
       "official_domain": "kobe-kids-family.com"
     },
     {
@@ -46707,7 +46826,7 @@
           "method": "1펜 기준 12펜 환산"
         }
       },
-      "official_price_audit_status": "passed",
+      "official_price_audit_status": "page_unavailable",
       "official_price_audited_at": "2026-11-28T12:52:10+09:00",
       "official_domain": "shinjuku-biyou-chuoh.com"
     },
@@ -46850,24 +46969,24 @@
       "online": "unknown",
       "ship": "unknown",
       "prices": {
-        "2.5": null,
-        "5": null,
-        "7.5": null,
-        "10": null,
+        "2.5": 66000,
+        "5": 79200,
+        "7.5": 105600,
+        "10": 132000,
         "12.5": null,
         "15": null
       },
-      "basis": "병원 공식 페이지에서 용량별 수량·계약 기간·금액을 안전하게 대응시키지 못함",
+      "basis": "독립 증거검증: 원문 단위·용량·금액 확인; 12펜 환산 근거는 price_evidence에 용량별 저장",
       "url": "https://lamu-kagoshima.com/menu/mounjaro/",
       "official_url_hint": "https://lamu-kagoshima.com/",
-      "notes": "처방 중단 판단이 아니라 가격 자동검증 보류. 실제 공식 판매표는 개별 확인 필요.",
+      "notes": "공식 페이지의 용량·단위가 명확한 금액만 등록. 외국인 처방·배송·12펜 일괄 구매 여부 별도 확인.",
       "fees": "미확인",
-      "status": "candidate",
+      "status": "active",
       "address": "",
       "channel": "전국 공개 자료 발견 → 공식 홈페이지 가격 검증",
-      "updated": "2026-11-28",
+      "updated": "2026-11-29",
       "discovery": "national",
-      "price_verified": false,
+      "price_verified": true,
       "identity_conflict": false,
       "mhlw_id": "",
       "mhlw_identity_matched": false,
@@ -46880,12 +46999,65 @@
       "booking_notes": "외국인/관광객 여부 미확인",
       "booking_checked": "",
       "first_seen": "2026-11-21",
-      "official_checked_at": "2026-11-23T20:00:42+09:00",
-      "official_attempts": 1,
-      "price_integrity": "unverified",
-      "price_evidence": {},
-      "official_price_audit_status": "removed_unconfirmed",
-      "official_price_audited_at": "2026-11-27T12:55:04+09:00",
+      "official_checked_at": "2026-11-29T12:53:16+09:00",
+      "official_attempts": 2,
+      "price_integrity": "strict_v2",
+      "price_evidence": {
+        "2.5": {
+          "dose": "2.5",
+          "raw_yen": 5500,
+          "pens": 1,
+          "equivalent_12": 66000,
+          "unit_label": "명시된 펜·주수/기간",
+          "source_kind": "official_table",
+          "quote": "2.5mg×1本 | 5,500円",
+          "tax": "세금 포함 여부는 병원 안내 확인",
+          "source_url": "https://lamu-kagoshima.com/menu/mounjaro/",
+          "source_type": "명시된 펜·주수/기간",
+          "method": "1펜 기준 12펜 환산"
+        },
+        "5": {
+          "dose": "5",
+          "raw_yen": 6600,
+          "pens": 1,
+          "equivalent_12": 79200,
+          "unit_label": "명시된 펜·주수/기간",
+          "source_kind": "official_table",
+          "quote": "5mg×1本 | 6,600円",
+          "tax": "세금 포함 여부는 병원 안내 확인",
+          "source_url": "https://lamu-kagoshima.com/menu/mounjaro/",
+          "source_type": "명시된 펜·주수/기간",
+          "method": "1펜 기준 12펜 환산"
+        },
+        "7.5": {
+          "dose": "7.5",
+          "raw_yen": 8800,
+          "pens": 1,
+          "equivalent_12": 105600,
+          "unit_label": "명시된 펜·주수/기간",
+          "source_kind": "official_table",
+          "quote": "7.5mg×1本 | 8,800円",
+          "tax": "세금 포함 여부는 병원 안내 확인",
+          "source_url": "https://lamu-kagoshima.com/menu/mounjaro/",
+          "source_type": "명시된 펜·주수/기간",
+          "method": "1펜 기준 12펜 환산"
+        },
+        "10": {
+          "dose": "10",
+          "raw_yen": 11000,
+          "pens": 1,
+          "equivalent_12": 132000,
+          "unit_label": "명시된 펜·주수/기간",
+          "source_kind": "official_table",
+          "quote": "10mg×1本 | 11,000円",
+          "tax": "세금 포함 여부는 병원 안내 확인",
+          "source_url": "https://lamu-kagoshima.com/menu/mounjaro/",
+          "source_type": "명시된 펜·주수/기간",
+          "method": "1펜 기준 12펜 환산"
+        }
+      },
+      "official_price_audit_status": "passed",
+      "official_price_audited_at": "2026-11-29T12:55:24+09:00",
       "official_domain": "lamu-kagoshima.com"
     },
     {
@@ -47504,8 +47676,8 @@
       "booking_notes": "외국인/관광객 여부 미확인",
       "booking_checked": "",
       "first_seen": "2026-11-24",
-      "official_checked_at": "2026-11-24T17:33:37+09:00",
-      "official_attempts": 1
+      "official_checked_at": "2026-11-29T12:53:16+09:00",
+      "official_attempts": 2
     },
     {
       "id": "found-07b8937f2bcc",
@@ -48161,6 +48333,49 @@
       "booking_checked": "",
       "first_seen": "2026-11-28",
       "official_checked_at": "2026-11-28T12:51:33+09:00",
+      "official_attempts": 1
+    },
+    {
+      "id": "national-6235742f3d01b3",
+      "name": "ともだ内科消化器クリニック",
+      "region": "홋카이도",
+      "city": "北海道",
+      "mode": "미확인",
+      "foreign": "unknown",
+      "online": "unknown",
+      "ship": "unknown",
+      "prices": {
+        "2.5": null,
+        "5": null,
+        "7.5": null,
+        "10": null,
+        "12.5": null,
+        "15": null
+      },
+      "basis": "공식 의료기관 DB·비교 사이트에서 발견한 후보, 가격 원문 검증 전",
+      "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/iryou/newpage_43373.html",
+      "official_url_hint": "https://tomodaclinic.jp/",
+      "notes": "후생노동성 등록 기관/공개 비교 사이트 공식 URL 단서. 마운자로 취급과 가격·방문 조건은 검증 전.",
+      "fees": "미확인",
+      "status": "candidate",
+      "address": "北海道帯広市西５条南４１丁目７番地７",
+      "channel": "후생노동성 공식 DB + 공개 비교 사이트",
+      "updated": "2026-11-29",
+      "discovery": "national",
+      "price_verified": false,
+      "identity_conflict": false,
+      "mhlw_id": "0122010049010",
+      "mhlw_identity_matched": true,
+      "candidate_quality": "gov_name_domain_matched",
+      "comparison_source": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/iryou/newpage_43373.html",
+      "events": [],
+      "booking_method": "예약 방법 미확인",
+      "booking_url": "",
+      "booking_type": "none",
+      "booking_notes": "외국인/관광객 여부 미확인",
+      "booking_checked": "",
+      "first_seen": "2026-11-29",
+      "official_checked_at": "2026-11-29T12:53:16+09:00",
       "official_attempts": 1
     }
   ],
