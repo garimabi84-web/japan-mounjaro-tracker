@@ -1,557 +1,466 @@
 {
   "schema": 2,
   "latest": {
-    "at": "2026-11-30T16:35:35.449127+09:00",
-    "total": 31,
+    "at": "2026-11-30T16:59:51.999090+09:00",
+    "total": 9,
     "counts": {
-      "new": 0,
+      "new": 1,
       "verified": 0,
-      "price": 13,
-      "evidence": 0,
+      "price": 0,
+      "evidence": 5,
       "promotion": 0,
-      "info": 15,
-      "status": 3,
+      "info": 3,
+      "status": 0,
       "source": 0
     },
     "clinic_ids": [
-      "national-8dda4943053060",
-      "national-1ef1205003ede5",
-      "national-04267dadb4a4c2"
+      "mirai-medical",
+      "geunal-osaka"
     ],
     "by_clinic": {
-      "national-8dda4943053060": [
+      "mirai-medical": [
         {
-          "type": "status",
-          "clinic_id": "national-8dda4943053060",
-          "clinic": "あきしま駅前泌尿器科内科",
-          "label": "병원 등록/검증 상태 변경",
-          "before": "active",
-          "after": "candidate"
-        },
-        {
-          "type": "price",
-          "clinic_id": "national-8dda4943053060",
-          "clinic": "あきしま駅前泌尿器科内科",
+          "type": "evidence",
+          "clinic_id": "mirai-medical",
+          "clinic": "미라이 메디컬 클리닉 (MiRAI)",
           "dose": "2.5",
-          "before": 66000,
-          "after": null,
-          "label": "2.5mg 12펜 비교가 변경"
+          "before": null,
+          "after": {
+            "pens": 4,
+            "raw_yen": 12000,
+            "source_url": "https://miraimedical.com/treatment/online/diet/kr/",
+            "tax": "VAT 포함"
+          },
+          "label": "2.5mg 공식 가격 근거 변경"
         },
         {
-          "type": "price",
-          "clinic_id": "national-8dda4943053060",
-          "clinic": "あきしま駅前泌尿器科内科",
+          "type": "evidence",
+          "clinic_id": "mirai-medical",
+          "clinic": "미라이 메디컬 클리닉 (MiRAI)",
           "dose": "5",
-          "before": 99000,
-          "after": null,
-          "label": "5mg 12펜 비교가 변경"
+          "before": null,
+          "after": {
+            "pens": 4,
+            "raw_yen": 22000,
+            "source_url": "https://miraimedical.com/treatment/online/diet/kr/",
+            "tax": "VAT 포함"
+          },
+          "label": "5mg 공식 가격 근거 변경"
         },
         {
-          "type": "price",
-          "clinic_id": "national-8dda4943053060",
-          "clinic": "あきしま駅前泌尿器科内科",
+          "type": "evidence",
+          "clinic_id": "mirai-medical",
+          "clinic": "미라이 메디컬 클리닉 (MiRAI)",
           "dose": "7.5",
-          "before": 132000,
-          "after": null,
-          "label": "7.5mg 12펜 비교가 변경"
+          "before": null,
+          "after": {
+            "pens": 4,
+            "raw_yen": 30000,
+            "source_url": "https://miraimedical.com/treatment/online/diet/kr/",
+            "tax": "VAT 포함"
+          },
+          "label": "7.5mg 공식 가격 근거 변경"
         },
         {
-          "type": "price",
-          "clinic_id": "national-8dda4943053060",
-          "clinic": "あきしま駅前泌尿器科内科",
+          "type": "evidence",
+          "clinic_id": "mirai-medical",
+          "clinic": "미라이 메디컬 클리닉 (MiRAI)",
           "dose": "10",
-          "before": 165000,
-          "after": null,
-          "label": "10mg 12펜 비교가 변경"
+          "before": null,
+          "after": {
+            "pens": 4,
+            "raw_yen": 38000,
+            "source_url": "https://miraimedical.com/treatment/online/diet/kr/",
+            "tax": "VAT 포함"
+          },
+          "label": "10mg 공식 가격 근거 변경"
         },
         {
-          "type": "price",
-          "clinic_id": "national-8dda4943053060",
-          "clinic": "あきしま駅前泌尿器科内科",
+          "type": "evidence",
+          "clinic_id": "mirai-medical",
+          "clinic": "미라이 메디컬 클리닉 (MiRAI)",
           "dose": "12.5",
-          "before": 198000,
-          "after": null,
-          "label": "12.5mg 12펜 비교가 변경"
-        },
-        {
-          "type": "price",
-          "clinic_id": "national-8dda4943053060",
-          "clinic": "あきしま駅前泌尿器科内科",
-          "dose": "15",
-          "before": 231000,
-          "after": null,
-          "label": "15mg 12펜 비교가 변경"
+          "before": null,
+          "after": {
+            "pens": 4,
+            "raw_yen": 46000,
+            "source_url": "https://miraimedical.com/treatment/online/diet/kr/",
+            "tax": "VAT 포함"
+          },
+          "label": "12.5mg 공식 가격 근거 변경"
         },
         {
           "type": "info",
-          "clinic_id": "national-8dda4943053060",
-          "clinic": "あきしま駅前泌尿器科内科",
-          "label": "가격 검증 상태 변경",
+          "clinic_id": "mirai-medical",
+          "clinic": "미라이 메디컬 클리닉 (MiRAI)",
+          "label": "진료·배송 비용 변경",
+          "before": "초회 상담료 1,650엔, 재진 990엔, 진단서 3,300엔 별도",
+          "after": "초회 상담료 1,650엔, 재진 990엔, 증명서 3,300엔 별도"
+        },
+        {
+          "type": "info",
+          "clinic_id": "mirai-medical",
+          "clinic": "미라이 메디컬 클리닉 (MiRAI)",
+          "label": "가격 산정 근거 변경",
+          "before": "공식 한국어 4펜 가격×3 (12펜 일괄 처방·할인 여부 미확인)",
+          "after": "공식 한국어 원내 처방 4펜(1개월분) 약값 × 3; 12펜 일괄 처방 여부 별도"
+        },
+        {
+          "type": "info",
+          "clinic_id": "mirai-medical",
+          "clinic": "미라이 메디컬 클리닉 (MiRAI)",
+          "label": "가격 재검증 보류 상태 변경",
           "before": true,
           "after": false
-        },
-        {
-          "type": "info",
-          "clinic_id": "national-8dda4943053060",
-          "clinic": "あきしま駅前泌尿器科内科",
-          "label": "가격 검증 방식 변경",
-          "before": "strict_v2",
-          "after": "unverified"
-        },
-        {
-          "type": "info",
-          "clinic_id": "national-8dda4943053060",
-          "clinic": "あきしま駅前泌尿器科内科",
-          "label": "공식 가격 감사 상태 변경",
-          "before": "passed",
-          "after": "removed_unconfirmed"
-        },
-        {
-          "type": "info",
-          "clinic_id": "national-8dda4943053060",
-          "clinic": "あきしま駅前泌尿器科内科",
-          "label": "가격 산정 근거 변경",
-          "before": "독립 증거검증: 원문 단위·용량·금액 확인; 12펜 환산 근거는 price_evidence에 용량별 저장",
-          "after": "병원 공식 페이지에서 용량별 수량·계약 기간·금액을 안전하게 대응시키지 못함"
-        },
-        {
-          "type": "info",
-          "clinic_id": "national-8dda4943053060",
-          "clinic": "あきしま駅前泌尿器科内科",
-          "label": "병원 추가 정보 변경",
-          "before": "공식 페이지의 용량·단위가 명확한 금액만 등록. 외국인 처방·배송·12펜 일괄 구매 여부 별도 확인.",
-          "after": "처방 중단 판단이 아니라 가격 자동검증 보류. 실제 공식 판매표는 개별 확인 필요."
         }
       ],
-      "national-1ef1205003ede5": [
+      "geunal-osaka": [
         {
-          "type": "status",
-          "clinic_id": "national-1ef1205003ede5",
-          "clinic": "ＣＬＩＮＩＣＮｏ７名古屋伏見",
-          "label": "병원 등록/검증 상태 변경",
-          "before": "active",
-          "after": "candidate"
-        },
-        {
-          "type": "price",
-          "clinic_id": "national-1ef1205003ede5",
-          "clinic": "ＣＬＩＮＩＣＮｏ７名古屋伏見",
-          "dose": "2.5",
-          "before": 47520,
-          "after": null,
-          "label": "2.5mg 12펜 비교가 변경"
-        },
-        {
-          "type": "price",
-          "clinic_id": "national-1ef1205003ede5",
-          "clinic": "ＣＬＩＮＩＣＮｏ７名古屋伏見",
-          "dose": "5",
-          "before": 89760,
-          "after": null,
-          "label": "5mg 12펜 비교가 변경"
-        },
-        {
-          "type": "price",
-          "clinic_id": "national-1ef1205003ede5",
-          "clinic": "ＣＬＩＮＩＣＮｏ７名古屋伏見",
-          "dose": "7.5",
-          "before": 142560,
-          "after": null,
-          "label": "7.5mg 12펜 비교가 변경"
-        },
-        {
-          "type": "info",
-          "clinic_id": "national-1ef1205003ede5",
-          "clinic": "ＣＬＩＮＩＣＮｏ７名古屋伏見",
-          "label": "가격 검증 상태 변경",
-          "before": true,
-          "after": false
-        },
-        {
-          "type": "info",
-          "clinic_id": "national-1ef1205003ede5",
-          "clinic": "ＣＬＩＮＩＣＮｏ７名古屋伏見",
-          "label": "가격 검증 방식 변경",
-          "before": "strict_v2",
-          "after": "unverified"
-        },
-        {
-          "type": "info",
-          "clinic_id": "national-1ef1205003ede5",
-          "clinic": "ＣＬＩＮＩＣＮｏ７名古屋伏見",
-          "label": "공식 가격 감사 상태 변경",
-          "before": "page_unavailable",
-          "after": "removed_unconfirmed"
-        },
-        {
-          "type": "info",
-          "clinic_id": "national-1ef1205003ede5",
-          "clinic": "ＣＬＩＮＩＣＮｏ７名古屋伏見",
-          "label": "가격 산정 근거 변경",
-          "before": "독립 증거검증: 원문 단위·용량·금액 확인; 12펜 환산 근거는 price_evidence에 용량별 저장",
-          "after": "병원 공식 페이지에서 용량별 수량·계약 기간·금액을 안전하게 대응시키지 못함"
-        },
-        {
-          "type": "info",
-          "clinic_id": "national-1ef1205003ede5",
-          "clinic": "ＣＬＩＮＩＣＮｏ７名古屋伏見",
-          "label": "병원 추가 정보 변경",
-          "before": "공식 페이지의 용량·단위가 명확한 금액만 등록. 외국인 처방·배송·12펜 일괄 구매 여부 별도 확인.",
-          "after": "처방 중단 판단이 아니라 가격 자동검증 보류. 실제 공식 판매표는 개별 확인 필요."
-        }
-      ],
-      "national-04267dadb4a4c2": [
-        {
-          "type": "status",
-          "clinic_id": "national-04267dadb4a4c2",
-          "clinic": "鹿児島ラミュー 美容形成外科 クリニック",
-          "label": "병원 등록/검증 상태 변경",
-          "before": "active",
-          "after": "candidate"
-        },
-        {
-          "type": "price",
-          "clinic_id": "national-04267dadb4a4c2",
-          "clinic": "鹿児島ラミュー 美容形成外科 クリニック",
-          "dose": "2.5",
-          "before": 66000,
-          "after": null,
-          "label": "2.5mg 12펜 비교가 변경"
-        },
-        {
-          "type": "price",
-          "clinic_id": "national-04267dadb4a4c2",
-          "clinic": "鹿児島ラミュー 美容形成外科 クリニック",
-          "dose": "5",
-          "before": 79200,
-          "after": null,
-          "label": "5mg 12펜 비교가 변경"
-        },
-        {
-          "type": "price",
-          "clinic_id": "national-04267dadb4a4c2",
-          "clinic": "鹿児島ラミュー 美容形成外科 クリニック",
-          "dose": "7.5",
-          "before": 105600,
-          "after": null,
-          "label": "7.5mg 12펜 비교가 변경"
-        },
-        {
-          "type": "price",
-          "clinic_id": "national-04267dadb4a4c2",
-          "clinic": "鹿児島ラミュー 美容形成外科 クリニック",
-          "dose": "10",
-          "before": 132000,
-          "after": null,
-          "label": "10mg 12펜 비교가 변경"
-        },
-        {
-          "type": "info",
-          "clinic_id": "national-04267dadb4a4c2",
-          "clinic": "鹿児島ラミュー 美容形成外科 クリニック",
-          "label": "가격 검증 상태 변경",
-          "before": true,
-          "after": false
-        },
-        {
-          "type": "info",
-          "clinic_id": "national-04267dadb4a4c2",
-          "clinic": "鹿児島ラミュー 美容形成外科 クリニック",
-          "label": "가격 검증 방식 변경",
-          "before": "strict_v2",
-          "after": "unverified"
-        },
-        {
-          "type": "info",
-          "clinic_id": "national-04267dadb4a4c2",
-          "clinic": "鹿児島ラミュー 美容形成外科 クリニック",
-          "label": "공식 가격 감사 상태 변경",
-          "before": "passed",
-          "after": "removed_unconfirmed"
-        },
-        {
-          "type": "info",
-          "clinic_id": "national-04267dadb4a4c2",
-          "clinic": "鹿児島ラミュー 美容形成外科 クリニック",
-          "label": "가격 산정 근거 변경",
-          "before": "독립 증거검증: 원문 단위·용량·금액 확인; 12펜 환산 근거는 price_evidence에 용량별 저장",
-          "after": "병원 공식 페이지에서 용량별 수량·계약 기간·금액을 안전하게 대응시키지 못함"
-        },
-        {
-          "type": "info",
-          "clinic_id": "national-04267dadb4a4c2",
-          "clinic": "鹿児島ラミュー 美容形成外科 クリニック",
-          "label": "병원 추가 정보 변경",
-          "before": "공식 페이지의 용량·단위가 명확한 금액만 등록. 외국인 처방·배송·12펜 일괄 구매 여부 별도 확인.",
-          "after": "처방 중단 판단이 아니라 가격 자동검증 보류. 실제 공식 판매표는 개별 확인 필요."
+          "type": "new",
+          "clinic_id": "geunal-osaka",
+          "clinic": "그날클리닉 (GEUNAL 美容外科) · 오사카 우메다",
+          "label": "신규 병원 등록",
+          "before": "미등록",
+          "after": "active"
         }
       ]
     },
     "items": [
       {
-        "type": "status",
-        "clinic_id": "national-8dda4943053060",
-        "clinic": "あきしま駅前泌尿器科内科",
-        "label": "병원 등록/검증 상태 변경",
-        "before": "active",
-        "after": "candidate"
-      },
-      {
-        "type": "price",
-        "clinic_id": "national-8dda4943053060",
-        "clinic": "あきしま駅前泌尿器科内科",
+        "type": "evidence",
+        "clinic_id": "mirai-medical",
+        "clinic": "미라이 메디컬 클리닉 (MiRAI)",
         "dose": "2.5",
-        "before": 66000,
-        "after": null,
-        "label": "2.5mg 12펜 비교가 변경"
+        "before": null,
+        "after": {
+          "pens": 4,
+          "raw_yen": 12000,
+          "source_url": "https://miraimedical.com/treatment/online/diet/kr/",
+          "tax": "VAT 포함"
+        },
+        "label": "2.5mg 공식 가격 근거 변경"
       },
       {
-        "type": "price",
-        "clinic_id": "national-8dda4943053060",
-        "clinic": "あきしま駅前泌尿器科内科",
+        "type": "evidence",
+        "clinic_id": "mirai-medical",
+        "clinic": "미라이 메디컬 클리닉 (MiRAI)",
         "dose": "5",
-        "before": 99000,
-        "after": null,
-        "label": "5mg 12펜 비교가 변경"
+        "before": null,
+        "after": {
+          "pens": 4,
+          "raw_yen": 22000,
+          "source_url": "https://miraimedical.com/treatment/online/diet/kr/",
+          "tax": "VAT 포함"
+        },
+        "label": "5mg 공식 가격 근거 변경"
       },
       {
-        "type": "price",
-        "clinic_id": "national-8dda4943053060",
-        "clinic": "あきしま駅前泌尿器科内科",
+        "type": "evidence",
+        "clinic_id": "mirai-medical",
+        "clinic": "미라이 메디컬 클리닉 (MiRAI)",
         "dose": "7.5",
-        "before": 132000,
-        "after": null,
-        "label": "7.5mg 12펜 비교가 변경"
+        "before": null,
+        "after": {
+          "pens": 4,
+          "raw_yen": 30000,
+          "source_url": "https://miraimedical.com/treatment/online/diet/kr/",
+          "tax": "VAT 포함"
+        },
+        "label": "7.5mg 공식 가격 근거 변경"
       },
       {
-        "type": "price",
-        "clinic_id": "national-8dda4943053060",
-        "clinic": "あきしま駅前泌尿器科内科",
+        "type": "evidence",
+        "clinic_id": "mirai-medical",
+        "clinic": "미라이 메디컬 클리닉 (MiRAI)",
         "dose": "10",
-        "before": 165000,
-        "after": null,
-        "label": "10mg 12펜 비교가 변경"
+        "before": null,
+        "after": {
+          "pens": 4,
+          "raw_yen": 38000,
+          "source_url": "https://miraimedical.com/treatment/online/diet/kr/",
+          "tax": "VAT 포함"
+        },
+        "label": "10mg 공식 가격 근거 변경"
       },
       {
-        "type": "price",
-        "clinic_id": "national-8dda4943053060",
-        "clinic": "あきしま駅前泌尿器科内科",
+        "type": "evidence",
+        "clinic_id": "mirai-medical",
+        "clinic": "미라이 메디컬 클리닉 (MiRAI)",
         "dose": "12.5",
-        "before": 198000,
-        "after": null,
-        "label": "12.5mg 12펜 비교가 변경"
-      },
-      {
-        "type": "price",
-        "clinic_id": "national-8dda4943053060",
-        "clinic": "あきしま駅前泌尿器科内科",
-        "dose": "15",
-        "before": 231000,
-        "after": null,
-        "label": "15mg 12펜 비교가 변경"
+        "before": null,
+        "after": {
+          "pens": 4,
+          "raw_yen": 46000,
+          "source_url": "https://miraimedical.com/treatment/online/diet/kr/",
+          "tax": "VAT 포함"
+        },
+        "label": "12.5mg 공식 가격 근거 변경"
       },
       {
         "type": "info",
-        "clinic_id": "national-8dda4943053060",
-        "clinic": "あきしま駅前泌尿器科内科",
-        "label": "가격 검증 상태 변경",
+        "clinic_id": "mirai-medical",
+        "clinic": "미라이 메디컬 클리닉 (MiRAI)",
+        "label": "진료·배송 비용 변경",
+        "before": "초회 상담료 1,650엔, 재진 990엔, 진단서 3,300엔 별도",
+        "after": "초회 상담료 1,650엔, 재진 990엔, 증명서 3,300엔 별도"
+      },
+      {
+        "type": "info",
+        "clinic_id": "mirai-medical",
+        "clinic": "미라이 메디컬 클리닉 (MiRAI)",
+        "label": "가격 산정 근거 변경",
+        "before": "공식 한국어 4펜 가격×3 (12펜 일괄 처방·할인 여부 미확인)",
+        "after": "공식 한국어 원내 처방 4펜(1개월분) 약값 × 3; 12펜 일괄 처방 여부 별도"
+      },
+      {
+        "type": "info",
+        "clinic_id": "mirai-medical",
+        "clinic": "미라이 메디컬 클리닉 (MiRAI)",
+        "label": "가격 재검증 보류 상태 변경",
         "before": true,
         "after": false
       },
       {
-        "type": "info",
-        "clinic_id": "national-8dda4943053060",
-        "clinic": "あきしま駅前泌尿器科内科",
-        "label": "가격 검증 방식 변경",
-        "before": "strict_v2",
-        "after": "unverified"
-      },
-      {
-        "type": "info",
-        "clinic_id": "national-8dda4943053060",
-        "clinic": "あきしま駅前泌尿器科内科",
-        "label": "공식 가격 감사 상태 변경",
-        "before": "passed",
-        "after": "removed_unconfirmed"
-      },
-      {
-        "type": "info",
-        "clinic_id": "national-8dda4943053060",
-        "clinic": "あきしま駅前泌尿器科内科",
-        "label": "가격 산정 근거 변경",
-        "before": "독립 증거검증: 원문 단위·용량·금액 확인; 12펜 환산 근거는 price_evidence에 용량별 저장",
-        "after": "병원 공식 페이지에서 용량별 수량·계약 기간·금액을 안전하게 대응시키지 못함"
-      },
-      {
-        "type": "info",
-        "clinic_id": "national-8dda4943053060",
-        "clinic": "あきしま駅前泌尿器科内科",
-        "label": "병원 추가 정보 변경",
-        "before": "공식 페이지의 용량·단위가 명확한 금액만 등록. 외국인 처방·배송·12펜 일괄 구매 여부 별도 확인.",
-        "after": "처방 중단 판단이 아니라 가격 자동검증 보류. 실제 공식 판매표는 개별 확인 필요."
-      },
-      {
-        "type": "status",
-        "clinic_id": "national-1ef1205003ede5",
-        "clinic": "ＣＬＩＮＩＣＮｏ７名古屋伏見",
-        "label": "병원 등록/검증 상태 변경",
-        "before": "active",
-        "after": "candidate"
-      },
-      {
-        "type": "price",
-        "clinic_id": "national-1ef1205003ede5",
-        "clinic": "ＣＬＩＮＩＣＮｏ７名古屋伏見",
-        "dose": "2.5",
-        "before": 47520,
-        "after": null,
-        "label": "2.5mg 12펜 비교가 변경"
-      },
-      {
-        "type": "price",
-        "clinic_id": "national-1ef1205003ede5",
-        "clinic": "ＣＬＩＮＩＣＮｏ７名古屋伏見",
-        "dose": "5",
-        "before": 89760,
-        "after": null,
-        "label": "5mg 12펜 비교가 변경"
-      },
-      {
-        "type": "price",
-        "clinic_id": "national-1ef1205003ede5",
-        "clinic": "ＣＬＩＮＩＣＮｏ７名古屋伏見",
-        "dose": "7.5",
-        "before": 142560,
-        "after": null,
-        "label": "7.5mg 12펜 비교가 변경"
-      },
-      {
-        "type": "info",
-        "clinic_id": "national-1ef1205003ede5",
-        "clinic": "ＣＬＩＮＩＣＮｏ７名古屋伏見",
-        "label": "가격 검증 상태 변경",
-        "before": true,
-        "after": false
-      },
-      {
-        "type": "info",
-        "clinic_id": "national-1ef1205003ede5",
-        "clinic": "ＣＬＩＮＩＣＮｏ７名古屋伏見",
-        "label": "가격 검증 방식 변경",
-        "before": "strict_v2",
-        "after": "unverified"
-      },
-      {
-        "type": "info",
-        "clinic_id": "national-1ef1205003ede5",
-        "clinic": "ＣＬＩＮＩＣＮｏ７名古屋伏見",
-        "label": "공식 가격 감사 상태 변경",
-        "before": "page_unavailable",
-        "after": "removed_unconfirmed"
-      },
-      {
-        "type": "info",
-        "clinic_id": "national-1ef1205003ede5",
-        "clinic": "ＣＬＩＮＩＣＮｏ７名古屋伏見",
-        "label": "가격 산정 근거 변경",
-        "before": "독립 증거검증: 원문 단위·용량·금액 확인; 12펜 환산 근거는 price_evidence에 용량별 저장",
-        "after": "병원 공식 페이지에서 용량별 수량·계약 기간·금액을 안전하게 대응시키지 못함"
-      },
-      {
-        "type": "info",
-        "clinic_id": "national-1ef1205003ede5",
-        "clinic": "ＣＬＩＮＩＣＮｏ７名古屋伏見",
-        "label": "병원 추가 정보 변경",
-        "before": "공식 페이지의 용량·단위가 명확한 금액만 등록. 외국인 처방·배송·12펜 일괄 구매 여부 별도 확인.",
-        "after": "처방 중단 판단이 아니라 가격 자동검증 보류. 실제 공식 판매표는 개별 확인 필요."
-      },
-      {
-        "type": "status",
-        "clinic_id": "national-04267dadb4a4c2",
-        "clinic": "鹿児島ラミュー 美容形成外科 クリニック",
-        "label": "병원 등록/검증 상태 변경",
-        "before": "active",
-        "after": "candidate"
-      },
-      {
-        "type": "price",
-        "clinic_id": "national-04267dadb4a4c2",
-        "clinic": "鹿児島ラミュー 美容形成外科 クリニック",
-        "dose": "2.5",
-        "before": 66000,
-        "after": null,
-        "label": "2.5mg 12펜 비교가 변경"
-      },
-      {
-        "type": "price",
-        "clinic_id": "national-04267dadb4a4c2",
-        "clinic": "鹿児島ラミュー 美容形成外科 クリニック",
-        "dose": "5",
-        "before": 79200,
-        "after": null,
-        "label": "5mg 12펜 비교가 변경"
-      },
-      {
-        "type": "price",
-        "clinic_id": "national-04267dadb4a4c2",
-        "clinic": "鹿児島ラミュー 美容形成外科 クリニック",
-        "dose": "7.5",
-        "before": 105600,
-        "after": null,
-        "label": "7.5mg 12펜 비교가 변경"
-      },
-      {
-        "type": "price",
-        "clinic_id": "national-04267dadb4a4c2",
-        "clinic": "鹿児島ラミュー 美容形成外科 クリニック",
-        "dose": "10",
-        "before": 132000,
-        "after": null,
-        "label": "10mg 12펜 비교가 변경"
-      },
-      {
-        "type": "info",
-        "clinic_id": "national-04267dadb4a4c2",
-        "clinic": "鹿児島ラミュー 美容形成外科 クリニック",
-        "label": "가격 검증 상태 변경",
-        "before": true,
-        "after": false
-      },
-      {
-        "type": "info",
-        "clinic_id": "national-04267dadb4a4c2",
-        "clinic": "鹿児島ラミュー 美容形成外科 クリニック",
-        "label": "가격 검증 방식 변경",
-        "before": "strict_v2",
-        "after": "unverified"
-      },
-      {
-        "type": "info",
-        "clinic_id": "national-04267dadb4a4c2",
-        "clinic": "鹿児島ラミュー 美容形成外科 クリニック",
-        "label": "공식 가격 감사 상태 변경",
-        "before": "passed",
-        "after": "removed_unconfirmed"
-      },
-      {
-        "type": "info",
-        "clinic_id": "national-04267dadb4a4c2",
-        "clinic": "鹿児島ラミュー 美容形成外科 クリニック",
-        "label": "가격 산정 근거 변경",
-        "before": "독립 증거검증: 원문 단위·용량·금액 확인; 12펜 환산 근거는 price_evidence에 용량별 저장",
-        "after": "병원 공식 페이지에서 용량별 수량·계약 기간·금액을 안전하게 대응시키지 못함"
-      },
-      {
-        "type": "info",
-        "clinic_id": "national-04267dadb4a4c2",
-        "clinic": "鹿児島ラミュー 美容形成外科 クリニック",
-        "label": "병원 추가 정보 변경",
-        "before": "공식 페이지의 용량·단위가 명확한 금액만 등록. 외국인 처방·배송·12펜 일괄 구매 여부 별도 확인.",
-        "after": "처방 중단 판단이 아니라 가격 자동검증 보류. 실제 공식 판매표는 개별 확인 필요."
+        "type": "new",
+        "clinic_id": "geunal-osaka",
+        "clinic": "그날클리닉 (GEUNAL 美容外科) · 오사카 우메다",
+        "label": "신규 병원 등록",
+        "before": "미등록",
+        "after": "active"
       }
     ]
   },
   "runs": [
+    {
+      "at": "2026-11-30T16:59:51.999090+09:00",
+      "total": 9,
+      "counts": {
+        "new": 1,
+        "verified": 0,
+        "price": 0,
+        "evidence": 5,
+        "promotion": 0,
+        "info": 3,
+        "status": 0,
+        "source": 0
+      },
+      "clinic_ids": [
+        "mirai-medical",
+        "geunal-osaka"
+      ],
+      "by_clinic": {
+        "mirai-medical": [
+          {
+            "type": "evidence",
+            "clinic_id": "mirai-medical",
+            "clinic": "미라이 메디컬 클리닉 (MiRAI)",
+            "dose": "2.5",
+            "before": null,
+            "after": {
+              "pens": 4,
+              "raw_yen": 12000,
+              "source_url": "https://miraimedical.com/treatment/online/diet/kr/",
+              "tax": "VAT 포함"
+            },
+            "label": "2.5mg 공식 가격 근거 변경"
+          },
+          {
+            "type": "evidence",
+            "clinic_id": "mirai-medical",
+            "clinic": "미라이 메디컬 클리닉 (MiRAI)",
+            "dose": "5",
+            "before": null,
+            "after": {
+              "pens": 4,
+              "raw_yen": 22000,
+              "source_url": "https://miraimedical.com/treatment/online/diet/kr/",
+              "tax": "VAT 포함"
+            },
+            "label": "5mg 공식 가격 근거 변경"
+          },
+          {
+            "type": "evidence",
+            "clinic_id": "mirai-medical",
+            "clinic": "미라이 메디컬 클리닉 (MiRAI)",
+            "dose": "7.5",
+            "before": null,
+            "after": {
+              "pens": 4,
+              "raw_yen": 30000,
+              "source_url": "https://miraimedical.com/treatment/online/diet/kr/",
+              "tax": "VAT 포함"
+            },
+            "label": "7.5mg 공식 가격 근거 변경"
+          },
+          {
+            "type": "evidence",
+            "clinic_id": "mirai-medical",
+            "clinic": "미라이 메디컬 클리닉 (MiRAI)",
+            "dose": "10",
+            "before": null,
+            "after": {
+              "pens": 4,
+              "raw_yen": 38000,
+              "source_url": "https://miraimedical.com/treatment/online/diet/kr/",
+              "tax": "VAT 포함"
+            },
+            "label": "10mg 공식 가격 근거 변경"
+          },
+          {
+            "type": "evidence",
+            "clinic_id": "mirai-medical",
+            "clinic": "미라이 메디컬 클리닉 (MiRAI)",
+            "dose": "12.5",
+            "before": null,
+            "after": {
+              "pens": 4,
+              "raw_yen": 46000,
+              "source_url": "https://miraimedical.com/treatment/online/diet/kr/",
+              "tax": "VAT 포함"
+            },
+            "label": "12.5mg 공식 가격 근거 변경"
+          },
+          {
+            "type": "info",
+            "clinic_id": "mirai-medical",
+            "clinic": "미라이 메디컬 클리닉 (MiRAI)",
+            "label": "진료·배송 비용 변경",
+            "before": "초회 상담료 1,650엔, 재진 990엔, 진단서 3,300엔 별도",
+            "after": "초회 상담료 1,650엔, 재진 990엔, 증명서 3,300엔 별도"
+          },
+          {
+            "type": "info",
+            "clinic_id": "mirai-medical",
+            "clinic": "미라이 메디컬 클리닉 (MiRAI)",
+            "label": "가격 산정 근거 변경",
+            "before": "공식 한국어 4펜 가격×3 (12펜 일괄 처방·할인 여부 미확인)",
+            "after": "공식 한국어 원내 처방 4펜(1개월분) 약값 × 3; 12펜 일괄 처방 여부 별도"
+          },
+          {
+            "type": "info",
+            "clinic_id": "mirai-medical",
+            "clinic": "미라이 메디컬 클리닉 (MiRAI)",
+            "label": "가격 재검증 보류 상태 변경",
+            "before": true,
+            "after": false
+          }
+        ],
+        "geunal-osaka": [
+          {
+            "type": "new",
+            "clinic_id": "geunal-osaka",
+            "clinic": "그날클리닉 (GEUNAL 美容外科) · 오사카 우메다",
+            "label": "신규 병원 등록",
+            "before": "미등록",
+            "after": "active"
+          }
+        ]
+      },
+      "items": [
+        {
+          "type": "evidence",
+          "clinic_id": "mirai-medical",
+          "clinic": "미라이 메디컬 클리닉 (MiRAI)",
+          "dose": "2.5",
+          "before": null,
+          "after": {
+            "pens": 4,
+            "raw_yen": 12000,
+            "source_url": "https://miraimedical.com/treatment/online/diet/kr/",
+            "tax": "VAT 포함"
+          },
+          "label": "2.5mg 공식 가격 근거 변경"
+        },
+        {
+          "type": "evidence",
+          "clinic_id": "mirai-medical",
+          "clinic": "미라이 메디컬 클리닉 (MiRAI)",
+          "dose": "5",
+          "before": null,
+          "after": {
+            "pens": 4,
+            "raw_yen": 22000,
+            "source_url": "https://miraimedical.com/treatment/online/diet/kr/",
+            "tax": "VAT 포함"
+          },
+          "label": "5mg 공식 가격 근거 변경"
+        },
+        {
+          "type": "evidence",
+          "clinic_id": "mirai-medical",
+          "clinic": "미라이 메디컬 클리닉 (MiRAI)",
+          "dose": "7.5",
+          "before": null,
+          "after": {
+            "pens": 4,
+            "raw_yen": 30000,
+            "source_url": "https://miraimedical.com/treatment/online/diet/kr/",
+            "tax": "VAT 포함"
+          },
+          "label": "7.5mg 공식 가격 근거 변경"
+        },
+        {
+          "type": "evidence",
+          "clinic_id": "mirai-medical",
+          "clinic": "미라이 메디컬 클리닉 (MiRAI)",
+          "dose": "10",
+          "before": null,
+          "after": {
+            "pens": 4,
+            "raw_yen": 38000,
+            "source_url": "https://miraimedical.com/treatment/online/diet/kr/",
+            "tax": "VAT 포함"
+          },
+          "label": "10mg 공식 가격 근거 변경"
+        },
+        {
+          "type": "evidence",
+          "clinic_id": "mirai-medical",
+          "clinic": "미라이 메디컬 클리닉 (MiRAI)",
+          "dose": "12.5",
+          "before": null,
+          "after": {
+            "pens": 4,
+            "raw_yen": 46000,
+            "source_url": "https://miraimedical.com/treatment/online/diet/kr/",
+            "tax": "VAT 포함"
+          },
+          "label": "12.5mg 공식 가격 근거 변경"
+        },
+        {
+          "type": "info",
+          "clinic_id": "mirai-medical",
+          "clinic": "미라이 메디컬 클리닉 (MiRAI)",
+          "label": "진료·배송 비용 변경",
+          "before": "초회 상담료 1,650엔, 재진 990엔, 진단서 3,300엔 별도",
+          "after": "초회 상담료 1,650엔, 재진 990엔, 증명서 3,300엔 별도"
+        },
+        {
+          "type": "info",
+          "clinic_id": "mirai-medical",
+          "clinic": "미라이 메디컬 클리닉 (MiRAI)",
+          "label": "가격 산정 근거 변경",
+          "before": "공식 한국어 4펜 가격×3 (12펜 일괄 처방·할인 여부 미확인)",
+          "after": "공식 한국어 원내 처방 4펜(1개월분) 약값 × 3; 12펜 일괄 처방 여부 별도"
+        },
+        {
+          "type": "info",
+          "clinic_id": "mirai-medical",
+          "clinic": "미라이 메디컬 클리닉 (MiRAI)",
+          "label": "가격 재검증 보류 상태 변경",
+          "before": true,
+          "after": false
+        },
+        {
+          "type": "new",
+          "clinic_id": "geunal-osaka",
+          "clinic": "그날클리닉 (GEUNAL 美容外科) · 오사카 우메다",
+          "label": "신규 병원 등록",
+          "before": "미등록",
+          "after": "active"
+        }
+      ]
+    },
     {
       "at": "2026-11-30T16:35:35.449127+09:00",
       "total": 31,
@@ -25612,64 +25521,6 @@
           "clinic": "MT 온라인 클리닉",
           "source_url": "https://x.com/MT_DIET_CLINIC",
           "label": "공식 출처 내용 변경 감지 · 가격 재확인 필요"
-        }
-      ]
-    },
-    {
-      "at": "2026-11-21T13:48:40+09:00",
-      "total": 4,
-      "counts": {
-        "new": 0,
-        "verified": 0,
-        "price": 4,
-        "promotion": 0,
-        "info": 0,
-        "status": 0,
-        "source": 0
-      },
-      "clinic_ids": [
-        "national-456f1e52068eb3"
-      ],
-      "items": [
-        {
-          "type": "price",
-          "clinic_id": "national-456f1e52068eb3",
-          "clinic": "医療法人　さかい胃腸　内視鏡内科クリニック",
-          "dose": "2.5",
-          "before": 19800,
-          "after": 59400,
-          "label": "2.5mg 4펜→12펜 환산 오류 정정",
-          "source_url": "https://www.kiyama-naishikyou.jp/diet/"
-        },
-        {
-          "type": "price",
-          "clinic_id": "national-456f1e52068eb3",
-          "clinic": "医療法人　さかい胃腸　内視鏡内科クリニック",
-          "dose": "5",
-          "before": 40000,
-          "after": 120000,
-          "label": "5mg 4펜→12펜 환산 오류 정정",
-          "source_url": "https://www.kiyama-naishikyou.jp/diet/"
-        },
-        {
-          "type": "price",
-          "clinic_id": "national-456f1e52068eb3",
-          "clinic": "医療法人　さかい胃腸　内視鏡内科クリニック",
-          "dose": "7.5",
-          "before": 55000,
-          "after": 165000,
-          "label": "7.5mg 4펜→12펜 환산 오류 정정",
-          "source_url": "https://www.kiyama-naishikyou.jp/diet/"
-        },
-        {
-          "type": "price",
-          "clinic_id": "national-456f1e52068eb3",
-          "clinic": "医療法人　さかい胃腸　内視鏡内科クリニック",
-          "dose": "10",
-          "before": 66000,
-          "after": 198000,
-          "label": "10mg 4펜→12펜 환산 오류 정정",
-          "source_url": "https://www.kiyama-naishikyou.jp/diet/"
         }
       ]
     }
