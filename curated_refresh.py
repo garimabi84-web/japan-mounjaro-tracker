@@ -66,6 +66,21 @@ def mirai_fukuoka_prices(html,url):
     if not set(DOSES[:5])<=set(prices):return None
     return prices,proof
 
+# Discovery provenance is not price-source provenance. These clinic websites
+# were independently checked for identity, not inferred from SNS captions.
+REVIEWED_OFFICIAL_SOURCES={
+    'yamamoto':('yamamotoclinic.or.jp','/beauty/m-diet/'),
+    'sdh':('sdh-clinic.com','/treatment/medical-diet/'),
+    'origami':('origami-clinic.com','/'),
+}
+def verified_official_price_source(c,url):
+    if c.get('discovery') in ('prior_web','korean_official'):
+        return True
+    source=REVIEWED_OFFICIAL_SOURCES.get(c.get('id'))
+    u=urlsplit(url)
+    return bool(source and u.scheme=='https' and (u.hostname or '').removeprefix('www.')==source[0]
+                and u.path.rstrip('/')==source[1].rstrip('/'))
+
 def curated(c):
     return c.get('discovery') not in ('national','auto') and c.get('status')!='candidate'
 
@@ -128,7 +143,7 @@ def refresh(c,html,url,at,shared=False):
     else:
         # SNS/comparison sources, route variants, and shared pages cannot
         # safely establish a single official price using a generic extractor.
-        if c.get('discovery') not in ('prior_web','korean_official'):
+        if not verified_official_price_source(c,url):
             return hold('공식 의료기관 가격 출처 미확인')
         if shared or c.get('price_variants'):
             return hold('동일 페이지의 방문·온라인·예약 경로별 가격 구분 필요')
@@ -158,6 +173,8 @@ def refresh(c,html,url,at,shared=False):
         c['updated']=at[:10]
     c['prices']={d:prices.get(d) for d in DOSES}
     c['price_evidence']=proof
+    c['price_source_kind']='official_website'
+    c['price_source_verified_url']=url
     c['price_verified']=True
     c['price_review_pending']=False
     c['price_review_attempted_at']=at
@@ -207,5 +224,17 @@ def self_test():
     assert m['prices']['10']==114000 and m['price_evidence']['10']['pens']==4 and m['prices']['15'] is None
     assert not refresh(m,mirai.replace('4펜','1펜'),mirai_url,'2026-11-30')
     assert not refresh(m,mirai.replace('마운자로','젭바운드'),mirai_url,'2026-11-30')
+    yurl='https://yamamotoclinic.or.jp/beauty/m-diet/'
+    rows='<h3>メディカルダイエット</h3><table><tr><th>種類</th><th>備考</th><th colspan="2">料金</th></tr>'
+    rows+=''.join(f'<tr><td>マンジャロ{d}mg</td><td>{"※受注発注のため、在庫状況はお問い合わせください。" if float(d)>=10 else ""}</td><td>1ヵ月分<br>4キット</td><td>{v:,}円</td></tr>' for d,v in zip(DOSES,(8000,14000,24000,32000,38000,43000)))
+    rows+='<tr><td>リベルサス3mg</td><td></td><td>30錠</td><td>6,000円</td></tr></table><p>※価格はすべて税込みです。</p>'
+    y={'id':'yamamoto','url':yurl,'discovery':'sns','prices':{}}
+    assert refresh(y,rows,yurl,'2026-11-30'),y.get('price_review_reason')
+    assert y['prices']==dict(zip(DOSES,(24000,42000,72000,96000,114000,129000)))
+    assert y['discovery']=='sns' and y['price_source_kind']=='official_website'
+    assert y['price_evidence']['10']['pens']==4
+    bad={'id':'yamamoto','url':'https://example.com/beauty/m-diet/','discovery':'sns','prices':{}}
+    assert not refresh(bad,rows,bad['url'],'2026-11-30')
+    assert not verified_official_price_source(y,'https://yamamotoclinic.or.jp/unrelated/')
     print('Curated refresh tests passed: explicit dosage/units, separate shipping, effective date, fail-closed')
 if __name__=='__main__':self_test()
