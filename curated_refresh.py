@@ -6,6 +6,8 @@ from urllib.parse import urlsplit
 from bs4 import BeautifulSoup
 from strict_price_parser import extract_with_evidence
 from price_audit import suspicious
+from dynamic_price import table_prices, rendered_html
+import requests
 
 DOSES=('2.5','5','7.5','10','12.5','15')
 UB_HOST='ubclinic-online.netlify.app'
@@ -41,12 +43,41 @@ def curated(c):
 def refresh(c,html,url,at,shared=False):
     """Keep the old data privately when extraction is ambiguous; suppress public price."""
     old={d:v for d,v in c.get('prices',{}).items() if d in DOSES and isinstance(v,(int,float)) and v>0}
-    def hold():
+    def hold(reason='가격 원문 단위·조건 재확인 필요'):
+        c['price_review_reason']=reason
         c['price_review_pending']=True
         c['source_refresh_status']='pending'
         return False
     if urlsplit(c.get('url','')).hostname!=urlsplit(url).hostname:return hold()
-    if c.get('id')=='ub-online':
+    if c.get('id')=='ckk':
+        prices,proof=table_prices(html,url)
+        if not prices or not set(old)<=set(prices):return hold('공식 일반 플랜 12펜 열 확인 실패')
+        effective=''
+    elif c.get('id') in ('mirai-medical-tokyo','sururim-tenjin'):
+        prices,proof=table_prices(html,url)
+        if not prices:
+            try:prices,proof=table_prices(rendered_html(url),url)
+            except Exception:pass
+        if not prices and c.get('id')=='mirai-medical-tokyo':
+            # Clinic's own dated Korean comparison explicitly states the
+            # 2.5mg drug-only cost; do not substitute domestic Japanese plans.
+            alt='https://mirai-medical.clinic/ko/mounjaro-comparison/'
+            try:
+                r=requests.get(alt,timeout=(5,12));r.raise_for_status()
+                t=unicodedata.normalize('NFKC',' '.join(BeautifulSoup(r.content,'html.parser').stripped_strings))
+                m=re.search(r'2\.5mg만\s*12펜\s*¥\s*([\d,]+)\s*4펜\s*¥\s*([\d,]+)\s*[×x]\s*3개월',t)
+                if m and int(m[1].replace(',',''))==3*int(m[2].replace(',','')):
+                    p=int(m[1].replace(',',''))
+                    prices={'2.5':p};proof={'2.5':{'dose':'2.5','raw_yen':p,'pens':12,'equivalent_12':p,'quote':m[0],'source_url':alt,'source_type':'공식 12펜 약값','unit_label':'12펜','method':'공식 한국어 비교 페이지 (11/12 기준)','tax':'확인 필요'}}
+                    c['last_checked_prices']=dict(old)
+                    c['partial_price_verification']=True
+            except Exception:pass
+        if not prices:return hold('동적 요금표에서 용량별 12펜 금액을 확인하지 못함')
+        if not set(old)<=set(prices):
+            c['last_checked_prices']={**c.get('last_checked_prices',{}),**old}
+            c['partial_price_verification']=True
+        effective=''
+    elif c.get('id')=='ub-online':
         parsed=ub_prices(html,url)
         if not parsed:return hold()
         prices,proof,effective=parsed
@@ -75,6 +106,7 @@ def refresh(c,html,url,at,shared=False):
     c['price_evidence']=proof
     c['price_verified']=True
     c['price_review_pending']=False
+    c.pop('price_review_reason',None)
     c['source_refresh_status']='verified'
     c['official_price_audited_at']=at
     if effective:
@@ -83,6 +115,9 @@ def refresh(c,html,url,at,shared=False):
         c['basis']=effective+' 신규 예약분 공식 4펜 약값 × 3; 기존 예약은 별도 조건'
         c['fees']='진찰료·카드 수수료 없음; 배송료 지역별 별도'
         c['notes']='공식 안내: 11월 28일 현재 이미 예약한 환자는 기존 요금 적용. 가격표는 신규 예약 적용분.'
+    elif c.get('id')=='mirai-medical-tokyo' and c.get('partial_price_verification'):
+        c['basis']='한국어 공식 비교 페이지의 2.5mg 약값(11/12 기준); 예약금 3,000엔 별도. 나머지 용량 재검증 중'
+        c['fees']='예약금 3,000엔 별도(진료 후 환불 불가), 기본 배송 무료, 영문 증명서 5,000엔 선택'
     elif old!=prices:
         c['basis']='공식 페이지 용량·판매 단위·가격 재검증; 12펜 환산'
     return True

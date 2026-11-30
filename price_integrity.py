@@ -79,6 +79,7 @@ def public_catalog(cat):
     for c in out.get('clinics',[]):
         if c.get('discovery') not in AUTOMATED:
             if c.get('price_review_pending'):
+                c['last_checked_prices']={**c.get('last_checked_prices',{}),**{d:v for d,v in c.get('prices',{}).items() if isinstance(v,(int,float))}}
                 c['prices']={d:None for d in DOSES}
             continue
         previously=[d for d in DOSES if isinstance(c.get('prices',{}).get(d),(int,float))]

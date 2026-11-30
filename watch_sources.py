@@ -15,6 +15,7 @@ from urllib.parse import urlsplit, urlunsplit
 import requests
 from bs4 import BeautifulSoup
 from curated_refresh import curated, refresh
+from clinic_notices import inspect_page
 
 ROOT = Path(__file__).resolve().parent
 CATALOG = ROOT / 'catalog.json'
@@ -25,7 +26,7 @@ UA = 'MounjaroPriceTracker-SourceChangeChecker/1.0 (personal-research; contact: 
 
 def normalize(url: str) -> str:
     parts = urlsplit(url.strip())
-    return urlunsplit((parts.scheme, parts.netloc.lower(), parts.path.rstrip('/') or '/', '', ''))
+    return urlunsplit((parts.scheme, parts.netloc.lower(), parts.path.rstrip('/') or '/', parts.query, ''))
 
 
 def relevant_text(html: str) -> str:
@@ -54,7 +55,7 @@ def run() -> None:
     old = json.loads(STATE.read_text(encoding='utf-8')) if STATE.exists() else {}
     seen = set()
     sources = []
-    only = sys.argv[sys.argv.index('--only')+1] if '--only' in sys.argv else None
+    only = set(sys.argv[sys.argv.index('--only')+1].split(',')) if '--only' in sys.argv else None
     prior_sources = []
     if only and DISPLAY.exists():
         prior_sources = json.loads(DISPLAY.read_text(encoding='utf-8').strip().removeprefix('window.__PRICE_WATCH__ = ').removesuffix(';')).get('sources', [])
@@ -64,7 +65,7 @@ def run() -> None:
     session = requests.Session()
     session.headers.update({'User-Agent': UA, 'Accept-Language': 'ja,ko;q=0.8,en;q=0.7'})
     for clinic in cat['clinics']:
-        if only and clinic.get('id')!=only:
+        if only and clinic.get('id') not in only:
             continue
         if clinic.get('status') == 'candidate':
             continue  # candidate URL may be an SNS post; no official price page yet
@@ -83,6 +84,9 @@ def run() -> None:
             if rsp.encoding is None or rsp.encoding.lower()=='iso-8859-1':
                 rsp.encoding=rsp.apparent_encoding
             text = relevant_text(rsp.text)
+            for related_clinic in cat['clinics']:
+                if normalize(related_clinic.get('url',''))==key:
+                    inspect_page(related_clinic,rsp.content,rsp.url,now)
             if len(text) < 50:
                 raise ValueError('price-page content too short')
             new_hash = hashlib.sha256(text.encode('utf-8')).hexdigest()
