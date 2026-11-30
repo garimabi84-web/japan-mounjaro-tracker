@@ -12,6 +12,7 @@ on:
       - 'discover.py'
       - 'national_sources.py'
       - 'watch_sources.py'
+      - 'curated_refresh.py'
       - 'enrich_official.py'
       - 'source_price_parser.py'
       - 'strict_price_parser.py'
@@ -52,11 +53,13 @@ jobs:
           python enrich_official.py --self-test
           python bulk_verify.py --self-test
           python price_audit.py --self-test
+          python curated_refresh.py
           python collect_promotions.py --self-test
           python scan_changes.py --self-test
       - name: Snapshot before scan for diff tracking
         run: python scan_changes.py --before
       - name: Discover institutions from MHLW public registry and comparison-site official links
+        if: ${{ github.event_name != 'push' || !startsWith(github.event.head_commit.message, 'Fix curated price refresh') }}
         env:
           # A source-code push backfills every prefecture once; ordinary daily
           # scans rotate 18 prefectures per comparison source.
@@ -68,6 +71,7 @@ jobs:
             python national_sources.py
           fi
       - name: Discover official clinic sites, public SNS posts and price-directory name leads
+        if: ${{ github.event_name != 'push' || !startsWith(github.event.head_commit.message, 'Fix curated price refresh') }}
         env:
           FULL_SCAN: ${{ inputs.full_scan }}
         run: |
@@ -77,6 +81,7 @@ jobs:
             python discover.py
           fi
       - name: Parallel price verification on candidate clinic official websites
+        if: ${{ github.event_name != 'push' || !startsWith(github.event.head_commit.message, 'Fix curated price refresh') }}
         env:
           FULL_SCAN: ${{ github.event_name == 'push' || inputs.full_scan }}
         run: |
@@ -86,15 +91,25 @@ jobs:
             python bulk_verify.py --limit 80
           fi
       - name: Verify clinic identity and prices against official source pages
+        if: ${{ github.event_name != 'push' || !startsWith(github.event.head_commit.message, 'Fix curated price refresh') }}
         env:
           FULL_SCAN: ${{ github.event_name == 'push' || inputs.full_scan }}
         run: python enrich_official.py
       - name: Reaudit already verified official prices and revoke cross-medication matches
+        if: ${{ github.event_name != 'push' || !startsWith(github.event.head_commit.message, 'Fix curated price refresh') }}
         run: python price_audit.py --limit 450
       - name: Collect dated promotional prices separately from official prices
+        if: ${{ github.event_name != 'push' || !startsWith(github.event.head_commit.message, 'Fix curated price refresh') }}
         run: python collect_promotions.py
       - name: Monitor the expanded official-source list
-        run: python watch_sources.py
+        env:
+          FAST_REFRESH: ${{ github.event_name == 'push' && startsWith(github.event.head_commit.message, 'Fix curated price refresh') }}
+        run: |
+          if [ "$FAST_REFRESH" = "true" ]; then
+            python watch_sources.py --only ub-online
+          else
+            python watch_sources.py
+          fi
       - name: Save material changes from this scan
         run: python scan_changes.py --after
       - name: Rebuild offline HTML and comparison CSV

@@ -19,7 +19,7 @@ DOSES = ('2.5', '5', '7.5', '10', '12.5', '15')
 # which change on a routine recheck without changing the clinic information.
 META = ('foreign', 'online', 'ship', 'booking_url', 'region', 'city', 'address',
         'mode', 'fees', 'booking_method', 'booking_type', 'booking_notes',
-        'url', 'official_url_hint', 'price_verified', 'price_integrity', 'official_price_audit_status', 'basis', 'notes')
+        'url', 'official_url_hint', 'price_verified', 'price_integrity', 'official_price_audit_status', 'basis', 'notes', 'price_review_pending', 'price_effective_from', 'price_effective_scope')
 META_LABELS = {
     'foreign':'외국인 처방 정보 변경', 'online':'비대면 진료 정보 변경',
     'ship':'일본 배송 정보 변경', 'booking_url':'예약 링크 변경',
@@ -32,7 +32,7 @@ META_LABELS = {
     'price_integrity':'가격 검증 방식 변경',
     'official_price_audit_status':'공식 가격 감사 상태 변경',
     'basis':'가격 산정 근거 변경',
-    'notes':'병원 추가 정보 변경'
+    'notes':'병원 추가 정보 변경', 'price_review_pending':'가격 재검증 보류 상태 변경', 'price_effective_from':'가격 적용일 변경', 'price_effective_scope':'가격 적용 조건 변경'
 }
 
 def read(path, fallback=None):
@@ -145,7 +145,7 @@ def changes(before, after):
             x=rev_urls.get(url,{})
             out.append({'type':'source','clinic_id':x.get('id',''),
                         'clinic':x.get('name',url),'source_url':url,
-                        'label':'공식 출처 내용 변경 감지 · 가격 재확인 필요'})
+                        'label':('공식 출처 변경 · 가격 재검증 완료' if x.get('source_refresh_status')=='verified' else '공식 출처 내용 변경 감지 · 가격 재확인 필요')})
     return out
 
 def update_history(history, at, items):

@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Alert-only clinic source-page change scanner.
 
-No price claims are inferred automatically; a change means a human should re-check
-that official page and edit catalog.json and index.html after verification.
+Changed curated official sources are revalidated in the same scan; ambiguous prices
+remain pending and are not published as verified.
 """
 from __future__ import annotations
 import hashlib
@@ -14,6 +14,7 @@ from pathlib import Path
 from urllib.parse import urlsplit, urlunsplit
 import requests
 from bs4 import BeautifulSoup
+from curated_refresh import curated, refresh
 
 ROOT = Path(__file__).resolve().parent
 CATALOG = ROOT / 'catalog.json'
@@ -53,12 +54,18 @@ def run() -> None:
     old = json.loads(STATE.read_text(encoding='utf-8')) if STATE.exists() else {}
     seen = set()
     sources = []
+    only = sys.argv[sys.argv.index('--only')+1] if '--only' in sys.argv else None
+    prior_sources = []
+    if only and DISPLAY.exists():
+        prior_sources = json.loads(DISPLAY.read_text(encoding='utf-8').strip().removeprefix('window.__PRICE_WATCH__ = ').removesuffix(';')).get('sources', [])
     hashes = old.get('hashes', {})
     pending = {} if '--ack' in sys.argv else old.get('pending', {})
     now = dt.datetime.now(dt.timezone.utc).astimezone(dt.timezone(dt.timedelta(hours=9))).isoformat(timespec='seconds')
     session = requests.Session()
     session.headers.update({'User-Agent': UA, 'Accept-Language': 'ja,ko;q=0.8,en;q=0.7'})
     for clinic in cat['clinics']:
+        if only and clinic.get('id')!=only:
+            continue
         if clinic.get('status') == 'candidate':
             continue  # candidate URL may be an SNS post; no official price page yet
         url = clinic.get('url', '')
@@ -73,6 +80,8 @@ def run() -> None:
         try:
             rsp = session.get(url, timeout=(5, 11), allow_redirects=True)
             rsp.raise_for_status()
+            if rsp.encoding is None or rsp.encoding.lower()=='iso-8859-1':
+                rsp.encoding=rsp.apparent_encoding
             text = relevant_text(rsp.text)
             if len(text) < 50:
                 raise ValueError('price-page content too short')
@@ -85,12 +94,28 @@ def run() -> None:
             elif key in pending:
                 entry['status'] = 'changed'
                 entry['review_pending_since'] = pending[key]['since']
+            related=[c for c in cat['clinics'] if normalize(c.get('url',''))==key and curated(c)]
+            if related and (entry['status']=='changed' or only or any(c.get('price_review_pending') for c in related)):
+                verified=[refresh(c,rsp.text,rsp.url,now,shared=len(names)>1) for c in related]
+                if all(verified):
+                    pending.pop(key,None)
+                    entry['status']='changed' if prior!=new_hash else 'unchanged'
+                    entry.pop('review_pending_since',None)
+                    entry['price_refresh']='verified'
+                else:
+                    pending[key]=pending.get(key,{'since':now,'name':entry['name']})
+                    entry['status']='changed'
+                    entry['review_pending_since']=pending[key]['since']
+                    entry['price_refresh']='pending'
             entry['text_sample'] = text[:250] if entry['status'] == 'changed' else ''
         except Exception as exc:
             entry['status'] = 'error'
             entry['error'] = str(exc)[:120]
         sources.append(entry)
         print(f"{entry['status']:9} {entry['name'][:24]} {url}")
+    if only:
+        sources=[x for x in prior_sources if normalize(x.get('url','')) not in seen]+sources
+    CATALOG.write_text(json.dumps(cat,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
     STATE.write_text(json.dumps({'ran_at': now, 'hashes': hashes, 'pending': pending}, ensure_ascii=False, indent=2), encoding='utf-8')
     payload = {'ran_at': now, 'sources': sources, 'summary': {
         s: sum(x['status'] == s for x in sources) for s in ['new', 'changed', 'unchanged', 'error']}}

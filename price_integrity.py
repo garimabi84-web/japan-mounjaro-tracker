@@ -19,7 +19,7 @@ def reviewed(c):
 def trusted(c,d):
     p=c.get('prices',{}).get(d)
     if not isinstance(p,(int,float)) or p<=0:return False
-    if c.get('discovery') not in AUTOMATED:return True
+    if c.get('discovery') not in AUTOMATED:return not c.get('price_review_pending',False)
     # A legacy 'unit reviewed' flag is not proof for each individual dose.
     if c.get('price_integrity')!='strict_v2':return False
     if c.get('official_price_audit_status') in ('page_unavailable','dose_price_anomaly','removed_unconfirmed'):
@@ -77,7 +77,10 @@ def published_price(c,d):
 def public_catalog(cat):
     out=copy.deepcopy(cat)
     for c in out.get('clinics',[]):
-        if c.get('discovery') not in AUTOMATED:continue
+        if c.get('discovery') not in AUTOMATED:
+            if c.get('price_review_pending'):
+                c['prices']={d:None for d in DOSES}
+            continue
         previously=[d for d in DOSES if isinstance(c.get('prices',{}).get(d),(int,float))]
         c['prices']={d:published_price(c,d) for d in DOSES}
         if previously and not any(c['prices'].values()):

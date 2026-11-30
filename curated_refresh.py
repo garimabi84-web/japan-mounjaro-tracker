@@ -1,0 +1,104 @@
+#!/usr/bin/env python3
+"""Refresh curated official prices only from independently attributable evidence."""
+import re
+import unicodedata
+from urllib.parse import urlsplit
+from bs4 import BeautifulSoup
+from strict_price_parser import extract_with_evidence
+from price_audit import suspicious
+
+DOSES=('2.5','5','7.5','10','12.5','15')
+UB_HOST='ubclinic-online.netlify.app'
+
+def ub_prices(html,url):
+    """Validate both the four-pen drug-only amount and 12-pen total minus shipping."""
+    if urlsplit(url).hostname!=UB_HOST or not urlsplit(url).path.startswith('/ko'):
+        return None
+    text=unicodedata.normalize('NFKC',' '.join(BeautifulSoup(html,'html.parser').stripped_strings))
+    text=re.sub(r'\s+',' ',text)
+    date=re.search(r'(20\d{2})년\s*(\d{1,2})월\s*(\d{1,2})일\s*신규\s*예약분부터',text)
+    if not date:return None
+    effective=f'{int(date[1]):04d}-{int(date[2]):02d}-{int(date[3]):02d}'
+    prices={};proof={}
+    for d in DOSES:
+        pat=(r'4\s*개\s*/\s*'+re.escape(d)+r'\s*mg\s*[×x]\s*4\s*¥\s*([\d,]+)'
+             r'\s*약\s*¥\s*([\d,]+)\s*\+\s*배송료\s*¥\s*([\d,]+)')
+        matches=list(re.finditer(pat,text,re.I))
+        if len(matches)!=1:return None
+        m=matches[0]; total,drug,shipping=[int(x.replace(',','')) for x in m.groups()]
+        if total!=drug+shipping or drug<=0 or shipping<=0:return None
+        p=re.search(r'12\s*개\s*/\s*'+re.escape(d)+r'\s*mg\s*[×x]\s*12\s*¥\s*([\d,]+)',text[m.end():m.end()+1200],re.I)
+        if not p or int(p[1].replace(',',''))!=3*drug+shipping:return None
+        prices[d]=3*drug
+        proof[d]={'dose':d,'raw_yen':drug,'pens':4,'equivalent_12':3*drug,
+                  'quote':m[0],'tax':'税込','source_url':url,'source_type':'4펜 약값',
+                  'unit_label':'4펜 약값','method':'4펜 약값과 12펜 배송포함 총액 교차검증'}
+    return prices,proof,effective
+
+def curated(c):
+    return c.get('discovery') not in ('national','auto') and c.get('status')!='candidate'
+
+def refresh(c,html,url,at,shared=False):
+    """Keep the old data privately when extraction is ambiguous; suppress public price."""
+    old={d:v for d,v in c.get('prices',{}).items() if d in DOSES and isinstance(v,(int,float)) and v>0}
+    def hold():
+        c['price_review_pending']=True
+        c['source_refresh_status']='pending'
+        return False
+    if urlsplit(c.get('url','')).hostname!=urlsplit(url).hostname:return hold()
+    if c.get('id')=='ub-online':
+        parsed=ub_prices(html,url)
+        if not parsed:return hold()
+        prices,proof,effective=parsed
+    else:
+        # SNS/comparison sources, route variants, and shared pages cannot
+        # safely establish a single official price using a generic extractor.
+        if c.get('discovery') not in ('prior_web','korean_official') or shared or c.get('price_variants'):
+            return hold()
+        soup=BeautifulSoup(html,'html.parser')
+        text=' '.join(soup.stripped_strings)
+        # Effective-date notices and all-inclusive shipping require a
+        # dedicated parser, not a guess from a generic table.
+        if re.search(r'価格改定|料金改定|新料金|新価格|値上げ|가격\s*인상|신규\s*예약분|새로운\s*요금|送料\s*込|配送料\s*込|배송비\s*포함|배송료\s*포함',text):
+            return hold()
+        prices,proof=extract_with_evidence(html,url)
+        effective=''
+        if not prices or not set(old)<=set(prices) or set(prices)!=set(proof) or suspicious(prices):
+            return hold()
+        if any(re.search(r'送料|配送|배송|수수료|手数料',str(e.get('quote',''))) for e in proof.values()):
+            return hold()
+    if not prices or suspicious(prices):return hold()
+    if old!=prices:
+        c['previous_prices']=old
+        c['updated']=at[:10]
+    c['prices']={d:prices.get(d) for d in DOSES}
+    c['price_evidence']=proof
+    c['price_verified']=True
+    c['price_review_pending']=False
+    c['source_refresh_status']='verified'
+    c['official_price_audited_at']=at
+    if effective:
+        c['price_effective_from']=effective
+        c['price_effective_scope']='신규 예약분'
+        c['basis']=effective+' 신규 예약분 공식 4펜 약값 × 3; 기존 예약은 별도 조건'
+        c['fees']='진찰료·카드 수수료 없음; 배송료 지역별 별도'
+        c['notes']='공식 안내: 11월 28일 현재 이미 예약한 환자는 기존 요금 적용. 가격표는 신규 예약 적용분.'
+    elif old!=prices:
+        c['basis']='공식 페이지 용량·판매 단위·가격 재검증; 12펜 환산'
+    return True
+
+def self_test():
+    rows=[]
+    for d,p in zip(DOSES,(9000,22000,29000,36000,43000,51000)):
+        rows.append(f'4개 / {d}mg×4 ¥{p+1215:,} 약¥{p:,}＋배송료¥1,215 3개월 12개 / {d}mg×12 ¥{3*p+1215:,}')
+    html='<h2>2026년 12월 1일 신규 예약분부터 새로운 요금</h2>'+' '.join(rows)
+    url='https://'+UB_HOST+'/ko/'
+    c={'id':'ub-online','discovery':'korean_official','url':url,'prices':{'10':87000}}
+    assert refresh(c,html,url,'2026-11-30T12:00:00+09:00')
+    assert c['prices']['10']==108000 and c['price_effective_from']=='2026-12-01'
+    assert c['previous_prices']['10']==87000 and c['price_review_pending'] is False
+    assert not refresh(c,html.replace('109,215','109,216'),url,'2026-11-30')
+    assert c['price_review_pending'] and c['prices']['10']==108000
+    assert not refresh({'id':'x','url':'https://example.com/','discovery':'sns'},html,'https://example.com/','2026-11-30')
+    print('Curated refresh tests passed: explicit dosage/units, separate shipping, effective date, fail-closed')
+if __name__=='__main__':self_test()

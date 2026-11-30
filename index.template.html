@@ -174,7 +174,7 @@ function hasPromotionalPrice(x){return DS.some(d=>promotionalPrices(x,d).length>
 function isTrustedPrice(x,d){
   const p=x.prices?.[d];
   if(typeof p!=='number'||p<=0)return false;
-  if(x.discovery!=='national'&&x.discovery!=='auto')return true;
+  if(x.discovery!=='national'&&x.discovery!=='auto')return !x.price_review_pending;
   // The server validates all doses independently. Never resurrect a stale
   // local override using the old unit-review flag alone.
   if(x.price_integrity!=='strict_v2')return false;
@@ -192,14 +192,14 @@ function isTrustedPrice(x,d){
   return computed===p;
 }
 function publicPriceBasis(x,d){
+  if(x.price_effective_from)return x.price_effective_from+' '+(x.price_effective_scope||'적용')+' 가격';
   const ev=x.price_evidence?.[d];
   if(!(ev&&isTrustedPrice(x,d)))return '공식가';
   if(ev.source_type==='3개월 계약 월액')return '공식 월액 × 3 환산';
   if(ev.pens===12)return '공식 12펜 판매가';
   return '공식 '+ev.pens+'펜 단가 × '+(12/ev.pens)+' 환산';
 }
-function pendingPriceAudit(x){return (x.discovery==='national'||x.discovery==='auto')&&
-   (x.price_review_pending||DS.some(d=>typeof x.prices?.[d]==='number'&&!isTrustedPrice(x,d)))}
+function pendingPriceAudit(x){return !!x.price_review_pending||((x.discovery==='national'||x.discovery==='auto')&&DS.some(d=>typeof x.prices?.[d]==='number'&&!isTrustedPrice(x,d)))}
 function priceInfo(x,d){let base=isTrustedPrice(x,d)?x.prices[d]:null;return {amount:base,event:null,expired:false}}
 function eventTag(info){return info.event?`<span class="tag ${info.expired?'inactive':'conditional'}">${info.expired?'종료 행사':'이벤트'}</span>`:''}
 function allEvents(x){return (x.events||[]).map(e=>`<div style="margin-bottom:9px;padding:9px;border-radius:8px;background:#fff6e6"><b>${eventState(e)==='active'?'이벤트 진행':'이벤트 '+(eventState(e)==='expired'?'종료':'예정')} · ${escape(e.name)}</b><div class="smalltext">${escape(e.start||'?')} ~ ${escape(e.end||'종료 미정')}</div><div>${DS.filter(d=>typeof e.prices?.[d]==='number').map(d=>`${d}mg: ${fmt(e.prices[d])}`).join(' · ')||'12펜 이벤트가 미확인'}</div><div class="smalltext">${escape(e.basis||'')} · ${escape(e.conditions||'')}</div><a href="${escape(e.url||x.url)}" target="_blank" rel="noopener">이벤트 출처 보기</a></div>`).join('')}
