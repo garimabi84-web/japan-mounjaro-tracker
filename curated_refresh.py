@@ -7,7 +7,7 @@ from bs4 import BeautifulSoup
 from strict_price_parser import extract_with_evidence
 from price_audit import suspicious
 from dynamic_price import table_prices, rendered_html, official_article_prices
-from price_recovery import recovery
+from price_recovery import recovery, scoped_structured_prices
 import requests
 
 DOSES=('2.5','5','7.5','10','12.5','15')
@@ -115,6 +115,12 @@ def refresh(c,html,url,at,shared=False):
             c['last_checked_prices']={**c.get('last_checked_prices',{}),**old}
             c['partial_price_verification']=True
         effective=''
+    elif c.get('id') in ('light-visit','light-online','ehealth','mil','japan-net-clinic','modena','kichijoji'):
+        prices,proof=scoped_structured_prices(html,url,c['id'],at)
+        if not prices:return hold('공식 약값 열·판매 단위·현행 적용 조건을 확인하지 못함')
+        effective=''
+        c['partial_price_verification']=not set(old)<=set(prices)
+        if c['partial_price_verification']:c['last_checked_prices']={**c.get('last_checked_prices',{}),**old}
     elif c.get('id')=='ub-online':
         parsed=ub_prices(html,url)
         if not parsed:return hold()
@@ -174,6 +180,9 @@ def refresh(c,html,url,at,shared=False):
             c['basis']+='; 12.5·15mg 금액 미확인' if c.get('partial_price_verification') else ''
         else:
             c['fees']='처방 시 진찰료 0엔, 미처방 5,500엔, 증명서 3,300엔 별도'
+    elif c.get('id') in ('light-visit','light-online','ehealth','mil','japan-net-clinic','modena','kichijoji'):
+        c['basis']='공식 약값 열의 단위별 가격 검증 · 12펜 직접가 또는 소량 약값 환산; 진찰·배송 별도'
+        if c.get('id')=='ehealth':c['basis']+=' · 7.5/10mg는 4펜 단위 가격 환산'
     elif old!=prices:
         c['basis']='공식 페이지 용량·판매 단위·가격 재검증; 12펜 환산'
     return True
