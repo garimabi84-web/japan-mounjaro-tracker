@@ -76,6 +76,18 @@ jobs:
         run: |
           mkdir -p _site
           cp index.html _site/index.html
+          # Unique path bypasses previously cached root documents.
+          mkdir -p _site/release-${{ github.run_id }}
+          python - <<'PY'
+          from pathlib import Path
+          p=Path('_site/index.html')
+          s=p.read_text(encoding='utf-8')
+          stamp='<div style="padding:8px;text-align:center;font-size:12px">배포 버전: ${{ github.run_id }} · 공지 링크 검증 적용</div>'
+          import re
+          s=re.sub(r'(<body\b[^>]*>)',lambda m:m[0]+stamp,s,count=1)
+          p.write_text(s,encoding='utf-8')
+          Path('_site/release-${{ github.run_id }}/index.html').write_text(s,encoding='utf-8')
+          PY
           cp catalog.csv _site/catalog.csv
           touch _site/.nojekyll
       - name: Upload website
@@ -110,3 +122,24 @@ jobs:
         uses: actions/deploy-pages@v4
         with:
           artifact_name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
+
+      - name: Verify public Pages response, not only build artifact
+        env:
+          PAGE_URL: ${{ steps.deployment.outputs.page_url }}
+          RUN_ID: ${{ github.run_id }}
+        run: |
+          set -eu
+          url="${PAGE_URL%/}/release-${RUN_ID}/"
+          for attempt in $(seq 1 12); do
+            if curl -fsSL --max-time 15 -H 'Cache-Control: no-cache' "$url" -o /tmp/live-tracker.html; then
+              cp /tmp/live-tracker.html index.html
+              if grep -Fq "배포 버전: $RUN_ID" index.html && python notice_corrections.py --verify-html; then
+                echo "Public response verified: $url"
+                echo "### Public response verified: $url" >> "$GITHUB_STEP_SUMMARY"
+                exit 0
+              fi
+            fi
+            sleep 5
+          done
+          echo "Public response not verified; deployment cannot be considered complete."
+          exit 1
