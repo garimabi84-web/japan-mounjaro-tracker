@@ -13,6 +13,7 @@ on:
       - 'national_sources.py'
       - 'watch_sources.py'
       - 'curated_refresh.py'
+      - 'price_recovery.py'
       - 'clinic_notices.py'
       - 'dynamic_price.py'
       - 'enrich_official.py'
@@ -57,6 +58,7 @@ jobs:
           python bulk_verify.py --self-test
           python price_audit.py --self-test
           python curated_refresh.py
+          python price_recovery.py
           python clinic_notices.py --self-test
           python dynamic_price.py
           python collect_promotions.py --self-test
@@ -111,7 +113,8 @@ jobs:
           FAST_REFRESH: ${{ github.event_name == 'push' && startsWith(github.event.head_commit.message, 'Fix curated price refresh') }}
         run: |
           if [ "$FAST_REFRESH" = "true" ]; then
-            python watch_sources.py --only ckk,ub-online,mirai-medical,mirai-medical-tokyo,sururim-tenjin,baba,aurelia
+            python watch_sources.py --pending
+            python price_audit.py --limit 450
           else
             python watch_sources.py
           fi

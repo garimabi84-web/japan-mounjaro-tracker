@@ -13,18 +13,18 @@ import unicodedata
 from bs4 import BeautifulSoup
 
 VALID_DOSES=('2.5','5','7.5','10','12.5','15')
-BRAND=re.compile(r'マンジャロ|mounjaro',re.I)
-OTHER=re.compile(r'ゼップバウンド|リベルサス|オゼンピック|ウゴービ|サクセンダ|サノレックス|エンパグリフロジン|ジャディアンス|フォシーガ|リラグルチド|セマグルチド',re.I)
+BRAND=re.compile(r'マンジャロ|mounjaro|마운자로|만자로',re.I)
+OTHER=re.compile(r'젭바운드|제프바운드|위고비|오젬픽|리벨서스|ゼップバウンド|リベルサス|オゼンピック|ウゴービ|サクセンダ|サノレックス|エンパグリフロジン|ジャディアンス|フォシーガ|リラグルチド|セマグルチド',re.I)
 DOSE=re.compile(r'(?<![\d.])(2[.]5|5(?:[.]0)?|7[.]5|10(?:[.]0)?|12[.]5|15(?:[.]0)?)\s*mg\b',re.I)
-YEN=re.compile(r'(?:[¥￥]\s*(\d{1,3}(?:,\d{3})+|\d{4,7})|(\d{1,3}(?:,\d{3})+|\d{4,7})\s*(?:円|[¥￥]))')
-QTY=re.compile(r'(?<!\d)(1|2|4|8|12|24)\s*(?:本|キット|ペン|回(?:分)?)')
-MONTH=re.compile(r'(?<!\d)(1|2|3|6|12)\s*(?:ヶ?月|か月|ヵ月|カ月|ヶ月)(?:分|分間|コース|プラン|定期|契約)?')
+YEN=re.compile(r'(?:[¥￥]\s*(\d{1,3}(?:,\d{3})+|\d{4,7})|(\d{1,3}(?:,\d{3})+|\d{4,7})\s*(?:円|엔|[¥￥]))')
+QTY=re.compile(r'(?<!\d)(1|2|4|8|12|24)\s*(?:本|キット|ペン|펜|개|回(?:分)?)')
+MONTH=re.compile(r'(?<!\d)(1|2|3|6|12)\s*(?:ヶ?月|か月|ヵ月|カ月|ヶ月|개월)(?:분|分|分間|コース|プラン|定期|契約)?')
 WEEKS=re.compile(r'(?<!\d)(1|2|4|8|12)\s*週(?:間|分)?')
-INTRO=re.compile(r'初回|初月|初診限定|お試し|トライアル|キャンペーン|割引コード|クーポン|限定|特別価格',re.I)
-OLD=re.compile(r'旧価格|改定前|変更前|従来価格')
-EXCLUSIVE=re.compile(r'税抜|税別|税抜き|税抜価格')
-INCLUSIVE=re.compile(r'税込|税込み|税こみ')
-PER_MONTH=re.compile(r'月額|毎月|月あたり|1ヶ月あたり|一ヶ月あたり|月々|[/／]\s*月|月\s*単価')
+INTRO=re.compile(r'初回|初月|初診限定|お試し|トライアル|キャンペーン|割引コード|クーポン|限定|特別価格|첫\s*달|첫\s*구매|쿠폰|이벤트',re.I)
+OLD=re.compile(r'旧価格|改定前|変更前|従来価格|변경\s*전|인상\s*전')
+EXCLUSIVE=re.compile(r'税抜|税別|税抜き|税抜価格|VAT\s*별도|세금\s*별도')
+INCLUSIVE=re.compile(r'税込|税込み|税こみ|VAT\s*포함|세금\s*포함')
+PER_MONTH=re.compile(r'월액|월\s*요금|개월당|月額|毎月|月あたり|1ヶ月あたり|一ヶ月あたり|月々|[/／]\s*月|月\s*単価')
 PRICE_PER_PEN=re.compile(r'(?:円|[¥￥])\s*[/／]\s*(?:本|ペン|キット)|(?:1本|一本)\s*(?:あたり|当たり|単価|価格)')
 # Minimum order quantity (2本ずつ販売) must never be treated as
 # quantity included in a nearby per-pen price (8,000円/本).
@@ -136,7 +136,7 @@ def parse_official_v2(source,source_url=''):
         # later 4-pen rows and creates a 4x price overstatement.
         first_is_offer=bool(DOSE.search(top) and YEN.search(top))
         headers=(rows[0][0] if not first_is_offer and
-                 (rows[0][1] or bool(re.search(r'用量|規格|本数|容量|価格|料金',top)))
+                 (rows[0][1] or bool(re.search(r'用量|規格|本数|容量|価格|料金|용량|가격|수량|요금',top)))
                  else [])
         start=1 if headers else 0
         current=table_branded
@@ -220,7 +220,7 @@ def parse_official_v2(source,source_url=''):
             # Mounjaro") must never activate Mounjaro-price scope.
             is_explicit_price=bool(DOSE.search(txt) and YEN.search(txt))
             is_product_label=bool(re.fullmatch(
-                r'(?:マンジャロ|mounjaro)(?:\s*(?:料金|価格|注射|費用|処方|診療|薬代|料金表))*',
+                r'(?:マンジャロ|mounjaro|마운자로|만자로)(?:\s*(?:料金|価格|注射|費用|処方|診療|薬代|料金表))*',
                 txt,re.I))
             scoped=is_explicit_price or is_product_label
             age=0

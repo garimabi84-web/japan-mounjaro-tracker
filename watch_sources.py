@@ -57,7 +57,13 @@ def run() -> None:
     sources = []
     only = set(sys.argv[sys.argv.index('--only')+1].split(',')) if '--only' in sys.argv else None
     prior_sources = []
-    if only and DISPLAY.exists():
+    if '--pending' in sys.argv:
+        only={c['id'] for c in cat['clinics'] if curated(c) and (c.get('price_review_pending') or not any(isinstance(v,(int,float)) and v>0 for v in c.get('prices',{}).values()))}
+        if DISPLAY.exists():
+            prev=json.loads(DISPLAY.read_text(encoding='utf-8').strip().removeprefix('window.__PRICE_WATCH__ = ').removesuffix(';'))
+            urls={normalize(x['url']) for x in prev.get('sources',[]) if x.get('price_refresh')=='pending' or x.get('status')=='error'}
+            only.update(c['id'] for c in cat['clinics'] if normalize(c.get('url','')) in urls)
+    if only is not None and DISPLAY.exists():
         prior_sources = json.loads(DISPLAY.read_text(encoding='utf-8').strip().removeprefix('window.__PRICE_WATCH__ = ').removesuffix(';')).get('sources', [])
     hashes = old.get('hashes', {})
     pending = {} if '--ack' in sys.argv else old.get('pending', {})
@@ -65,7 +71,7 @@ def run() -> None:
     session = requests.Session()
     session.headers.update({'User-Agent': UA, 'Accept-Language': 'ja,ko;q=0.8,en;q=0.7'})
     for clinic in cat['clinics']:
-        if only and clinic.get('id') not in only:
+        if only is not None and clinic.get('id') not in only:
             continue
         if clinic.get('status') == 'candidate':
             continue  # candidate URL may be an SNS post; no official price page yet
@@ -111,13 +117,19 @@ def run() -> None:
                     entry['status']='changed'
                     entry['review_pending_since']=pending[key]['since']
                     entry['price_refresh']='pending'
+                    entry['reasons']=[c.get('price_review_reason','') for c in related if c.get('price_review_pending')]
             entry['text_sample'] = text[:250] if entry['status'] == 'changed' else ''
         except Exception as exc:
             entry['status'] = 'error'
             entry['error'] = str(exc)[:120]
+            for c in cat['clinics']:
+                if normalize(c.get('url',''))==key and curated(c):
+                    c['price_review_attempted_at']=now
+                    c['price_review_reason']='공식 페이지 접근 실패: '+str(exc)[:120]
+                    c['price_review_pending']=True
         sources.append(entry)
         print(f"{entry['status']:9} {entry['name'][:24]} {url}")
-    if only:
+    if only is not None:
         sources=[x for x in prior_sources if normalize(x.get('url','')) not in seen]+sources
     CATALOG.write_text(json.dumps(cat,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
     STATE.write_text(json.dumps({'ran_at': now, 'hashes': hashes, 'pending': pending}, ensure_ascii=False, indent=2), encoding='utf-8')

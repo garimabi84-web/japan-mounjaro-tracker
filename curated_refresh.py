@@ -7,6 +7,7 @@ from bs4 import BeautifulSoup
 from strict_price_parser import extract_with_evidence
 from price_audit import suspicious
 from dynamic_price import table_prices, rendered_html, official_article_prices
+from price_recovery import recovery
 import requests
 
 DOSES=('2.5','5','7.5','10','12.5','15')
@@ -75,6 +76,7 @@ def refresh(c,html,url,at,shared=False):
         c['price_review_reason']=reason
         c['price_review_attempted_at']=at
         c['price_review_pending']=True
+        c['last_checked_prices']={**c.get('last_checked_prices',{}),**old}
         c['source_refresh_status']='pending'
         return False
     if urlsplit(c.get('url','')).hostname!=urlsplit(url).hostname:return hold()
@@ -120,18 +122,28 @@ def refresh(c,html,url,at,shared=False):
     else:
         # SNS/comparison sources, route variants, and shared pages cannot
         # safely establish a single official price using a generic extractor.
-        if c.get('discovery') not in ('prior_web','korean_official') or shared or c.get('price_variants'):
-            return hold()
+        if c.get('discovery') not in ('prior_web','korean_official'):
+            return hold('공식 의료기관 가격 출처 미확인')
+        if shared or c.get('price_variants'):
+            return hold('동일 페이지의 방문·온라인·예약 경로별 가격 구분 필요')
         soup=BeautifulSoup(html,'html.parser')
         text=' '.join(soup.stripped_strings)
         # Effective-date notices and all-inclusive shipping require a
         # dedicated parser, not a guess from a generic table.
-        if re.search(r'価格改定|料金改定|新料金|新価格|値上げ|가격\s*인상|신규\s*예약분|새로운\s*요금|送料\s*込|配送料\s*込|배송비\s*포함|배송료\s*포함',text):
-            return hold()
-        prices,proof=extract_with_evidence(html,url)
+        # A notice about changed prices is not itself proof of the applicable date.
+        if re.search(r'価格改定|料金改定|新料金|新価格|値上げ|가격\s*인상|신규\s*예약분|새로운\s*요금',text):
+            return hold('가격 변경 공지의 적용일·현행 가격 확인 필요')
+        # Included shipping is safe only when the page explicitly states it is free.
+        if re.search(r'送料\s*込|配送料\s*込|배송비\s*포함|배송료\s*포함',text) and not re.search(r'送料無料|送料\s*0\s*円|配送費\s*0\s*円|무료\s*배송|배송비\s*무료',text):
+            return hold('배송 포함가에서 약값 분리 필요')
+        prices,proof=recovery(html,url)
         effective=''
-        if not prices or not set(old)<=set(prices) or set(prices)!=set(proof) or suspicious(prices):
-            return hold()
+        if not prices or set(prices)!=set(proof) or suspicious(prices):
+            return hold('공식 가격표에서 제품·용량·단위·금액 일치 근거 부족')
+        # Retain missing doses as historical only; confirmed doses can still be published.
+        if not set(old)<=set(prices):
+            c['last_checked_prices']={**c.get('last_checked_prices',{}),**old}
+        c['partial_price_verification']=not set(old)<=set(prices)
         if any(re.search(r'送料|配送|배송|수수료|手数料',str(e.get('quote',''))) for e in proof.values()):
             return hold()
     if not prices or suspicious(prices):return hold()

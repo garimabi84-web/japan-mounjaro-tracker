@@ -42,7 +42,7 @@ def trusted(c,d):
     if not re.search(r'(?<![\d.])'+re.escape(d)+r'(?:\.0)?\s*mg\b',fragment,re.I):
         return False
     source_amounts={int(value.replace(',','')) for match in re.findall(
-        r'(?:[¥￥]\s*([\d,]+)|([\d,]+)\s*(?:円|[¥￥]))',fragment)
+        r'(?:[¥￥]\s*([\d,]+)|([\d,]+)\s*(?:円|엔|[¥￥]))',fragment)
         for value in match if value}
     if raw not in source_amounts:return False
     # Prevent an inherited "12 pens reviewed" label from masking monthly
@@ -59,14 +59,14 @@ def trusted(c,d):
     # 1 pen. This failed even the previous "verified" run.
     # An explicit "円/本" means one pen; the phrase
     # "2本ずつの販売" describes minimum purchase, NOT a 2-pen price.
-    if re.search(r'円\s*[/／]\s*(?:本|ペン|キット)',fragment):
+    if re.search(r'円\s*[/／]\s*(?:本|ペン|キット|펜|개)',fragment):
         if n!=1:return False
     source_units={int(m[1]) for m in re.finditer(
         r'(?<!\d)(1|2|4|8|12)\s*(?:本|ペン|キット)',fragment)
         if not re.match(r'\s*(?:ずつ|単位(?:で|から)?|ごと|以上|から(?:販売|処方))',
                         fragment[m.end():])}
     source_units.update(int(v)*4 for v in re.findall(
-        r'(?<!\d)(1|2|3)\s*(?:ヶ月|か月|ヵ月|カ月)\s*分?',fragment))
+        r'(?<!\d)(1|2|3)\s*(?:ヶ月|か月|ヵ月|カ月|개월)\s*(?:분|分)?',fragment))
     if source_units and (len(source_units)!=1 or n not in source_units):
         return False
     return True
