@@ -132,6 +132,7 @@ jobs:
           css='\n'.join(tag.get_text() for tag in s.select('style'))
           assert '.tbl tbody tr.record.changed' in css, 'missing yellow modified-row style'
           assert 'background:#fff0ae' in css, 'missing yellow highlight'
+          assert 'function noticeSourceHtml' in '\n'.join(scripts), 'missing direct notice links'
           assert 'function changeDescription' in '\n'.join(scripts), 'missing before-after change text'
           assert 'rowChangeNote(x.id)' in '\n'.join(scripts), 'missing inline change labels'
           assert 'detailsChangeNote(x.id)' in '\n'.join(scripts), 'missing detailed change panel'
