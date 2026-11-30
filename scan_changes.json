@@ -1,376 +1,248 @@
 {
   "schema": 2,
   "latest": {
-    "at": "2026-11-30T12:59:39+09:00",
-    "total": 70,
+    "at": "2026-11-30T16:14:56.817377+09:00",
+    "total": 27,
     "counts": {
-      "new": 4,
+      "new": 0,
       "verified": 0,
-      "price": 5,
-      "evidence": 9,
+      "price": 3,
+      "evidence": 12,
       "promotion": 0,
-      "info": 22,
-      "status": 0,
-      "source": 30
+      "info": 11,
+      "status": 1,
+      "source": 0
     },
     "clinic_ids": [
-      "monline",
-      "marugoto",
+      "baba",
       "aurelia",
-      "light-visit",
-      "light-online",
-      "bts-matsuyama",
-      "mil",
-      "modena",
-      "kichijoji",
-      "shinjuku-eki",
-      "ehealth",
-      "koyomi",
       "ckk",
-      "origami",
+      "mirai-medical",
       "mirai-medical-tokyo",
-      "sururim-tenjin",
-      "okachi",
-      "japan-net-clinic",
-      "national-7ac8c26b4c6c43",
-      "national-711db70c861f1a",
-      "found-72914c6b8212",
-      "found-92e31deb5f1d",
-      "found-dae396bd6b3f",
-      "found-f5ffd2fccb94",
-      "national-53303da513b170",
-      "national-5ed48d9db51ec5",
-      "national-fad218355176e4",
-      "national-e705c0713c76fa",
-      "national-8b4b6a28efdf53",
-      "national-b7ffcdcbb1594b",
-      "national-7ba04bcac7fb00",
-      "national-f35b616276017d",
-      "national-8f744e0ac87a1a",
-      "national-75cd6439e577fb",
-      "national-4b4ba668c3fa56",
-      "national-1ed4c993d8ab8d",
-      "national-a44a974e3df021",
-      "national-eb9ce7a53b11a3",
-      "national-62f1de0dd5a3f3",
-      "found-5603b6ae84fe",
-      "national-6ee9cb9b662bf6",
-      "national-bfa8fb13206db8",
-      "national-745a1afeb54553",
-      "national-fb76307916305d",
-      "national-737b92ef96784f"
+      "ub-online"
     ],
     "by_clinic": {
-      "monline": [
-        {
-          "type": "info",
-          "clinic_id": "monline",
-          "clinic": "M 온라인 클리닉",
-          "label": "가격 재검증 보류 상태 변경",
-          "before": "",
-          "after": true
-        }
-      ],
-      "marugoto": [
-        {
-          "type": "info",
-          "clinic_id": "marugoto",
-          "clinic": "마루고토 뷰티",
-          "label": "가격 재검증 보류 상태 변경",
-          "before": "",
-          "after": true
-        },
-        {
-          "type": "source",
-          "clinic_id": "marugoto",
-          "clinic": "마루고토 뷰티",
-          "source_url": "https://marugotoclinic.jp/beauty.html",
-          "label": "공식 출처 내용 변경 감지 · 가격 재확인 필요"
-        }
-      ],
-      "aurelia": [
+      "baba": [
         {
           "type": "evidence",
-          "clinic_id": "aurelia",
-          "clinic": "AURELIA ONLINE / Chiaro 클리닉",
+          "clinic_id": "baba",
+          "clinic": "바바 토털케어 클리닉",
           "dose": "2.5",
           "before": null,
           "after": {
-            "pens": 12,
-            "raw_yen": 31800,
-            "source_url": "https://aurelia-online.jp/price.html",
-            "tax": "세금 포함 여부는 병원 안내 확인"
+            "pens": 2,
+            "raw_yen": 6400,
+            "source_url": "https://baba-totalcareclinic.com/private-practice/",
+            "tax": "세금 포함"
           },
           "label": "2.5mg 공식 가격 근거 변경"
         },
         {
           "type": "evidence",
-          "clinic_id": "aurelia",
-          "clinic": "AURELIA ONLINE / Chiaro 클리닉",
+          "clinic_id": "baba",
+          "clinic": "바바 토털케어 클리닉",
           "dose": "5",
           "before": null,
           "after": {
-            "pens": 12,
-            "raw_yen": 51800,
-            "source_url": "https://aurelia-online.jp/price.html",
-            "tax": "세금 포함 여부는 병원 안내 확인"
+            "pens": 2,
+            "raw_yen": 9000,
+            "source_url": "https://baba-totalcareclinic.com/private-practice/",
+            "tax": "세금 포함"
           },
           "label": "5mg 공식 가격 근거 변경"
         },
         {
           "type": "evidence",
-          "clinic_id": "aurelia",
-          "clinic": "AURELIA ONLINE / Chiaro 클리닉",
+          "clinic_id": "baba",
+          "clinic": "바바 토털케어 클리닉",
           "dose": "7.5",
           "before": null,
           "after": {
-            "pens": 12,
-            "raw_yen": 79800,
-            "source_url": "https://aurelia-online.jp/price.html",
-            "tax": "세금 포함 여부는 병원 안내 확인"
+            "pens": 2,
+            "raw_yen": 12000,
+            "source_url": "https://baba-totalcareclinic.com/private-practice/",
+            "tax": "세금 포함"
           },
           "label": "7.5mg 공식 가격 근거 변경"
         },
         {
           "type": "evidence",
-          "clinic_id": "aurelia",
-          "clinic": "AURELIA ONLINE / Chiaro 클리닉",
+          "clinic_id": "baba",
+          "clinic": "바바 토털케어 클리닉",
           "dose": "10",
           "before": null,
           "after": {
-            "pens": 12,
-            "raw_yen": 97800,
-            "source_url": "https://aurelia-online.jp/price.html",
-            "tax": "세금 포함 여부는 병원 안내 확인"
+            "pens": 2,
+            "raw_yen": 15000,
+            "source_url": "https://baba-totalcareclinic.com/private-practice/",
+            "tax": "세금 포함"
           },
           "label": "10mg 공식 가격 근거 변경"
         },
         {
           "type": "evidence",
-          "clinic_id": "aurelia",
-          "clinic": "AURELIA ONLINE / Chiaro 클리닉",
+          "clinic_id": "baba",
+          "clinic": "바바 토털케어 클리닉",
           "dose": "12.5",
           "before": null,
           "after": {
-            "pens": 12,
-            "raw_yen": 124800,
-            "source_url": "https://aurelia-online.jp/price.html",
-            "tax": "세금 포함 여부는 병원 안내 확인"
+            "pens": 2,
+            "raw_yen": 18000,
+            "source_url": "https://baba-totalcareclinic.com/private-practice/",
+            "tax": "세금 포함"
           },
           "label": "12.5mg 공식 가격 근거 변경"
         },
         {
           "type": "evidence",
-          "clinic_id": "aurelia",
-          "clinic": "AURELIA ONLINE / Chiaro 클리닉",
+          "clinic_id": "baba",
+          "clinic": "바바 토털케어 클리닉",
           "dose": "15",
           "before": null,
           "after": {
-            "pens": 12,
-            "raw_yen": 146800,
-            "source_url": "https://aurelia-online.jp/price.html",
-            "tax": "세금 포함 여부는 병원 안내 확인"
+            "pens": 2,
+            "raw_yen": 21000,
+            "source_url": "https://baba-totalcareclinic.com/private-practice/",
+            "tax": "세금 포함"
           },
           "label": "15mg 공식 가격 근거 변경"
         },
         {
           "type": "info",
-          "clinic_id": "aurelia",
-          "clinic": "AURELIA ONLINE / Chiaro 클리닉",
+          "clinic_id": "baba",
+          "clinic": "바바 토털케어 클리닉",
           "label": "가격 재검증 보류 상태 변경",
           "before": "",
           "after": false
-        },
+        }
+      ],
+      "aurelia": [
         {
-          "type": "source",
+          "type": "info",
           "clinic_id": "aurelia",
           "clinic": "AURELIA ONLINE / Chiaro 클리닉",
-          "source_url": "https://aurelia-online.jp/price.html",
-          "label": "공식 출처 변경 · 가격 재검증 완료"
-        }
-      ],
-      "light-visit": [
+          "label": "외국인 처방 정보 변경",
+          "before": "conditional",
+          "after": "no"
+        },
         {
           "type": "info",
-          "clinic_id": "light-visit",
-          "clinic": "라이트 멘탈 클리닉 · 방문",
-          "label": "가격 재검증 보류 상태 변경",
+          "clinic_id": "aurelia",
+          "clinic": "AURELIA ONLINE / Chiaro 클리닉",
+          "label": "예약 상태 변경",
           "before": "",
-          "after": true
+          "after": "12/1 외국인 신규 진료 중단"
         }
       ],
-      "light-online": [
+      "ckk": [
         {
-          "type": "info",
-          "clinic_id": "light-online",
-          "clinic": "라이트 멘탈 클리닉 · 온라인",
-          "label": "가격 재검증 보류 상태 변경",
-          "before": "",
-          "after": true
-        }
-      ],
-      "bts-matsuyama": [
+          "type": "status",
+          "clinic_id": "ckk",
+          "clinic": "CKK 온라인 클리닉",
+          "label": "병원 등록/검증 상태 변경",
+          "before": "active",
+          "after": "paused"
+        },
         {
           "type": "evidence",
-          "clinic_id": "bts-matsuyama",
-          "clinic": "토털스킨 클리닉 마쓰야마",
+          "clinic_id": "ckk",
+          "clinic": "CKK 온라인 클리닉",
           "dose": "2.5",
           "before": null,
           "after": {
-            "pens": 4,
-            "raw_yen": 12000,
-            "source_url": "https://www.saishin-sp.com/notice/mounjaro-matsuyama-travelers/",
-            "tax": "세금 포함"
+            "pens": 12,
+            "raw_yen": 31500,
+            "source_url": "https://ckk-onlineclinic.tokyo/?page_id=16",
+            "tax": "공식 페이지 확인"
           },
           "label": "2.5mg 공식 가격 근거 변경"
         },
         {
           "type": "evidence",
-          "clinic_id": "bts-matsuyama",
-          "clinic": "토털스킨 클리닉 마쓰야마",
+          "clinic_id": "ckk",
+          "clinic": "CKK 온라인 클리닉",
           "dose": "5",
           "before": null,
           "after": {
-            "pens": 4,
-            "raw_yen": 20000,
-            "source_url": "https://www.saishin-sp.com/notice/mounjaro-matsuyama-travelers/",
-            "tax": "세금 포함"
+            "pens": 12,
+            "raw_yen": 48000,
+            "source_url": "https://ckk-onlineclinic.tokyo/?page_id=16",
+            "tax": "공식 페이지 확인"
           },
           "label": "5mg 공식 가격 근거 변경"
         },
         {
           "type": "evidence",
-          "clinic_id": "bts-matsuyama",
-          "clinic": "토털스킨 클리닉 마쓰야마",
+          "clinic_id": "ckk",
+          "clinic": "CKK 온라인 클리닉",
           "dose": "7.5",
           "before": null,
           "after": {
-            "pens": 4,
-            "raw_yen": 28000,
-            "source_url": "https://www.saishin-sp.com/notice/mounjaro-matsuyama-travelers/",
-            "tax": "세금 포함"
+            "pens": 12,
+            "raw_yen": 64500,
+            "source_url": "https://ckk-onlineclinic.tokyo/?page_id=16",
+            "tax": "공식 페이지 확인"
           },
           "label": "7.5mg 공식 가격 근거 변경"
         },
         {
+          "type": "evidence",
+          "clinic_id": "ckk",
+          "clinic": "CKK 온라인 클리닉",
+          "dose": "10",
+          "before": null,
+          "after": {
+            "pens": 12,
+            "raw_yen": 82500,
+            "source_url": "https://ckk-onlineclinic.tokyo/?page_id=16",
+            "tax": "공식 페이지 확인"
+          },
+          "label": "10mg 공식 가격 근거 변경"
+        },
+        {
+          "type": "evidence",
+          "clinic_id": "ckk",
+          "clinic": "CKK 온라인 클리닉",
+          "dose": "12.5",
+          "before": null,
+          "after": {
+            "pens": 12,
+            "raw_yen": 99000,
+            "source_url": "https://ckk-onlineclinic.tokyo/?page_id=16",
+            "tax": "공식 페이지 확인"
+          },
+          "label": "12.5mg 공식 가격 근거 변경"
+        },
+        {
           "type": "info",
-          "clinic_id": "bts-matsuyama",
-          "clinic": "토털스킨 클리닉 마쓰야마",
+          "clinic_id": "ckk",
+          "clinic": "CKK 온라인 클리닉",
           "label": "가격 재검증 보류 상태 변경",
-          "before": "",
+          "before": true,
           "after": false
-        }
-      ],
-      "mil": [
-        {
-          "type": "info",
-          "clinic_id": "mil",
-          "clinic": "MIL CLINIC OSAKA",
-          "label": "가격 재검증 보류 상태 변경",
-          "before": "",
-          "after": true
         },
-        {
-          "type": "source",
-          "clinic_id": "mil",
-          "clinic": "MIL CLINIC OSAKA",
-          "source_url": "https://milc.info/mnj/inbmnj/inbmnj-ja.html",
-          "label": "공식 출처 내용 변경 감지 · 가격 재확인 필요"
-        }
-      ],
-      "modena": [
-        {
-          "type": "info",
-          "clinic_id": "modena",
-          "clinic": "모데나 클리닉 텐진",
-          "label": "가격 재검증 보류 상태 변경",
-          "before": "",
-          "after": true
-        },
-        {
-          "type": "source",
-          "clinic_id": "modena",
-          "clinic": "모데나 클리닉 텐진",
-          "source_url": "https://modena-clinic.com/price",
-          "label": "공식 출처 내용 변경 감지 · 가격 재확인 필요"
-        }
-      ],
-      "kichijoji": [
-        {
-          "type": "info",
-          "clinic_id": "kichijoji",
-          "clinic": "기치조지 마이니치 클리닉",
-          "label": "가격 재검증 보류 상태 변경",
-          "before": "",
-          "after": true
-        },
-        {
-          "type": "source",
-          "clinic_id": "kichijoji",
-          "clinic": "기치조지 마이니치 클리닉",
-          "source_url": "https://kichijojiclinic.com/medical/medicaldiet_glp-1",
-          "label": "공식 출처 내용 변경 감지 · 가격 재확인 필요"
-        }
-      ],
-      "shinjuku-eki": [
-        {
-          "type": "info",
-          "clinic_id": "shinjuku-eki",
-          "clinic": "신주쿠역앞 클리닉",
-          "label": "가격 재검증 보류 상태 변경",
-          "before": "",
-          "after": true
-        },
-        {
-          "type": "source",
-          "clinic_id": "shinjuku-eki",
-          "clinic": "신주쿠역앞 클리닉",
-          "source_url": "https://www.shinjyuku-ekimae-clinic.info/naika/mounjaro.html",
-          "label": "공식 출처 내용 변경 감지 · 가격 재확인 필요"
-        }
-      ],
-      "ehealth": [
-        {
-          "type": "info",
-          "clinic_id": "ehealth",
-          "clinic": "이헬스 클리닉 신주쿠",
-          "label": "가격 재검증 보류 상태 변경",
-          "before": "",
-          "after": true
-        }
-      ],
-      "koyomi": [
-        {
-          "type": "info",
-          "clinic_id": "koyomi",
-          "clinic": "코요미 클리닉",
-          "label": "가격 재검증 보류 상태 변경",
-          "before": "",
-          "after": true
-        }
-      ],
-      "ckk": [
         {
           "type": "info",
           "clinic_id": "ckk",
           "clinic": "CKK 온라인 클리닉",
-          "label": "가격 재검증 보류 상태 변경",
+          "label": "공급 상태 변경",
           "before": "",
-          "after": true
+          "after": "공급 중단 (11/30 공지)"
         },
         {
-          "type": "source",
+          "type": "info",
           "clinic_id": "ckk",
           "clinic": "CKK 온라인 클리닉",
-          "source_url": "https://ckk-onlineclinic.tokyo/",
-          "label": "공식 출처 내용 변경 감지 · 가격 재확인 필요"
+          "label": "예약 상태 변경",
+          "before": "",
+          "after": "기존 주문 취소·환불 공지"
         }
       ],
-      "origami": [
+      "mirai-medical": [
         {
           "type": "info",
-          "clinic_id": "origami",
-          "clinic": "ORIGAMI CLINIC",
+          "clinic_id": "mirai-medical",
+          "clinic": "미라이 메디컬 클리닉 (MiRAI)",
           "label": "가격 재검증 보류 상태 변경",
           "before": "",
           "after": true
@@ -378,962 +250,997 @@
       ],
       "mirai-medical-tokyo": [
         {
-          "type": "info",
+          "type": "evidence",
           "clinic_id": "mirai-medical-tokyo",
           "clinic": "미라이 메디컬 클리닉 · 도쿄 온라인",
-          "label": "가격 재검증 보류 상태 변경",
-          "before": "",
-          "after": true
-        },
-        {
-          "type": "source",
-          "clinic_id": "mirai-medical-tokyo",
-          "clinic": "미라이 메디컬 클리닉 · 도쿄 온라인",
-          "source_url": "https://mirai-medical.clinic/ko/mounjaro",
-          "label": "공식 출처 내용 변경 감지 · 가격 재확인 필요"
-        }
-      ],
-      "sururim-tenjin": [
-        {
-          "type": "info",
-          "clinic_id": "sururim-tenjin",
-          "clinic": "슬림클리닉 · 후쿠오카 텐진 제휴지점",
-          "label": "가격 재검증 보류 상태 변경",
-          "before": "",
-          "after": true
-        }
-      ],
-      "okachi": [
-        {
-          "type": "price",
-          "clinic_id": "okachi",
-          "clinic": "오카치 클리닉",
           "dose": "2.5",
           "before": null,
-          "after": 40700,
-          "label": "2.5mg 12펜 비교가 변경"
+          "after": {
+            "pens": 12,
+            "raw_yen": 27000,
+            "source_url": "https://mirai-medical.clinic/ko/mounjaro-comparison/",
+            "tax": "확인 필요"
+          },
+          "label": "2.5mg 공식 가격 근거 변경"
         },
         {
           "type": "price",
-          "clinic_id": "okachi",
-          "clinic": "오카치 클리닉",
+          "clinic_id": "mirai-medical-tokyo",
+          "clinic": "미라이 메디컬 클리닉 · 도쿄 온라인",
           "dose": "5",
-          "before": null,
-          "after": 76700,
+          "before": 51000,
+          "after": null,
           "label": "5mg 12펜 비교가 변경"
         },
         {
           "type": "price",
-          "clinic_id": "okachi",
-          "clinic": "오카치 클리닉",
+          "clinic_id": "mirai-medical-tokyo",
+          "clinic": "미라이 메디컬 클리닉 · 도쿄 온라인",
           "dose": "7.5",
-          "before": null,
-          "after": 109700,
+          "before": 69000,
+          "after": null,
           "label": "7.5mg 12펜 비교가 변경"
         },
         {
           "type": "price",
-          "clinic_id": "okachi",
-          "clinic": "오카치 클리닉",
+          "clinic_id": "mirai-medical-tokyo",
+          "clinic": "미라이 메디컬 클리닉 · 도쿄 온라인",
           "dose": "10",
-          "before": null,
-          "after": 142700,
+          "before": 87000,
+          "after": null,
           "label": "10mg 12펜 비교가 변경"
         },
         {
-          "type": "price",
-          "clinic_id": "okachi",
-          "clinic": "오카치 클리닉",
-          "dose": "12.5",
-          "before": null,
-          "after": 175700,
-          "label": "12.5mg 12펜 비교가 변경"
+          "type": "info",
+          "clinic_id": "mirai-medical-tokyo",
+          "clinic": "미라이 메디컬 클리닉 · 도쿄 온라인",
+          "label": "진료·배송 비용 변경",
+          "before": "한국어 여행자 안내: 진찰료·기본 냉장배송비 무료. 예약 보증금 3,000엔은 처방 시 약값에 충당된다고 공식 한국어 안내에 기재. 미처방 시 환불 불가 가능. 증명서 옵션 별도.",
+          "after": "예약금 3,000엔 별도(진료 후 환불 불가), 기본 배송 무료, 영문 증명서 5,000엔 선택"
         },
         {
           "type": "info",
-          "clinic_id": "okachi",
-          "clinic": "오카치 클리닉",
-          "label": "가격 검증 상태 변경",
-          "before": false,
-          "after": true
-        },
-        {
-          "type": "info",
-          "clinic_id": "okachi",
-          "clinic": "오카치 클리닉",
+          "clinic_id": "mirai-medical-tokyo",
+          "clinic": "미라이 메디컬 클리닉 · 도쿄 온라인",
           "label": "가격 산정 근거 변경",
-          "before": "공식 요금표 12주 수량별 확인 전",
-          "after": "공식 페이지 용량·판매 단위·가격 재검증; 12펜 환산"
+          "before": "한국인 여행객 전용 한국어 안내: 12펜(3개월) 총액. 일반 일본어 구매 페이지와 가격 체계가 다름(10mg 141,000엔).",
+          "after": "한국어 공식 비교 페이지의 2.5mg 약값(11/12 기준); 예약금 3,000엔 별도. 나머지 용량 재검증 중"
         },
         {
           "type": "info",
-          "clinic_id": "okachi",
-          "clinic": "오카치 클리닉",
+          "clinic_id": "mirai-medical-tokyo",
+          "clinic": "미라이 메디컬 클리닉 · 도쿄 온라인",
           "label": "가격 재검증 보류 상태 변경",
-          "before": "",
+          "before": true,
           "after": false
         }
       ],
-      "japan-net-clinic": [
+      "ub-online": [
         {
           "type": "info",
-          "clinic_id": "japan-net-clinic",
-          "clinic": "JAPAN NET CLINIC (긴자)",
-          "label": "가격 재검증 보류 상태 변경",
+          "clinic_id": "ub-online",
+          "clinic": "UB 클리닉 온라인",
+          "label": "예약 상태 변경",
           "before": "",
-          "after": true
-        },
-        {
-          "type": "source",
-          "clinic_id": "japan-net-clinic",
-          "clinic": "JAPAN NET CLINIC (긴자)",
-          "source_url": "https://japannetclinic.com/",
-          "label": "공식 출처 내용 변경 감지 · 가격 재확인 필요"
-        }
-      ],
-      "national-7ac8c26b4c6c43": [
-        {
-          "type": "info",
-          "clinic_id": "national-7ac8c26b4c6c43",
-          "clinic": "金山美容クリニック",
-          "label": "병원 추가 정보 변경",
-          "before": "후생노동성 등록 기관/공개 비교 사이트 공식 URL 단서. 마운자로 취급과 가격·방문 조건은 검증 전.",
-          "after": "공식 가격 페이지 후보 발견, 기간 한정/쿠폰 조건 때문에 자동 비교가 보류: https://kanayama-biyou.com/price/"
-        }
-      ],
-      "national-711db70c861f1a": [
-        {
-          "type": "info",
-          "clinic_id": "national-711db70c861f1a",
-          "clinic": "松井 クリニック",
-          "label": "공식 가격 감사 상태 변경",
-          "before": "page_unavailable",
-          "after": "passed"
-        }
-      ],
-      "found-72914c6b8212": [
-        {
-          "type": "new",
-          "clinic_id": "found-72914c6b8212",
-          "clinic": "スルリムクリニック 天王寺院",
-          "label": "신규 병원 후보",
-          "before": "미등록",
-          "after": "candidate"
-        }
-      ],
-      "found-92e31deb5f1d": [
-        {
-          "type": "new",
-          "clinic_id": "found-92e31deb5f1d",
-          "clinic": "こやま内科クリニック",
-          "label": "신규 병원 후보",
-          "before": "미등록",
-          "after": "candidate"
-        }
-      ],
-      "found-dae396bd6b3f": [
-        {
-          "type": "new",
-          "clinic_id": "found-dae396bd6b3f",
-          "clinic": "丘駅前内科クリニック",
-          "label": "신규 병원 후보",
-          "before": "미등록",
-          "after": "candidate"
-        }
-      ],
-      "found-f5ffd2fccb94": [
-        {
-          "type": "new",
-          "clinic_id": "found-f5ffd2fccb94",
-          "clinic": "竹ノ塚駅前クリニック",
-          "label": "신규 병원 후보",
-          "before": "미등록",
-          "after": "candidate"
-        }
-      ],
-      "national-53303da513b170": [
-        {
-          "type": "source",
-          "clinic_id": "national-53303da513b170",
-          "clinic": "たくま ファミリー クリニック",
-          "source_url": "https://gutliverclinic.com/private-practice",
-          "label": "공식 출처 내용 변경 감지 · 가격 재확인 필요"
-        }
-      ],
-      "national-5ed48d9db51ec5": [
-        {
-          "type": "source",
-          "clinic_id": "national-5ed48d9db51ec5",
-          "clinic": "ウィメンズヘルスクリニック　刈谷銀座",
-          "source_url": "https://whc-clinic.com/medical/medical07.html",
-          "label": "공식 출처 내용 변경 감지 · 가격 재확인 필요"
-        }
-      ],
-      "national-fad218355176e4": [
-        {
-          "type": "source",
-          "clinic_id": "national-fad218355176e4",
-          "clinic": "セントローズクリニック",
-          "source_url": "https://st-rose.to/charge",
-          "label": "공식 출처 내용 변경 감지 · 가격 재확인 필요"
-        }
-      ],
-      "national-e705c0713c76fa": [
-        {
-          "type": "source",
-          "clinic_id": "national-e705c0713c76fa",
-          "clinic": "医療法人　秀晄会　コムロ美容外科",
-          "source_url": "https://www.komuro-biyou.com/prices",
-          "label": "공식 출처 내용 변경 감지 · 가격 재확인 필요"
-        }
-      ],
-      "national-8b4b6a28efdf53": [
-        {
-          "type": "source",
-          "clinic_id": "national-8b4b6a28efdf53",
-          "clinic": "医療法人社団　しおざき内科",
-          "source_url": "https://www.shiozaki-naika.jp/glp1diet",
-          "label": "공식 출처 내용 변경 감지 · 가격 재확인 필요"
-        }
-      ],
-      "national-b7ffcdcbb1594b": [
-        {
-          "type": "source",
-          "clinic_id": "national-b7ffcdcbb1594b",
-          "clinic": "医療法人聖美会　ウェンデルクリニック",
-          "source_url": "https://www.wendel-clinic.com/mounjaro",
-          "label": "공식 출처 내용 변경 감지 · 가격 재확인 필요"
-        }
-      ],
-      "national-7ba04bcac7fb00": [
-        {
-          "type": "source",
-          "clinic_id": "national-7ba04bcac7fb00",
-          "clinic": "大場内科クリニック",
-          "source_url": "https://obanaika.com/shinryo/mounjaro_medical_diet",
-          "label": "공식 출처 내용 변경 감지 · 가격 재확인 필요"
-        }
-      ],
-      "national-f35b616276017d": [
-        {
-          "type": "source",
-          "clinic_id": "national-f35b616276017d",
-          "clinic": "姫路駅前糖尿病内科・認知症クリニック",
-          "source_url": "https://himejiekimae-clinic.com/diet.html",
-          "label": "공식 출처 내용 변경 감지 · 가격 재확인 필요"
-        }
-      ],
-      "national-8f744e0ac87a1a": [
-        {
-          "type": "source",
-          "clinic_id": "national-8f744e0ac87a1a",
-          "clinic": "表参道ウィズ・クリニック",
-          "source_url": "https://wizclinic.jp/price",
-          "label": "공식 출처 내용 변경 감지 · 가격 재확인 필요"
-        }
-      ],
-      "national-75cd6439e577fb": [
-        {
-          "type": "source",
-          "clinic_id": "national-75cd6439e577fb",
-          "clinic": "ＡＩ　Ｂｅａｕｔｙ　Ｃｌｉｎｉｃ",
-          "source_url": "https://aiclinic8128.com/menu/price.html",
-          "label": "공식 출처 내용 변경 감지 · 가격 재확인 필요"
-        }
-      ],
-      "national-4b4ba668c3fa56": [
-        {
-          "type": "source",
-          "clinic_id": "national-4b4ba668c3fa56",
-          "clinic": "ＰＲＩＳＭ　Ｂｅａｕｔｙ　Ｃｌｉｎｉｃ　町田院",
-          "source_url": "https://prism-clinic.com/archives/price",
-          "label": "공식 출처 내용 변경 감지 · 가격 재확인 필요"
-        }
-      ],
-      "national-1ed4c993d8ab8d": [
-        {
-          "type": "source",
-          "clinic_id": "national-1ed4c993d8ab8d",
-          "clinic": "おきなわ美容 クリニック",
-          "source_url": "https://okibi-clinic.com/price",
-          "label": "공식 출처 내용 변경 감지 · 가격 재확인 필요"
-        }
-      ],
-      "national-a44a974e3df021": [
-        {
-          "type": "source",
-          "clinic_id": "national-a44a974e3df021",
-          "clinic": "神戸元町呼吸器内科・アレルギークリニック",
-          "source_url": "https://kobe-ed-corona.jp/diet.html",
-          "label": "공식 출처 내용 변경 감지 · 가격 재확인 필요"
-        }
-      ],
-      "national-eb9ce7a53b11a3": [
-        {
-          "type": "source",
-          "clinic_id": "national-eb9ce7a53b11a3",
-          "clinic": "ピオーネ ビューティー クリニック",
-          "source_url": "https://pione-beautyclinic.com/price",
-          "label": "공식 출처 내용 변경 감지 · 가격 재확인 필요"
-        }
-      ],
-      "national-62f1de0dd5a3f3": [
-        {
-          "type": "source",
-          "clinic_id": "national-62f1de0dd5a3f3",
-          "clinic": "小浜 内科 外科 クリニック",
-          "source_url": "https://primemediterrace.jp/medical.html",
-          "label": "공식 출처 내용 변경 감지 · 가격 재확인 필요"
-        }
-      ],
-      "found-5603b6ae84fe": [
-        {
-          "type": "source",
-          "clinic_id": "found-5603b6ae84fe",
-          "clinic": "西台仁愛歯科クリニック",
-          "source_url": "https://jinai.net/clinicfor-glp1",
-          "label": "공식 출처 내용 변경 감지 · 가격 재확인 필요"
-        }
-      ],
-      "national-6ee9cb9b662bf6": [
-        {
-          "type": "source",
-          "clinic_id": "national-6ee9cb9b662bf6",
-          "clinic": "うすだ内科クリニック",
-          "source_url": "https://usuda-naika.com/medical/medical15.html",
-          "label": "공식 출처 내용 변경 감지 · 가격 재확인 필요"
-        }
-      ],
-      "national-bfa8fb13206db8": [
-        {
-          "type": "source",
-          "clinic_id": "national-bfa8fb13206db8",
-          "clinic": "うらおか内科・内視鏡クリニック",
-          "source_url": "https://uraoka-clinic.jp/diet",
-          "label": "공식 출처 내용 변경 감지 · 가격 재확인 필요"
-        }
-      ],
-      "national-745a1afeb54553": [
-        {
-          "type": "source",
-          "clinic_id": "national-745a1afeb54553",
-          "clinic": "医療法人吉修会　ＳＨＩＮＳＡＩＢＡＳＨＩ　Ａｉ　ＣＬＩＮＩＣ",
-          "source_url": "https://saclinic.net/price",
-          "label": "공식 출처 내용 변경 감지 · 가격 재확인 필요"
-        }
-      ],
-      "national-fb76307916305d": [
-        {
-          "type": "source",
-          "clinic_id": "national-fb76307916305d",
-          "clinic": "医療法人社団つばさ　両国東口クリニック",
-          "source_url": "https://higasiguti.jp/page/diet.html",
-          "label": "공식 출처 내용 변경 감지 · 가격 재확인 필요"
-        }
-      ],
-      "national-737b92ef96784f": [
-        {
-          "type": "source",
-          "clinic_id": "national-737b92ef96784f",
-          "clinic": "神戸中央クリニック",
-          "source_url": "https://www.kobe-beauty.jp/subject/mounjaro",
-          "label": "공식 출처 내용 변경 감지 · 가격 재확인 필요"
+          "after": "예약 수 제한·일부 배송 제한"
         }
       ]
     },
     "items": [
       {
-        "type": "info",
-        "clinic_id": "monline",
-        "clinic": "M 온라인 클리닉",
-        "label": "가격 재검증 보류 상태 변경",
-        "before": "",
-        "after": true
-      },
-      {
-        "type": "info",
-        "clinic_id": "marugoto",
-        "clinic": "마루고토 뷰티",
-        "label": "가격 재검증 보류 상태 변경",
-        "before": "",
-        "after": true
-      },
-      {
         "type": "evidence",
-        "clinic_id": "aurelia",
-        "clinic": "AURELIA ONLINE / Chiaro 클리닉",
+        "clinic_id": "baba",
+        "clinic": "바바 토털케어 클리닉",
         "dose": "2.5",
         "before": null,
         "after": {
-          "pens": 12,
-          "raw_yen": 31800,
-          "source_url": "https://aurelia-online.jp/price.html",
-          "tax": "세금 포함 여부는 병원 안내 확인"
+          "pens": 2,
+          "raw_yen": 6400,
+          "source_url": "https://baba-totalcareclinic.com/private-practice/",
+          "tax": "세금 포함"
         },
         "label": "2.5mg 공식 가격 근거 변경"
       },
       {
         "type": "evidence",
-        "clinic_id": "aurelia",
-        "clinic": "AURELIA ONLINE / Chiaro 클리닉",
+        "clinic_id": "baba",
+        "clinic": "바바 토털케어 클리닉",
         "dose": "5",
         "before": null,
         "after": {
-          "pens": 12,
-          "raw_yen": 51800,
-          "source_url": "https://aurelia-online.jp/price.html",
-          "tax": "세금 포함 여부는 병원 안내 확인"
+          "pens": 2,
+          "raw_yen": 9000,
+          "source_url": "https://baba-totalcareclinic.com/private-practice/",
+          "tax": "세금 포함"
         },
         "label": "5mg 공식 가격 근거 변경"
       },
       {
         "type": "evidence",
-        "clinic_id": "aurelia",
-        "clinic": "AURELIA ONLINE / Chiaro 클리닉",
+        "clinic_id": "baba",
+        "clinic": "바바 토털케어 클리닉",
         "dose": "7.5",
         "before": null,
         "after": {
-          "pens": 12,
-          "raw_yen": 79800,
-          "source_url": "https://aurelia-online.jp/price.html",
-          "tax": "세금 포함 여부는 병원 안내 확인"
+          "pens": 2,
+          "raw_yen": 12000,
+          "source_url": "https://baba-totalcareclinic.com/private-practice/",
+          "tax": "세금 포함"
         },
         "label": "7.5mg 공식 가격 근거 변경"
       },
       {
         "type": "evidence",
-        "clinic_id": "aurelia",
-        "clinic": "AURELIA ONLINE / Chiaro 클리닉",
+        "clinic_id": "baba",
+        "clinic": "바바 토털케어 클리닉",
         "dose": "10",
         "before": null,
         "after": {
-          "pens": 12,
-          "raw_yen": 97800,
-          "source_url": "https://aurelia-online.jp/price.html",
-          "tax": "세금 포함 여부는 병원 안내 확인"
+          "pens": 2,
+          "raw_yen": 15000,
+          "source_url": "https://baba-totalcareclinic.com/private-practice/",
+          "tax": "세금 포함"
         },
         "label": "10mg 공식 가격 근거 변경"
       },
       {
         "type": "evidence",
-        "clinic_id": "aurelia",
-        "clinic": "AURELIA ONLINE / Chiaro 클리닉",
+        "clinic_id": "baba",
+        "clinic": "바바 토털케어 클리닉",
         "dose": "12.5",
         "before": null,
         "after": {
-          "pens": 12,
-          "raw_yen": 124800,
-          "source_url": "https://aurelia-online.jp/price.html",
-          "tax": "세금 포함 여부는 병원 안내 확인"
+          "pens": 2,
+          "raw_yen": 18000,
+          "source_url": "https://baba-totalcareclinic.com/private-practice/",
+          "tax": "세금 포함"
         },
         "label": "12.5mg 공식 가격 근거 변경"
       },
       {
         "type": "evidence",
-        "clinic_id": "aurelia",
-        "clinic": "AURELIA ONLINE / Chiaro 클리닉",
+        "clinic_id": "baba",
+        "clinic": "바바 토털케어 클리닉",
         "dose": "15",
         "before": null,
         "after": {
-          "pens": 12,
-          "raw_yen": 146800,
-          "source_url": "https://aurelia-online.jp/price.html",
-          "tax": "세금 포함 여부는 병원 안내 확인"
+          "pens": 2,
+          "raw_yen": 21000,
+          "source_url": "https://baba-totalcareclinic.com/private-practice/",
+          "tax": "세금 포함"
         },
         "label": "15mg 공식 가격 근거 변경"
       },
       {
         "type": "info",
-        "clinic_id": "aurelia",
-        "clinic": "AURELIA ONLINE / Chiaro 클리닉",
+        "clinic_id": "baba",
+        "clinic": "바바 토털케어 클리닉",
         "label": "가격 재검증 보류 상태 변경",
         "before": "",
         "after": false
       },
       {
         "type": "info",
-        "clinic_id": "light-visit",
-        "clinic": "라이트 멘탈 클리닉 · 방문",
-        "label": "가격 재검증 보류 상태 변경",
-        "before": "",
-        "after": true
+        "clinic_id": "aurelia",
+        "clinic": "AURELIA ONLINE / Chiaro 클리닉",
+        "label": "외국인 처방 정보 변경",
+        "before": "conditional",
+        "after": "no"
       },
       {
         "type": "info",
-        "clinic_id": "light-online",
-        "clinic": "라이트 멘탈 클리닉 · 온라인",
-        "label": "가격 재검증 보류 상태 변경",
+        "clinic_id": "aurelia",
+        "clinic": "AURELIA ONLINE / Chiaro 클리닉",
+        "label": "예약 상태 변경",
         "before": "",
-        "after": true
+        "after": "12/1 외국인 신규 진료 중단"
+      },
+      {
+        "type": "status",
+        "clinic_id": "ckk",
+        "clinic": "CKK 온라인 클리닉",
+        "label": "병원 등록/검증 상태 변경",
+        "before": "active",
+        "after": "paused"
       },
       {
         "type": "evidence",
-        "clinic_id": "bts-matsuyama",
-        "clinic": "토털스킨 클리닉 마쓰야마",
+        "clinic_id": "ckk",
+        "clinic": "CKK 온라인 클리닉",
         "dose": "2.5",
         "before": null,
         "after": {
-          "pens": 4,
-          "raw_yen": 12000,
-          "source_url": "https://www.saishin-sp.com/notice/mounjaro-matsuyama-travelers/",
-          "tax": "세금 포함"
+          "pens": 12,
+          "raw_yen": 31500,
+          "source_url": "https://ckk-onlineclinic.tokyo/?page_id=16",
+          "tax": "공식 페이지 확인"
         },
         "label": "2.5mg 공식 가격 근거 변경"
       },
       {
         "type": "evidence",
-        "clinic_id": "bts-matsuyama",
-        "clinic": "토털스킨 클리닉 마쓰야마",
+        "clinic_id": "ckk",
+        "clinic": "CKK 온라인 클리닉",
         "dose": "5",
         "before": null,
         "after": {
-          "pens": 4,
-          "raw_yen": 20000,
-          "source_url": "https://www.saishin-sp.com/notice/mounjaro-matsuyama-travelers/",
-          "tax": "세금 포함"
+          "pens": 12,
+          "raw_yen": 48000,
+          "source_url": "https://ckk-onlineclinic.tokyo/?page_id=16",
+          "tax": "공식 페이지 확인"
         },
         "label": "5mg 공식 가격 근거 변경"
       },
       {
         "type": "evidence",
-        "clinic_id": "bts-matsuyama",
-        "clinic": "토털스킨 클리닉 마쓰야마",
+        "clinic_id": "ckk",
+        "clinic": "CKK 온라인 클리닉",
         "dose": "7.5",
         "before": null,
         "after": {
-          "pens": 4,
-          "raw_yen": 28000,
-          "source_url": "https://www.saishin-sp.com/notice/mounjaro-matsuyama-travelers/",
-          "tax": "세금 포함"
+          "pens": 12,
+          "raw_yen": 64500,
+          "source_url": "https://ckk-onlineclinic.tokyo/?page_id=16",
+          "tax": "공식 페이지 확인"
         },
         "label": "7.5mg 공식 가격 근거 변경"
       },
       {
-        "type": "info",
-        "clinic_id": "bts-matsuyama",
-        "clinic": "토털스킨 클리닉 마쓰야마",
-        "label": "가격 재검증 보류 상태 변경",
-        "before": "",
-        "after": false
+        "type": "evidence",
+        "clinic_id": "ckk",
+        "clinic": "CKK 온라인 클리닉",
+        "dose": "10",
+        "before": null,
+        "after": {
+          "pens": 12,
+          "raw_yen": 82500,
+          "source_url": "https://ckk-onlineclinic.tokyo/?page_id=16",
+          "tax": "공식 페이지 확인"
+        },
+        "label": "10mg 공식 가격 근거 변경"
       },
       {
-        "type": "info",
-        "clinic_id": "mil",
-        "clinic": "MIL CLINIC OSAKA",
-        "label": "가격 재검증 보류 상태 변경",
-        "before": "",
-        "after": true
-      },
-      {
-        "type": "info",
-        "clinic_id": "modena",
-        "clinic": "모데나 클리닉 텐진",
-        "label": "가격 재검증 보류 상태 변경",
-        "before": "",
-        "after": true
-      },
-      {
-        "type": "info",
-        "clinic_id": "kichijoji",
-        "clinic": "기치조지 마이니치 클리닉",
-        "label": "가격 재검증 보류 상태 변경",
-        "before": "",
-        "after": true
-      },
-      {
-        "type": "info",
-        "clinic_id": "shinjuku-eki",
-        "clinic": "신주쿠역앞 클리닉",
-        "label": "가격 재검증 보류 상태 변경",
-        "before": "",
-        "after": true
-      },
-      {
-        "type": "info",
-        "clinic_id": "ehealth",
-        "clinic": "이헬스 클리닉 신주쿠",
-        "label": "가격 재검증 보류 상태 변경",
-        "before": "",
-        "after": true
-      },
-      {
-        "type": "info",
-        "clinic_id": "koyomi",
-        "clinic": "코요미 클리닉",
-        "label": "가격 재검증 보류 상태 변경",
-        "before": "",
-        "after": true
+        "type": "evidence",
+        "clinic_id": "ckk",
+        "clinic": "CKK 온라인 클리닉",
+        "dose": "12.5",
+        "before": null,
+        "after": {
+          "pens": 12,
+          "raw_yen": 99000,
+          "source_url": "https://ckk-onlineclinic.tokyo/?page_id=16",
+          "tax": "공식 페이지 확인"
+        },
+        "label": "12.5mg 공식 가격 근거 변경"
       },
       {
         "type": "info",
         "clinic_id": "ckk",
         "clinic": "CKK 온라인 클리닉",
         "label": "가격 재검증 보류 상태 변경",
-        "before": "",
-        "after": true
+        "before": true,
+        "after": false
       },
       {
         "type": "info",
-        "clinic_id": "origami",
-        "clinic": "ORIGAMI CLINIC",
+        "clinic_id": "ckk",
+        "clinic": "CKK 온라인 클리닉",
+        "label": "공급 상태 변경",
+        "before": "",
+        "after": "공급 중단 (11/30 공지)"
+      },
+      {
+        "type": "info",
+        "clinic_id": "ckk",
+        "clinic": "CKK 온라인 클리닉",
+        "label": "예약 상태 변경",
+        "before": "",
+        "after": "기존 주문 취소·환불 공지"
+      },
+      {
+        "type": "info",
+        "clinic_id": "mirai-medical",
+        "clinic": "미라이 메디컬 클리닉 (MiRAI)",
         "label": "가격 재검증 보류 상태 변경",
         "before": "",
         "after": true
       },
       {
-        "type": "info",
+        "type": "evidence",
         "clinic_id": "mirai-medical-tokyo",
         "clinic": "미라이 메디컬 클리닉 · 도쿄 온라인",
-        "label": "가격 재검증 보류 상태 변경",
-        "before": "",
-        "after": true
-      },
-      {
-        "type": "info",
-        "clinic_id": "sururim-tenjin",
-        "clinic": "슬림클리닉 · 후쿠오카 텐진 제휴지점",
-        "label": "가격 재검증 보류 상태 변경",
-        "before": "",
-        "after": true
-      },
-      {
-        "type": "price",
-        "clinic_id": "okachi",
-        "clinic": "오카치 클리닉",
         "dose": "2.5",
         "before": null,
-        "after": 40700,
-        "label": "2.5mg 12펜 비교가 변경"
+        "after": {
+          "pens": 12,
+          "raw_yen": 27000,
+          "source_url": "https://mirai-medical.clinic/ko/mounjaro-comparison/",
+          "tax": "확인 필요"
+        },
+        "label": "2.5mg 공식 가격 근거 변경"
       },
       {
         "type": "price",
-        "clinic_id": "okachi",
-        "clinic": "오카치 클리닉",
+        "clinic_id": "mirai-medical-tokyo",
+        "clinic": "미라이 메디컬 클리닉 · 도쿄 온라인",
         "dose": "5",
-        "before": null,
-        "after": 76700,
+        "before": 51000,
+        "after": null,
         "label": "5mg 12펜 비교가 변경"
       },
       {
         "type": "price",
-        "clinic_id": "okachi",
-        "clinic": "오카치 클리닉",
+        "clinic_id": "mirai-medical-tokyo",
+        "clinic": "미라이 메디컬 클리닉 · 도쿄 온라인",
         "dose": "7.5",
-        "before": null,
-        "after": 109700,
+        "before": 69000,
+        "after": null,
         "label": "7.5mg 12펜 비교가 변경"
       },
       {
         "type": "price",
-        "clinic_id": "okachi",
-        "clinic": "오카치 클리닉",
+        "clinic_id": "mirai-medical-tokyo",
+        "clinic": "미라이 메디컬 클리닉 · 도쿄 온라인",
         "dose": "10",
-        "before": null,
-        "after": 142700,
+        "before": 87000,
+        "after": null,
         "label": "10mg 12펜 비교가 변경"
       },
       {
-        "type": "price",
-        "clinic_id": "okachi",
-        "clinic": "오카치 클리닉",
-        "dose": "12.5",
-        "before": null,
-        "after": 175700,
-        "label": "12.5mg 12펜 비교가 변경"
+        "type": "info",
+        "clinic_id": "mirai-medical-tokyo",
+        "clinic": "미라이 메디컬 클리닉 · 도쿄 온라인",
+        "label": "진료·배송 비용 변경",
+        "before": "한국어 여행자 안내: 진찰료·기본 냉장배송비 무료. 예약 보증금 3,000엔은 처방 시 약값에 충당된다고 공식 한국어 안내에 기재. 미처방 시 환불 불가 가능. 증명서 옵션 별도.",
+        "after": "예약금 3,000엔 별도(진료 후 환불 불가), 기본 배송 무료, 영문 증명서 5,000엔 선택"
       },
       {
         "type": "info",
-        "clinic_id": "okachi",
-        "clinic": "오카치 클리닉",
-        "label": "가격 검증 상태 변경",
-        "before": false,
-        "after": true
-      },
-      {
-        "type": "info",
-        "clinic_id": "okachi",
-        "clinic": "오카치 클리닉",
+        "clinic_id": "mirai-medical-tokyo",
+        "clinic": "미라이 메디컬 클리닉 · 도쿄 온라인",
         "label": "가격 산정 근거 변경",
-        "before": "공식 요금표 12주 수량별 확인 전",
-        "after": "공식 페이지 용량·판매 단위·가격 재검증; 12펜 환산"
+        "before": "한국인 여행객 전용 한국어 안내: 12펜(3개월) 총액. 일반 일본어 구매 페이지와 가격 체계가 다름(10mg 141,000엔).",
+        "after": "한국어 공식 비교 페이지의 2.5mg 약값(11/12 기준); 예약금 3,000엔 별도. 나머지 용량 재검증 중"
       },
       {
         "type": "info",
-        "clinic_id": "okachi",
-        "clinic": "오카치 클리닉",
+        "clinic_id": "mirai-medical-tokyo",
+        "clinic": "미라이 메디컬 클리닉 · 도쿄 온라인",
         "label": "가격 재검증 보류 상태 변경",
-        "before": "",
+        "before": true,
         "after": false
       },
       {
         "type": "info",
-        "clinic_id": "japan-net-clinic",
-        "clinic": "JAPAN NET CLINIC (긴자)",
-        "label": "가격 재검증 보류 상태 변경",
+        "clinic_id": "ub-online",
+        "clinic": "UB 클리닉 온라인",
+        "label": "예약 상태 변경",
         "before": "",
-        "after": true
-      },
-      {
-        "type": "info",
-        "clinic_id": "national-7ac8c26b4c6c43",
-        "clinic": "金山美容クリニック",
-        "label": "병원 추가 정보 변경",
-        "before": "후생노동성 등록 기관/공개 비교 사이트 공식 URL 단서. 마운자로 취급과 가격·방문 조건은 검증 전.",
-        "after": "공식 가격 페이지 후보 발견, 기간 한정/쿠폰 조건 때문에 자동 비교가 보류: https://kanayama-biyou.com/price/"
-      },
-      {
-        "type": "info",
-        "clinic_id": "national-711db70c861f1a",
-        "clinic": "松井 クリニック",
-        "label": "공식 가격 감사 상태 변경",
-        "before": "page_unavailable",
-        "after": "passed"
-      },
-      {
-        "type": "new",
-        "clinic_id": "found-72914c6b8212",
-        "clinic": "スルリムクリニック 天王寺院",
-        "label": "신규 병원 후보",
-        "before": "미등록",
-        "after": "candidate"
-      },
-      {
-        "type": "new",
-        "clinic_id": "found-92e31deb5f1d",
-        "clinic": "こやま内科クリニック",
-        "label": "신규 병원 후보",
-        "before": "미등록",
-        "after": "candidate"
-      },
-      {
-        "type": "new",
-        "clinic_id": "found-dae396bd6b3f",
-        "clinic": "丘駅前内科クリニック",
-        "label": "신규 병원 후보",
-        "before": "미등록",
-        "after": "candidate"
-      },
-      {
-        "type": "new",
-        "clinic_id": "found-f5ffd2fccb94",
-        "clinic": "竹ノ塚駅前クリニック",
-        "label": "신규 병원 후보",
-        "before": "미등록",
-        "after": "candidate"
-      },
-      {
-        "type": "source",
-        "clinic_id": "marugoto",
-        "clinic": "마루고토 뷰티",
-        "source_url": "https://marugotoclinic.jp/beauty.html",
-        "label": "공식 출처 내용 변경 감지 · 가격 재확인 필요"
-      },
-      {
-        "type": "source",
-        "clinic_id": "aurelia",
-        "clinic": "AURELIA ONLINE / Chiaro 클리닉",
-        "source_url": "https://aurelia-online.jp/price.html",
-        "label": "공식 출처 변경 · 가격 재검증 완료"
-      },
-      {
-        "type": "source",
-        "clinic_id": "mil",
-        "clinic": "MIL CLINIC OSAKA",
-        "source_url": "https://milc.info/mnj/inbmnj/inbmnj-ja.html",
-        "label": "공식 출처 내용 변경 감지 · 가격 재확인 필요"
-      },
-      {
-        "type": "source",
-        "clinic_id": "modena",
-        "clinic": "모데나 클리닉 텐진",
-        "source_url": "https://modena-clinic.com/price",
-        "label": "공식 출처 내용 변경 감지 · 가격 재확인 필요"
-      },
-      {
-        "type": "source",
-        "clinic_id": "kichijoji",
-        "clinic": "기치조지 마이니치 클리닉",
-        "source_url": "https://kichijojiclinic.com/medical/medicaldiet_glp-1",
-        "label": "공식 출처 내용 변경 감지 · 가격 재확인 필요"
-      },
-      {
-        "type": "source",
-        "clinic_id": "shinjuku-eki",
-        "clinic": "신주쿠역앞 클리닉",
-        "source_url": "https://www.shinjyuku-ekimae-clinic.info/naika/mounjaro.html",
-        "label": "공식 출처 내용 변경 감지 · 가격 재확인 필요"
-      },
-      {
-        "type": "source",
-        "clinic_id": "ckk",
-        "clinic": "CKK 온라인 클리닉",
-        "source_url": "https://ckk-onlineclinic.tokyo/",
-        "label": "공식 출처 내용 변경 감지 · 가격 재확인 필요"
-      },
-      {
-        "type": "source",
-        "clinic_id": "japan-net-clinic",
-        "clinic": "JAPAN NET CLINIC (긴자)",
-        "source_url": "https://japannetclinic.com/",
-        "label": "공식 출처 내용 변경 감지 · 가격 재확인 필요"
-      },
-      {
-        "type": "source",
-        "clinic_id": "mirai-medical-tokyo",
-        "clinic": "미라이 메디컬 클리닉 · 도쿄 온라인",
-        "source_url": "https://mirai-medical.clinic/ko/mounjaro",
-        "label": "공식 출처 내용 변경 감지 · 가격 재확인 필요"
-      },
-      {
-        "type": "source",
-        "clinic_id": "national-53303da513b170",
-        "clinic": "たくま ファミリー クリニック",
-        "source_url": "https://gutliverclinic.com/private-practice",
-        "label": "공식 출처 내용 변경 감지 · 가격 재확인 필요"
-      },
-      {
-        "type": "source",
-        "clinic_id": "national-5ed48d9db51ec5",
-        "clinic": "ウィメンズヘルスクリニック　刈谷銀座",
-        "source_url": "https://whc-clinic.com/medical/medical07.html",
-        "label": "공식 출처 내용 변경 감지 · 가격 재확인 필요"
-      },
-      {
-        "type": "source",
-        "clinic_id": "national-fad218355176e4",
-        "clinic": "セントローズクリニック",
-        "source_url": "https://st-rose.to/charge",
-        "label": "공식 출처 내용 변경 감지 · 가격 재확인 필요"
-      },
-      {
-        "type": "source",
-        "clinic_id": "national-e705c0713c76fa",
-        "clinic": "医療法人　秀晄会　コムロ美容外科",
-        "source_url": "https://www.komuro-biyou.com/prices",
-        "label": "공식 출처 내용 변경 감지 · 가격 재확인 필요"
-      },
-      {
-        "type": "source",
-        "clinic_id": "national-8b4b6a28efdf53",
-        "clinic": "医療法人社団　しおざき内科",
-        "source_url": "https://www.shiozaki-naika.jp/glp1diet",
-        "label": "공식 출처 내용 변경 감지 · 가격 재확인 필요"
-      },
-      {
-        "type": "source",
-        "clinic_id": "national-b7ffcdcbb1594b",
-        "clinic": "医療法人聖美会　ウェンデルクリニック",
-        "source_url": "https://www.wendel-clinic.com/mounjaro",
-        "label": "공식 출처 내용 변경 감지 · 가격 재확인 필요"
-      },
-      {
-        "type": "source",
-        "clinic_id": "national-7ba04bcac7fb00",
-        "clinic": "大場内科クリニック",
-        "source_url": "https://obanaika.com/shinryo/mounjaro_medical_diet",
-        "label": "공식 출처 내용 변경 감지 · 가격 재확인 필요"
-      },
-      {
-        "type": "source",
-        "clinic_id": "national-f35b616276017d",
-        "clinic": "姫路駅前糖尿病内科・認知症クリニック",
-        "source_url": "https://himejiekimae-clinic.com/diet.html",
-        "label": "공식 출처 내용 변경 감지 · 가격 재확인 필요"
-      },
-      {
-        "type": "source",
-        "clinic_id": "national-8f744e0ac87a1a",
-        "clinic": "表参道ウィズ・クリニック",
-        "source_url": "https://wizclinic.jp/price",
-        "label": "공식 출처 내용 변경 감지 · 가격 재확인 필요"
-      },
-      {
-        "type": "source",
-        "clinic_id": "national-75cd6439e577fb",
-        "clinic": "ＡＩ　Ｂｅａｕｔｙ　Ｃｌｉｎｉｃ",
-        "source_url": "https://aiclinic8128.com/menu/price.html",
-        "label": "공식 출처 내용 변경 감지 · 가격 재확인 필요"
-      },
-      {
-        "type": "source",
-        "clinic_id": "national-4b4ba668c3fa56",
-        "clinic": "ＰＲＩＳＭ　Ｂｅａｕｔｙ　Ｃｌｉｎｉｃ　町田院",
-        "source_url": "https://prism-clinic.com/archives/price",
-        "label": "공식 출처 내용 변경 감지 · 가격 재확인 필요"
-      },
-      {
-        "type": "source",
-        "clinic_id": "national-1ed4c993d8ab8d",
-        "clinic": "おきなわ美容 クリニック",
-        "source_url": "https://okibi-clinic.com/price",
-        "label": "공식 출처 내용 변경 감지 · 가격 재확인 필요"
-      },
-      {
-        "type": "source",
-        "clinic_id": "national-a44a974e3df021",
-        "clinic": "神戸元町呼吸器内科・アレルギークリニック",
-        "source_url": "https://kobe-ed-corona.jp/diet.html",
-        "label": "공식 출처 내용 변경 감지 · 가격 재확인 필요"
-      },
-      {
-        "type": "source",
-        "clinic_id": "national-eb9ce7a53b11a3",
-        "clinic": "ピオーネ ビューティー クリニック",
-        "source_url": "https://pione-beautyclinic.com/price",
-        "label": "공식 출처 내용 변경 감지 · 가격 재확인 필요"
-      },
-      {
-        "type": "source",
-        "clinic_id": "national-62f1de0dd5a3f3",
-        "clinic": "小浜 内科 外科 クリニック",
-        "source_url": "https://primemediterrace.jp/medical.html",
-        "label": "공식 출처 내용 변경 감지 · 가격 재확인 필요"
-      },
-      {
-        "type": "source",
-        "clinic_id": "found-5603b6ae84fe",
-        "clinic": "西台仁愛歯科クリニック",
-        "source_url": "https://jinai.net/clinicfor-glp1",
-        "label": "공식 출처 내용 변경 감지 · 가격 재확인 필요"
-      },
-      {
-        "type": "source",
-        "clinic_id": "national-6ee9cb9b662bf6",
-        "clinic": "うすだ内科クリニック",
-        "source_url": "https://usuda-naika.com/medical/medical15.html",
-        "label": "공식 출처 내용 변경 감지 · 가격 재확인 필요"
-      },
-      {
-        "type": "source",
-        "clinic_id": "national-bfa8fb13206db8",
-        "clinic": "うらおか内科・内視鏡クリニック",
-        "source_url": "https://uraoka-clinic.jp/diet",
-        "label": "공식 출처 내용 변경 감지 · 가격 재확인 필요"
-      },
-      {
-        "type": "source",
-        "clinic_id": "national-745a1afeb54553",
-        "clinic": "医療法人吉修会　ＳＨＩＮＳＡＩＢＡＳＨＩ　Ａｉ　ＣＬＩＮＩＣ",
-        "source_url": "https://saclinic.net/price",
-        "label": "공식 출처 내용 변경 감지 · 가격 재확인 필요"
-      },
-      {
-        "type": "source",
-        "clinic_id": "national-fb76307916305d",
-        "clinic": "医療法人社団つばさ　両国東口クリニック",
-        "source_url": "https://higasiguti.jp/page/diet.html",
-        "label": "공식 출처 내용 변경 감지 · 가격 재확인 필요"
-      },
-      {
-        "type": "source",
-        "clinic_id": "national-737b92ef96784f",
-        "clinic": "神戸中央クリニック",
-        "source_url": "https://www.kobe-beauty.jp/subject/mounjaro",
-        "label": "공식 출처 내용 변경 감지 · 가격 재확인 필요"
+        "after": "예약 수 제한·일부 배송 제한"
       }
     ]
   },
   "runs": [
+    {
+      "at": "2026-11-30T16:14:56.817377+09:00",
+      "total": 27,
+      "counts": {
+        "new": 0,
+        "verified": 0,
+        "price": 3,
+        "evidence": 12,
+        "promotion": 0,
+        "info": 11,
+        "status": 1,
+        "source": 0
+      },
+      "clinic_ids": [
+        "baba",
+        "aurelia",
+        "ckk",
+        "mirai-medical",
+        "mirai-medical-tokyo",
+        "ub-online"
+      ],
+      "by_clinic": {
+        "baba": [
+          {
+            "type": "evidence",
+            "clinic_id": "baba",
+            "clinic": "바바 토털케어 클리닉",
+            "dose": "2.5",
+            "before": null,
+            "after": {
+              "pens": 2,
+              "raw_yen": 6400,
+              "source_url": "https://baba-totalcareclinic.com/private-practice/",
+              "tax": "세금 포함"
+            },
+            "label": "2.5mg 공식 가격 근거 변경"
+          },
+          {
+            "type": "evidence",
+            "clinic_id": "baba",
+            "clinic": "바바 토털케어 클리닉",
+            "dose": "5",
+            "before": null,
+            "after": {
+              "pens": 2,
+              "raw_yen": 9000,
+              "source_url": "https://baba-totalcareclinic.com/private-practice/",
+              "tax": "세금 포함"
+            },
+            "label": "5mg 공식 가격 근거 변경"
+          },
+          {
+            "type": "evidence",
+            "clinic_id": "baba",
+            "clinic": "바바 토털케어 클리닉",
+            "dose": "7.5",
+            "before": null,
+            "after": {
+              "pens": 2,
+              "raw_yen": 12000,
+              "source_url": "https://baba-totalcareclinic.com/private-practice/",
+              "tax": "세금 포함"
+            },
+            "label": "7.5mg 공식 가격 근거 변경"
+          },
+          {
+            "type": "evidence",
+            "clinic_id": "baba",
+            "clinic": "바바 토털케어 클리닉",
+            "dose": "10",
+            "before": null,
+            "after": {
+              "pens": 2,
+              "raw_yen": 15000,
+              "source_url": "https://baba-totalcareclinic.com/private-practice/",
+              "tax": "세금 포함"
+            },
+            "label": "10mg 공식 가격 근거 변경"
+          },
+          {
+            "type": "evidence",
+            "clinic_id": "baba",
+            "clinic": "바바 토털케어 클리닉",
+            "dose": "12.5",
+            "before": null,
+            "after": {
+              "pens": 2,
+              "raw_yen": 18000,
+              "source_url": "https://baba-totalcareclinic.com/private-practice/",
+              "tax": "세금 포함"
+            },
+            "label": "12.5mg 공식 가격 근거 변경"
+          },
+          {
+            "type": "evidence",
+            "clinic_id": "baba",
+            "clinic": "바바 토털케어 클리닉",
+            "dose": "15",
+            "before": null,
+            "after": {
+              "pens": 2,
+              "raw_yen": 21000,
+              "source_url": "https://baba-totalcareclinic.com/private-practice/",
+              "tax": "세금 포함"
+            },
+            "label": "15mg 공식 가격 근거 변경"
+          },
+          {
+            "type": "info",
+            "clinic_id": "baba",
+            "clinic": "바바 토털케어 클리닉",
+            "label": "가격 재검증 보류 상태 변경",
+            "before": "",
+            "after": false
+          }
+        ],
+        "aurelia": [
+          {
+            "type": "info",
+            "clinic_id": "aurelia",
+            "clinic": "AURELIA ONLINE / Chiaro 클리닉",
+            "label": "외국인 처방 정보 변경",
+            "before": "conditional",
+            "after": "no"
+          },
+          {
+            "type": "info",
+            "clinic_id": "aurelia",
+            "clinic": "AURELIA ONLINE / Chiaro 클리닉",
+            "label": "예약 상태 변경",
+            "before": "",
+            "after": "12/1 외국인 신규 진료 중단"
+          }
+        ],
+        "ckk": [
+          {
+            "type": "status",
+            "clinic_id": "ckk",
+            "clinic": "CKK 온라인 클리닉",
+            "label": "병원 등록/검증 상태 변경",
+            "before": "active",
+            "after": "paused"
+          },
+          {
+            "type": "evidence",
+            "clinic_id": "ckk",
+            "clinic": "CKK 온라인 클리닉",
+            "dose": "2.5",
+            "before": null,
+            "after": {
+              "pens": 12,
+              "raw_yen": 31500,
+              "source_url": "https://ckk-onlineclinic.tokyo/?page_id=16",
+              "tax": "공식 페이지 확인"
+            },
+            "label": "2.5mg 공식 가격 근거 변경"
+          },
+          {
+            "type": "evidence",
+            "clinic_id": "ckk",
+            "clinic": "CKK 온라인 클리닉",
+            "dose": "5",
+            "before": null,
+            "after": {
+              "pens": 12,
+              "raw_yen": 48000,
+              "source_url": "https://ckk-onlineclinic.tokyo/?page_id=16",
+              "tax": "공식 페이지 확인"
+            },
+            "label": "5mg 공식 가격 근거 변경"
+          },
+          {
+            "type": "evidence",
+            "clinic_id": "ckk",
+            "clinic": "CKK 온라인 클리닉",
+            "dose": "7.5",
+            "before": null,
+            "after": {
+              "pens": 12,
+              "raw_yen": 64500,
+              "source_url": "https://ckk-onlineclinic.tokyo/?page_id=16",
+              "tax": "공식 페이지 확인"
+            },
+            "label": "7.5mg 공식 가격 근거 변경"
+          },
+          {
+            "type": "evidence",
+            "clinic_id": "ckk",
+            "clinic": "CKK 온라인 클리닉",
+            "dose": "10",
+            "before": null,
+            "after": {
+              "pens": 12,
+              "raw_yen": 82500,
+              "source_url": "https://ckk-onlineclinic.tokyo/?page_id=16",
+              "tax": "공식 페이지 확인"
+            },
+            "label": "10mg 공식 가격 근거 변경"
+          },
+          {
+            "type": "evidence",
+            "clinic_id": "ckk",
+            "clinic": "CKK 온라인 클리닉",
+            "dose": "12.5",
+            "before": null,
+            "after": {
+              "pens": 12,
+              "raw_yen": 99000,
+              "source_url": "https://ckk-onlineclinic.tokyo/?page_id=16",
+              "tax": "공식 페이지 확인"
+            },
+            "label": "12.5mg 공식 가격 근거 변경"
+          },
+          {
+            "type": "info",
+            "clinic_id": "ckk",
+            "clinic": "CKK 온라인 클리닉",
+            "label": "가격 재검증 보류 상태 변경",
+            "before": true,
+            "after": false
+          },
+          {
+            "type": "info",
+            "clinic_id": "ckk",
+            "clinic": "CKK 온라인 클리닉",
+            "label": "공급 상태 변경",
+            "before": "",
+            "after": "공급 중단 (11/30 공지)"
+          },
+          {
+            "type": "info",
+            "clinic_id": "ckk",
+            "clinic": "CKK 온라인 클리닉",
+            "label": "예약 상태 변경",
+            "before": "",
+            "after": "기존 주문 취소·환불 공지"
+          }
+        ],
+        "mirai-medical": [
+          {
+            "type": "info",
+            "clinic_id": "mirai-medical",
+            "clinic": "미라이 메디컬 클리닉 (MiRAI)",
+            "label": "가격 재검증 보류 상태 변경",
+            "before": "",
+            "after": true
+          }
+        ],
+        "mirai-medical-tokyo": [
+          {
+            "type": "evidence",
+            "clinic_id": "mirai-medical-tokyo",
+            "clinic": "미라이 메디컬 클리닉 · 도쿄 온라인",
+            "dose": "2.5",
+            "before": null,
+            "after": {
+              "pens": 12,
+              "raw_yen": 27000,
+              "source_url": "https://mirai-medical.clinic/ko/mounjaro-comparison/",
+              "tax": "확인 필요"
+            },
+            "label": "2.5mg 공식 가격 근거 변경"
+          },
+          {
+            "type": "price",
+            "clinic_id": "mirai-medical-tokyo",
+            "clinic": "미라이 메디컬 클리닉 · 도쿄 온라인",
+            "dose": "5",
+            "before": 51000,
+            "after": null,
+            "label": "5mg 12펜 비교가 변경"
+          },
+          {
+            "type": "price",
+            "clinic_id": "mirai-medical-tokyo",
+            "clinic": "미라이 메디컬 클리닉 · 도쿄 온라인",
+            "dose": "7.5",
+            "before": 69000,
+            "after": null,
+            "label": "7.5mg 12펜 비교가 변경"
+          },
+          {
+            "type": "price",
+            "clinic_id": "mirai-medical-tokyo",
+            "clinic": "미라이 메디컬 클리닉 · 도쿄 온라인",
+            "dose": "10",
+            "before": 87000,
+            "after": null,
+            "label": "10mg 12펜 비교가 변경"
+          },
+          {
+            "type": "info",
+            "clinic_id": "mirai-medical-tokyo",
+            "clinic": "미라이 메디컬 클리닉 · 도쿄 온라인",
+            "label": "진료·배송 비용 변경",
+            "before": "한국어 여행자 안내: 진찰료·기본 냉장배송비 무료. 예약 보증금 3,000엔은 처방 시 약값에 충당된다고 공식 한국어 안내에 기재. 미처방 시 환불 불가 가능. 증명서 옵션 별도.",
+            "after": "예약금 3,000엔 별도(진료 후 환불 불가), 기본 배송 무료, 영문 증명서 5,000엔 선택"
+          },
+          {
+            "type": "info",
+            "clinic_id": "mirai-medical-tokyo",
+            "clinic": "미라이 메디컬 클리닉 · 도쿄 온라인",
+            "label": "가격 산정 근거 변경",
+            "before": "한국인 여행객 전용 한국어 안내: 12펜(3개월) 총액. 일반 일본어 구매 페이지와 가격 체계가 다름(10mg 141,000엔).",
+            "after": "한국어 공식 비교 페이지의 2.5mg 약값(11/12 기준); 예약금 3,000엔 별도. 나머지 용량 재검증 중"
+          },
+          {
+            "type": "info",
+            "clinic_id": "mirai-medical-tokyo",
+            "clinic": "미라이 메디컬 클리닉 · 도쿄 온라인",
+            "label": "가격 재검증 보류 상태 변경",
+            "before": true,
+            "after": false
+          }
+        ],
+        "ub-online": [
+          {
+            "type": "info",
+            "clinic_id": "ub-online",
+            "clinic": "UB 클리닉 온라인",
+            "label": "예약 상태 변경",
+            "before": "",
+            "after": "예약 수 제한·일부 배송 제한"
+          }
+        ]
+      },
+      "items": [
+        {
+          "type": "evidence",
+          "clinic_id": "baba",
+          "clinic": "바바 토털케어 클리닉",
+          "dose": "2.5",
+          "before": null,
+          "after": {
+            "pens": 2,
+            "raw_yen": 6400,
+            "source_url": "https://baba-totalcareclinic.com/private-practice/",
+            "tax": "세금 포함"
+          },
+          "label": "2.5mg 공식 가격 근거 변경"
+        },
+        {
+          "type": "evidence",
+          "clinic_id": "baba",
+          "clinic": "바바 토털케어 클리닉",
+          "dose": "5",
+          "before": null,
+          "after": {
+            "pens": 2,
+            "raw_yen": 9000,
+            "source_url": "https://baba-totalcareclinic.com/private-practice/",
+            "tax": "세금 포함"
+          },
+          "label": "5mg 공식 가격 근거 변경"
+        },
+        {
+          "type": "evidence",
+          "clinic_id": "baba",
+          "clinic": "바바 토털케어 클리닉",
+          "dose": "7.5",
+          "before": null,
+          "after": {
+            "pens": 2,
+            "raw_yen": 12000,
+            "source_url": "https://baba-totalcareclinic.com/private-practice/",
+            "tax": "세금 포함"
+          },
+          "label": "7.5mg 공식 가격 근거 변경"
+        },
+        {
+          "type": "evidence",
+          "clinic_id": "baba",
+          "clinic": "바바 토털케어 클리닉",
+          "dose": "10",
+          "before": null,
+          "after": {
+            "pens": 2,
+            "raw_yen": 15000,
+            "source_url": "https://baba-totalcareclinic.com/private-practice/",
+            "tax": "세금 포함"
+          },
+          "label": "10mg 공식 가격 근거 변경"
+        },
+        {
+          "type": "evidence",
+          "clinic_id": "baba",
+          "clinic": "바바 토털케어 클리닉",
+          "dose": "12.5",
+          "before": null,
+          "after": {
+            "pens": 2,
+            "raw_yen": 18000,
+            "source_url": "https://baba-totalcareclinic.com/private-practice/",
+            "tax": "세금 포함"
+          },
+          "label": "12.5mg 공식 가격 근거 변경"
+        },
+        {
+          "type": "evidence",
+          "clinic_id": "baba",
+          "clinic": "바바 토털케어 클리닉",
+          "dose": "15",
+          "before": null,
+          "after": {
+            "pens": 2,
+            "raw_yen": 21000,
+            "source_url": "https://baba-totalcareclinic.com/private-practice/",
+            "tax": "세금 포함"
+          },
+          "label": "15mg 공식 가격 근거 변경"
+        },
+        {
+          "type": "info",
+          "clinic_id": "baba",
+          "clinic": "바바 토털케어 클리닉",
+          "label": "가격 재검증 보류 상태 변경",
+          "before": "",
+          "after": false
+        },
+        {
+          "type": "info",
+          "clinic_id": "aurelia",
+          "clinic": "AURELIA ONLINE / Chiaro 클리닉",
+          "label": "외국인 처방 정보 변경",
+          "before": "conditional",
+          "after": "no"
+        },
+        {
+          "type": "info",
+          "clinic_id": "aurelia",
+          "clinic": "AURELIA ONLINE / Chiaro 클리닉",
+          "label": "예약 상태 변경",
+          "before": "",
+          "after": "12/1 외국인 신규 진료 중단"
+        },
+        {
+          "type": "status",
+          "clinic_id": "ckk",
+          "clinic": "CKK 온라인 클리닉",
+          "label": "병원 등록/검증 상태 변경",
+          "before": "active",
+          "after": "paused"
+        },
+        {
+          "type": "evidence",
+          "clinic_id": "ckk",
+          "clinic": "CKK 온라인 클리닉",
+          "dose": "2.5",
+          "before": null,
+          "after": {
+            "pens": 12,
+            "raw_yen": 31500,
+            "source_url": "https://ckk-onlineclinic.tokyo/?page_id=16",
+            "tax": "공식 페이지 확인"
+          },
+          "label": "2.5mg 공식 가격 근거 변경"
+        },
+        {
+          "type": "evidence",
+          "clinic_id": "ckk",
+          "clinic": "CKK 온라인 클리닉",
+          "dose": "5",
+          "before": null,
+          "after": {
+            "pens": 12,
+            "raw_yen": 48000,
+            "source_url": "https://ckk-onlineclinic.tokyo/?page_id=16",
+            "tax": "공식 페이지 확인"
+          },
+          "label": "5mg 공식 가격 근거 변경"
+        },
+        {
+          "type": "evidence",
+          "clinic_id": "ckk",
+          "clinic": "CKK 온라인 클리닉",
+          "dose": "7.5",
+          "before": null,
+          "after": {
+            "pens": 12,
+            "raw_yen": 64500,
+            "source_url": "https://ckk-onlineclinic.tokyo/?page_id=16",
+            "tax": "공식 페이지 확인"
+          },
+          "label": "7.5mg 공식 가격 근거 변경"
+        },
+        {
+          "type": "evidence",
+          "clinic_id": "ckk",
+          "clinic": "CKK 온라인 클리닉",
+          "dose": "10",
+          "before": null,
+          "after": {
+            "pens": 12,
+            "raw_yen": 82500,
+            "source_url": "https://ckk-onlineclinic.tokyo/?page_id=16",
+            "tax": "공식 페이지 확인"
+          },
+          "label": "10mg 공식 가격 근거 변경"
+        },
+        {
+          "type": "evidence",
+          "clinic_id": "ckk",
+          "clinic": "CKK 온라인 클리닉",
+          "dose": "12.5",
+          "before": null,
+          "after": {
+            "pens": 12,
+            "raw_yen": 99000,
+            "source_url": "https://ckk-onlineclinic.tokyo/?page_id=16",
+            "tax": "공식 페이지 확인"
+          },
+          "label": "12.5mg 공식 가격 근거 변경"
+        },
+        {
+          "type": "info",
+          "clinic_id": "ckk",
+          "clinic": "CKK 온라인 클리닉",
+          "label": "가격 재검증 보류 상태 변경",
+          "before": true,
+          "after": false
+        },
+        {
+          "type": "info",
+          "clinic_id": "ckk",
+          "clinic": "CKK 온라인 클리닉",
+          "label": "공급 상태 변경",
+          "before": "",
+          "after": "공급 중단 (11/30 공지)"
+        },
+        {
+          "type": "info",
+          "clinic_id": "ckk",
+          "clinic": "CKK 온라인 클리닉",
+          "label": "예약 상태 변경",
+          "before": "",
+          "after": "기존 주문 취소·환불 공지"
+        },
+        {
+          "type": "info",
+          "clinic_id": "mirai-medical",
+          "clinic": "미라이 메디컬 클리닉 (MiRAI)",
+          "label": "가격 재검증 보류 상태 변경",
+          "before": "",
+          "after": true
+        },
+        {
+          "type": "evidence",
+          "clinic_id": "mirai-medical-tokyo",
+          "clinic": "미라이 메디컬 클리닉 · 도쿄 온라인",
+          "dose": "2.5",
+          "before": null,
+          "after": {
+            "pens": 12,
+            "raw_yen": 27000,
+            "source_url": "https://mirai-medical.clinic/ko/mounjaro-comparison/",
+            "tax": "확인 필요"
+          },
+          "label": "2.5mg 공식 가격 근거 변경"
+        },
+        {
+          "type": "price",
+          "clinic_id": "mirai-medical-tokyo",
+          "clinic": "미라이 메디컬 클리닉 · 도쿄 온라인",
+          "dose": "5",
+          "before": 51000,
+          "after": null,
+          "label": "5mg 12펜 비교가 변경"
+        },
+        {
+          "type": "price",
+          "clinic_id": "mirai-medical-tokyo",
+          "clinic": "미라이 메디컬 클리닉 · 도쿄 온라인",
+          "dose": "7.5",
+          "before": 69000,
+          "after": null,
+          "label": "7.5mg 12펜 비교가 변경"
+        },
+        {
+          "type": "price",
+          "clinic_id": "mirai-medical-tokyo",
+          "clinic": "미라이 메디컬 클리닉 · 도쿄 온라인",
+          "dose": "10",
+          "before": 87000,
+          "after": null,
+          "label": "10mg 12펜 비교가 변경"
+        },
+        {
+          "type": "info",
+          "clinic_id": "mirai-medical-tokyo",
+          "clinic": "미라이 메디컬 클리닉 · 도쿄 온라인",
+          "label": "진료·배송 비용 변경",
+          "before": "한국어 여행자 안내: 진찰료·기본 냉장배송비 무료. 예약 보증금 3,000엔은 처방 시 약값에 충당된다고 공식 한국어 안내에 기재. 미처방 시 환불 불가 가능. 증명서 옵션 별도.",
+          "after": "예약금 3,000엔 별도(진료 후 환불 불가), 기본 배송 무료, 영문 증명서 5,000엔 선택"
+        },
+        {
+          "type": "info",
+          "clinic_id": "mirai-medical-tokyo",
+          "clinic": "미라이 메디컬 클리닉 · 도쿄 온라인",
+          "label": "가격 산정 근거 변경",
+          "before": "한국인 여행객 전용 한국어 안내: 12펜(3개월) 총액. 일반 일본어 구매 페이지와 가격 체계가 다름(10mg 141,000엔).",
+          "after": "한국어 공식 비교 페이지의 2.5mg 약값(11/12 기준); 예약금 3,000엔 별도. 나머지 용량 재검증 중"
+        },
+        {
+          "type": "info",
+          "clinic_id": "mirai-medical-tokyo",
+          "clinic": "미라이 메디컬 클리닉 · 도쿄 온라인",
+          "label": "가격 재검증 보류 상태 변경",
+          "before": true,
+          "after": false
+        },
+        {
+          "type": "info",
+          "clinic_id": "ub-online",
+          "clinic": "UB 클리닉 온라인",
+          "label": "예약 상태 변경",
+          "before": "",
+          "after": "예약 수 제한·일부 배송 제한"
+        }
+      ]
+    },
     {
       "at": "2026-11-30T12:59:39+09:00",
       "total": 70,
@@ -31001,255 +30908,6 @@
           "type": "new",
           "clinic_id": "national-dcc9be862dd9a2",
           "clinic": "医療法人社団向出医院　むかいでファミリークリニック",
-          "label": "신규 병원 후보"
-        }
-      ]
-    },
-    {
-      "at": "2026-11-21T12:34:46+09:00",
-      "total": 39,
-      "counts": {
-        "new": 39,
-        "verified": 0,
-        "price": 0,
-        "promotion": 0,
-        "info": 0,
-        "status": 0,
-        "source": 0
-      },
-      "items": [
-        {
-          "type": "new",
-          "clinic_id": "national-8acfd3cd2fd17b",
-          "clinic": "うじな家庭医療クリニック",
-          "label": "신규 병원 후보"
-        },
-        {
-          "type": "new",
-          "clinic_id": "national-b49ece1cb96df0",
-          "clinic": "ここみクリニック",
-          "label": "신규 병원 후보"
-        },
-        {
-          "type": "new",
-          "clinic_id": "national-2893a0b518e5c5",
-          "clinic": "しらかわ内科クリニック",
-          "label": "신규 병원 후보"
-        },
-        {
-          "type": "new",
-          "clinic_id": "national-8b80df3727726d",
-          "clinic": "ながえ内科クリニック",
-          "label": "신규 병원 후보"
-        },
-        {
-          "type": "new",
-          "clinic_id": "national-def4b56d25cad8",
-          "clinic": "みふねやまクリニック",
-          "label": "신규 병원 후보"
-        },
-        {
-          "type": "new",
-          "clinic_id": "national-59e6e1d29e416b",
-          "clinic": "やまもと内科クリニック",
-          "label": "신규 병원 후보"
-        },
-        {
-          "type": "new",
-          "clinic_id": "national-8b3ec2cb71858f",
-          "clinic": "アステリアクリニック札幌院",
-          "label": "신규 병원 후보"
-        },
-        {
-          "type": "new",
-          "clinic_id": "national-af5d1e0f519b5b",
-          "clinic": "ジュノビューティークリニック広島院",
-          "label": "신규 병원 후보"
-        },
-        {
-          "type": "new",
-          "clinic_id": "national-9d1c38ec2bf09d",
-          "clinic": "ドーズ美容外科長崎院",
-          "label": "신규 병원 후보"
-        },
-        {
-          "type": "new",
-          "clinic_id": "national-53a5a672df73f0",
-          "clinic": "ナチュレ美容クリニック広島",
-          "label": "신규 병원 후보"
-        },
-        {
-          "type": "new",
-          "clinic_id": "national-456f1e52068eb3",
-          "clinic": "医療法人　さかい胃腸　内視鏡内科クリニック",
-          "label": "신규 병원 후보"
-        },
-        {
-          "type": "new",
-          "clinic_id": "national-a54b0050ee8b9f",
-          "clinic": "医療法人　しのろファミリークリニック",
-          "label": "신규 병원 후보"
-        },
-        {
-          "type": "new",
-          "clinic_id": "national-bd385a86b0197e",
-          "clinic": "医療法人一之会　ドーズ美容外科佐賀院",
-          "label": "신규 병원 후보"
-        },
-        {
-          "type": "new",
-          "clinic_id": "national-64a841a4c7d379",
-          "clinic": "医療法人社団　札幌光星ストレスケアクリニック",
-          "label": "신규 병원 후보"
-        },
-        {
-          "type": "new",
-          "clinic_id": "national-b3ca6ec894dbf7",
-          "clinic": "医療法人社団　瀬尾医院",
-          "label": "신규 병원 후보"
-        },
-        {
-          "type": "new",
-          "clinic_id": "national-24bf1ce6a8dd10",
-          "clinic": "医療法人社団イースト会札幌イースト駅前クリニック",
-          "label": "신규 병원 후보"
-        },
-        {
-          "type": "new",
-          "clinic_id": "national-361a8ef27d9ee7",
-          "clinic": "医療法人社団天祐会　円山公園皮膚科形成外科",
-          "label": "신규 병원 후보"
-        },
-        {
-          "type": "new",
-          "clinic_id": "national-3df13fd555da55",
-          "clinic": "医療法人社団守谷内科医院",
-          "label": "신규 병원 후보"
-        },
-        {
-          "type": "new",
-          "clinic_id": "national-c0a32467c62209",
-          "clinic": "医療法人緑風会　ヴァージンクリニック広島院",
-          "label": "신규 병원 후보"
-        },
-        {
-          "type": "new",
-          "clinic_id": "national-76f46f740434f1",
-          "clinic": "広島ウェルネスクリニック",
-          "label": "신규 병원 후보"
-        },
-        {
-          "type": "new",
-          "clinic_id": "national-8eb120d58d8900",
-          "clinic": "新さっぽろウィメンズ　ヘルス＆ビューティークリニック",
-          "label": "신규 병원 후보"
-        },
-        {
-          "type": "new",
-          "clinic_id": "national-5f22927fd64d20",
-          "clinic": "森外科医院",
-          "label": "신규 병원 후보"
-        },
-        {
-          "type": "new",
-          "clinic_id": "national-254bd530dd2730",
-          "clinic": "河村内科",
-          "label": "신규 병원 후보"
-        },
-        {
-          "type": "new",
-          "clinic_id": "national-733ef40700aff8",
-          "clinic": "秋山ウィメンズ・ＡＲＴクリニック",
-          "label": "신규 병원 후보"
-        },
-        {
-          "type": "new",
-          "clinic_id": "national-a3f26aa5ae6ba9",
-          "clinic": "Mauve Beauty Clinic",
-          "label": "신규 병원 후보"
-        },
-        {
-          "type": "new",
-          "clinic_id": "national-16b4a96d56713f",
-          "clinic": "SSC ビューティー クリニック",
-          "label": "신규 병원 후보"
-        },
-        {
-          "type": "new",
-          "clinic_id": "national-4a5fbd4c3ca4e1",
-          "clinic": "さっぽろ 美容 クリニック",
-          "label": "신규 병원 후보"
-        },
-        {
-          "type": "new",
-          "clinic_id": "national-53303da513b170",
-          "clinic": "たくま ファミリー クリニック",
-          "label": "신규 병원 후보"
-        },
-        {
-          "type": "new",
-          "clinic_id": "national-2dbf045de4beef",
-          "clinic": "ゆう しん 内科 クリニック",
-          "label": "신규 병원 후보"
-        },
-        {
-          "type": "new",
-          "clinic_id": "national-76f972f7854a12",
-          "clinic": "アークリシュ美容 皮フ科 クリニック",
-          "label": "신규 병원 후보"
-        },
-        {
-          "type": "new",
-          "clinic_id": "national-ce4e15dcba2d5b",
-          "clinic": "クララ ビューティ クリニック 札幌院",
-          "label": "신규 병원 후보"
-        },
-        {
-          "type": "new",
-          "clinic_id": "national-b7bf18c59fd4b3",
-          "clinic": "ネビュラ クリニック 広島院",
-          "label": "신규 병원 후보"
-        },
-        {
-          "type": "new",
-          "clinic_id": "national-f2b264523a9cde",
-          "clinic": "レボ クリニック プラス 札幌すすきの院",
-          "label": "신규 병원 후보"
-        },
-        {
-          "type": "new",
-          "clinic_id": "national-433fed5a7694e1",
-          "clinic": "令樹 クリニック",
-          "label": "신규 병원 후보"
-        },
-        {
-          "type": "new",
-          "clinic_id": "national-d10bd7413b58d1",
-          "clinic": "大通公園メンズ クリニック",
-          "label": "신규 병원 후보"
-        },
-        {
-          "type": "new",
-          "clinic_id": "national-a51f3961e02c4b",
-          "clinic": "札幌 美容外科ネビュラ クリニック",
-          "label": "신규 병원 후보"
-        },
-        {
-          "type": "new",
-          "clinic_id": "national-98760a47e1c99f",
-          "clinic": "男たちの 美容外科 広島院",
-          "label": "신규 병원 후보"
-        },
-        {
-          "type": "new",
-          "clinic_id": "national-3763939bb7f45d",
-          "clinic": "綺翠 -kisui Clinic",
-          "label": "신규 병원 후보"
-        },
-        {
-          "type": "new",
-          "clinic_id": "national-ae0c517fae8d22",
-          "clinic": "西さっぽろ 内科・ 糖尿病 内科 クリニック",
           "label": "신규 병원 후보"
         }
       ]
