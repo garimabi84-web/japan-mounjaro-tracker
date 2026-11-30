@@ -6,7 +6,7 @@ from urllib.parse import urlsplit
 from bs4 import BeautifulSoup
 from strict_price_parser import extract_with_evidence
 from price_audit import suspicious
-from dynamic_price import table_prices, rendered_html
+from dynamic_price import table_prices, rendered_html, official_article_prices
 import requests
 
 DOSES=('2.5','5','7.5','10','12.5','15')
@@ -55,23 +55,25 @@ def refresh(c,html,url,at,shared=False):
         effective=''
     elif c.get('id') in ('mirai-medical-tokyo','sururim-tenjin'):
         prices,proof=table_prices(html,url)
+        article_date=''
+        if set(prices)!=set(DOSES if c.get('id')=='sururim-tenjin' else DOSES[:4]):
+            alt=('https://kr.slim-clinic.beauty/articles/mounjaro-price-period/' if c.get('id')=='sururim-tenjin' else 'https://md.mirai-medical.clinic/ko/tsushima/')
+            try:
+                r=requests.get(alt,timeout=(5,15));r.raise_for_status()
+                if urlsplit(r.url).hostname==urlsplit(alt).hostname:
+                    pp,ee,dd=official_article_prices(r.content,r.url,c['id'])
+                    # Do not overwrite a conflicting current main page with a dated article.
+                    if pp and all(pp.get(d)==v for d,v in prices.items()):
+                        prices,proof,article_date=pp,ee,dd
+            except Exception:pass
         if not prices:
             try:prices,proof=table_prices(rendered_html(url),url)
             except Exception:pass
-        if not prices and c.get('id')=='mirai-medical-tokyo':
-            # Clinic's own dated Korean comparison explicitly states the
-            # 2.5mg drug-only cost; do not substitute domestic Japanese plans.
-            alt='https://mirai-medical.clinic/ko/mounjaro-comparison/'
-            try:
-                r=requests.get(alt,timeout=(5,12));r.raise_for_status()
-                t=unicodedata.normalize('NFKC',' '.join(BeautifulSoup(r.content,'html.parser').stripped_strings))
-                m=re.search(r'2\.5mg만\s*12펜\s*¥\s*([\d,]+)\s*4펜\s*¥\s*([\d,]+)\s*[×x]\s*3개월',t)
-                if m and int(m[1].replace(',',''))==3*int(m[2].replace(',','')):
-                    p=int(m[1].replace(',',''))
-                    prices={'2.5':p};proof={'2.5':{'dose':'2.5','raw_yen':p,'pens':12,'equivalent_12':p,'quote':m[0],'source_url':alt,'source_type':'공식 12펜 약값','unit_label':'12펜','method':'공식 한국어 비교 페이지 (11/12 기준)','tax':'확인 필요'}}
-                    c['last_checked_prices']=dict(old)
-                    c['partial_price_verification']=True
-            except Exception:pass
+        if article_date:
+            c['price_source_date']=article_date
+        else:
+            c.pop('price_source_date',None)
+        c['partial_price_verification']=set(prices)!=set(DOSES)
         if not prices:return hold('동적 요금표에서 용량별 12펜 금액을 확인하지 못함')
         if not set(old)<=set(prices):
             c['last_checked_prices']={**c.get('last_checked_prices',{}),**old}
@@ -115,9 +117,13 @@ def refresh(c,html,url,at,shared=False):
         c['basis']=effective+' 신규 예약분 공식 4펜 약값 × 3; 기존 예약은 별도 조건'
         c['fees']='진찰료·카드 수수료 없음; 배송료 지역별 별도'
         c['notes']='공식 안내: 11월 28일 현재 이미 예약한 환자는 기존 요금 적용. 가격표는 신규 예약 적용분.'
-    elif c.get('id')=='mirai-medical-tokyo' and c.get('partial_price_verification'):
-        c['basis']='한국어 공식 비교 페이지의 2.5mg 약값(11/12 기준); 예약금 3,000엔 별도. 나머지 용량 재검증 중'
-        c['fees']='예약금 3,000엔 별도(진료 후 환불 불가), 기본 배송 무료, 영문 증명서 5,000엔 선택'
+    elif c.get('id') in ('mirai-medical-tokyo','sururim-tenjin'):
+        c['basis']='공식 3개월(12펜) 약값'+(' · 원문 기준 '+c['price_source_date']+' · 조회일 '+at[:10] if c.get('price_source_date') else ' · 메인 가격표 확인')
+        if c.get('id')=='mirai-medical-tokyo':
+            c['fees']='예약금 3,000엔 약값 충당 여부 공식 안내 간 불일치; 기본 배송 무료, 영문 증명서 5,000엔 선택'
+            c['basis']+='; 12.5·15mg 금액 미확인' if c.get('partial_price_verification') else ''
+        else:
+            c['fees']='처방 시 진찰료 0엔, 미처방 5,500엔, 증명서 3,300엔 별도'
     elif old!=prices:
         c['basis']='공식 페이지 용량·판매 단위·가격 재검증; 12펜 환산'
     return True
