@@ -1,270 +1,452 @@
 {
   "schema": 2,
   "latest": {
-    "at": "2026-11-30T17:48:36.083964+09:00",
-    "total": 10,
+    "at": "2026-11-30T18:07:10.815250+09:00",
+    "total": 12,
     "counts": {
       "new": 0,
       "verified": 0,
-      "price": 0,
-      "evidence": 6,
+      "price": 4,
+      "evidence": 0,
       "promotion": 0,
-      "info": 4,
+      "info": 8,
       "status": 0,
       "source": 0
     },
     "clinic_ids": [
-      "yamamoto",
-      "kakuyasu",
-      "lapis-tenjin",
-      "national-d57d8ae18a058d"
+      "nagoya-joy"
     ],
     "by_clinic": {
-      "yamamoto": [
+      "nagoya-joy": [
         {
-          "type": "evidence",
-          "clinic_id": "yamamoto",
-          "clinic": "야마모토 클리닉 (요나고)",
+          "type": "price",
+          "clinic_id": "nagoya-joy",
+          "clinic": "나고야 조이 클리닉",
           "dose": "2.5",
-          "before": null,
-          "after": {
-            "pens": 4,
-            "raw_yen": 8000,
-            "source_url": "https://yamamotoclinic.or.jp/beauty/m-diet/",
-            "tax": "세금 포함 여부는 병원 안내 확인"
-          },
-          "label": "2.5mg 공식 가격 근거 변경"
+          "before": 35600,
+          "after": 31980,
+          "label": "2.5mg 12펜 비교가 변경"
         },
         {
-          "type": "evidence",
-          "clinic_id": "yamamoto",
-          "clinic": "야마모토 클리닉 (요나고)",
+          "type": "price",
+          "clinic_id": "nagoya-joy",
+          "clinic": "나고야 조이 클리닉",
           "dose": "5",
-          "before": null,
-          "after": {
-            "pens": 4,
-            "raw_yen": 14000,
-            "source_url": "https://yamamotoclinic.or.jp/beauty/m-diet/",
-            "tax": "세금 포함 여부는 병원 안내 확인"
-          },
-          "label": "5mg 공식 가격 근거 변경"
+          "before": 66000,
+          "after": 62880,
+          "label": "5mg 12펜 비교가 변경"
         },
         {
-          "type": "evidence",
-          "clinic_id": "yamamoto",
-          "clinic": "야마모토 클리닉 (요나고)",
+          "type": "price",
+          "clinic_id": "nagoya-joy",
+          "clinic": "나고야 조이 클리닉",
           "dose": "7.5",
-          "before": null,
-          "after": {
-            "pens": 4,
-            "raw_yen": 24000,
-            "source_url": "https://yamamotoclinic.or.jp/beauty/m-diet/",
-            "tax": "세금 포함 여부는 병원 안내 확인"
-          },
-          "label": "7.5mg 공식 가격 근거 변경"
+          "before": 93600,
+          "after": 89880,
+          "label": "7.5mg 12펜 비교가 변경"
         },
         {
-          "type": "evidence",
-          "clinic_id": "yamamoto",
-          "clinic": "야마모토 클리닉 (요나고)",
+          "type": "price",
+          "clinic_id": "nagoya-joy",
+          "clinic": "나고야 조이 클리닉",
           "dose": "10",
-          "before": null,
-          "after": {
-            "pens": 4,
-            "raw_yen": 32000,
-            "source_url": "https://yamamotoclinic.or.jp/beauty/m-diet/",
-            "tax": "세금 포함 여부는 병원 안내 확인"
-          },
-          "label": "10mg 공식 가격 근거 변경"
-        },
-        {
-          "type": "evidence",
-          "clinic_id": "yamamoto",
-          "clinic": "야마모토 클리닉 (요나고)",
-          "dose": "12.5",
-          "before": null,
-          "after": {
-            "pens": 4,
-            "raw_yen": 38000,
-            "source_url": "https://yamamotoclinic.or.jp/beauty/m-diet/",
-            "tax": "세금 포함 여부는 병원 안내 확인"
-          },
-          "label": "12.5mg 공식 가격 근거 변경"
-        },
-        {
-          "type": "evidence",
-          "clinic_id": "yamamoto",
-          "clinic": "야마모토 클리닉 (요나고)",
-          "dose": "15",
-          "before": null,
-          "after": {
-            "pens": 4,
-            "raw_yen": 43000,
-            "source_url": "https://yamamotoclinic.or.jp/beauty/m-diet/",
-            "tax": "세금 포함 여부는 병원 안내 확인"
-          },
-          "label": "15mg 공식 가격 근거 변경"
+          "before": 118400,
+          "after": 105980,
+          "label": "10mg 12펜 비교가 변경"
         },
         {
           "type": "info",
-          "clinic_id": "yamamoto",
-          "clinic": "야마모토 클리닉 (요나고)",
+          "clinic_id": "nagoya-joy",
+          "clinic": "나고야 조이 클리닉",
+          "label": "외국인 처방 정보 변경",
+          "before": "unknown",
+          "after": "yes"
+        },
+        {
+          "type": "info",
+          "clinic_id": "nagoya-joy",
+          "clinic": "나고야 조이 클리닉",
+          "label": "진료·배송 비용 변경",
+          "before": "별도 냉장배송 1,100엔, 초진 1,100엔 명시",
+          "after": "진료비·냉장배송·세금 포함, 한국어 FAQ의 영문 증명서 무료"
+        },
+        {
+          "type": "info",
+          "clinic_id": "nagoya-joy",
+          "clinic": "나고야 조이 클리닉",
+          "label": "공식/등록 원문 주소 변경",
+          "before": "https://nagoya-joy-clinic.com/news/mounjaro-price-revision-0801/",
+          "after": "https://nagoya-joy-clinic.com/news/mounjaro-price-revision-0926/"
+        },
+        {
+          "type": "info",
+          "clinic_id": "nagoya-joy",
+          "clinic": "나고야 조이 클리닉",
+          "label": "가격 산정 근거 변경",
+          "before": "공식 12펜 · 재진 한정",
+          "after": "공식 12펜 총액 (약값·진료·냉장배송·세금 포함; 약값만 분리 불가). 초진·재진 동일; 처방 여부 의사 판단"
+        },
+        {
+          "type": "info",
+          "clinic_id": "nagoya-joy",
+          "clinic": "나고야 조이 클리닉",
+          "label": "병원 추가 정보 변경",
+          "before": "공식 3개월 묶음가는 재진 환자 대상. 초진에서 바로 같은 가격으로 처방받을 수 있다는 뜻이 아님.",
+          "after": "9/26 개정 및 한국어 FAQ 교차검증. 12.5·15mg 미취급. 대면 진료·직접 수령 불가. 실제 재고 및 처방 가능 여부 별도."
+        },
+        {
+          "type": "info",
+          "clinic_id": "nagoya-joy",
+          "clinic": "나고야 조이 클리닉",
           "label": "가격 재검증 보류 상태 변경",
           "before": true,
           "after": false
-        }
-      ],
-      "kakuyasu": [
+        },
         {
           "type": "info",
-          "clinic_id": "kakuyasu",
-          "clinic": "카쿠야스 클리닉",
-          "label": "가격 재검증 보류 상태 변경",
+          "clinic_id": "nagoya-joy",
+          "clinic": "나고야 조이 클리닉",
+          "label": "가격 적용일 변경",
           "before": "",
-          "after": true
-        }
-      ],
-      "lapis-tenjin": [
+          "after": "2026-09-26"
+        },
         {
           "type": "info",
-          "clinic_id": "lapis-tenjin",
-          "clinic": "LPC 라피스 클리닉 텐진",
-          "label": "가격 재검증 보류 상태 변경",
+          "clinic_id": "nagoya-joy",
+          "clinic": "나고야 조이 클리닉",
+          "label": "가격 적용 조건 변경",
           "before": "",
-          "after": true
-        }
-      ],
-      "national-d57d8ae18a058d": [
-        {
-          "type": "info",
-          "clinic_id": "national-d57d8ae18a058d",
-          "clinic": "品川ストリングスクリニック",
-          "label": "공식 가격 감사 상태 변경",
-          "before": "page_unavailable",
-          "after": "passed"
+          "after": "처방분 · 진료·배송 포함 총액"
         }
       ]
     },
     "items": [
       {
-        "type": "evidence",
-        "clinic_id": "yamamoto",
-        "clinic": "야마모토 클리닉 (요나고)",
+        "type": "price",
+        "clinic_id": "nagoya-joy",
+        "clinic": "나고야 조이 클리닉",
         "dose": "2.5",
-        "before": null,
-        "after": {
-          "pens": 4,
-          "raw_yen": 8000,
-          "source_url": "https://yamamotoclinic.or.jp/beauty/m-diet/",
-          "tax": "세금 포함 여부는 병원 안내 확인"
-        },
-        "label": "2.5mg 공식 가격 근거 변경"
+        "before": 35600,
+        "after": 31980,
+        "label": "2.5mg 12펜 비교가 변경"
       },
       {
-        "type": "evidence",
-        "clinic_id": "yamamoto",
-        "clinic": "야마모토 클리닉 (요나고)",
+        "type": "price",
+        "clinic_id": "nagoya-joy",
+        "clinic": "나고야 조이 클리닉",
         "dose": "5",
-        "before": null,
-        "after": {
-          "pens": 4,
-          "raw_yen": 14000,
-          "source_url": "https://yamamotoclinic.or.jp/beauty/m-diet/",
-          "tax": "세금 포함 여부는 병원 안내 확인"
-        },
-        "label": "5mg 공식 가격 근거 변경"
+        "before": 66000,
+        "after": 62880,
+        "label": "5mg 12펜 비교가 변경"
       },
       {
-        "type": "evidence",
-        "clinic_id": "yamamoto",
-        "clinic": "야마모토 클리닉 (요나고)",
+        "type": "price",
+        "clinic_id": "nagoya-joy",
+        "clinic": "나고야 조이 클리닉",
         "dose": "7.5",
-        "before": null,
-        "after": {
-          "pens": 4,
-          "raw_yen": 24000,
-          "source_url": "https://yamamotoclinic.or.jp/beauty/m-diet/",
-          "tax": "세금 포함 여부는 병원 안내 확인"
-        },
-        "label": "7.5mg 공식 가격 근거 변경"
+        "before": 93600,
+        "after": 89880,
+        "label": "7.5mg 12펜 비교가 변경"
       },
       {
-        "type": "evidence",
-        "clinic_id": "yamamoto",
-        "clinic": "야마모토 클리닉 (요나고)",
+        "type": "price",
+        "clinic_id": "nagoya-joy",
+        "clinic": "나고야 조이 클리닉",
         "dose": "10",
-        "before": null,
-        "after": {
-          "pens": 4,
-          "raw_yen": 32000,
-          "source_url": "https://yamamotoclinic.or.jp/beauty/m-diet/",
-          "tax": "세금 포함 여부는 병원 안내 확인"
-        },
-        "label": "10mg 공식 가격 근거 변경"
-      },
-      {
-        "type": "evidence",
-        "clinic_id": "yamamoto",
-        "clinic": "야마모토 클리닉 (요나고)",
-        "dose": "12.5",
-        "before": null,
-        "after": {
-          "pens": 4,
-          "raw_yen": 38000,
-          "source_url": "https://yamamotoclinic.or.jp/beauty/m-diet/",
-          "tax": "세금 포함 여부는 병원 안내 확인"
-        },
-        "label": "12.5mg 공식 가격 근거 변경"
-      },
-      {
-        "type": "evidence",
-        "clinic_id": "yamamoto",
-        "clinic": "야마모토 클리닉 (요나고)",
-        "dose": "15",
-        "before": null,
-        "after": {
-          "pens": 4,
-          "raw_yen": 43000,
-          "source_url": "https://yamamotoclinic.or.jp/beauty/m-diet/",
-          "tax": "세금 포함 여부는 병원 안내 확인"
-        },
-        "label": "15mg 공식 가격 근거 변경"
+        "before": 118400,
+        "after": 105980,
+        "label": "10mg 12펜 비교가 변경"
       },
       {
         "type": "info",
-        "clinic_id": "yamamoto",
-        "clinic": "야마모토 클리닉 (요나고)",
+        "clinic_id": "nagoya-joy",
+        "clinic": "나고야 조이 클리닉",
+        "label": "외국인 처방 정보 변경",
+        "before": "unknown",
+        "after": "yes"
+      },
+      {
+        "type": "info",
+        "clinic_id": "nagoya-joy",
+        "clinic": "나고야 조이 클리닉",
+        "label": "진료·배송 비용 변경",
+        "before": "별도 냉장배송 1,100엔, 초진 1,100엔 명시",
+        "after": "진료비·냉장배송·세금 포함, 한국어 FAQ의 영문 증명서 무료"
+      },
+      {
+        "type": "info",
+        "clinic_id": "nagoya-joy",
+        "clinic": "나고야 조이 클리닉",
+        "label": "공식/등록 원문 주소 변경",
+        "before": "https://nagoya-joy-clinic.com/news/mounjaro-price-revision-0801/",
+        "after": "https://nagoya-joy-clinic.com/news/mounjaro-price-revision-0926/"
+      },
+      {
+        "type": "info",
+        "clinic_id": "nagoya-joy",
+        "clinic": "나고야 조이 클리닉",
+        "label": "가격 산정 근거 변경",
+        "before": "공식 12펜 · 재진 한정",
+        "after": "공식 12펜 총액 (약값·진료·냉장배송·세금 포함; 약값만 분리 불가). 초진·재진 동일; 처방 여부 의사 판단"
+      },
+      {
+        "type": "info",
+        "clinic_id": "nagoya-joy",
+        "clinic": "나고야 조이 클리닉",
+        "label": "병원 추가 정보 변경",
+        "before": "공식 3개월 묶음가는 재진 환자 대상. 초진에서 바로 같은 가격으로 처방받을 수 있다는 뜻이 아님.",
+        "after": "9/26 개정 및 한국어 FAQ 교차검증. 12.5·15mg 미취급. 대면 진료·직접 수령 불가. 실제 재고 및 처방 가능 여부 별도."
+      },
+      {
+        "type": "info",
+        "clinic_id": "nagoya-joy",
+        "clinic": "나고야 조이 클리닉",
         "label": "가격 재검증 보류 상태 변경",
         "before": true,
         "after": false
       },
       {
         "type": "info",
-        "clinic_id": "kakuyasu",
-        "clinic": "카쿠야스 클리닉",
-        "label": "가격 재검증 보류 상태 변경",
+        "clinic_id": "nagoya-joy",
+        "clinic": "나고야 조이 클리닉",
+        "label": "가격 적용일 변경",
         "before": "",
-        "after": true
+        "after": "2026-09-26"
       },
       {
         "type": "info",
-        "clinic_id": "lapis-tenjin",
-        "clinic": "LPC 라피스 클리닉 텐진",
-        "label": "가격 재검증 보류 상태 변경",
+        "clinic_id": "nagoya-joy",
+        "clinic": "나고야 조이 클리닉",
+        "label": "가격 적용 조건 변경",
         "before": "",
-        "after": true
-      },
-      {
-        "type": "info",
-        "clinic_id": "national-d57d8ae18a058d",
-        "clinic": "品川ストリングスクリニック",
-        "label": "공식 가격 감사 상태 변경",
-        "before": "page_unavailable",
-        "after": "passed"
+        "after": "처방분 · 진료·배송 포함 총액"
       }
     ]
   },
   "runs": [
+    {
+      "at": "2026-11-30T18:07:10.815250+09:00",
+      "total": 12,
+      "counts": {
+        "new": 0,
+        "verified": 0,
+        "price": 4,
+        "evidence": 0,
+        "promotion": 0,
+        "info": 8,
+        "status": 0,
+        "source": 0
+      },
+      "clinic_ids": [
+        "nagoya-joy"
+      ],
+      "by_clinic": {
+        "nagoya-joy": [
+          {
+            "type": "price",
+            "clinic_id": "nagoya-joy",
+            "clinic": "나고야 조이 클리닉",
+            "dose": "2.5",
+            "before": 35600,
+            "after": 31980,
+            "label": "2.5mg 12펜 비교가 변경"
+          },
+          {
+            "type": "price",
+            "clinic_id": "nagoya-joy",
+            "clinic": "나고야 조이 클리닉",
+            "dose": "5",
+            "before": 66000,
+            "after": 62880,
+            "label": "5mg 12펜 비교가 변경"
+          },
+          {
+            "type": "price",
+            "clinic_id": "nagoya-joy",
+            "clinic": "나고야 조이 클리닉",
+            "dose": "7.5",
+            "before": 93600,
+            "after": 89880,
+            "label": "7.5mg 12펜 비교가 변경"
+          },
+          {
+            "type": "price",
+            "clinic_id": "nagoya-joy",
+            "clinic": "나고야 조이 클리닉",
+            "dose": "10",
+            "before": 118400,
+            "after": 105980,
+            "label": "10mg 12펜 비교가 변경"
+          },
+          {
+            "type": "info",
+            "clinic_id": "nagoya-joy",
+            "clinic": "나고야 조이 클리닉",
+            "label": "외국인 처방 정보 변경",
+            "before": "unknown",
+            "after": "yes"
+          },
+          {
+            "type": "info",
+            "clinic_id": "nagoya-joy",
+            "clinic": "나고야 조이 클리닉",
+            "label": "진료·배송 비용 변경",
+            "before": "별도 냉장배송 1,100엔, 초진 1,100엔 명시",
+            "after": "진료비·냉장배송·세금 포함, 한국어 FAQ의 영문 증명서 무료"
+          },
+          {
+            "type": "info",
+            "clinic_id": "nagoya-joy",
+            "clinic": "나고야 조이 클리닉",
+            "label": "공식/등록 원문 주소 변경",
+            "before": "https://nagoya-joy-clinic.com/news/mounjaro-price-revision-0801/",
+            "after": "https://nagoya-joy-clinic.com/news/mounjaro-price-revision-0926/"
+          },
+          {
+            "type": "info",
+            "clinic_id": "nagoya-joy",
+            "clinic": "나고야 조이 클리닉",
+            "label": "가격 산정 근거 변경",
+            "before": "공식 12펜 · 재진 한정",
+            "after": "공식 12펜 총액 (약값·진료·냉장배송·세금 포함; 약값만 분리 불가). 초진·재진 동일; 처방 여부 의사 판단"
+          },
+          {
+            "type": "info",
+            "clinic_id": "nagoya-joy",
+            "clinic": "나고야 조이 클리닉",
+            "label": "병원 추가 정보 변경",
+            "before": "공식 3개월 묶음가는 재진 환자 대상. 초진에서 바로 같은 가격으로 처방받을 수 있다는 뜻이 아님.",
+            "after": "9/26 개정 및 한국어 FAQ 교차검증. 12.5·15mg 미취급. 대면 진료·직접 수령 불가. 실제 재고 및 처방 가능 여부 별도."
+          },
+          {
+            "type": "info",
+            "clinic_id": "nagoya-joy",
+            "clinic": "나고야 조이 클리닉",
+            "label": "가격 재검증 보류 상태 변경",
+            "before": true,
+            "after": false
+          },
+          {
+            "type": "info",
+            "clinic_id": "nagoya-joy",
+            "clinic": "나고야 조이 클리닉",
+            "label": "가격 적용일 변경",
+            "before": "",
+            "after": "2026-09-26"
+          },
+          {
+            "type": "info",
+            "clinic_id": "nagoya-joy",
+            "clinic": "나고야 조이 클리닉",
+            "label": "가격 적용 조건 변경",
+            "before": "",
+            "after": "처방분 · 진료·배송 포함 총액"
+          }
+        ]
+      },
+      "items": [
+        {
+          "type": "price",
+          "clinic_id": "nagoya-joy",
+          "clinic": "나고야 조이 클리닉",
+          "dose": "2.5",
+          "before": 35600,
+          "after": 31980,
+          "label": "2.5mg 12펜 비교가 변경"
+        },
+        {
+          "type": "price",
+          "clinic_id": "nagoya-joy",
+          "clinic": "나고야 조이 클리닉",
+          "dose": "5",
+          "before": 66000,
+          "after": 62880,
+          "label": "5mg 12펜 비교가 변경"
+        },
+        {
+          "type": "price",
+          "clinic_id": "nagoya-joy",
+          "clinic": "나고야 조이 클리닉",
+          "dose": "7.5",
+          "before": 93600,
+          "after": 89880,
+          "label": "7.5mg 12펜 비교가 변경"
+        },
+        {
+          "type": "price",
+          "clinic_id": "nagoya-joy",
+          "clinic": "나고야 조이 클리닉",
+          "dose": "10",
+          "before": 118400,
+          "after": 105980,
+          "label": "10mg 12펜 비교가 변경"
+        },
+        {
+          "type": "info",
+          "clinic_id": "nagoya-joy",
+          "clinic": "나고야 조이 클리닉",
+          "label": "외국인 처방 정보 변경",
+          "before": "unknown",
+          "after": "yes"
+        },
+        {
+          "type": "info",
+          "clinic_id": "nagoya-joy",
+          "clinic": "나고야 조이 클리닉",
+          "label": "진료·배송 비용 변경",
+          "before": "별도 냉장배송 1,100엔, 초진 1,100엔 명시",
+          "after": "진료비·냉장배송·세금 포함, 한국어 FAQ의 영문 증명서 무료"
+        },
+        {
+          "type": "info",
+          "clinic_id": "nagoya-joy",
+          "clinic": "나고야 조이 클리닉",
+          "label": "공식/등록 원문 주소 변경",
+          "before": "https://nagoya-joy-clinic.com/news/mounjaro-price-revision-0801/",
+          "after": "https://nagoya-joy-clinic.com/news/mounjaro-price-revision-0926/"
+        },
+        {
+          "type": "info",
+          "clinic_id": "nagoya-joy",
+          "clinic": "나고야 조이 클리닉",
+          "label": "가격 산정 근거 변경",
+          "before": "공식 12펜 · 재진 한정",
+          "after": "공식 12펜 총액 (약값·진료·냉장배송·세금 포함; 약값만 분리 불가). 초진·재진 동일; 처방 여부 의사 판단"
+        },
+        {
+          "type": "info",
+          "clinic_id": "nagoya-joy",
+          "clinic": "나고야 조이 클리닉",
+          "label": "병원 추가 정보 변경",
+          "before": "공식 3개월 묶음가는 재진 환자 대상. 초진에서 바로 같은 가격으로 처방받을 수 있다는 뜻이 아님.",
+          "after": "9/26 개정 및 한국어 FAQ 교차검증. 12.5·15mg 미취급. 대면 진료·직접 수령 불가. 실제 재고 및 처방 가능 여부 별도."
+        },
+        {
+          "type": "info",
+          "clinic_id": "nagoya-joy",
+          "clinic": "나고야 조이 클리닉",
+          "label": "가격 재검증 보류 상태 변경",
+          "before": true,
+          "after": false
+        },
+        {
+          "type": "info",
+          "clinic_id": "nagoya-joy",
+          "clinic": "나고야 조이 클리닉",
+          "label": "가격 적용일 변경",
+          "before": "",
+          "after": "2026-09-26"
+        },
+        {
+          "type": "info",
+          "clinic_id": "nagoya-joy",
+          "clinic": "나고야 조이 클리닉",
+          "label": "가격 적용 조건 변경",
+          "before": "",
+          "after": "처방분 · 진료·배송 포함 총액"
+        }
+      ]
+    },
     {
       "at": "2026-11-30T17:48:36.083964+09:00",
       "total": 10,
@@ -27898,21 +28080,6 @@
           }
         ]
       }
-    },
-    {
-      "at": "2026-11-23T12:54:49+09:00",
-      "total": 0,
-      "counts": {
-        "new": 0,
-        "verified": 0,
-        "price": 0,
-        "promotion": 0,
-        "info": 0,
-        "status": 0,
-        "source": 0
-      },
-      "clinic_ids": [],
-      "items": []
     }
   ]
 }
