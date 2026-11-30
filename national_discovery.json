@@ -1,5 +1,5 @@
 {
-  "ran_at": "2026-11-30T12:58:24+09:00",
+  "ran_at": "2026-11-30T17:17:41+09:00",
   "sources": [
     {
       "source": "MHLW clinic open data",
@@ -12,21 +12,19 @@
       "source": "sayaka",
       "ok": true,
       "pages": 19,
-      "official_link_leads": 157,
+      "official_link_leads": 130,
       "total_pages": 51
     },
     {
       "source": "mirai",
-      "ok": true,
-      "pages": 19,
-      "official_link_leads": 92,
-      "total_pages": 44
+      "ok": false,
+      "error": "robots.txt disallows public-page fetching or robots unavailable"
     }
   ],
   "count": {
     "mhlw_website_records": 47908,
-    "directory_links": 249,
-    "matched_registry": 217,
+    "directory_links": 130,
+    "matched_registry": 103,
     "registry_sites_checked": 15,
     "gov_drug_site_leads": 0,
     "new_candidates": 0,
