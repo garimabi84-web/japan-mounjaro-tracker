@@ -12,6 +12,7 @@ import requests
 from discover import CATALOG, UA, now
 from strict_price_parser import extract_with_evidence, self_test as strict_self_test
 from enrich_official import official_host
+from remaining_price_sources import reviewed_table, SOURCES
 
 ROOT=Path(__file__).resolve().parent
 DOSES=('2.5','5','7.5','10','12.5','15')
@@ -28,7 +29,7 @@ def suspicious(prices):
     return problems
 
 def automatic(c):
-    previously_verified=(c.get('status')=='active' and c.get('price_verified') is True)
+    previously_verified=(c.get('status')=='active')
     imported_priced=(c.get('discovery') in ('national','auto') and
                     any(isinstance(v,(int,float)) and v>0 for v in c.get('prices',{}).values()))
     previously_rejected=(c.get('status')=='candidate' and c.get('official_price_audit_status')
@@ -51,7 +52,10 @@ def inspect(c):
         r=requests.get(url,headers={'User-Agent':UA,'Accept-Language':'ja,ko;q=0.8'},timeout=(4,12))
         if not r.ok or len(r.content)>1_000_000 or official_host(r.url)!=official_host(url):
             return c['id'],{'status':'unavailable','http':r.status_code}
-        prices,evidence=extract_with_evidence(r.content,r.url)
+        if c.get('id') in SOURCES:
+            prices,evidence,_=reviewed_table(r.content,r.url,c['id'],now())
+        else:
+            prices,evidence=extract_with_evidence(r.content,r.url)
         return c['id'],{'status':'checked','prices':prices,'evidence':evidence,
                          'basis':'독립 증거검증: 원문 단위·용량·금액 확인','url':r.url,
                          'anomalies':suspicious(prices)}
@@ -59,14 +63,20 @@ def inspect(c):
         return c['id'],{'status':'unavailable','error':str(e)[:120]}
 
 def correct_one(c,outcome):
+    c['price_review_attempted_at']=now()
     if outcome.get('status')!='checked':
         c['official_price_audit_status']='page_unavailable'
+        c['price_review_reason']='공식 페이지 접근 실패'+(' · HTTP '+str(outcome['http']) if outcome.get('http') else '')
+        c['price_review_pending']=True
         # A network outage is NOT proof of bad pricing. Keep the raw amount
         # for later verification; the UI/CSV must not rank it without V2 proof.
         return 'unavailable'
     prices=outcome.get('prices',{})
     old={d:v for d,v in c.get('prices',{}).items() if isinstance(v,(int,float))}
     if not prices:
+        c['last_checked_prices']={**c.get('last_checked_prices',{}),**old}
+        c['price_review_reason']='공식 페이지에서 마운자로·수량·가격의 연결 근거 부족'
+        c['price_review_pending']=True
         # No *machine-verifiable* unit evidence does not mean the clinic
         # does not sell Mounjaro; retain it as a discovery lead.
         c['prices']={d:None for d in DOSES}
@@ -79,6 +89,9 @@ def correct_one(c,outcome):
         c['updated']=now()[:10]
         return 'removed'
     if outcome.get('anomalies'):
+        c['last_checked_prices']={**c.get('last_checked_prices',{}),**old}
+        c['price_review_reason']='용량별 가격 이상치'
+        c['price_review_pending']=True
         c['prices']={d:None for d in DOSES}
         c['status']='candidate';c['price_verified']=False
         c['basis']='공식 가격 추출에서 용량별 비정상 가격 관계 발견; 수동 검증 전 가격 보류'
@@ -94,6 +107,8 @@ def correct_one(c,outcome):
     c['price_integrity']='strict_v2'
     c['price_evidence']=outcome.get('evidence',{})
     c['official_price_audit_status']='passed'
+    c['price_review_pending']=False
+    c.pop('price_review_reason',None)
     c['official_price_audited_at']=now()
     c['url']=outcome['url']
     if old!=prices:c['updated']=now()[:10]

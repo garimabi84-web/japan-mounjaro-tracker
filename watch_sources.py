@@ -16,6 +16,8 @@ import requests
 from bs4 import BeautifulSoup
 from curated_refresh import curated, refresh
 from clinic_notices import inspect_page
+from notice_corrections import apply_notice_corrections
+from remaining_price_sources import PLAN_LIST
 
 ROOT = Path(__file__).resolve().parent
 CATALOG = ROOT / 'catalog.json'
@@ -51,7 +53,10 @@ def relevant_text(html: str) -> str:
 
 
 def run() -> None:
-    cat = json.loads(CATALOG.read_text(encoding='utf-8'))
+    cat = apply_notice_corrections(json.loads(CATALOG.read_text(encoding='utf-8')))
+    for c in cat['clinics']:
+        if c.get('id') in PLAN_LIST:
+            c['url']=PLAN_LIST[c['id']]
     old = json.loads(STATE.read_text(encoding='utf-8')) if STATE.exists() else {}
     seen = set()
     sources = []
@@ -105,7 +110,7 @@ def run() -> None:
                 entry['status'] = 'changed'
                 entry['review_pending_since'] = pending[key]['since']
             related=[c for c in cat['clinics'] if normalize(c.get('url',''))==key and curated(c)]
-            if related and (entry['status']=='changed' or only or any(c.get('price_review_pending') for c in related)):
+            if related and (entry['status'] in ('new','changed') or only is not None or any(c.get('price_review_pending') for c in related)):
                 verified=[refresh(c,rsp.text,rsp.url,now,shared=len(names)>1) for c in related]
                 if all(verified):
                     pending.pop(key,None)
@@ -118,9 +123,11 @@ def run() -> None:
                     entry['review_pending_since']=pending[key]['since']
                     entry['price_refresh']='pending'
                     entry['reasons']=[c.get('price_review_reason','') for c in related if c.get('price_review_pending')]
+            entry['checked_at']=now
             entry['text_sample'] = text[:250] if entry['status'] == 'changed' else ''
         except Exception as exc:
             entry['status'] = 'error'
+            entry['checked_at']=now
             entry['error'] = str(exc)[:120]
             for c in cat['clinics']:
                 if normalize(c.get('url',''))==key and curated(c):

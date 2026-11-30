@@ -122,7 +122,10 @@ def run():
         data=outcome.get(item['id'])
         item['official_checked_at']=now()
         item['official_attempts']=item.get('official_attempts',0)+1
-        if not data:continue
+        if not data:
+            item['candidate_review_reason']='공식 페이지 접근·기관 동일성·제품별 가격 단위 중 하나 이상 검증 실패'
+            continue
+        item.pop('candidate_review_reason',None)
         item['prices']={d:data['prices'].get(d) for d in ('2.5','5','7.5','10','12.5','15')}
         item['price_integrity']='strict_v2'
         item['price_evidence']=data['evidence']

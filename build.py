@@ -10,6 +10,31 @@ finds=json.loads((ROOT/'discoveries.json').read_text(encoding='utf-8')) if (ROOT
 changes=json.loads((ROOT/'scan_changes.json').read_text(encoding='utf-8')) if (ROOT/'scan_changes.json').exists() else {}
 national=json.loads((ROOT/'national_discovery.json').read_text(encoding='utf-8')) if (ROOT/'national_discovery.json').exists() else {}
 read=lambda x:(ROOT/x).read_text(encoding='utf-8')
+# Diagnose every row, including never-verified discovery candidates.
+from collections import Counter
+for c in cat.get('clinics',[]):
+    valid=[d for d in DOSES if published_price(c,d) is not None]
+    if valid:
+        state='가격 확인' if c.get('status')!='paused' else '가격 확인·처방 중단 기록'
+        reason='확인된 용량 '+', '.join(valid)+'mg; 나머지 용량의 가격/취급 여부 별도'
+    elif c.get('status')=='paused':
+        state='처방 중단 기록';reason=c.get('price_review_reason') or '처방 재개 여부 확인 필요'
+    elif c.get('identity_conflict'):
+        state='기관 동일성 미확인';reason='동명 기관·주소·공식 사이트 대조 필요'
+    elif c.get('official_price_audit_status')=='page_unavailable' or '접근 실패' in c.get('price_review_reason',''):
+        state='접근 실패';reason=c.get('price_review_reason') or '공식 원문 접근 실패'
+    elif c.get('price_review_reason'):
+        state='가격 검증 보류';reason=c['price_review_reason']
+    elif c.get('status')=='candidate':
+        state='발굴 후보'
+        reason=c.get('candidate_review_reason') or ('공식 페이지 가격·기관 검증 대기' if c.get('official_url_hint') else '공식 의료기관 페이지 미확인')
+    else:
+        state='공식 가격 미확인';reason='공개 가격 단위 또는 현재 가격 미확인'
+    c['review_state']=state
+    c['review_reason']=reason
+    c['review_checked_at']=c.get('price_review_attempted_at') or c.get('official_price_audited_at') or c.get('official_checked_at') or ''
+    c['review_valid_doses']=valid
+print('PRICE REVIEW COVERAGE',dict(Counter(c['review_state'] for c in cat['clinics'])))
 def jsjson(d):return json.dumps(d,ensure_ascii=False,separators=(',',':')).replace('<','\\u003c').replace('>','\\u003e').replace('&','\\u0026')
 html=read('index.template.html').replace('__CATALOG_JSON__',jsjson(public_catalog(cat))).replace('__DISCOVERIES_JSON__',jsjson(finds)).replace('__CHANGES_JSON__',jsjson(changes)).replace('__NATIONAL_JSON__',jsjson(national))
 # Avoid file:// import errors from standalone HTML, inline monitor snapshot (no web request)
@@ -45,4 +70,8 @@ with (ROOT/'catalog.csv').open('w',encoding='utf-8-sig',newline='') as fh:
               '확인' if trusted(r) else '원문 단위 검증 대기',
               json.dumps(r.get('price_evidence',{}),ensure_ascii=False,separators=(',',':')),
               r.get('price_unit_reviewed_at') or r.get('official_price_audited_at','')])
+with (ROOT/'price-review.csv').open('w',encoding='utf-8-sig',newline='') as f:
+ w=csv.writer(f);w.writerow(['병원 ID','병원명','발견 경로','기관 상태','가격 검증 상태','사유','마지막 검증 시각','검증 용량','원문 주소'])
+ for c in cat['clinics']:
+  w.writerow([c['id'],c['name'],c.get('discovery',''),c.get('status',''),c['review_state'],c['review_reason'],c['review_checked_at'],' / '.join(c['review_valid_doses']),c.get('price_source_verified_url') or c.get('url','')])
 print('Built HTML+CSV:',len(cat['clinics']),'items',sum(bool(r.get('events')) for r in cat['clinics']),'with events',len(finds.get('archive',[])),'discovery hits')

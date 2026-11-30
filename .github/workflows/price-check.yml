@@ -14,6 +14,7 @@ on:
       - 'watch_sources.py'
       - 'curated_refresh.py'
       - 'price_recovery.py'
+      - 'remaining_price_sources.py'
       - 'clinic_notices.py'
       - 'dynamic_price.py'
       - 'enrich_official.py'
@@ -59,6 +60,7 @@ jobs:
           python price_audit.py --self-test
           python curated_refresh.py
           python price_recovery.py
+          python remaining_price_sources.py
           python clinic_notices.py --self-test
           python dynamic_price.py
           python collect_promotions.py --self-test
@@ -114,7 +116,9 @@ jobs:
         run: |
           if [ "$FAST_REFRESH" = "true" ]; then
             python watch_sources.py --pending
-            python price_audit.py --limit 450
+            python bulk_verify.py --limit 160
+            python enrich_official.py
+            python price_audit.py --limit 500
           else
             python watch_sources.py
           fi
@@ -177,7 +181,7 @@ jobs:
           fi
 
           for attempt in 1 2 3; do
-            git add catalog.json catalog.csv discoveries.json watch_state.json monitor.js index.html scan_changes.json national_registry.json.gz national_source_state.json national_discovery.json price_audit.json
+            git add catalog.json catalog.csv price-review.csv discoveries.json watch_state.json monitor.js index.html scan_changes.json national_registry.json.gz national_source_state.json national_discovery.json price_audit.json
             if git diff --staged --quiet; then
               echo "No updated data to commit"
               exit 0

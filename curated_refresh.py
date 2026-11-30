@@ -8,6 +8,7 @@ from strict_price_parser import extract_with_evidence
 from price_audit import suspicious
 from dynamic_price import table_prices, rendered_html, official_article_prices
 from price_recovery import recovery, scoped_structured_prices
+from remaining_price_sources import reviewed_table, treatment_prices, PLAN_LIST
 import requests
 
 DOSES=('2.5','5','7.5','10','12.5','15')
@@ -162,7 +163,26 @@ def refresh(c,html,url,at,shared=False):
         c['source_refresh_status']='pending'
         return False
     if urlsplit(c.get('url','')).hostname!=urlsplit(url).hostname:return hold()
-    if c.get('id')=='nagoya-joy':
+    if c.get('id') in ('marugoto','lapis-tenjin'):
+        prices,proof,day=reviewed_table(html,url,c['id'],at)
+        if not prices:return hold('공식 개정일·명시 수량·현재 가격 열의 일치 확인 실패')
+        c['price_effective_from']=day
+        c['price_effective_scope']='진료일 기준' if c['id']=='lapis-tenjin' else '개정 가격'
+        c['price_total_inclusive']=c['id']=='marugoto'
+        effective=''
+    elif c.get('id') in PLAN_LIST:
+        prices,proof=treatment_prices(c['id'])
+        if not prices:return hold('공식 개별 진료 플랜 가격·수량 확인 실패 또는 접근 제한')
+        effective=''
+    elif c.get('id')=='koyomi' and c.get('status')=='paused':
+        return hold('기존 처방 중단 기록; 재개 여부 미확인. 현재 비교 제외')
+    elif c.get('id')=='kakuyasu':
+        return hold('제휴 의료기관 진료 티켓 플랫폼; 실제 처방 의료기관·가격 단위 별도 검증 필요')
+    elif c.get('id')=='geunal-osaka':
+        return hold('공개 진료 안내 페이지에는 용량별 금액 미기재; 현재 가격표 별도 확인 필요')
+    elif c.get('id')=='pique':
+        return hold('제3자 예약 플랫폼 행사; 공식 일반가 미확인')
+    elif c.get('id')=='nagoya-joy':
         result=joy_current_prices(at)
         if not result:return hold('최신 개정 공지·한국어 FAQ 12펜 총액 교차검증 실패')
         prices,proof,day,source=result
@@ -260,7 +280,16 @@ def refresh(c,html,url,at,shared=False):
     c.pop('price_review_reason',None)
     c['source_refresh_status']='verified'
     c['official_price_audited_at']=at
-    if c.get('id')=='nagoya-joy':
+    if c.get('id')=='marugoto':
+        c['basis']='공식 12펜 진료·배송·세금 포함 총액; 12펜 열에 없는 용량은 미표시'
+        c['fees']='진찰료·배송료·세금 포함'
+    elif c.get('id')=='lapis-tenjin':
+        c['basis']='9월 1일 이후 진료일 적용 공식 4펜 가격 × 3; 12펜 일괄 처방 미확인'
+        c['fees']='방일·해외 거주 초진 4,000엔, 국내 초진 2,000엔, 재진 무료, 증명서 3,000엔'
+    elif c.get('id') in PLAN_LIST:
+        c['basis']='공식 개별 치료 플랜 명시 수량·세금 포함 가격; 4펜 가격은 12펜 단순 환산이며 일괄 처방 보장 아님'
+        if c['id']=='origami':c['reservation_status']='공식 안내: 정기 신규 접수 일시 중단; 일반 진료 여부 별도 확인'
+    elif c.get('id')=='nagoya-joy':
         c['basis']='공식 12펜 총액 (약값·진료·냉장배송·세금 포함; 약값만 분리 불가). 초진·재진 동일; 처방 여부 의사 판단'
         c['fees']='진료비·냉장배송·세금 포함, 한국어 FAQ의 영문 증명서 무료'
         c['notes']='9/26 개정 및 한국어 FAQ 교차검증. 12.5·15mg 미취급. 대면 진료·직접 수령 불가. 실제 재고 및 처방 가능 여부 별도.'

@@ -89,6 +89,8 @@ jobs:
           Path('_site/release-${{ github.run_id }}/index.html').write_text(s,encoding='utf-8')
           PY
           cp catalog.csv _site/catalog.csv
+          cp price-review.csv _site/price-review.csv
+          cp price-review.csv _site/release-${{ github.run_id }}/price-review.csv
           touch _site/.nojekyll
       - name: Upload website
         uses: actions/upload-pages-artifact@v3
