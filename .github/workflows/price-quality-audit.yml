@@ -10,7 +10,7 @@ on:
       - 'price_audit.py'
       - 'build.py'
       - 'scan_changes.py'
-      - 'index.template.html'
+      # UI-only edits must not start competing price-audit jobs.
   workflow_dispatch:
 permissions:
   contents: write

@@ -3,8 +3,9 @@
 from pathlib import Path
 import csv, io, json
 from price_integrity import public_catalog, published_price, DOSES
+from notice_corrections import apply_notice_corrections
 ROOT=Path(__file__).resolve().parent
-cat=json.loads((ROOT/'catalog.json').read_text(encoding='utf-8'))
+cat=apply_notice_corrections(json.loads((ROOT/'catalog.json').read_text(encoding='utf-8')))
 finds=json.loads((ROOT/'discoveries.json').read_text(encoding='utf-8')) if (ROOT/'discoveries.json').exists() else {}
 changes=json.loads((ROOT/'scan_changes.json').read_text(encoding='utf-8')) if (ROOT/'scan_changes.json').exists() else {}
 national=json.loads((ROOT/'national_discovery.json').read_text(encoding='utf-8')) if (ROOT/'national_discovery.json').exists() else {}

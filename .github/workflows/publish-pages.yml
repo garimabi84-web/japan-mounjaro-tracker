@@ -20,6 +20,8 @@ on:
       - "scan_changes.json"
       - "price_integrity.py"
       - "catalog.json"
+      - "notice_corrections.py"
+      - "build.py"
 
 permissions:
   contents: read
@@ -47,7 +49,9 @@ jobs:
         run: |
           python price_integrity.py
           python scan_changes.py --self-test
+          python notice_corrections.py
           python build.py
+          python notice_corrections.py --verify-html
       - name: Verify tracker HTML and JavaScript
         run: |
           python -m py_compile build.py
