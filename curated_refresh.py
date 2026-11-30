@@ -81,6 +81,73 @@ def verified_official_price_source(c,url):
     return bool(source and u.scheme=='https' and (u.hostname or '').removeprefix('www.')==source[0]
                 and u.path.rstrip('/')==source[1].rstrip('/'))
 
+
+JOY_HOST='nagoya-joy-clinic.com'
+JOY_FAQ='https://'+JOY_HOST+'/ko/faq-ko/'
+def joy_totals(html,url,faq=False):
+    """Accept only explicit 12-pen totals from the clinic's own pages."""
+    from price_engine_v2 import norm
+    if urlsplit(url).hostname!=JOY_HOST:return {},{}
+    soup=BeautifulSoup(html,'html.parser')
+    page=norm(soup.get_text(' ',strip=True))
+    if faq:
+        if not ('마운자로' in page and '진료비' in page and '배송비' in page and '모두 포함' in page):return {},{}
+    elif not ('マンジャロ' in page and '送料込み' in page and '総額' in page and '初診' in page):return {},{}
+    options=[]
+    for table in soup.select('table'):
+        rows=[[norm(c.get_text(' ',strip=True)) for c in tr.find_all(['th','td'],recursive=False)] for tr in table.select('tr')]
+        rows=[r for r in rows if r]
+        if not rows:continue
+        header=rows[0]
+        idx=[j for j,x in enumerate(header) if re.search(r'3\s*(?:ヶ月|ヵ月|개월)\s*(?:분|分)?',x) and re.search(r'12\s*(?:本|개|펜)',x)]
+        if len(idx)!=1:continue
+        j=idx[0];prices={};proof={};bad=False
+        for row in rows[1:]:
+            if len(row)<=j:continue
+            d=re.fullmatch(r'(2\.5|5(?:\.0)?|7\.5|10(?:\.0)?|12\.5|15(?:\.0)?)\s*mg',row[0],re.I)
+            m=re.fullmatch(r'\s*(?:¥\s*)?([\d,]+)\s*(?:円|엔)?\s*',row[j])
+            if not d or not m:continue
+            k=d[1].removesuffix('.0');raw=int(m[1].replace(',',''))
+            if k in prices or raw<=0:bad=True;break
+            prices[k]=raw
+            proof[k]={'dose':k,'raw_yen':raw,'pens':12,'equivalent_12':raw,'quote':' | '.join([row[0],header[j],row[j]]),'source_url':url,'source_type':'진료·배송·세금 포함 공식 총액','unit_label':'12펜 총액','method':'공식 12펜 총액; 최신 공지와 한국어 FAQ 교차검증','tax':'세금 포함'}
+        if not bad and set(prices)==set(DOSES[:4]):options.append((prices,proof))
+    if not options or any(a[0]!=options[0][0] for a in options):return {},{}
+    return options[0]
+
+def joy_current_prices(at):
+    """Discover the latest applicable revision, never resurrect the August price."""
+    from urllib.parse import urljoin
+    from datetime import date
+    from price_engine_v2 import norm
+    def fetch(url):
+        r=requests.get(url,timeout=(5,15));r.raise_for_status()
+        if urlsplit(r.url).hostname!=JOY_HOST:raise ValueError('unexpected host')
+        return r
+    try:
+        listing=fetch('https://'+JOY_HOST+'/news/')
+        links=set()
+        for a in BeautifulSoup(listing.content,'html.parser').select('a[href]'):
+            u=urljoin(listing.url,a['href'])
+            if urlsplit(u).hostname==JOY_HOST and re.fullmatch(r'/news/mounjaro-price-revision-[^/]+/?',urlsplit(u).path):links.add(u)
+        revisions=[]
+        for u in sorted(links):
+            r=fetch(u)
+            t=norm(BeautifulSoup(r.content,'html.parser').get_text(' ',strip=True))
+            d=re.search(r'(20\d{2})年\s*(\d{1,2})月\s*(\d{1,2})日(?:\s*\([^)]*\))?\s*処方分より',t)
+            if not d:return None
+            day=date(*map(int,d.groups()))
+            if day<=date.fromisoformat(at[:10]):revisions.append((day,r))
+        if not revisions:return None
+        day,r=max(revisions,key=lambda x:x[0])
+        prices,proof=joy_totals(r.content,r.url)
+        faq=fetch(JOY_FAQ)
+        second,_=joy_totals(faq.content,faq.url,True)
+        if not prices or second!=prices:return None
+        for e in proof.values():e['corroboration_url']=faq.url
+        return prices,proof,day.isoformat(),r.url
+    except Exception:return None
+
 def curated(c):
     return c.get('discovery') not in ('national','auto') and c.get('status')!='candidate'
 
@@ -95,7 +162,19 @@ def refresh(c,html,url,at,shared=False):
         c['source_refresh_status']='pending'
         return False
     if urlsplit(c.get('url','')).hostname!=urlsplit(url).hostname:return hold()
-    if c.get('id')=='mirai-medical':
+    if c.get('id')=='nagoya-joy':
+        result=joy_current_prices(at)
+        if not result:return hold('최신 개정 공지·한국어 FAQ 12펜 총액 교차검증 실패')
+        prices,proof,day,source=result
+        c['price_effective_from']=day
+        c['price_effective_scope']='처방분 · 진료·배송 포함 총액'
+        c['price_total_inclusive']=True
+        c['url']=source
+        url=source
+        c['foreign']='yes'
+        c['partial_price_verification']=False
+        effective=''
+    elif c.get('id')=='mirai-medical':
         parsed=mirai_fukuoka_prices(html,url)
         if not parsed:return hold('공식 한국어 원내 처방 4펜 표의 제품·용량·수량·금액 확인 실패')
         prices,proof=parsed
@@ -181,7 +260,11 @@ def refresh(c,html,url,at,shared=False):
     c.pop('price_review_reason',None)
     c['source_refresh_status']='verified'
     c['official_price_audited_at']=at
-    if effective:
+    if c.get('id')=='nagoya-joy':
+        c['basis']='공식 12펜 총액 (약값·진료·냉장배송·세금 포함; 약값만 분리 불가). 초진·재진 동일; 처방 여부 의사 판단'
+        c['fees']='진료비·냉장배송·세금 포함, 한국어 FAQ의 영문 증명서 무료'
+        c['notes']='9/26 개정 및 한국어 FAQ 교차검증. 12.5·15mg 미취급. 대면 진료·직접 수령 불가. 실제 재고 및 처방 가능 여부 별도.'
+    elif effective:
         c['price_effective_from']=effective
         c['price_effective_scope']='신규 예약분'
         c['basis']=effective+' 신규 예약분 공식 4펜 약값 × 3; 기존 예약은 별도 조건'
@@ -236,5 +319,9 @@ def self_test():
     bad={'id':'yamamoto','url':'https://example.com/beauty/m-diet/','discovery':'sns','prices':{}}
     assert not refresh(bad,rows,bad['url'],'2026-11-30')
     assert not verified_official_price_source(y,'https://yamamotoclinic.or.jp/unrelated/')
+    joy='<p>マンジャロ 送料込み 総額 初診</p><table><tr><th>用量</th><th>2ヶ月分 8本</th><th>3ヶ月分 12本</th></tr>'+''.join(f'<tr><td>{d}mg</td><td>1,000円</td><td>{v:,}円</td></tr>' for d,v in zip(DOSES[:4],(31980,62880,89880,105980)))+'</table>'
+    assert joy_totals(joy,'https://'+JOY_HOST+'/news/mounjaro-price-revision-0926/')[0]['10']==105980
+    assert not joy_totals(joy.replace('12本','4本'),'https://'+JOY_HOST+'/news/mounjaro-price-revision-0926/')[0]
+    assert not joy_totals(joy,'https://example.com/')[0]
     print('Curated refresh tests passed: explicit dosage/units, separate shipping, effective date, fail-closed')
 if __name__=='__main__':self_test()
