@@ -37,6 +37,34 @@ def ub_prices(html,url):
                   'unit_label':'4펜 약값','method':'4펜 약값과 12펜 배송포함 총액 교차검증'}
     return prices,proof,effective
 
+
+def mirai_fukuoka_prices(html,url):
+    """Explicit Korean in-clinic 4-pen rows; do not mix online plans or fees."""
+    u=urlsplit(url)
+    if u.hostname!='miraimedical.com' or u.path.rstrip('/')!='/treatment/online/diet/kr':return None
+    soup=BeautifulSoup(html,'html.parser')
+    candidates=[]
+    for table in soup.select('table'):
+        text=unicodedata.normalize('NFKC',' '.join(table.stripped_strings))
+        if not re.search(r'VAT\s*포함|税込',text,re.I):continue
+        prices={};proof={}
+        for tr in table.select('tr'):
+            cells=[unicodedata.normalize('NFKC',' '.join(cell.stripped_strings)).strip() for cell in tr.find_all(['td','th'],recursive=False)]
+            if len(cells)!=2:continue
+            m=re.fullmatch(r'마운자로\s*(2\.5|5|7\.5|10|12\.5|15)\s*mg\s*4\s*펜\s*\(\s*1\s*개월분\s*\)',cells[0],re.I)
+            if not m:continue
+            v=re.fullmatch(r'([\d,]+)\s*(?:円|엔)',cells[1])
+            if not v:return None
+            d=m[1];p=int(v[1].replace(',',''))
+            if d in prices or p<=0:return None
+            prices[d]=3*p
+            proof[d]={'dose':d,'raw_yen':p,'pens':4,'equivalent_12':3*p,'quote':' | '.join(cells),'source_url':url,'source_type':'4펜(1개월분)','unit_label':'4펜 약값','method':'공식 한국어 원내 처방표 × 3','tax':'VAT 포함'}
+        if prices:candidates.append((prices,proof))
+    if len(candidates)!=1:return None
+    prices,proof=candidates[0]
+    if not set(DOSES[:5])<=set(prices):return None
+    return prices,proof
+
 def curated(c):
     return c.get('discovery') not in ('national','auto') and c.get('status')!='candidate'
 
@@ -45,11 +73,17 @@ def refresh(c,html,url,at,shared=False):
     old={d:v for d,v in c.get('prices',{}).items() if d in DOSES and isinstance(v,(int,float)) and v>0}
     def hold(reason='가격 원문 단위·조건 재확인 필요'):
         c['price_review_reason']=reason
+        c['price_review_attempted_at']=at
         c['price_review_pending']=True
         c['source_refresh_status']='pending'
         return False
     if urlsplit(c.get('url','')).hostname!=urlsplit(url).hostname:return hold()
-    if c.get('id')=='ckk':
+    if c.get('id')=='mirai-medical':
+        parsed=mirai_fukuoka_prices(html,url)
+        if not parsed:return hold('공식 한국어 원내 처방 4펜 표의 제품·용량·수량·금액 확인 실패')
+        prices,proof=parsed
+        effective=''
+    elif c.get('id')=='ckk':
         prices,proof=table_prices(html,url)
         if not prices or not set(old)<=set(prices):return hold('공식 일반 플랜 12펜 열 확인 실패')
         effective=''
@@ -108,6 +142,7 @@ def refresh(c,html,url,at,shared=False):
     c['price_evidence']=proof
     c['price_verified']=True
     c['price_review_pending']=False
+    c['price_review_attempted_at']=at
     c.pop('price_review_reason',None)
     c['source_refresh_status']='verified'
     c['official_price_audited_at']=at
@@ -117,6 +152,9 @@ def refresh(c,html,url,at,shared=False):
         c['basis']=effective+' 신규 예약분 공식 4펜 약값 × 3; 기존 예약은 별도 조건'
         c['fees']='진찰료·카드 수수료 없음; 배송료 지역별 별도'
         c['notes']='공식 안내: 11월 28일 현재 이미 예약한 환자는 기존 요금 적용. 가격표는 신규 예약 적용분.'
+    elif c.get('id')=='mirai-medical':
+        c['basis']='공식 한국어 원내 처방 4펜(1개월분) 약값 × 3; 12펜 일괄 처방 여부 별도'
+        c['fees']='초회 상담료 1,650엔, 재진 990엔, 증명서 3,300엔 별도'
     elif c.get('id') in ('mirai-medical-tokyo','sururim-tenjin'):
         c['basis']='공식 3개월(12펜) 약값'+(' · 원문 기준 '+c['price_source_date']+' · 조회일 '+at[:10] if c.get('price_source_date') else ' · 메인 가격표 확인')
         if c.get('id')=='mirai-medical-tokyo':
@@ -141,5 +179,12 @@ def self_test():
     assert not refresh(c,html.replace('109,215','109,216'),url,'2026-11-30')
     assert c['price_review_pending'] and c['prices']['10']==108000
     assert not refresh({'id':'x','url':'https://example.com/','discovery':'sns'},html,'https://example.com/','2026-11-30')
+    mirai_url='https://miraimedical.com/treatment/online/diet/kr/'
+    mirai='<h2>병원 내 처방</h2><table><tr><th>메뉴</th><th>보통(VAT 포함)</th></tr>'+''.join(f'<tr><td>마운자로 {d}mg 4펜(1개월분)</td><td>{v:,}円</td></tr>' for d,v in zip(DOSES[:5],(12000,22000,30000,38000,46000)))+'</table>'
+    m={'id':'mirai-medical','url':mirai_url,'discovery':'korean_official','prices':{'10':114000}}
+    assert refresh(m,mirai,mirai_url,'2026-11-30')
+    assert m['prices']['10']==114000 and m['price_evidence']['10']['pens']==4 and m['prices']['15'] is None
+    assert not refresh(m,mirai.replace('4펜','1펜'),mirai_url,'2026-11-30')
+    assert not refresh(m,mirai.replace('마운자로','젭바운드'),mirai_url,'2026-11-30')
     print('Curated refresh tests passed: explicit dosage/units, separate shipping, effective date, fail-closed')
 if __name__=='__main__':self_test()
