@@ -108,7 +108,21 @@ def scoped_structured_prices(html,url,clinic,at):
                 if clinic.startswith('light-') and re.fullmatch(r'お薬代\s*\(12本\)',lab):
                     m=re.fullmatch(r'(?:お薬代\s*\(12本\)\s*)?([\d,]+)円',cell)
                     unit=re.search(r'セット価格\s*:\s*1本\s*([\d,]+)円',row[0])
-                    if m and unit and int(m[1].replace(',',''))==12*int(unit[1].replace(',','')):n=12;raw=int(m[1].replace(',',''))
+                    if m and unit and int(m[1].replace(',',''))==12*int(unit[1].replace(',','')):
+                        n=12;raw=int(m[1].replace(',',''))
+                        # Verify route-specific payment columns against the same drug-only amount.
+                        def route_amount(label):
+                            if header.count(label)!=1:return None
+                            k=header.index(label)
+                            if k>=len(row):return None
+                            v=re.fullmatch(re.escape(label)+r'\s*([\d,]+)円|([\d,]+)円',row[k])
+                            return int((v[1] or v[2]).replace(',','')) if v else None
+                        visit,online=route_amount('来院'),route_amount('オンライン')
+                        if visit is None or online is None or not raw<=visit<=online:
+                            continue
+                        add(d,n,raw,' | '.join([row[0],lab,cell,header[header.index('来院')]+': '+row[header.index('来院')],header[header.index('オンライン')]+': '+row[header.index('オンライン')]]))
+                        found[d][1].update({'visit_total_yen':visit,'online_total_yen':online,'route_total_yen':online if clinic=='light-online' else visit})
+                        continue
                 elif clinic=='ehealth' and lab=='改定後':
                     pack=re.fullmatch(r'(?:1ヶ月\s*\(4本\)|3ヶ月\s*\(12本\))',heading)
                     if pack:

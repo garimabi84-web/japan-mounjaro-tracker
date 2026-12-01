@@ -115,7 +115,7 @@ jobs:
           FAST_REFRESH: ${{ github.event_name == 'push' && startsWith(github.event.head_commit.message, 'Fix curated price refresh') }}
         run: |
           if [ "$FAST_REFRESH" = "true" ]; then
-            python watch_sources.py --pending
+            python watch_sources.py --pending --shared
             python bulk_verify.py --limit 160
             python enrich_official.py
             python price_audit.py --limit 500

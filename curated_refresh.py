@@ -185,13 +185,16 @@ def silk_prices(html,url,clinic):
             if d in prices or p<=0:bad=True;break
             prices[d]=p*3
             proof[d]={'dose':d,'raw_yen':p,'pens':4,'equivalent_12':p*3,'quote':' | '.join([own,row[0],rows[0][j],row[j]]),'source_url':url,'source_type':'2~5개월 처방의 4펜 월액','unit_label':'4펜 월액','method':'방문·온라인 구분된 표의 2~5개월 열 × 3','tax':'세금 포함'}
-        if bad or set(prices)!=set(DOSES):continue
+        if bad:continue
         if route in groups:return {},{}
         groups[route]=(prices,proof)
     # Both independently scoped tables must be present, so that an unlabeled
     # or duplicated route cannot silently be assigned to the wrong record.
-    if set(groups)!={'visit','online'}:return {},{}
-    return groups['online' if clinic=='silk-online' else 'visit']
+    # The online caption is explicit. The unmarked in-clinic table may
+    # only be attributed when both route captions were identified.
+    target='online' if clinic=='silk-online' else 'visit'
+    if target=='visit' and not {'visit','online'}<=set(groups):return {},{}
+    return groups.get(target,({},{}))
 
 def curated(c):
     return c.get('discovery') not in ('national','auto') and c.get('status')!='candidate'
@@ -331,7 +334,8 @@ def refresh(c,html,url,at,shared=False):
     if c.get('id') in ('silk-visit','silk-online'):
         c['basis']='공식 '+('온라인' if c['id']=='silk-online' else '원내')+' 2~5개월 처방 4펜 월액 × 3; 실제 처방 여부 별도'
         c['price_total_inclusive']=c['id']=='silk-online'
-        c['partial_price_verification']=False
+        c['fees']='온라인 진찰료·일반 배송료 0엔; 오키나와·일부 도서지역 추가 배송비 가능' if c['id']=='silk-online' else '원내 처방 금액; 별도 진찰료 적용 여부 확인 필요'
+        c['partial_price_verification']=set(prices)!=set(DOSES)
     elif c.get('id')=='marugoto':
         c['basis']='공식 12펜 진료·배송·세금 포함 총액; 12펜 열에 없는 용량은 미표시'
         c['fees']='진찰료·배송료·세금 포함'
@@ -361,7 +365,12 @@ def refresh(c,html,url,at,shared=False):
             c['basis']+='; 12.5·15mg 금액 미확인' if c.get('partial_price_verification') else ''
         else:
             c['fees']='처방 시 진찰료 0엔, 미처방 5,500엔, 증명서 3,300엔 별도'
-    elif c.get('id') in ('light-visit','light-online','ehealth','mil','japan-net-clinic','modena','kichijoji'):
+    elif c.get('id') in ('light-visit','light-online'):
+        c['basis']='공식 12펜 약값; 방문·온라인 실제 총액 별도 확인'
+        c['price_total_inclusive']=False
+        extra={e['route_total_yen']-e['raw_yen'] for e in proof.values()}
+        c['fees']=('방문 총액은 약값에 진찰료 별도' if c['id']=='light-visit' else '온라인 총액은 약값에 진찰료·배송료 별도; 도서지역 추가 배송료 가능')+(' · 일반 추가비용 '+str(next(iter(extra)))+'엔' if len(extra)==1 else ' · 용량별 총액은 상세 근거 확인')
+    elif c.get('id') in ('ehealth','mil','japan-net-clinic','modena','kichijoji'):
         c['basis']='공식 약값 열의 단위별 가격 검증 · 12펜 직접가 또는 소량 약값 환산; 진찰·배송 별도'
         if c.get('id')=='ehealth':c['basis']+=' · 7.5/10mg는 4펜 단위 가격 환산'
     elif old!=prices:

@@ -5,6 +5,7 @@ Changed curated official sources are revalidated in the same scan; ambiguous pri
 remain pending and are not published as verified.
 """
 from __future__ import annotations
+import copy
 import hashlib
 import json
 import re
@@ -66,7 +67,7 @@ def run() -> None:
         only={c['id'] for c in cat['clinics'] if curated(c) and (c.get('price_review_pending') or not any(isinstance(v,(int,float)) and v>0 for v in c.get('prices',{}).values()))}
         if DISPLAY.exists():
             prev=json.loads(DISPLAY.read_text(encoding='utf-8').strip().removeprefix('window.__PRICE_WATCH__ = ').removesuffix(';'))
-            urls={normalize(x['url']) for x in prev.get('sources',[]) if x.get('price_refresh')=='pending' or x.get('status')=='error'}
+            urls={normalize(x['url']) for x in prev.get('sources',[]) if x.get('price_refresh') in ('pending','partial') or x.get('status')=='error'}
             only.update(c['id'] for c in cat['clinics'] if normalize(c.get('url','')) in urls)
     if only is not None and DISPLAY.exists():
         prior_sources = json.loads(DISPLAY.read_text(encoding='utf-8').strip().removeprefix('window.__PRICE_WATCH__ = ').removesuffix(';')).get('sources', [])
@@ -76,7 +77,7 @@ def run() -> None:
     session = requests.Session()
     session.headers.update({'User-Agent': UA, 'Accept-Language': 'ja,ko;q=0.8,en;q=0.7'})
     for clinic in cat['clinics']:
-        if only is not None and clinic.get('id') not in only:
+        if only is not None and clinic.get('id') not in only and not ( '--shared' in sys.argv and sum(x.get('status')!='candidate' and normalize(x.get('url',''))==normalize(clinic.get('url','')) for x in cat['clinics'])>1):
             continue
         if clinic.get('status') == 'candidate':
             continue  # candidate URL may be an SNS post; no official price page yet
@@ -87,8 +88,9 @@ def run() -> None:
         if key in seen:
             continue
         seen.add(key)
-        names = [x['name'] for x in cat['clinics'] if normalize(x.get('url', '')) == key]
-        entry = {'name': names[0], 'url': url, 'status': None}
+        members=[x for x in cat['clinics'] if x.get('status')!='candidate' and normalize(x.get('url',''))==key]
+        names=[x['name'] for x in members]
+        entry={'name':' / '.join(names),'url':url,'status':None,'clinic_ids':[x['id'] for x in members]}
         try:
             rsp = session.get(url, timeout=(5, 11), allow_redirects=True)
             rsp.raise_for_status()
@@ -107,11 +109,25 @@ def run() -> None:
             if entry['status'] == 'changed':
                 pending[key] = pending.get(key, {'since': now, 'name': entry['name']})
             elif key in pending:
-                entry['status'] = 'changed'
                 entry['review_pending_since'] = pending[key]['since']
-            related=[c for c in cat['clinics'] if normalize(c.get('url',''))==key and curated(c)]
-            if related and (entry['status'] in ('new','changed') or only is not None or any(c.get('price_review_pending') for c in related)):
-                verified=[refresh(c,rsp.text,rsp.url,now,shared=len(names)>1) for c in related]
+            related=[c for c in members if curated(c)]
+            if related and (entry['status'] in ('new','changed') or only is not None or key in pending or any(c.get('price_review_pending') for c in related)):
+                verified=[]
+                entry['clinic_results']={}
+                for c in related:
+                    # One record's parser error cannot invalidate its siblings.
+                    trial=copy.deepcopy(c)
+                    try:
+                        ok=refresh(trial,rsp.text,rsp.url,now,shared=len(members)>1)
+                        c.update(trial)
+                    except Exception as exc:
+                        ok=False
+                        c['price_review_attempted_at']=now
+                        c['price_review_reason']='가격 파서 오류: '+str(exc)[:120]
+                        c['price_review_pending']=True
+                        c['source_refresh_status']='pending'
+                    verified.append(ok)
+                    entry['clinic_results'][c['id']]={'status':'verified' if ok else 'pending','reason':c.get('price_review_reason','')}
                 if all(verified):
                     pending.pop(key,None)
                     entry['status']='changed' if prior!=new_hash else 'unchanged'
@@ -119,9 +135,9 @@ def run() -> None:
                     entry['price_refresh']='verified'
                 else:
                     pending[key]=pending.get(key,{'since':now,'name':entry['name']})
-                    entry['status']='changed'
+                    entry['status']='changed' if prior!=new_hash else 'unchanged'
                     entry['review_pending_since']=pending[key]['since']
-                    entry['price_refresh']='pending'
+                    entry['price_refresh']='partial' if any(verified) else 'pending'
                     entry['reasons']=[c.get('price_review_reason','') for c in related if c.get('price_review_pending')]
             entry['checked_at']=now
             entry['text_sample'] = text[:250] if entry['status'] == 'changed' else ''

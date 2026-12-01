@@ -138,14 +138,14 @@ def changes(before, after):
         if u.startswith('https://'):
             from urllib.parse import urlsplit,urlunsplit
             sp=urlsplit(u)
-            key=urlunsplit((sp.scheme,sp.netloc.lower(),sp.path.rstrip('/') or '/','',''))
-            rev_urls.setdefault(key,c)
+            key=urlunsplit((sp.scheme,sp.netloc.lower(),sp.path.rstrip('/') or '/',sp.query,''))
+            if c.get('status')!='candidate':rev_urls.setdefault(key,[]).append(c)
     for url, digest in after.get('hashes',{}).items():
         if url in before.get('hashes',{}) and before['hashes'][url] != digest:
-            x=rev_urls.get(url,{})
-            out.append({'type':'source','clinic_id':x.get('id',''),
-                        'clinic':x.get('name',url),'source_url':url,
-                        'label':('공식 출처 변경 · 가격 재검증 완료' if x.get('source_refresh_status')=='verified' else '공식 출처 내용 변경 감지 · 가격 재확인 필요')})
+            for x in rev_urls.get(url,[{}]):
+                out.append({'type':'source','clinic_id':x.get('id',''),
+                            'clinic':x.get('name',url),'source_url':url,
+                            'label':('공식 출처 변경 · 가격 재검증 완료' if x.get('source_refresh_status')=='verified' else '공식 출처 내용 변경 감지 · 가격 재확인 필요')})
     return out
 
 def update_history(history, at, items):
