@@ -149,6 +149,50 @@ def joy_current_prices(at):
         return prices,proof,day.isoformat(),r.url
     except Exception:return None
 
+def silk_prices(html,url,clinic):
+    """Two explicitly distinguished Mounjaro tables, using the 2–5 month monthly column."""
+    u=urlsplit(url)
+    if u.hostname!='tokyosilkclinic.com' or u.path.rstrip('/')!='/menu/909':return {},{}
+    from remaining_price_sources import grid
+    from price_engine_v2 import norm
+    soup=BeautifulSoup(html,'html.parser')
+    clean=lambda t:re.sub(r'[\s\u2060\u200b]+','',norm(t))
+    groups={}
+    for table in soup.select('table'):
+        # The table's own caption identifies its product/unit/route. If absent,
+        # use the immediately preceding label in the same container only.
+        caption=table.find('caption')
+        own=clean(caption.get_text(' ',strip=True)) if caption else ''
+        if not own:
+            prev=table.find_previous_sibling()
+            own=clean(prev.get_text(' ',strip=True)) if prev else ''
+        if not re.search(r'1[ヶヵかカ]?月分(?:は|=)4本',own) or not re.search(r'1[ヶヵかカ]?月分あたり',own) or '税込' not in own:continue
+        route='online' if 'オンライン処方' in own else 'visit'
+        heading=table.find_previous(['h2','h3','h4'])
+        if not heading or clean(heading.get_text(' ',strip=True))!='マンジャロ':continue
+        rows=grid(table)
+        if not rows:continue
+        hh=[clean(x) for x in rows[0]]
+        cols=[j for j,x in enumerate(hh) if re.fullmatch(r'2[〜～~–-]5[ヶヵかカ]?月分',x)]
+        if len(cols)!=1:continue
+        j=cols[0];prices={};proof={};bad=False
+        for row in rows[1:]:
+            if len(row)<=j:continue
+            m=re.fullmatch(r'(2\.5|5(?:\.0)?|7\.5|10(?:\.0)?|12\.5|15(?:\.0)?)mg',clean(row[0]),re.I)
+            v=re.fullmatch(r'(?:¥([\d,]+)|([\d,]+)円)',clean(row[j]))
+            if not m or not v:continue
+            d=m[1].removesuffix('.0');p=int((v[1] or v[2]).replace(',',''))
+            if d in prices or p<=0:bad=True;break
+            prices[d]=p*3
+            proof[d]={'dose':d,'raw_yen':p,'pens':4,'equivalent_12':p*3,'quote':' | '.join([own,row[0],rows[0][j],row[j]]),'source_url':url,'source_type':'2~5개월 처방의 4펜 월액','unit_label':'4펜 월액','method':'방문·온라인 구분된 표의 2~5개월 열 × 3','tax':'세금 포함'}
+        if bad or set(prices)!=set(DOSES):continue
+        if route in groups:return {},{}
+        groups[route]=(prices,proof)
+    # Both independently scoped tables must be present, so that an unlabeled
+    # or duplicated route cannot silently be assigned to the wrong record.
+    if set(groups)!={'visit','online'}:return {},{}
+    return groups['online' if clinic=='silk-online' else 'visit']
+
 def curated(c):
     return c.get('discovery') not in ('national','auto') and c.get('status')!='candidate'
 
@@ -163,7 +207,11 @@ def refresh(c,html,url,at,shared=False):
         c['source_refresh_status']='pending'
         return False
     if urlsplit(c.get('url','')).hostname!=urlsplit(url).hostname:return hold()
-    if c.get('id') in ('marugoto','lapis-tenjin'):
+    if c.get('id') in ('silk-visit','silk-online'):
+        prices,proof=silk_prices(html,url,c['id'])
+        if not prices:return hold('실크 공식 방문·온라인 2~5개월 월액 표의 구분 확인 실패')
+        effective=''
+    elif c.get('id') in ('marugoto','lapis-tenjin'):
         prices,proof,day=reviewed_table(html,url,c['id'],at)
         if not prices:return hold('공식 개정일·명시 수량·현재 가격 열의 일치 확인 실패')
         c['price_effective_from']=day
@@ -280,7 +328,11 @@ def refresh(c,html,url,at,shared=False):
     c.pop('price_review_reason',None)
     c['source_refresh_status']='verified'
     c['official_price_audited_at']=at
-    if c.get('id')=='marugoto':
+    if c.get('id') in ('silk-visit','silk-online'):
+        c['basis']='공식 '+('온라인' if c['id']=='silk-online' else '원내')+' 2~5개월 처방 4펜 월액 × 3; 실제 처방 여부 별도'
+        c['price_total_inclusive']=c['id']=='silk-online'
+        c['partial_price_verification']=False
+    elif c.get('id')=='marugoto':
         c['basis']='공식 12펜 진료·배송·세금 포함 총액; 12펜 열에 없는 용량은 미표시'
         c['fees']='진찰료·배송료·세금 포함'
     elif c.get('id')=='lapis-tenjin':
@@ -352,5 +404,16 @@ def self_test():
     assert joy_totals(joy,'https://'+JOY_HOST+'/news/mounjaro-price-revision-0926/')[0]['10']==105980
     assert not joy_totals(joy.replace('12本','4本'),'https://'+JOY_HOST+'/news/mounjaro-price-revision-0926/')[0]
     assert not joy_totals(joy,'https://example.com/')[0]
+    su='https://tokyosilkclinic.com/menu/909/'
+    sh='<h3>マンジャロ</h3>'
+    for online in (False,True):
+        sh+='<table><caption>用量×処方する期間（1ヶ月分あたりの料金・税込・'+('オンライン処方・' if online else '')+'1ヶ月分は4本）</caption><tr><th>用量</th><th>1ヶ月分</th><th>2〜5ヶ月分</th><th>6ヶ月分〜</th></tr>'
+        sh+=''.join(f'<tr><td>{d}mg</td><td>¥{p+1000:,}</td><td>¥{p+(1000 if online else 0):,}</td><td>¥{p-1000:,}</td></tr>' for d,p in zip(DOSES,(7500,13500,21500,27000,33000,41000)))+'</table>'
+    for ident,p in [('silk-visit',81000),('silk-online',84000)]:
+        c={'id':ident,'discovery':'prior_web','url':su,'prices':{}}
+        assert refresh(c,sh,su,'2026-12-01',shared=True),c
+        assert c['prices']['10']==p and c['price_evidence']['10']['pens']==4
+    assert not silk_prices(sh.replace('オンライン処方・',''),su,'silk-online')[0]
+    assert not silk_prices(sh.replace('2〜5ヶ月分','6ヶ月分'),su,'silk-visit')[0]
     print('Curated refresh tests passed: explicit dosage/units, separate shipping, effective date, fail-closed')
 if __name__=='__main__':self_test()
