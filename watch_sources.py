@@ -119,6 +119,7 @@ def run() -> None:
                     trial=copy.deepcopy(c)
                     try:
                         ok=refresh(trial,rsp.text,rsp.url,now,shared=len(members)>1)
+                        c.clear()
                         c.update(trial)
                     except Exception as exc:
                         ok=False
