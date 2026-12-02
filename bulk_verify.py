@@ -8,7 +8,7 @@ import argparse, concurrent.futures, json, re, unicodedata, urllib.parse
 import requests
 from bs4 import BeautifulSoup
 from discover import CATALOG, UA, now
-from enrich_official import official_host
+from enrich_official import official_host, set_identity, apply_confirmed_identity
 from strict_price_parser import extract_with_evidence
 
 DRUG=re.compile('マンジャロ|mounjaro',re.I)
@@ -45,10 +45,16 @@ def probe(item):
     try:
         r=session.get(url,timeout=(4,10))
         result=validate_page(item,url,r)
-        if result:return item['id'],result
+        if result:
+            identity={**item}
+            if set_identity(identity,r.url,BeautifulSoup(r.content,'html.parser').get_text(' ',strip=True)):
+                result['identity']=identity
+            return item['id'],result
         if not r.ok or official_host(r.url)!=host or len(r.content)>1_000_000:
             return item['id'],None
         soup=BeautifulSoup(r.content,'html.parser')
+        identity={**item}
+        confirmed=set_identity(identity,r.url,soup.get_text(' ',strip=True))
         links=[]
         for a in soup.select('a[href]'):
             href=urllib.parse.urljoin(r.url,a.get('href',''))
@@ -61,9 +67,13 @@ def probe(item):
             try:
                 page=session.get(link,timeout=(4,9))
                 result=validate_page(item,url,page)
-                if result:return item['id'],result
+                if result:
+                    if not confirmed:
+                        confirmed=set_identity(identity,page.url,BeautifulSoup(page.content,'html.parser').get_text(' ',strip=True))
+                    if confirmed:result['identity']=identity
+                    return item['id'],result
             except requests.RequestException:continue
-        return item['id'],None
+        return item['id'],{'identity':identity} if confirmed else None
     except requests.RequestException:
         return item['id'],None
     finally:session.close()
@@ -110,6 +120,7 @@ def run():
     args=ap.parse_args()
     if args.self_test:return self_test()
     catalog=json.loads(CATALOG.read_text(encoding='utf-8'))
+    apply_confirmed_identity(catalog)
     batch=choose(catalog['clinics'],max(0,min(args.limit,160)))
     print('Parallel official-site checks:',len(batch),flush=True)
     outcome={}
@@ -124,6 +135,12 @@ def run():
         item['official_attempts']=item.get('official_attempts',0)+1
         if not data:
             item['candidate_review_reason']='공식 페이지 접근·기관 동일성·제품별 가격 단위 중 하나 이상 검증 실패'
+            continue
+        if data.get('identity'):
+            for key in ('region','city','official_url_hint','official_domain','identity_verified','identity_checked_at','candidate_review_reason'):
+                if key in data['identity']:item[key]=data['identity'][key]
+        if not data.get('prices'):
+            item['candidate_review_reason']='공식 기관 확인 완료; 가격 원문 및 판매 단위 별도 검증 대기'
             continue
         item.pop('candidate_review_reason',None)
         item['prices']={d:data['prices'].get(d) for d in ('2.5','5','7.5','10','12.5','15')}
