@@ -110,7 +110,7 @@ def collect(candidates,dose,raw,unit,fragment,origin,context,source_url=''):
         'source_url':source_url,'rank':rank,'source_kind':origin
     })
 
-def parse_official_v2(source,source_url=''):
+def parse_official_v2(source,source_url='',diagnostics=None):
     soup=BeautifulSoup(source,'html.parser')
     for t in soup(['script','style','nav','footer','noscript','svg']):
         t.decompose()
@@ -260,7 +260,10 @@ def parse_official_v2(source,source_url=''):
         finalists=[x for x in options if x['rank']==top]
         # Different amounts at the same strength+unit without explicit
         # regular/initial distinctions are ambiguous, not verified.
-        if len({x['amount'] for x in finalists})!=1:continue
+        if len({x['amount'] for x in finalists})!=1:
+            if diagnostics is not None:
+                diagnostics.setdefault('conflicts',{})[dose]=sorted({x['amount'] for x in finalists})
+            continue
         winner=finalists[0]
         prices[dose]=winner['amount']
         evidence[dose]={k:v for k,v in winner.items() if k!='rank'}
