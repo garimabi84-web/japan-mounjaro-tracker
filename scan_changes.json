@@ -1,264 +1,116 @@
 {
   "schema": 2,
   "latest": {
-    "at": "2026-12-02T14:56:19+09:00",
-    "total": 13,
+    "at": "2026-12-02T15:26:43.179072+09:00",
+    "total": 2,
     "counts": {
       "new": 0,
       "verified": 0,
       "price": 0,
       "evidence": 0,
       "promotion": 0,
-      "info": 10,
+      "info": 2,
       "status": 0,
-      "source": 3
+      "source": 0
     },
     "clinic_ids": [
-      "found-3efd2e6b6f5a",
-      "national-98760a47e1c99f",
-      "national-e9f0e7196e23d6",
-      "national-9cadd35ea25e6b",
-      "national-0a5636309260a7",
-      "national-4e3f5cdb5fb763",
-      "national-40e0887e6b233f",
-      "national-d59f70b9dc6e74",
-      "national-d57d8ae18a058d",
-      "koyomi",
-      "national-b63802867b3f00",
-      "national-14d89a77299a56"
+      "national-d57d8ae18a058d"
     ],
     "by_clinic": {
-      "found-3efd2e6b6f5a": [
-        {
-          "type": "info",
-          "clinic_id": "found-3efd2e6b6f5a",
-          "clinic": "東京シルククリニック",
-          "label": "병원 추가 정보 변경",
-          "before": "공개 검색에서 발견된 이름으로 실제 의료기관 여부부터 확인해야 합니다.",
-          "after": "다른 등록 병원 공식 도메인에 속하는 가격표. 기관 동일성 확인 전 자동 등록 보류: https://tokyosilkclinic.com/price/"
-        }
-      ],
-      "national-98760a47e1c99f": [
-        {
-          "type": "info",
-          "clinic_id": "national-98760a47e1c99f",
-          "clinic": "男たちの 美容外科 広島院",
-          "label": "공식 홈페이지 후보 변경",
-          "before": "https://do-s.ne.jp/",
-          "after": "https://www.do-s.ne.jp/"
-        }
-      ],
-      "national-e9f0e7196e23d6": [
-        {
-          "type": "info",
-          "clinic_id": "national-e9f0e7196e23d6",
-          "clinic": "いわせ医院",
-          "label": "공식 홈페이지 후보 변경",
-          "before": "https://www.iwase-clinic.jp/",
-          "after": "https://iwase-clinic.jp/"
-        }
-      ],
-      "national-9cadd35ea25e6b": [
-        {
-          "type": "info",
-          "clinic_id": "national-9cadd35ea25e6b",
-          "clinic": "さくら通り整形外科クリニック",
-          "label": "공식 홈페이지 후보 변경",
-          "before": "https://fukui-seikeigeka.com/%e3%82%a2%e3%82%af%e3%82%bb%e3%82%b9",
-          "after": "https://fukui-seikeigeka.com/%E3%82%A2%E3%82%AF%E3%82%BB%E3%82%B9/"
-        }
-      ],
-      "national-0a5636309260a7": [
-        {
-          "type": "info",
-          "clinic_id": "national-0a5636309260a7",
-          "clinic": "つくば・土浦鶴町皮膚科クリニック",
-          "label": "공식 홈페이지 후보 변경",
-          "before": "https://www.tsurumachi.jp/",
-          "after": "https://tsurumachi.jp/"
-        }
-      ],
-      "national-4e3f5cdb5fb763": [
-        {
-          "type": "info",
-          "clinic_id": "national-4e3f5cdb5fb763",
-          "clinic": "つや子プライマリーケアクリニック",
-          "label": "공식 홈페이지 후보 변경",
-          "before": "https://tsuyako-clinic.com/",
-          "after": "https://www.tsuyako-clinic.com/"
-        }
-      ],
-      "national-40e0887e6b233f": [
-        {
-          "type": "info",
-          "clinic_id": "national-40e0887e6b233f",
-          "clinic": "なかむらファミリークリニック",
-          "label": "공식 홈페이지 후보 변경",
-          "before": "https://www.nakamurafamilyclinic.or.jp/",
-          "after": "https://nakamurafamilyclinic.or.jp/"
-        }
-      ],
-      "national-d59f70b9dc6e74": [
-        {
-          "type": "info",
-          "clinic_id": "national-d59f70b9dc6e74",
-          "clinic": "やなせ医院",
-          "label": "공식 홈페이지 후보 변경",
-          "before": "https://yanase-cl.jp/",
-          "after": "https://www.yanase-cl.jp/"
-        }
-      ],
       "national-d57d8ae18a058d": [
         {
           "type": "info",
           "clinic_id": "national-d57d8ae18a058d",
           "clinic": "品川ストリングスクリニック",
           "label": "공식 가격 감사 상태 변경",
-          "before": "page_unavailable",
-          "after": "passed"
+          "before": "passed",
+          "after": "page_unavailable"
         },
         {
           "type": "info",
           "clinic_id": "national-d57d8ae18a058d",
           "clinic": "品川ストリングスクリニック",
           "label": "가격 재검증 보류 상태 변경",
-          "before": true,
-          "after": false
-        }
-      ],
-      "koyomi": [
-        {
-          "type": "source",
-          "clinic_id": "koyomi",
-          "clinic": "코요미 클리닉",
-          "source_url": "https://koyomi-clinic.com/",
-          "label": "공식 출처 내용 변경 감지 · 가격 재확인 필요"
-        }
-      ],
-      "national-b63802867b3f00": [
-        {
-          "type": "source",
-          "clinic_id": "national-b63802867b3f00",
-          "clinic": "医療法人恵喜会　森クリニック",
-          "source_url": "https://www.moricli.com/manjarodiet",
-          "label": "공식 출처 내용 변경 감지 · 가격 재확인 필요"
-        }
-      ],
-      "national-14d89a77299a56": [
-        {
-          "type": "source",
-          "clinic_id": "national-14d89a77299a56",
-          "clinic": "日本橋クリニック人形町院内科皮膚科心療内科",
-          "source_url": "https://nihonbashi.clinic/",
-          "label": "공식 출처 내용 변경 감지 · 가격 재확인 필요"
+          "before": false,
+          "after": true
         }
       ]
     },
     "items": [
       {
         "type": "info",
-        "clinic_id": "found-3efd2e6b6f5a",
-        "clinic": "東京シルククリニック",
-        "label": "병원 추가 정보 변경",
-        "before": "공개 검색에서 발견된 이름으로 실제 의료기관 여부부터 확인해야 합니다.",
-        "after": "다른 등록 병원 공식 도메인에 속하는 가격표. 기관 동일성 확인 전 자동 등록 보류: https://tokyosilkclinic.com/price/"
-      },
-      {
-        "type": "info",
-        "clinic_id": "national-98760a47e1c99f",
-        "clinic": "男たちの 美容外科 広島院",
-        "label": "공식 홈페이지 후보 변경",
-        "before": "https://do-s.ne.jp/",
-        "after": "https://www.do-s.ne.jp/"
-      },
-      {
-        "type": "info",
-        "clinic_id": "national-e9f0e7196e23d6",
-        "clinic": "いわせ医院",
-        "label": "공식 홈페이지 후보 변경",
-        "before": "https://www.iwase-clinic.jp/",
-        "after": "https://iwase-clinic.jp/"
-      },
-      {
-        "type": "info",
-        "clinic_id": "national-9cadd35ea25e6b",
-        "clinic": "さくら通り整形外科クリニック",
-        "label": "공식 홈페이지 후보 변경",
-        "before": "https://fukui-seikeigeka.com/%e3%82%a2%e3%82%af%e3%82%bb%e3%82%b9",
-        "after": "https://fukui-seikeigeka.com/%E3%82%A2%E3%82%AF%E3%82%BB%E3%82%B9/"
-      },
-      {
-        "type": "info",
-        "clinic_id": "national-0a5636309260a7",
-        "clinic": "つくば・土浦鶴町皮膚科クリニック",
-        "label": "공식 홈페이지 후보 변경",
-        "before": "https://www.tsurumachi.jp/",
-        "after": "https://tsurumachi.jp/"
-      },
-      {
-        "type": "info",
-        "clinic_id": "national-4e3f5cdb5fb763",
-        "clinic": "つや子プライマリーケアクリニック",
-        "label": "공식 홈페이지 후보 변경",
-        "before": "https://tsuyako-clinic.com/",
-        "after": "https://www.tsuyako-clinic.com/"
-      },
-      {
-        "type": "info",
-        "clinic_id": "national-40e0887e6b233f",
-        "clinic": "なかむらファミリークリニック",
-        "label": "공식 홈페이지 후보 변경",
-        "before": "https://www.nakamurafamilyclinic.or.jp/",
-        "after": "https://nakamurafamilyclinic.or.jp/"
-      },
-      {
-        "type": "info",
-        "clinic_id": "national-d59f70b9dc6e74",
-        "clinic": "やなせ医院",
-        "label": "공식 홈페이지 후보 변경",
-        "before": "https://yanase-cl.jp/",
-        "after": "https://www.yanase-cl.jp/"
-      },
-      {
-        "type": "info",
         "clinic_id": "national-d57d8ae18a058d",
         "clinic": "品川ストリングスクリニック",
         "label": "공식 가격 감사 상태 변경",
-        "before": "page_unavailable",
-        "after": "passed"
+        "before": "passed",
+        "after": "page_unavailable"
       },
       {
         "type": "info",
         "clinic_id": "national-d57d8ae18a058d",
         "clinic": "品川ストリングスクリニック",
         "label": "가격 재검증 보류 상태 변경",
-        "before": true,
-        "after": false
-      },
-      {
-        "type": "source",
-        "clinic_id": "koyomi",
-        "clinic": "코요미 클리닉",
-        "source_url": "https://koyomi-clinic.com/",
-        "label": "공식 출처 내용 변경 감지 · 가격 재확인 필요"
-      },
-      {
-        "type": "source",
-        "clinic_id": "national-b63802867b3f00",
-        "clinic": "医療法人恵喜会　森クリニック",
-        "source_url": "https://www.moricli.com/manjarodiet",
-        "label": "공식 출처 내용 변경 감지 · 가격 재확인 필요"
-      },
-      {
-        "type": "source",
-        "clinic_id": "national-14d89a77299a56",
-        "clinic": "日本橋クリニック人形町院内科皮膚科心療内科",
-        "source_url": "https://nihonbashi.clinic/",
-        "label": "공식 출처 내용 변경 감지 · 가격 재확인 필요"
+        "before": false,
+        "after": true
       }
     ]
   },
   "runs": [
+    {
+      "at": "2026-12-02T15:26:43.179072+09:00",
+      "total": 2,
+      "counts": {
+        "new": 0,
+        "verified": 0,
+        "price": 0,
+        "evidence": 0,
+        "promotion": 0,
+        "info": 2,
+        "status": 0,
+        "source": 0
+      },
+      "clinic_ids": [
+        "national-d57d8ae18a058d"
+      ],
+      "by_clinic": {
+        "national-d57d8ae18a058d": [
+          {
+            "type": "info",
+            "clinic_id": "national-d57d8ae18a058d",
+            "clinic": "品川ストリングスクリニック",
+            "label": "공식 가격 감사 상태 변경",
+            "before": "passed",
+            "after": "page_unavailable"
+          },
+          {
+            "type": "info",
+            "clinic_id": "national-d57d8ae18a058d",
+            "clinic": "品川ストリングスクリニック",
+            "label": "가격 재검증 보류 상태 변경",
+            "before": false,
+            "after": true
+          }
+        ]
+      },
+      "items": [
+        {
+          "type": "info",
+          "clinic_id": "national-d57d8ae18a058d",
+          "clinic": "品川ストリングスクリニック",
+          "label": "공식 가격 감사 상태 변경",
+          "before": "passed",
+          "after": "page_unavailable"
+        },
+        {
+          "type": "info",
+          "clinic_id": "national-d57d8ae18a058d",
+          "clinic": "品川ストリングスクリニック",
+          "label": "가격 재검증 보류 상태 변경",
+          "before": false,
+          "after": true
+        }
+      ]
+    },
     {
       "at": "2026-12-02T14:56:19+09:00",
       "total": 13,
@@ -25746,342 +25598,6 @@
           "clinic_id": "national-42159345433b0a",
           "clinic": "水戸中央美容形成クリニック",
           "source_url": "https://mito-biyou.com/fee",
-          "label": "공식 출처 내용 변경 감지 · 가격 재확인 필요"
-        }
-      ]
-    },
-    {
-      "at": "2026-11-27T12:53:25+09:00",
-      "total": 18,
-      "counts": {
-        "new": 3,
-        "verified": 0,
-        "price": 0,
-        "evidence": 0,
-        "promotion": 0,
-        "info": 2,
-        "status": 0,
-        "source": 13
-      },
-      "clinic_ids": [
-        "national-fad218355176e4",
-        "national-d57d8ae18a058d",
-        "found-5c0e699a7a4b",
-        "found-3dd47e0dfa08",
-        "found-48847c4c5773",
-        "monline",
-        "aurelia",
-        "ehealth",
-        "koyomi",
-        "ub-online",
-        "japan-net-clinic",
-        "national-942d65bf1d8163",
-        "national-e705c0713c76fa",
-        "national-4b4ba668c3fa56",
-        "national-85c44f749e5461",
-        "found-5603b6ae84fe",
-        "national-42159345433b0a",
-        "national-bf5d703eefa05b"
-      ],
-      "by_clinic": {
-        "national-fad218355176e4": [
-          {
-            "type": "info",
-            "clinic_id": "national-fad218355176e4",
-            "clinic": "セントローズクリニック",
-            "label": "공식 가격 감사 상태 변경",
-            "before": "passed",
-            "after": "page_unavailable"
-          }
-        ],
-        "national-d57d8ae18a058d": [
-          {
-            "type": "info",
-            "clinic_id": "national-d57d8ae18a058d",
-            "clinic": "品川ストリングスクリニック",
-            "label": "공식 가격 감사 상태 변경",
-            "before": "passed",
-            "after": "page_unavailable"
-          }
-        ],
-        "found-5c0e699a7a4b": [
-          {
-            "type": "new",
-            "clinic_id": "found-5c0e699a7a4b",
-            "clinic": "IANA CLINIC",
-            "label": "신규 병원 후보",
-            "before": "미등록",
-            "after": "candidate"
-          }
-        ],
-        "found-3dd47e0dfa08": [
-          {
-            "type": "new",
-            "clinic_id": "found-3dd47e0dfa08",
-            "clinic": "プライベートクリニック恵比寿 東京 来院・オンライン 公式 旅行者への処方 停止",
-            "label": "신규 병원 후보",
-            "before": "미등록",
-            "after": "candidate"
-          }
-        ],
-        "found-48847c4c5773": [
-          {
-            "type": "new",
-            "clinic_id": "found-48847c4c5773",
-            "clinic": "みんな幸せクリニック 大阪 来院 公式 旅行者への処方 停止",
-            "label": "신규 병원 후보",
-            "before": "미등록",
-            "after": "candidate"
-          }
-        ],
-        "monline": [
-          {
-            "type": "source",
-            "clinic_id": "monline",
-            "clinic": "M 온라인 클리닉",
-            "source_url": "https://www.m-onlineclinic.com/pricing",
-            "label": "공식 출처 내용 변경 감지 · 가격 재확인 필요"
-          }
-        ],
-        "aurelia": [
-          {
-            "type": "source",
-            "clinic_id": "aurelia",
-            "clinic": "AURELIA ONLINE / Chiaro 클리닉",
-            "source_url": "https://aurelia-online.jp/price.html",
-            "label": "공식 출처 내용 변경 감지 · 가격 재확인 필요"
-          }
-        ],
-        "ehealth": [
-          {
-            "type": "source",
-            "clinic_id": "ehealth",
-            "clinic": "이헬스 클리닉 신주쿠",
-            "source_url": "https://ehealthclinic.jp/news/2026/08/13/50503",
-            "label": "공식 출처 내용 변경 감지 · 가격 재확인 필요"
-          }
-        ],
-        "koyomi": [
-          {
-            "type": "source",
-            "clinic_id": "koyomi",
-            "clinic": "코요미 클리닉",
-            "source_url": "https://koyomi-clinic.com/",
-            "label": "공식 출처 내용 변경 감지 · 가격 재확인 필요"
-          }
-        ],
-        "ub-online": [
-          {
-            "type": "source",
-            "clinic_id": "ub-online",
-            "clinic": "UB 클리닉 온라인",
-            "source_url": "https://ubclinic-online.netlify.app/ko",
-            "label": "공식 출처 내용 변경 감지 · 가격 재확인 필요"
-          }
-        ],
-        "japan-net-clinic": [
-          {
-            "type": "source",
-            "clinic_id": "japan-net-clinic",
-            "clinic": "JAPAN NET CLINIC (긴자)",
-            "source_url": "https://japannetclinic.com/",
-            "label": "공식 출처 내용 변경 감지 · 가격 재확인 필요"
-          }
-        ],
-        "national-942d65bf1d8163": [
-          {
-            "type": "source",
-            "clinic_id": "national-942d65bf1d8163",
-            "clinic": "シュシュレディースクリニック　戸田公園",
-            "source_url": "https://chouchou-c.jp/price",
-            "label": "공식 출처 내용 변경 감지 · 가격 재확인 필요"
-          }
-        ],
-        "national-e705c0713c76fa": [
-          {
-            "type": "source",
-            "clinic_id": "national-e705c0713c76fa",
-            "clinic": "医療法人　秀晄会　コムロ美容外科",
-            "source_url": "https://www.komuro-biyou.com/prices",
-            "label": "공식 출처 내용 변경 감지 · 가격 재확인 필요"
-          }
-        ],
-        "national-4b4ba668c3fa56": [
-          {
-            "type": "source",
-            "clinic_id": "national-4b4ba668c3fa56",
-            "clinic": "ＰＲＩＳＭ　Ｂｅａｕｔｙ　Ｃｌｉｎｉｃ　町田院",
-            "source_url": "https://prism-clinic.com/archives/price",
-            "label": "공식 출처 내용 변경 감지 · 가격 재확인 필요"
-          }
-        ],
-        "national-85c44f749e5461": [
-          {
-            "type": "source",
-            "clinic_id": "national-85c44f749e5461",
-            "clinic": "LOOPCLINIC",
-            "source_url": "https://loopclinic.jp/price-list",
-            "label": "공식 출처 내용 변경 감지 · 가격 재확인 필요"
-          }
-        ],
-        "found-5603b6ae84fe": [
-          {
-            "type": "source",
-            "clinic_id": "found-5603b6ae84fe",
-            "clinic": "西台仁愛歯科クリニック",
-            "source_url": "https://jinai.net/clinicfor-glp1",
-            "label": "공식 출처 내용 변경 감지 · 가격 재확인 필요"
-          }
-        ],
-        "national-42159345433b0a": [
-          {
-            "type": "source",
-            "clinic_id": "national-42159345433b0a",
-            "clinic": "水戸中央美容形成クリニック",
-            "source_url": "https://mito-biyou.com/fee",
-            "label": "공식 출처 내용 변경 감지 · 가격 재확인 필요"
-          }
-        ],
-        "national-bf5d703eefa05b": [
-          {
-            "type": "source",
-            "clinic_id": "national-bf5d703eefa05b",
-            "clinic": "神戸北野クリニック",
-            "source_url": "https://k-k-c.com/pricelist",
-            "label": "공식 출처 내용 변경 감지 · 가격 재확인 필요"
-          }
-        ]
-      },
-      "items": [
-        {
-          "type": "info",
-          "clinic_id": "national-fad218355176e4",
-          "clinic": "セントローズクリニック",
-          "label": "공식 가격 감사 상태 변경",
-          "before": "passed",
-          "after": "page_unavailable"
-        },
-        {
-          "type": "info",
-          "clinic_id": "national-d57d8ae18a058d",
-          "clinic": "品川ストリングスクリニック",
-          "label": "공식 가격 감사 상태 변경",
-          "before": "passed",
-          "after": "page_unavailable"
-        },
-        {
-          "type": "new",
-          "clinic_id": "found-5c0e699a7a4b",
-          "clinic": "IANA CLINIC",
-          "label": "신규 병원 후보",
-          "before": "미등록",
-          "after": "candidate"
-        },
-        {
-          "type": "new",
-          "clinic_id": "found-3dd47e0dfa08",
-          "clinic": "プライベートクリニック恵比寿 東京 来院・オンライン 公式 旅行者への処方 停止",
-          "label": "신규 병원 후보",
-          "before": "미등록",
-          "after": "candidate"
-        },
-        {
-          "type": "new",
-          "clinic_id": "found-48847c4c5773",
-          "clinic": "みんな幸せクリニック 大阪 来院 公式 旅行者への処方 停止",
-          "label": "신규 병원 후보",
-          "before": "미등록",
-          "after": "candidate"
-        },
-        {
-          "type": "source",
-          "clinic_id": "monline",
-          "clinic": "M 온라인 클리닉",
-          "source_url": "https://www.m-onlineclinic.com/pricing",
-          "label": "공식 출처 내용 변경 감지 · 가격 재확인 필요"
-        },
-        {
-          "type": "source",
-          "clinic_id": "aurelia",
-          "clinic": "AURELIA ONLINE / Chiaro 클리닉",
-          "source_url": "https://aurelia-online.jp/price.html",
-          "label": "공식 출처 내용 변경 감지 · 가격 재확인 필요"
-        },
-        {
-          "type": "source",
-          "clinic_id": "ehealth",
-          "clinic": "이헬스 클리닉 신주쿠",
-          "source_url": "https://ehealthclinic.jp/news/2026/08/13/50503",
-          "label": "공식 출처 내용 변경 감지 · 가격 재확인 필요"
-        },
-        {
-          "type": "source",
-          "clinic_id": "koyomi",
-          "clinic": "코요미 클리닉",
-          "source_url": "https://koyomi-clinic.com/",
-          "label": "공식 출처 내용 변경 감지 · 가격 재확인 필요"
-        },
-        {
-          "type": "source",
-          "clinic_id": "ub-online",
-          "clinic": "UB 클리닉 온라인",
-          "source_url": "https://ubclinic-online.netlify.app/ko",
-          "label": "공식 출처 내용 변경 감지 · 가격 재확인 필요"
-        },
-        {
-          "type": "source",
-          "clinic_id": "japan-net-clinic",
-          "clinic": "JAPAN NET CLINIC (긴자)",
-          "source_url": "https://japannetclinic.com/",
-          "label": "공식 출처 내용 변경 감지 · 가격 재확인 필요"
-        },
-        {
-          "type": "source",
-          "clinic_id": "national-942d65bf1d8163",
-          "clinic": "シュシュレディースクリニック　戸田公園",
-          "source_url": "https://chouchou-c.jp/price",
-          "label": "공식 출처 내용 변경 감지 · 가격 재확인 필요"
-        },
-        {
-          "type": "source",
-          "clinic_id": "national-e705c0713c76fa",
-          "clinic": "医療法人　秀晄会　コムロ美容外科",
-          "source_url": "https://www.komuro-biyou.com/prices",
-          "label": "공식 출처 내용 변경 감지 · 가격 재확인 필요"
-        },
-        {
-          "type": "source",
-          "clinic_id": "national-4b4ba668c3fa56",
-          "clinic": "ＰＲＩＳＭ　Ｂｅａｕｔｙ　Ｃｌｉｎｉｃ　町田院",
-          "source_url": "https://prism-clinic.com/archives/price",
-          "label": "공식 출처 내용 변경 감지 · 가격 재확인 필요"
-        },
-        {
-          "type": "source",
-          "clinic_id": "national-85c44f749e5461",
-          "clinic": "LOOPCLINIC",
-          "source_url": "https://loopclinic.jp/price-list",
-          "label": "공식 출처 내용 변경 감지 · 가격 재확인 필요"
-        },
-        {
-          "type": "source",
-          "clinic_id": "found-5603b6ae84fe",
-          "clinic": "西台仁愛歯科クリニック",
-          "source_url": "https://jinai.net/clinicfor-glp1",
-          "label": "공식 출처 내용 변경 감지 · 가격 재확인 필요"
-        },
-        {
-          "type": "source",
-          "clinic_id": "national-42159345433b0a",
-          "clinic": "水戸中央美容形成クリニック",
-          "source_url": "https://mito-biyou.com/fee",
-          "label": "공식 출처 내용 변경 감지 · 가격 재확인 필요"
-        },
-        {
-          "type": "source",
-          "clinic_id": "national-bf5d703eefa05b",
-          "clinic": "神戸北野クリニック",
-          "source_url": "https://k-k-c.com/pricelist",
           "label": "공식 출처 내용 변경 감지 · 가격 재확인 필요"
         }
       ]
