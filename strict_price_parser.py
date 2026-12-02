@@ -83,7 +83,7 @@ def rendered_views(url):
             return out
         finally:browser.close()
 
-def combine_views(raw_prices,raw_items,raw_diag,views,url):
+def combine_views(raw_prices,raw_items,raw_diag,views,url,observed=None):
     # A visible conflict or different desktop/mobile prices is never resolved
     # by picking the lower price. Require both views to independently agree.
     parsed=[]
@@ -92,6 +92,12 @@ def combine_views(raw_prices,raw_items,raw_diag,views,url):
         prices,_,items=parse_official_v2(html,url,d)
         parsed.append((prices,items,d,removed))
     a,b=parsed
+    if observed is not None:
+        for prices,items,d,removed in parsed:
+            for dose,amount in prices.items():
+                observed.setdefault(dose,set()).add(amount)
+            for dose,amounts in d.get('conflicts',{}).items():
+                observed.setdefault(dose,set()).update(amounts)
     out={};proof={};blocked=set(raw_diag.get('conflicts',{}))
     blocked.update(a[2].get('conflicts',{}));blocked.update(b[2].get('conflicts',{}))
     for dose in set(a[0])|set(b[0]):
@@ -118,6 +124,8 @@ def extract_with_evidence(source,source_url='',diagnostics=None):
     raw_diag={}
     prices,basis,items=parse_official_v2(source,source_url,raw_diag)
     blocked=set(raw_diag.get('conflicts',{}))
+    observed={d:set(v) for d,v in raw_diag.get('conflicts',{}).items()}
+    for d,v in prices.items():observed.setdefault(d,set()).add(v)
     # Browser work only for ambiguous or failed price extraction on real pages
     # containing medicine, dose and yen evidence (not ordinary content pages).
     txt=norm(BeautifulSoup(source,'html.parser').get_text(' ',strip=True))
@@ -135,12 +143,14 @@ def extract_with_evidence(source,source_url='',diagnostics=None):
                     _RENDER_CACHE[source_url]=views
                 else:views=None
             if views and len(views)==2:
-                prices,items,blocked=combine_views(prices,items,raw_diag,views,source_url)
+                prices,items,blocked=combine_views(prices,items,raw_diag,views,source_url,observed)
         except Exception as exc:
             print('Rendered price verification unavailable:',source_url,str(exc)[:100],flush=True)
     if diagnostics is not None:
         diagnostics['conflicts']=sorted(blocked)
         diagnostics['raw_conflicts']=raw_diag.get('conflicts',{})
+        diagnostics['conflict_prices']={d:sorted(observed.get(d,set())) for d in blocked
+                                        if len(observed.get(d,set()))>1}
 
     proof={}
     for d,e in items.items():
@@ -154,6 +164,17 @@ def extract_with_evidence(source,source_url='',diagnostics=None):
             **({'visibility_verified':True,'visibility_views':e['visibility_views']} if e.get('visibility_verified') else {}),
         }
     return prices,proof
+
+def store_price_conflicts(item,diagnostics,url,checked):
+    # Prices stay outside trusted prices: only explicit, independently parsed
+    # medicine/dose/quantity candidates with different comparable totals qualify.
+    out={}
+    for dose,values in diagnostics.get('conflict_prices',{}).items():
+        vals=sorted({v for v in values if type(v) is int and 12000<=v<=1200000})
+        if len(vals)>1:
+            out[dose]={'amounts':vals,'minimum':vals[0],'source_url':url,'checked_at':checked}
+    if out:item['price_conflicts']=out
+    return out
 
 def extract_official(source,source_url=''):
     prices,proof=extract_with_evidence(source,source_url)
@@ -180,6 +201,10 @@ def self_test():
     assert not combine_views(raw,rawitems,d,[(a+b,[]),(a+b,[])],'')[0]
     assert not combine_views(raw,rawitems,d,[(a,[]),(a,[])],'')[0]
     assert not combine_views(raw,rawitems,d,[(a,['10mg 9,000円']),(a,['10mg 9,000円'])],'')[0]
+    diag={};p,e=extract_with_evidence(a+b,'https://example.clinic/price',diag)
+    assert not p and diag['conflict_prices']=={'5':[51600,63000]}
+    rec={};assert store_price_conflicts(rec,diag,'https://example.clinic/price','2026-12-02')['5']['minimum']==51600
+    assert 'prices' not in rec and not store_price_conflicts({}, {'conflict_prices':{'5':[51600]}}, '', '')
     print('Evidence adapter and rendered price conflict regression tests passed')
 
 def browser_self_test():

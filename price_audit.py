@@ -10,7 +10,7 @@ import argparse, concurrent.futures, json, re
 from pathlib import Path
 import requests
 from discover import CATALOG, UA, now
-from strict_price_parser import extract_with_evidence, self_test as strict_self_test
+from strict_price_parser import extract_with_evidence, self_test as strict_self_test, store_price_conflicts
 from enrich_official import official_host
 from remaining_price_sources import reviewed_table, SOURCES
 
@@ -58,7 +58,7 @@ def inspect(c):
         else:
             prices,evidence=extract_with_evidence(r.content,r.url,diagnostics)
         if diagnostics.get('conflicts'):
-            return c['id'],{'status':'checked','prices':{},'evidence':{},'conflicts':diagnostics['conflicts'],'url':r.url}
+            return c['id'],{'status':'checked','prices':{},'evidence':{},'conflicts':diagnostics['conflicts'],'conflict_prices':diagnostics.get('conflict_prices',{}),'url':r.url}
         return c['id'],{'status':'checked','prices':prices,'evidence':evidence,
                          'basis':'독립 증거검증: 원문 단위·용량·금액 확인','url':r.url,
                          'anomalies':suspicious(prices)}
@@ -77,6 +77,7 @@ def correct_one(c,outcome):
     prices=outcome.get('prices',{})
     old={d:v for d,v in c.get('prices',{}).items() if isinstance(v,(int,float))}
     if not prices:
+        if outcome.get('conflicts'):store_price_conflicts(c,outcome,outcome.get('url',''),now())
         c['last_checked_prices']={**c.get('last_checked_prices',{}),**old}
         c['price_review_reason']=('공식 공개 가격 충돌 또는 화면 확인 실패: '+', '.join(outcome['conflicts'])+'mg' if outcome.get('conflicts') else '공식 페이지에서 마운자로·수량·가격의 연결 근거 부족')
         c['price_review_pending']=True
@@ -104,6 +105,7 @@ def correct_one(c,outcome):
         c['price_evidence']={}
         c['updated']=now()[:10]
         return 'anomaly'
+    c.pop('price_conflicts',None)
     c['prices']={d:prices.get(d) for d in DOSES}
     c['status']='active';c['price_verified']=True
     c['basis']=outcome['basis']+'; 12펜 환산 근거는 price_evidence에 용량별 저장'

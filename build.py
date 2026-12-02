@@ -19,6 +19,8 @@ for c in cat.get('clinics',[]):
         reason='확인된 용량 '+', '.join(valid)+'mg; 나머지 용량의 가격/취급 여부 별도'
     elif c.get('status')=='paused':
         state='처방 중단 기록';reason=c.get('price_review_reason') or '처방 재개 여부 확인 필요'
+    elif c.get('price_conflicts'):
+        state='가격 충돌 · 실제 확인 필요';reason='복수 공식 후보가 중 최저값 표시, 확정가 순위 제외'
     elif c.get('identity_conflict'):
         state='기관 동일성 미확인';reason='동명 기관·주소·공식 사이트 대조 필요'
     elif c.get('official_price_audit_status')=='page_unavailable' or '접근 실패' in c.get('price_review_reason',''):
@@ -48,7 +50,7 @@ def safe_price(row,dose):
     return published_price(row,dose)
 cols=['병원 ID','병원명','지역','도시','외국인단기체류처방','비대면진료','일본전국배송','상태','발견경로',
       *[f'{x}mg 12펜 기본가(엔)' for x in DS], *[f'{x}mg 12펜 행사 최저가(엔)' for x in DS],
-      '행사명','행사시작','행사종료','행사조건','가격산정','진찰 배송비','예약 방법','예약 링크 종류','예약 페이지','예약 유의사항','예약 확인일','비고','가격공식출처','확인일', *[f'{x}mg 12펜 홍보가(엔)' for x in DS], '홍보물 게시일','홍보물 발견일','홍보물 출처','원문 단위 검증 상태','용량별 원문 증거 JSON','판매 단위 검증일']
+      '행사명','행사시작','행사종료','행사조건','가격산정','진찰 배송비','예약 방법','예약 링크 종류','예약 페이지','예약 유의사항','예약 확인일','비고','가격공식출처','확인일', *[f'{x}mg 12펜 홍보가(엔)' for x in DS], '홍보물 게시일','홍보물 발견일','홍보물 출처','원문 단위 검증 상태','용량별 원문 증거 JSON','판매 단위 검증일',*[f'{x}mg 12펜 충돌 최저 후보가(엔)' for x in DS],'가격 충돌 후보 JSON']
 with (ROOT/'catalog.csv').open('w',encoding='utf-8-sig',newline='') as fh:
  w=csv.writer(fh);w.writerow(cols)
  for r in cat['clinics']:
@@ -69,7 +71,7 @@ with (ROOT/'catalog.csv').open('w',encoding='utf-8-sig',newline='') as fh:
               ' / '.join(p.get('url','') for d,v,p in promo),
               '확인' if trusted(r) else '원문 단위 검증 대기',
               json.dumps(r.get('price_evidence',{}),ensure_ascii=False,separators=(',',':')),
-              r.get('price_unit_reviewed_at') or r.get('official_price_audited_at','')])
+              r.get('price_unit_reviewed_at') or r.get('official_price_audited_at',''),*[r.get('price_conflicts',{}).get(x,{}).get('minimum') if safe_price(r,x) is None else None for x in DS],json.dumps(r.get('price_conflicts',{}),ensure_ascii=False,separators=(',',':'))])
 with (ROOT/'price-review.csv').open('w',encoding='utf-8-sig',newline='') as f:
  w=csv.writer(f);w.writerow(['병원 ID','병원명','발견 경로','기관 상태','가격 검증 상태','사유','마지막 검증 시각','검증 용량','원문 주소'])
  for c in cat['clinics']:

@@ -9,7 +9,7 @@ import requests
 from bs4 import BeautifulSoup
 from discover import CATALOG, UA, now
 from enrich_official import official_host, set_identity, apply_confirmed_identity
-from strict_price_parser import extract_with_evidence
+from strict_price_parser import extract_with_evidence, store_price_conflicts
 
 DRUG=re.compile('マンジャロ|mounjaro',re.I)
 FOLLOW=re.compile('マンジャロ|mounjaro|medical[-_/ ]?diet|glp[-_/]?1|ダイエット|自由診療|料金|価格|美容',re.I)
@@ -34,7 +34,7 @@ def validate_page(item,original,response):
         if len(name)>=6 and name not in normalized(txt[:4200]):return None
     diagnostics={}
     prices,evidence=extract_with_evidence(response.content,response.url,diagnostics)
-    if diagnostics.get('conflicts'):return {'conflicts':diagnostics['conflicts']}
+    if diagnostics.get('conflicts'):return {'conflicts':diagnostics['conflicts'],'conflict_prices':diagnostics.get('conflict_prices',{}),'url':response.url}
     basis='검증 V2: 원문 용량·판매 단위·금액 연결'
     if not prices:return None
     return {'prices':prices,'basis':basis,'evidence':evidence,'url':response.url}
@@ -142,6 +142,7 @@ def run():
             item['candidate_review_reason']='공식 페이지 접근·기관 동일성·제품별 가격 단위 중 하나 이상 검증 실패'
             continue
         if data.get('conflicts'):
+            store_price_conflicts(item,data,data.get('url',''),now())
             item['candidate_review_reason']='공식 공개 가격 충돌 또는 화면 확인 실패: '+', '.join(data['conflicts'])+'mg'
             continue
         if data.get('identity'):
@@ -151,6 +152,7 @@ def run():
             item['candidate_review_reason']='공식 기관 확인 완료; 가격 원문 및 판매 단위 별도 검증 대기'
             continue
         item.pop('candidate_review_reason',None)
+        item.pop('price_conflicts',None)
         item['prices']={d:data['prices'].get(d) for d in ('2.5','5','7.5','10','12.5','15')}
         item['price_integrity']='strict_v2'
         item['price_evidence']=data['evidence']
