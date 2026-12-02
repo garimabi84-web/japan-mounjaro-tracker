@@ -38,6 +38,49 @@ def official_host(url):
     except (TypeError,ValueError):
         return ''
 
+# Identity confirmation is independent of price verification.
+PREF_REGIONS={
+ '규슈':'福岡県 佐賀県 長崎県 熊本県 大分県 宮崎県 鹿児島県',
+ '오키나와':'沖縄県','홋카이도/도호쿠':'北海道 青森県 岩手県 宮城県 秋田県 山形県 福島県',
+ '간토':'東京都 神奈川県 埼玉県 千葉県 茨城県 栃木県 群馬県',
+ '주부':'新潟県 富山県 石川県 福井県 山梨県 長野県 岐阜県 静岡県 愛知県',
+ '간사이':'三重県 滋賀県 京都府 大阪府 兵庫県 奈良県 和歌山県',
+ '주고쿠':'鳥取県 島根県 岡山県 広島県 山口県','시코쿠':'徳島県 香川県 愛媛県 高知県'}
+def normalize_name(value):
+    return re.sub(r'[^a-z0-9ぁ-んァ-ヴ一-龥]','',unicodedata.normalize('NFKC',value).lower())
+
+def set_identity(item,url,text):
+    key=normalize_name(item['name'])
+    if not item.get('mhlw_identity_matched') and (len(key)<6 or key not in normalize_name(text)):
+        return False
+    item['official_url_hint']=url
+    item['official_domain']=official_host(url)
+    item['identity_verified']=True
+    item['identity_checked_at']=now()
+    # Require a street-address-like Japanese postal code, and avoid ambiguous multi-site addresses.
+    address_text=unicodedata.normalize('NFKC',text)
+    prefs={pref for region,group in PREF_REGIONS.items() for pref in group.split()
+           if re.search(r'(?:〒\s*)?\d{3}[-‐−]\d{4}\s*'+re.escape(pref),address_text)}
+    if len(prefs)==1:
+        pref=next(iter(prefs))
+        if item.get('city','미확인') in ('','미확인'):
+            item['city']=pref
+        if item.get('region','미확인') in ('','미확인'):
+            item['region']=next(region for region,group in PREF_REGIONS.items() if pref in group.split())
+    item['candidate_review_reason']='공식 기관 확인 완료; 가격 원문 및 판매 단위 별도 검증 대기'
+    return True
+
+def apply_confirmed_identity(cat):
+    # Government directory and official website cross-match; do not assert price or stock.
+    for item in cat['clinics']:
+        if item['id']=='found-92e31deb5f1d' and item['name']=='こやま内科クリニック':
+            item.update(region='규슈',city='福岡県',address='福岡県糟屋郡宇美町光正寺2-6-2',
+                        official_url_hint='https://koyama-naika.com/medical/medical07.html',
+                        official_domain='koyama-naika.com',identity_verified=True,
+                        identity_checked_at='2026-12-02',
+                        identity_source='https://www.iryou.teikyouseido.mhlw.go.jp/znk-web/juminkanja/S2430/initialize?kikanCd=2400077130&kikanKbn=2&prefCd=40',
+                        candidate_review_reason='공식 기관·주소 확인 완료; 가격/현재 처방 여부 별도 검증 대기')
+
 def run():
     ap=argparse.ArgumentParser();ap.add_argument('--self-test',action='store_true');arg=ap.parse_args()
     if arg.self_test:
@@ -47,9 +90,14 @@ def run():
         assert official_host('https://miraimedical.com/')!=official_host('https://mirai-medical.clinic/')
         assert official_link(None,"サンプルクリニック","https://sample-clinic.jp/mounjaro/")=="https://sample-clinic.jp/mounjaro/"
         assert not potential_official_site("https://sushijaro.app/ja/clinic/example")
+        sample={'name':'こやま内科クリニック','region':'미확인','city':'미확인','status':'candidate','prices':{}}
+        assert set_identity(sample,'https://koyama-naika.com/','こやま内科クリニック 〒811-2123 福岡県糟屋郡宇美町光正寺2-6-2')
+        assert sample['region']=='규슈' and sample['city']=='福岡県' and sample['status']=='candidate' and not sample['prices']
+        assert not set_identity({'name':'別の内科クリニック'},'https://koyama-naika.com/','こやま内科クリニック')
         print('self-test OK: official prices, source hints and distinct same-name domains')
         return
     cat=json.loads(CATALOG.read_text(encoding='utf-8'))
+    apply_confirmed_identity(cat)
     # A distinct branch/domain may use an identical Japanese display name.
     # Never attribute an existing clinic's official price to a newly found
     # namesake without explicit identity verification.
@@ -70,7 +118,7 @@ def run():
     # official clinic website, without starving older name-only candidates.
     linked = [x for x in queue if x.get('official_url_hint')]
     name_only = [x for x in queue if not x.get('official_url_hint')]
-    batch = linked[:(48 if os.environ.get('FULL_SCAN')=='true' else 32)] + name_only[:(8 if os.environ.get('FULL_SCAN')=='true' else 4)]
+    batch = linked[:(48 if os.environ.get('FULL_SCAN')=='true' else 32)] + name_only[:(24 if os.environ.get('FULL_SCAN')=='true' else 12)]
     done=0
     for item in batch:
         done+=1
@@ -89,6 +137,10 @@ def run():
         try:
             resp=session.get(official,timeout=(5,11));resp.raise_for_status()
             soup=BeautifulSoup(resp.content,'html.parser');text=soup.get_text(' ',strip=True)
+            if official_host(resp.url)!=official_host(official):continue
+            if not set_identity(item,resp.url,text):
+                item['notes']='공식 사이트 후보 발견, 병원명 교차 검증 실패: '+official
+                continue
             # Strict medicine-scoped parsing only: do not use the permissive
             # legacy extractor, which can mix Mounjaro with other medicines.
             prices,evidence=extract_with_evidence(resp.content,resp.url)
@@ -119,7 +171,7 @@ def run():
             # institution. Do not attribute comparison articles to a clinic.
             normalized=lambda x:re.sub(r'[^a-z0-9ぁ-んァ-ヴ一-龥]','',unicodedata.normalize('NFKC',x).lower())
             key=normalized(item['name'])
-            if not item.get('mhlw_identity_matched') and len(key)>=6 and key not in normalized(text[:3000]):
+            if not item.get('identity_verified') and not item.get('mhlw_identity_matched') and len(key)>=6 and key not in normalized(text[:3000]):
                 item['notes']='공식 사이트 후보 발견, 병원명 교차 검증 실패: '+official
                 continue
             if not prices:continue
