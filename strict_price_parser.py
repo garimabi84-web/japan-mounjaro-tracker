@@ -105,7 +105,7 @@ def combine_views(raw_prices,raw_items,raw_diag,views,url):
             # Require a hidden element that contains this dose AND a price
             # on each viewport, rather than an unrelated hidden menu.
             def hidden_dose(blocks):
-                return any(re.search(r'(?<![\\d.])'+re.escape(dose)+r'(?:[.]0)?\\s*mg\\b',norm(t),re.I) and YEN.search(norm(t)) for t in blocks)
+                return any(re.search(r'(?<![\d.])'+re.escape(dose)+r'(?:[.]0)?\s*mg\b',norm(t),re.I) and YEN.search(norm(t)) for t in blocks)
             if not (hidden_dose(a[3]) and hidden_dose(b[3])):continue
         if dose in raw_prices and raw_prices[dose]!=amount:continue
         out[dose]=amount
@@ -197,7 +197,15 @@ def browser_self_test():
                 d={};raw,_,items=parse_official_v2(html,'',d)
                 pair=(view['html'],view['removed'])
                 assert combine_views(raw,items,d,[pair,pair],'')[0]==expect,(attr,view['removed'])
-            page.set_content(a+'<style>@media(max-width:500px){#desktop{display:none}} @media(min-width:501px){#mobile{display:none}}</style><section id="desktop">'+b+'</section>')
+            html='<style>@media(max-width:500px){#desktop{display:none}} @media(min-width:501px){#mobile{display:none}}</style><section id="desktop">'+b+'</section><section id="mobile">'+a+'</section>'
+            d={};raw,_,items=parse_official_v2(html,'',d)
+            views=[]
+            for width in (1366,390):
+                page.set_viewport_size({'width':width,'height':900})
+                page.set_content(html)
+                view=page.evaluate(_VISIBILITY_JS)
+                views.append((view['html'],view['removed']))
+            assert not combine_views(raw,items,d,views,'')[0], 'different viewport prices must stay blocked'
             print('Browser visibility fixtures passed',flush=True)
         finally:browser.close()
 

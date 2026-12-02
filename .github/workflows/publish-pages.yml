@@ -131,16 +131,18 @@ jobs:
           RUN_ID: ${{ github.run_id }}
         run: |
           set -eu
-          url="${PAGE_URL%/}/release-${RUN_ID}/"
-          for attempt in $(seq 1 12); do
-            if curl -fsSL --max-time 15 -H 'Cache-Control: no-cache' "$url" -o /tmp/live-tracker.html; then
-              cp /tmp/live-tracker.html index.html
-              if grep -Fq "배포 버전: $RUN_ID" index.html && python notice_corrections.py --verify-html; then
-                echo "Public response verified: $url"
-                echo "### Public response verified: $url" >> "$GITHUB_STEP_SUMMARY"
-                exit 0
+          root="${PAGE_URL%/}"
+          for attempt in $(seq 1 18); do
+            for url in "$root/release-${RUN_ID}/index.html" "$root/index.html?release=${RUN_ID}"; do
+              if curl -fsSL --max-time 15 -H 'Cache-Control: no-cache' "$url" -o /tmp/live-tracker.html; then
+                cp /tmp/live-tracker.html index.html
+                if grep -Fq "배포 버전: $RUN_ID" index.html && python notice_corrections.py --verify-html; then
+                  echo "Public response verified: $url"
+                  echo "### Public response verified: $url" >> "$GITHUB_STEP_SUMMARY"
+                  exit 0
+                fi
               fi
-            fi
+            done
             sleep 5
           done
           echo "Public response not verified; deployment cannot be considered complete."
