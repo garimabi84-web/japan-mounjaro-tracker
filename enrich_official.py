@@ -113,7 +113,7 @@ def run():
     # unverified names were retried forever while later discoveries starved.
     # The oldest attempt is examined first on each run.
     queue=[x for x in cat['clinics'] if x.get('status')=='candidate' and x.get('discovery') in ('auto','national')]
-    queue.sort(key=lambda x:(x.get('official_checked_at',''),x.get('first_seen','')))
+    queue.sort(key=lambda x:(x.get('id')!='found-92e31deb5f1d',x.get('official_checked_at',''),x.get('first_seen','')))
     # Reserve slots for comparison-site links that point straight to a possible
     # official clinic website, without starving older name-only candidates.
     linked = [x for x in queue if x.get('official_url_hint')]
@@ -143,7 +143,11 @@ def run():
                 continue
             # Strict medicine-scoped parsing only: do not use the permissive
             # legacy extractor, which can mix Mounjaro with other medicines.
-            prices,evidence=extract_with_evidence(resp.content,resp.url)
+            diagnostics={}
+            prices,evidence=extract_with_evidence(resp.content,resp.url,diagnostics)
+            if diagnostics.get('conflicts'):
+                item['candidate_review_reason']='공식 공개 가격 충돌 또는 화면 확인 실패: '+', '.join(diagnostics['conflicts'])+'mg'
+                continue
             basis='검증 V2: 공식 용량·가격·판매 수량 확인'
             # A clinic homepage may link to a dedicated Mounjaro price page.
             if not prices:
@@ -160,7 +164,11 @@ def run():
                 for href in links[:3]:
                     try:
                         follow=session.get(href,timeout=(5,9));follow.raise_for_status()
-                        found,found_evidence=extract_with_evidence(follow.content,follow.url)
+                        follow_diag={}
+                        found,found_evidence=extract_with_evidence(follow.content,follow.url,follow_diag)
+                        if follow_diag.get('conflicts'):
+                            item['candidate_review_reason']='공식 공개 가격 충돌 또는 화면 확인 실패: '+', '.join(follow_diag['conflicts'])+'mg'
+                            break
                         if found and official_host(follow.url)==official_host(official):
                             prices=found;evidence=found_evidence;official=follow.url
                             soup=BeautifulSoup(follow.content,'html.parser');text=soup.get_text(' ',strip=True)
