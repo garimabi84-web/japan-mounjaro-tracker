@@ -54,7 +54,7 @@ jobs:
           python price_integrity.py
           python discover.py --self-test
           python national_sources.py --self-test
-          python strict_price_parser.py
+          python strict_price_parser.py --browser-self-test
           python enrich_official.py --self-test
           python bulk_verify.py --self-test
           python price_audit.py --self-test
