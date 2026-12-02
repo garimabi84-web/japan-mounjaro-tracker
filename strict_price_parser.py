@@ -43,13 +43,17 @@ _VISIBILITY_JS=r"""
  };
  // Mark only price-bearing sections whose CSS explicitly hides them.
  // Preserve interactive ancestors and their descendants even if hidden.
- let removed=0;
+ let removed=[];
  for(let i=nodes.length-1;i>=0;i--){
    const el=nodes[i],copy=copies[i];
    if(!copy||!hidden(el)||interactive(el))continue;
    const hasControl=el.querySelector('details,dialog,[role="tabpanel"],[aria-expanded],[data-state],[popover]');
    if(hasControl||[...el.querySelectorAll('[id]')].some(x=>targets.has(x.id)))continue;
-   copy.remove();removed++;
+   // Record hidden price-bearing text itself, not unrelated hidden menus.
+   // Keep the exact text for dose/amount diagnostics.
+   const text=el.textContent||'';
+   if(/(?:マンジャロ|mounjaro|mg)/i.test(text)&&/\d[\d,]*\s*(?:円|엔)|[¥￥]\s*\d/i.test(text)&&text.length<12000)removed.push(text);
+   copy.remove();
  }
  return {html:clone.outerHTML,removed};
 }
@@ -97,7 +101,12 @@ def combine_views(raw_prices,raw_items,raw_diag,views,url):
         if b[0].get(dose)!=amount or dose in a[2].get('conflicts',{}) or dose in b[2].get('conflicts',{}):continue
         # A raw conflict is resolved only with evidence that a hidden element
         # was removed in both renderings; otherwise fail closed.
-        if dose in raw_diag.get('conflicts',{}) and not (a[3] and b[3]):continue
+        if dose in raw_diag.get('conflicts',{}):
+            # Require a hidden element that contains this dose AND a price
+            # on each viewport, rather than an unrelated hidden menu.
+            def hidden_dose(blocks):
+                return any(re.search(r'(?<![\\d.])'+re.escape(dose)+r'(?:[.]0)?\\s*mg\\b',norm(t),re.I) and YEN.search(norm(t)) for t in blocks)
+            if not (hidden_dose(a[3]) and hidden_dose(b[3])):continue
         if dose in raw_prices and raw_prices[dose]!=amount:continue
         out[dose]=amount
         proof[dose]={**a[1][dose],'visibility_verified':True,'visibility_views':'desktop+mobile'}
@@ -166,10 +175,33 @@ def self_test():
     b=a.replace('4,300','5,250')
     d={};raw,_,rawitems=parse_official_v2(a+b,'',d)
     assert d['conflicts']['5']==[51600,63000] and not raw
-    assert combine_views(raw,rawitems,d,[(a,1),(a,1)],'')[0]=={'5':51600}
-    assert not combine_views(raw,rawitems,d,[(a,1),(b,1)],'')[0]
-    assert not combine_views(raw,rawitems,d,[(a+b,1),(a+b,1)],'')[0]
-    assert not combine_views(raw,rawitems,d,[(a,0),(a,0)],'')[0]
+    assert combine_views(raw,rawitems,d,[(a,['5mg 5,250円']),(a,['5mg 5,250円'])],'')[0]=={'5':51600}
+    assert not combine_views(raw,rawitems,d,[(a,['5mg 5,250円']),(b,['5mg 4,300円'])],'')[0]
+    assert not combine_views(raw,rawitems,d,[(a+b,[]),(a+b,[])],'')[0]
+    assert not combine_views(raw,rawitems,d,[(a,[]),(a,[])],'')[0]
+    assert not combine_views(raw,rawitems,d,[(a,['10mg 9,000円']),(a,['10mg 9,000円'])],'')[0]
     print('Evidence adapter and rendered price conflict regression tests passed')
 
-if __name__=='__main__':self_test()
+def browser_self_test():
+    from playwright.sync_api import sync_playwright
+    a='<h2>マンジャロ料金</h2><table><tr><td>マンジャロ5mg（1本）</td><td>4,300円</td></tr></table>'
+    b=a.replace('4,300','5,250')
+    with sync_playwright() as p:
+        browser=p.chromium.launch(headless=True,args=['--no-sandbox'])
+        try:
+            page=browser.new_page()
+            for attr,expect in [('style="display:none"',{'5':51600}),('style="visibility:hidden"',{'5':51600}),('style="opacity:0"',{'5':51600}),('',{}),('id="other" role="tabpanel" style="display:none"',{})]:
+                html=a+'<section '+attr+'>'+b+'</section>'
+                page.set_content(html)
+                view=page.evaluate(_VISIBILITY_JS)
+                d={};raw,_,items=parse_official_v2(html,'',d)
+                pair=(view['html'],view['removed'])
+                assert combine_views(raw,items,d,[pair,pair],'')[0]==expect,(attr,view['removed'])
+            page.set_content(a+'<style>@media(max-width:500px){#desktop{display:none}} @media(min-width:501px){#mobile{display:none}}</style><section id="desktop">'+b+'</section>')
+            print('Browser visibility fixtures passed',flush=True)
+        finally:browser.close()
+
+if __name__=='__main__':
+    self_test()
+    import sys
+    if '--browser-self-test' in sys.argv:browser_self_test()
