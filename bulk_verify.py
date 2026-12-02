@@ -32,7 +32,10 @@ def validate_page(item,original,response):
     if not item.get('mhlw_identity_matched'):
         name=normalized(item['name'])
         if len(name)>=6 and name not in normalized(txt[:4200]):return None
-    prices,basis,evidence=parse_price(response.content,response.url)
+    diagnostics={}
+    prices,evidence=extract_with_evidence(response.content,response.url,diagnostics)
+    if diagnostics.get('conflicts'):return {'conflicts':diagnostics['conflicts']}
+    basis='검증 V2: 원문 용량·판매 단위·금액 연결'
     if not prices:return None
     return {'prices':prices,'basis':basis,'evidence':evidence,'url':response.url}
 
@@ -46,6 +49,7 @@ def probe(item):
         r=session.get(url,timeout=(4,10))
         result=validate_page(item,url,r)
         if result:
+            if result.get('conflicts'):return item['id'],result
             identity={**item}
             if set_identity(identity,r.url,BeautifulSoup(r.content,'html.parser').get_text(' ',strip=True)):
                 result['identity']=identity
@@ -68,6 +72,7 @@ def probe(item):
                 page=session.get(link,timeout=(4,9))
                 result=validate_page(item,url,page)
                 if result:
+                    if result.get('conflicts'):return item['id'],result
                     if not confirmed:
                         confirmed=set_identity(identity,page.url,BeautifulSoup(page.content,'html.parser').get_text(' ',strip=True))
                     if confirmed:result['identity']=identity
@@ -87,7 +92,7 @@ def choose(clinics,count):
     candidates=[c for c in clinics if c.get('status')=='candidate' and c.get('official_url_hint')
                 and c.get('discovery') in ('national','auto') and not c.get('identity_conflict')
                 and official_host(c['official_url_hint']) not in claimed]
-    candidates.sort(key=lambda c:(c.get('official_checked_at',''),
+    candidates.sort(key=lambda c:(c.get('id')!='found-92e31deb5f1d',c.get('official_checked_at',''),
                                   not c.get('mhlw_identity_matched'),
                                   -sum(q in c.get('official_url_hint','').lower()
                                        for q in ('mounjaro','price','diet'))))
@@ -135,6 +140,9 @@ def run():
         item['official_attempts']=item.get('official_attempts',0)+1
         if not data:
             item['candidate_review_reason']='공식 페이지 접근·기관 동일성·제품별 가격 단위 중 하나 이상 검증 실패'
+            continue
+        if data.get('conflicts'):
+            item['candidate_review_reason']='공식 공개 가격 충돌 또는 화면 확인 실패: '+', '.join(data['conflicts'])+'mg'
             continue
         if data.get('identity'):
             for key in ('region','city','official_url_hint','official_domain','identity_verified','identity_checked_at','candidate_review_reason'):
