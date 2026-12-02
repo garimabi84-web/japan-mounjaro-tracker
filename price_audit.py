@@ -52,10 +52,13 @@ def inspect(c):
         r=requests.get(url,headers={'User-Agent':UA,'Accept-Language':'ja,ko;q=0.8'},timeout=(4,12))
         if not r.ok or len(r.content)>1_000_000 or official_host(r.url)!=official_host(url):
             return c['id'],{'status':'unavailable','http':r.status_code}
+        diagnostics={}
         if c.get('id') in SOURCES:
             prices,evidence,_=reviewed_table(r.content,r.url,c['id'],now())
         else:
-            prices,evidence=extract_with_evidence(r.content,r.url)
+            prices,evidence=extract_with_evidence(r.content,r.url,diagnostics)
+        if diagnostics.get('conflicts'):
+            return c['id'],{'status':'checked','prices':{},'evidence':{},'conflicts':diagnostics['conflicts'],'url':r.url}
         return c['id'],{'status':'checked','prices':prices,'evidence':evidence,
                          'basis':'독립 증거검증: 원문 단위·용량·금액 확인','url':r.url,
                          'anomalies':suspicious(prices)}
@@ -75,7 +78,7 @@ def correct_one(c,outcome):
     old={d:v for d,v in c.get('prices',{}).items() if isinstance(v,(int,float))}
     if not prices:
         c['last_checked_prices']={**c.get('last_checked_prices',{}),**old}
-        c['price_review_reason']='공식 페이지에서 마운자로·수량·가격의 연결 근거 부족'
+        c['price_review_reason']=('공식 공개 가격 충돌 또는 화면 확인 실패: '+', '.join(outcome['conflicts'])+'mg' if outcome.get('conflicts') else '공식 페이지에서 마운자로·수량·가격의 연결 근거 부족')
         c['price_review_pending']=True
         # No *machine-verifiable* unit evidence does not mean the clinic
         # does not sell Mounjaro; retain it as a discovery lead.
