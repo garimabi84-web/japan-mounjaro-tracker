@@ -1,13 +1,21 @@
 {
-  "ran_at": "2026-12-02T12:58:40+09:00",
+  "ran_at": "2026-12-02T13:15:29+09:00",
   "source_status": [
     {
       "source": "bing_html",
       "query": "韓国人 観光客 マンジャロ クリニック 予約",
       "ok": true,
-      "items": 10,
+      "items": 0,
       "qualified": 0,
       "fallback": true
+    },
+    {
+      "source": "bing_rss",
+      "query": "訪日韓国人 マンジャロ 処方 価格 LINE",
+      "ok": true,
+      "items": 10,
+      "qualified": 0,
+      "fallback": false
     },
     {
       "source": "bing_html",
@@ -18,20 +26,20 @@
       "fallback": true
     },
     {
-      "source": "bing_html",
-      "query": "マウンジャロ 韓国人 旅行者 ホテル 配送 クリニック",
-      "ok": true,
-      "items": 1,
-      "qualified": 0,
-      "fallback": true
-    },
-    {
       "source": "bing_rss",
-      "query": "マンジャロ 12本 3ヶ月 外国人 処方",
+      "query": "マウンジャロ 韓国人 旅行者 ホテル 配送 クリニック",
       "ok": true,
       "items": 10,
       "qualified": 0,
       "fallback": false
+    },
+    {
+      "source": "bing_html",
+      "query": "マウンジャロ 韓国人 旅行者 ホテル 配送 クリニック",
+      "ok": true,
+      "items": 0,
+      "qualified": 0,
+      "fallback": true
     },
     {
       "source": "bing_html",
@@ -61,43 +69,27 @@
       "source": "bing_html",
       "query": "일본 마운자로 한국인 처방 클리닉 호텔 배송",
       "ok": true,
-      "items": 1,
+      "items": 0,
       "qualified": 0,
       "fallback": true
     },
     {
-      "source": "bing_rss",
-      "query": "일본 마운자로 병원 SNS 이벤트 10mg",
-      "ok": true,
-      "items": 10,
-      "qualified": 0,
-      "fallback": false
-    },
-    {
       "source": "bing_html",
       "query": "일본 마운자로 병원 SNS 이벤트 10mg",
-      "ok": true,
-      "items": 10,
-      "qualified": 0,
-      "fallback": true
-    },
-    {
-      "source": "bing_rss",
-      "query": "マンジャロ 10mg 12本 クリニック キャンペーン",
-      "ok": true,
-      "items": 10,
-      "qualified": 0,
-      "fallback": false
-    },
-    {
-      "source": "bing_html",
-      "query": "マンジャロ 10mg 12本 クリニック キャンペーン",
       "ok": true,
       "items": 0,
       "qualified": 0,
       "fallback": true
     },
     {
+      "source": "bing_html",
+      "query": "マンジャロ 10mg 12本 クリニック キャンペーン",
+      "ok": true,
+      "items": 10,
+      "qualified": 0,
+      "fallback": true
+    },
+    {
       "source": "bing_rss",
       "query": "マンジャロ 観光客 価格改定 クリニック",
       "ok": true,
@@ -109,9 +101,17 @@
       "source": "bing_html",
       "query": "マンジャロ 観光客 価格改定 クリニック",
       "ok": true,
-      "items": 1,
+      "items": 10,
       "qualified": 0,
       "fallback": true
+    },
+    {
+      "source": "bing_rss",
+      "query": "site:instagram.com 마운자로 일본 클리닉 예약",
+      "ok": true,
+      "items": 10,
+      "qualified": 0,
+      "fallback": false
     },
     {
       "source": "bing_html",
@@ -122,20 +122,20 @@
       "fallback": true
     },
     {
-      "source": "bing_rss",
+      "source": "bing_html",
       "query": "site:facebook.com マンジャロ 韓国人 クリニック",
+      "ok": true,
+      "items": 0,
+      "qualified": 0,
+      "fallback": true
+    },
+    {
+      "source": "bing_rss",
+      "query": "site:facebook.com 마운자로 일본 병원 할인",
       "ok": true,
       "items": 10,
       "qualified": 0,
       "fallback": false
-    },
-    {
-      "source": "bing_html",
-      "query": "site:facebook.com マンジャロ 韓国人 クリニック",
-      "ok": true,
-      "items": 10,
-      "qualified": 0,
-      "fallback": true
     },
     {
       "source": "bing_html",
@@ -170,14 +170,6 @@
       "fallback": true
     },
     {
-      "source": "bing_rss",
-      "query": "マンジャロ 韓国人 旅行者 クリニック 東京 予約",
-      "ok": true,
-      "items": 10,
-      "qualified": 0,
-      "fallback": false
-    },
-    {
       "source": "bing_html",
       "query": "マンジャロ 韓国人 旅行者 クリニック 東京 予約",
       "ok": true,
@@ -186,28 +178,12 @@
       "fallback": true
     },
     {
-      "source": "bing_rss",
+      "source": "bing_html",
       "query": "マンジャロ 韓国人 旅行者 クリニック 対馬 予約",
       "ok": true,
       "items": 10,
       "qualified": 0,
-      "fallback": false
-    },
-    {
-      "source": "bing_html",
-      "query": "マンジャロ 韓国人 旅行者 クリニック 対馬 予約",
-      "ok": true,
-      "items": 0,
-      "qualified": 0,
       "fallback": true
-    },
-    {
-      "source": "official_site_search",
-      "query": "マンジャロ 10mg 料金 4本 クリニック",
-      "ok": true,
-      "items": 1,
-      "qualified": 0,
-      "fallback": false
     },
     {
       "source": "official_site_search",
@@ -229,7 +205,7 @@
       "source": "official_site_search",
       "query": "マンジャロ 自由診療 料金表 クリニック",
       "ok": true,
-      "items": 0,
+      "items": 10,
       "qualified": 0,
       "fallback": true
     },
@@ -245,15 +221,7 @@
       "source": "official_site_search",
       "query": "マンジャロ 外国人 処方 料金 クリニック",
       "ok": true,
-      "items": 10,
-      "qualified": 0,
-      "fallback": false
-    },
-    {
-      "source": "official_site_search",
-      "query": "マンジャロ 外国人 処方 料金 クリニック",
-      "ok": true,
-      "items": 1,
+      "items": 0,
       "qualified": 0,
       "fallback": true
     },
@@ -261,7 +229,7 @@
       "source": "official_site_search",
       "query": "マンジャロ 韓国語 予約 料金 医院",
       "ok": true,
-      "items": 10,
+      "items": 0,
       "qualified": 0,
       "fallback": true
     },
@@ -285,7 +253,7 @@
       "source": "official_site_search",
       "query": "マンジャロ 10mg 価格 大阪 医院",
       "ok": true,
-      "items": 10,
+      "items": 0,
       "qualified": 0,
       "fallback": true
     },
@@ -326,7 +294,7 @@
       "query": "マンジャロ 外国人 処方 料金 クリニック",
       "ok": true,
       "items": 11,
-      "qualified": 0,
+      "qualified": 2,
       "fallback": true
     },
     {
@@ -454,35 +422,13 @@
       "items": 5
     }
   ],
-  "hits_this_run": 88,
+  "hits_this_run": 90,
   "channel_counts": {
-    "official": 1,
+    "official": 3,
     "sns": 5,
     "web": 82
   },
-  "new_candidates": [
-    {
-      "id": "found-7294d9e26603",
-      "name": "グナルクリニック",
-      "source_url": "https://x.com/VvhUf9?utm_source=yjrealtime&utm_medium=search",
-      "source": "yahoo_x",
-      "channel": "sns"
-    },
-    {
-      "id": "found-3c8ce019e2cb",
-      "name": "買えるクリニック",
-      "source_url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1fd0xKQTlPN3UzSnZmOUtHa2RZdWx1T1MzLWVoRHVvX0dCaGZKLWI5SWJ2c0tkZXBmb0ZjMTRqQnBra05XX2o1WHQxTURkeGxpUmhxaHZCeEd0bG5nb1E0TEVpYzZoSDdrb1Z4U013?oc=5",
-      "source": "google_news",
-      "channel": "web"
-    },
-    {
-      "id": "found-a0ccf2c78f68",
-      "name": "新たな顧客の獲得に動く関西のクリニック",
-      "source_url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1fd0xKQTlPN3UzSnZmOUtHa2RZdWx1T1MzLWVoRHVvX0dCaGZKLWI5SWJ2c0tkZXBmb0ZjMTRqQnBra05XX2o1WHQxTURkeGxpUmhxaHZCeEd0bG5nb1E0TEVpYzZoSDdrb1Z4U013?oc=5",
-      "source": "google_news",
-      "channel": "web"
-    }
-  ],
+  "new_candidates": [],
   "archive": [
     {
       "key": "aa5890a7b9fcbdfd349f",
@@ -770,7 +716,7 @@
         "query": "マンジャロ 韓国人 クリニック 値段 予約",
         "event": null,
         "first_seen": "2026-11-21T00:07:28+09:00",
-        "last_seen": "2026-12-02T12:58:40+09:00"
+        "last_seen": "2026-12-02T13:15:29+09:00"
       }
     },
     {
@@ -2342,7 +2288,7 @@
         "query": "マンジャロ 外国人 処方 料金 クリニック",
         "event": null,
         "first_seen": "2026-11-21T11:52:14+09:00",
-        "last_seen": "2026-11-30T17:33:56+09:00"
+        "last_seen": "2026-12-02T13:15:29+09:00"
       }
     },
     {
@@ -2381,7 +2327,7 @@
           "note": "행사 언급만 감지. 적용 기간과 12펜 가격은 공식 검증 전"
         },
         "first_seen": "2026-11-21T12:01:22+09:00",
-        "last_seen": "2026-12-02T12:58:40+09:00"
+        "last_seen": "2026-12-02T13:15:29+09:00"
       }
     },
     {
@@ -2398,7 +2344,7 @@
         "query": "マンジャロ 外国人 予約",
         "event": null,
         "first_seen": "2026-11-22T12:46:52+09:00",
-        "last_seen": "2026-12-02T12:58:40+09:00"
+        "last_seen": "2026-12-02T13:15:29+09:00"
       }
     },
     {
@@ -2670,7 +2616,7 @@
         "query": "マンジャロ 外国人 予約",
         "event": null,
         "first_seen": "2026-11-26T12:51:58+09:00",
-        "last_seen": "2026-12-02T12:58:40+09:00"
+        "last_seen": "2026-12-02T13:15:29+09:00"
       }
     },
     {
@@ -2773,7 +2719,7 @@
         "query": "マンジャロ 10mg 料金 4本 クリニック",
         "event": null,
         "first_seen": "2026-11-30T12:59:39+09:00",
-        "last_seen": "2026-12-02T12:58:40+09:00"
+        "last_seen": "2026-12-02T13:15:29+09:00"
       }
     },
     {
@@ -2890,10 +2836,10 @@
         "channel": "official",
         "source": "official_site_search",
         "official_url_hint": "https://osaka-bc.com/menu/mounjaro/",
-        "query": "マンジャロ 自由診療 料金表 クリニック",
+        "query": "マンジャロ 外国人 処方 料金 クリニック",
         "event": null,
         "first_seen": "2026-11-30T18:15:34+09:00",
-        "last_seen": "2026-11-30T18:15:34+09:00"
+        "last_seen": "2026-12-02T13:15:29+09:00"
       }
     },
     {
@@ -2910,7 +2856,7 @@
         "query": "マンジャロ 韓国人 クリニック",
         "event": null,
         "first_seen": "2026-12-02T12:58:40+09:00",
-        "last_seen": "2026-12-02T12:58:40+09:00"
+        "last_seen": "2026-12-02T13:15:29+09:00"
       }
     },
     {
@@ -2927,7 +2873,7 @@
         "query": "マンジャロ 韓国人 クリニック",
         "event": null,
         "first_seen": "2026-12-02T12:58:40+09:00",
-        "last_seen": "2026-12-02T12:58:40+09:00"
+        "last_seen": "2026-12-02T13:15:29+09:00"
       }
     },
     {
@@ -2945,7 +2891,7 @@
         "query": "マンジャロ 韓国人 クリニック 値段 予約",
         "event": null,
         "first_seen": "2026-12-02T12:58:40+09:00",
-        "last_seen": "2026-12-02T12:58:40+09:00"
+        "last_seen": "2026-12-02T13:15:29+09:00"
       }
     }
   ],
