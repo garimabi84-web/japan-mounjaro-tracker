@@ -4,10 +4,135 @@
 Production callers use this module; the engine stores original amount, explicit
 pen quantity or three-month contract, dose and exact page excerpt per price.
 """
-from price_engine_v2 import parse_official_v2, self_test as engine_self_test
+from price_engine_v2 import parse_official_v2, self_test as engine_self_test, BRAND, DOSE, YEN, norm
+import os, re, threading, urllib.parse
+from bs4 import BeautifulSoup
 
-def extract_with_evidence(source,source_url=''):
-    prices,basis,items=parse_official_v2(source,source_url)
+# Bounded browser fallback, shared across worker threads in this process.
+_RENDER_LOCK=threading.Lock()
+_RENDER_USED=0
+_RENDER_CACHE={}
+_VISIBILITY_JS=r"""
+() => {
+ const nodes=[...document.querySelectorAll('body *')];
+ const clone=document.documentElement.cloneNode(true);
+ const copies=[...clone.querySelectorAll('body *')];
+ // Retain interactive hidden sections: a user can reveal a tab/accordion.
+ // Do not assume their prices are stale merely because the initial view hides them.
+ const targets=new Set();
+ for(const el of document.querySelectorAll('[aria-controls],[data-target],[data-bs-target],[href^="#"],[for]')){
+   for(const attr of ['aria-controls','data-target','data-bs-target','href','for']){
+     const value=el.getAttribute(attr)||'';
+     for(const token of value.split(/\s+/)) if(token) targets.add(token.replace(/^#/,''));
+   }
+ }
+ const interactive=el=>{
+   for(let p=el;p&&p!==document.body;p=p.parentElement){
+     if(p.id&&targets.has(p.id))return true;
+     if(p.matches('details,dialog,[role="tabpanel"],[role="dialog"],[aria-expanded],[data-state],[popover]'))return true;
+     if(/(?:^|[-_\s])(tab|tabs|accordion|collapse|collapsible|modal|toggle|drawer|faq|panel)(?:$|[-_\s])/i.test(String(p.className)))return true;
+   }
+   return false;
+ };
+ const hidden=el=>{
+   for(let p=el;p&&p!==document.documentElement;p=p.parentElement){
+     const s=getComputedStyle(p);
+     if(s.display==='none'||s.visibility==='hidden'||s.visibility==='collapse'||s.contentVisibility==='hidden'||Number(s.opacity)===0)return true;
+   }
+   return false;
+ };
+ // Mark only price-bearing sections whose CSS explicitly hides them.
+ // Preserve interactive ancestors and their descendants even if hidden.
+ let removed=0;
+ for(let i=nodes.length-1;i>=0;i--){
+   const el=nodes[i],copy=copies[i];
+   if(!copy||!hidden(el)||interactive(el))continue;
+   const hasControl=el.querySelector('details,dialog,[role="tabpanel"],[aria-expanded],[data-state],[popover]');
+   if(hasControl||[...el.querySelectorAll('[id]')].some(x=>targets.has(x.id)))continue;
+   copy.remove();removed++;
+ }
+ return {html:clone.outerHTML,removed};
+}
+"""
+def same_host(a,b):
+    def host(x):return (urllib.parse.urlsplit(x).hostname or '').lower().removeprefix('www.')
+    return bool(host(a)) and host(a)==host(b)
+
+def rendered_views(url):
+    from playwright.sync_api import sync_playwright
+    with sync_playwright() as p:
+        browser=p.chromium.launch(headless=True,args=['--no-sandbox'])
+        try:
+            out=[]
+            for viewport in ({'width':1366,'height':900},{'width':390,'height':844}):
+                page=browser.new_page(viewport=viewport,is_mobile=viewport['width']<500,
+                                      has_touch=viewport['width']<500)
+                try:
+                    response=page.goto(url,wait_until='domcontentloaded',timeout=15000)
+                    if not response or not response.ok or not same_host(url,page.url):return None
+                    try:page.wait_for_load_state('networkidle',timeout=3000)
+                    except Exception:pass
+                    page.wait_for_timeout(600)
+                    data=page.evaluate(_VISIBILITY_JS)
+                    out.append((data['html'],data['removed']))
+                finally:page.close()
+            return out
+        finally:browser.close()
+
+def combine_views(raw_prices,raw_items,raw_diag,views,url):
+    # A visible conflict or different desktop/mobile prices is never resolved
+    # by picking the lower price. Require both views to independently agree.
+    parsed=[]
+    for html,removed in views:
+        d={}
+        prices,_,items=parse_official_v2(html,url,d)
+        parsed.append((prices,items,d,removed))
+    a,b=parsed
+    out={};proof={};blocked=set(raw_diag.get('conflicts',{}))
+    blocked.update(a[2].get('conflicts',{}));blocked.update(b[2].get('conflicts',{}))
+    for dose in set(a[0])|set(b[0]):
+        if dose not in a[0] or dose not in b[0] or a[0][dose]!=b[0][dose]:
+            blocked.add(dose)
+    for dose,amount in a[0].items():
+        if b[0].get(dose)!=amount or dose in a[2].get('conflicts',{}) or dose in b[2].get('conflicts',{}):continue
+        # A raw conflict is resolved only with evidence that a hidden element
+        # was removed in both renderings; otherwise fail closed.
+        if dose in raw_diag.get('conflicts',{}) and not (a[3] and b[3]):continue
+        if dose in raw_prices and raw_prices[dose]!=amount:continue
+        out[dose]=amount
+        proof[dose]={**a[1][dose],'visibility_verified':True,'visibility_views':'desktop+mobile'}
+        blocked.discard(dose)
+    return out,proof,blocked
+
+def extract_with_evidence(source,source_url='',diagnostics=None):
+    global _RENDER_USED
+    raw_diag={}
+    prices,basis,items=parse_official_v2(source,source_url,raw_diag)
+    blocked=set(raw_diag.get('conflicts',{}))
+    # Browser work only for ambiguous or failed price extraction on real pages
+    # containing medicine, dose and yen evidence (not ordinary content pages).
+    txt=norm(BeautifulSoup(source,'html.parser').get_text(' ',strip=True))
+    host=(urllib.parse.urlsplit(source_url).hostname or '').lower()
+    eligible=(source_url.startswith('https://') and host and
+              not re.search(r'(?:^|[.])example(?:[.]|$)',host) and
+              BRAND.search(txt) and DOSE.search(txt) and YEN.search(txt))
+    if eligible and (blocked or not prices):
+        try:
+            with _RENDER_LOCK:
+                if source_url in _RENDER_CACHE:views=_RENDER_CACHE[source_url]
+                elif _RENDER_USED<int(os.environ.get('PRICE_RENDER_LIMIT','8')):
+                    _RENDER_USED+=1
+                    views=rendered_views(source_url)
+                    _RENDER_CACHE[source_url]=views
+                else:views=None
+            if views and len(views)==2:
+                prices,items,blocked=combine_views(prices,items,raw_diag,views,source_url)
+        except Exception as exc:
+            print('Rendered price verification unavailable:',source_url,str(exc)[:100],flush=True)
+    if diagnostics is not None:
+        diagnostics['conflicts']=sorted(blocked)
+        diagnostics['raw_conflicts']=raw_diag.get('conflicts',{})
+
     proof={}
     for d,e in items.items():
         proof[d]={
@@ -17,6 +142,7 @@ def extract_with_evidence(source,source_url=''):
             'quote':e['source_fragment'],'tax':e['tax'],
             'source_url':source_url or e.get('source_url',''),
             'source_type':e['source_type'],'method':e['method'],
+            **({'visibility_verified':True,'visibility_views':e['visibility_views']} if e.get('visibility_verified') else {}),
         }
     return prices,proof
 
@@ -36,6 +162,14 @@ def self_test():
     assert amount['5']==75000
     assert details['5']['pens']==4 and details['5']['equivalent_12']==75000
     assert details['5']['source_url']=='https://example.clinic/price'
-    print('Evidence adapter and 13-case price parser regression tests passed')
+    a='<h2>マンジャロ料金</h2><table><tr><td>マンジャロ5mg（1本）</td><td>4,300円</td></tr></table>'
+    b=a.replace('4,300','5,250')
+    d={};raw,_,rawitems=parse_official_v2(a+b,'',d)
+    assert d['conflicts']['5']==[51600,63000] and not raw
+    assert combine_views(raw,rawitems,d,[(a,1),(a,1)],'')[0]=={'5':51600}
+    assert not combine_views(raw,rawitems,d,[(a,1),(b,1)],'')[0]
+    assert not combine_views(raw,rawitems,d,[(a+b,1),(a+b,1)],'')[0]
+    assert not combine_views(raw,rawitems,d,[(a,0),(a,0)],'')[0]
+    print('Evidence adapter and rendered price conflict regression tests passed')
 
 if __name__=='__main__':self_test()
