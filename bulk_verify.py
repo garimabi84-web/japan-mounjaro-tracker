@@ -25,7 +25,7 @@ def parse_price(html,source_url=''):
 def validate_page(item,original,response):
     root=official_host(original)
     if not response.ok or official_host(response.url)!=root:return None
-    if len(response.content)>1_000_000:return None
+    if len(response.content)>5_000_000:return None
     soup=BeautifulSoup(response.content,'html.parser')
     txt=soup.get_text(' ',strip=True)
     if not DRUG.search(txt) or TEMPORARY.search(txt[:5000]):return None
@@ -34,7 +34,7 @@ def validate_page(item,original,response):
         if len(name)>=6 and name not in normalized(txt[:4200]):return None
     diagnostics={}
     prices,evidence=extract_with_evidence(response.content,response.url,diagnostics)
-    if diagnostics.get('conflicts'):return {'conflicts':diagnostics['conflicts'],'conflict_prices':diagnostics.get('conflict_prices',{}),'url':response.url}
+    if diagnostics.get('conflicts'):return {'prices':prices,'evidence':evidence,'basis':'검증 V2: 원문 용량·판매 단위·금액 연결','conflicts':diagnostics['conflicts'],'conflict_prices':diagnostics.get('conflict_prices',{}),'url':response.url}
     basis='검증 V2: 원문 용량·판매 단위·금액 연결'
     if not prices:return None
     return {'prices':prices,'basis':basis,'evidence':evidence,'url':response.url}
@@ -54,7 +54,7 @@ def probe(item):
             if set_identity(identity,r.url,BeautifulSoup(r.content,'html.parser').get_text(' ',strip=True)):
                 result['identity']=identity
             return item['id'],result
-        if not r.ok or official_host(r.url)!=host or len(r.content)>1_000_000:
+        if not r.ok or official_host(r.url)!=host or len(r.content)>5_000_000:
             return item['id'],None
         soup=BeautifulSoup(r.content,'html.parser')
         identity={**item}
@@ -144,7 +144,7 @@ def run():
         if data.get('conflicts'):
             store_price_conflicts(item,data,data.get('url',''),now())
             item['candidate_review_reason']='공식 공개 가격 충돌 또는 화면 확인 실패: '+', '.join(data['conflicts'])+'mg'
-            continue
+            if not data.get('prices'):continue
         if data.get('identity'):
             for key in ('region','city','official_url_hint','official_domain','identity_verified','identity_checked_at','candidate_review_reason'):
                 if key in data['identity']:item[key]=data['identity'][key]
@@ -152,7 +152,8 @@ def run():
             item['candidate_review_reason']='공식 기관 확인 완료; 가격 원문 및 판매 단위 별도 검증 대기'
             continue
         item.pop('candidate_review_reason',None)
-        item.pop('price_conflicts',None)
+        if not data.get('conflicts'):item.pop('price_conflicts',None)
+        item['partial_price_verification']=bool(data.get('conflicts'))
         item['prices']={d:data['prices'].get(d) for d in ('2.5','5','7.5','10','12.5','15')}
         item['price_integrity']='strict_v2'
         item['price_evidence']=data['evidence']

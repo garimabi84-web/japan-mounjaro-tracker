@@ -156,7 +156,7 @@ def run():
             if diagnostics.get('conflicts'):
                 store_price_conflicts(item,diagnostics,resp.url,now())
                 item['candidate_review_reason']='공식 공개 가격 충돌 또는 화면 확인 실패: '+', '.join(diagnostics['conflicts'])+'mg'
-                continue
+                if not prices:continue
             basis='검증 V2: 공식 용량·가격·판매 수량 확인'
             # A clinic homepage may link to a dedicated Mounjaro price page.
             if not prices:
@@ -178,6 +178,8 @@ def run():
                         if follow_diag.get('conflicts'):
                             if official_host(follow.url)==official_host(official):store_price_conflicts(item,follow_diag,follow.url,now())
                             item['candidate_review_reason']='공식 공개 가격 충돌 또는 화면 확인 실패: '+', '.join(follow_diag['conflicts'])+'mg'
+                            if found and official_host(follow.url)==official_host(official):
+                                prices=found;evidence=found_evidence;official=follow.url;diagnostics=follow_diag
                             break
                         if found and official_host(follow.url)==official_host(official):
                             prices=found;evidence=found_evidence;official=follow.url
@@ -198,7 +200,8 @@ def run():
             if re.search(r'期間限定|初回限定|キャンペーン価格|クーポン適用',text[:5000]):
                 item['notes']='공식 가격 페이지 후보 발견, 기간 한정/쿠폰 조건 때문에 자동 비교가 보류: '+official
                 continue
-            item.pop('price_conflicts',None)
+            if not diagnostics.get('conflicts'):item.pop('price_conflicts',None)
+            item['partial_price_verification']=bool(diagnostics.get('conflicts'))
             item['prices']={d:prices.get(d) for d in DOSES}
             item['price_integrity']='strict_v2'
             item['price_evidence']=evidence

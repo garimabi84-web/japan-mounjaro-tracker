@@ -47,11 +47,13 @@ def paired_prices(html,url):
     return ({d:v[0] for d,v in found.items() if d not in conflicts},{d:v[1] for d,v in found.items() if d not in conflicts})
 
 def recovery(html,url):
-    prices,proof=extract_with_evidence(html,url)
+    diagnostics={}
+    prices,proof=extract_with_evidence(html,url,diagnostics)
     pairs,ev=paired_prices(html,url)
     # Explicit independent cross-check outranks a single-price interpretation;
     # never merge disagreements into a different route/plan.
     for d,p in pairs.items():
+        if d in diagnostics.get('conflicts',[]):continue
         if d not in prices:
             prices[d]=p;proof[d]=ev[d]
         elif prices[d]!=p:

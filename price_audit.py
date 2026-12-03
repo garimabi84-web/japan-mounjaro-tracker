@@ -50,15 +50,16 @@ def inspect(c):
     if not url.startswith('https://'):return c['id'],{'status':'no_valid_official_url'}
     try:
         r=requests.get(url,headers={'User-Agent':UA,'Accept-Language':'ja,ko;q=0.8'},timeout=(4,12))
-        if not r.ok or len(r.content)>1_000_000 or official_host(r.url)!=official_host(url):
-            return c['id'],{'status':'unavailable','http':r.status_code}
+        if not r.ok:return c['id'],{'status':'unavailable','http':r.status_code}
+        if official_host(r.url)!=official_host(url):return c['id'],{'status':'unavailable','error':'공식 도메인 외부로 이동'}
+        if len(r.content)>5_000_000:return c['id'],{'status':'unavailable','error':'페이지 크기 제한 초과'}
         diagnostics={}
         if c.get('id') in SOURCES:
             prices,evidence,_=reviewed_table(r.content,r.url,c['id'],now())
         else:
             prices,evidence=extract_with_evidence(r.content,r.url,diagnostics)
         if diagnostics.get('conflicts'):
-            return c['id'],{'status':'checked','prices':{},'evidence':{},'conflicts':diagnostics['conflicts'],'conflict_prices':diagnostics.get('conflict_prices',{}),'url':r.url}
+            return c['id'],{'status':'checked','prices':prices,'evidence':evidence,'conflicts':diagnostics['conflicts'],'conflict_prices':diagnostics.get('conflict_prices',{}),'url':r.url,'basis':'독립 증거검증: 원문 단위·용량·금액 확인','anomalies':suspicious(prices)}
         return c['id'],{'status':'checked','prices':prices,'evidence':evidence,
                          'basis':'독립 증거검증: 원문 단위·용량·금액 확인','url':r.url,
                          'anomalies':suspicious(prices)}
@@ -69,7 +70,7 @@ def correct_one(c,outcome):
     c['price_review_attempted_at']=now()
     if outcome.get('status')!='checked':
         c['official_price_audit_status']='page_unavailable'
-        c['price_review_reason']='공식 페이지 접근 실패'+(' · HTTP '+str(outcome['http']) if outcome.get('http') else '')
+        c['price_review_reason']='공식 페이지 접근 실패'+(' · HTTP '+str(outcome['http']) if outcome.get('http') else '')+(' · '+outcome['error'] if outcome.get('error') else '')
         c['price_review_pending']=True
         c['price_review_code']='access_failed'
         c['last_checked_prices']={**c.get('last_checked_prices',{}),**{d:v for d,v in c.get('prices',{}).items() if isinstance(v,(int,float))}}
@@ -112,10 +113,12 @@ def correct_one(c,outcome):
         c['updated']=now()[:10]
         return 'anomaly'
     c.pop('price_conflicts',None)
+    if outcome.get('conflicts'):store_price_conflicts(c,outcome,outcome.get('url',''),now())
     c.pop('price_review_code',None)
-    missing=[d for d in old if d not in prices]
+    historic={**c.get('last_checked_prices',{}),**old}
+    missing=[d for d in DOSES if (d in historic or d in outcome.get('conflicts',[])) and d not in prices]
     c['partial_price_verification']=bool(missing)
-    if missing:c['last_checked_prices']={**c.get('last_checked_prices',{}),**old}
+    if missing:c['last_checked_prices']=historic
     c['prices']={d:prices.get(d) for d in DOSES}
     c['status']='active';c['price_verified']=True
     c['basis']=outcome['basis']+'; 12펜 환산 근거는 price_evidence에 용량별 저장'
@@ -125,7 +128,7 @@ def correct_one(c,outcome):
     c['price_review_pending']=False
     c.pop('price_review_reason',None)
     if missing:
-        c['price_review_code']='partial'
+        c['price_review_code']='conflict' if outcome.get('conflict_prices') else 'partial'
         c['price_review_reason']='일부 용량 재확인 필요: '+', '.join(missing)+'mg'
     c['official_price_audited_at']=now()
     c['url']=outcome['url']
@@ -150,6 +153,9 @@ def self_test():
     assert automatic(reviewed), 'legacy reviewed record must be independently rechecked'
     zep='<h3>ゼップバウンド</h3><p>マンジャロと同成分</p><p>10mg（1ヶ月分）33,000円</p>'
     assert extract_with_evidence(zep)[0]=={}
+    partial={'id':'partial','status':'active','discovery':'national','prices':{'5':99000,'10':115000}}
+    assert correct_one(partial,{'status':'checked','prices':{'10':120000},'evidence':{},'conflicts':['5'],'conflict_prices':{'5':[60000,75000]},'basis':'test','url':'https://example.com/price','anomalies':[]})=='corrected'
+    assert partial['prices']['10']==120000 and partial['prices']['5'] is None and partial['price_conflicts']['5']['minimum']==60000 and partial['last_checked_prices']['5']==99000
     strict_self_test()
     print('Price audit self-tests passed: strict independent price units and product scope')
 
@@ -170,9 +176,9 @@ def main():
         outcome=results.get(c['id'],{'status':'unavailable'})
         status=correct_one(c,outcome)
         counter[status]=counter.get(status,0)+1
-        if status in ('removed','anomaly','corrected'):
+        if status in ('removed','anomaly','corrected','unavailable') or c.get('partial_price_verification'):
             review.append({'name':c['name'],'id':c['id'],'status':status,
-                           'url':source_url(c),'message':c.get('notes','') if status!='corrected' else '가격 재확인 후 갱신'})
+                           'url':source_url(c),'message':c.get('price_review_reason') or (c.get('notes','') if status!='corrected' else '가격 재확인 후 갱신')})
             print('PRICE AUDIT:',status,c['name'],outcome.get('prices',{}),flush=True)
     CATALOG.write_text(json.dumps(cat,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
     AUDIT.write_text(json.dumps({'at':now(),'checked':len(chosen),'result':counter,'review':review},
