@@ -33,7 +33,7 @@ def automatic(c):
     imported_priced=(c.get('discovery') in ('national','auto') and
                     any(isinstance(v,(int,float)) and v>0 for v in c.get('prices',{}).values()))
     previously_rejected=(c.get('status')=='candidate' and c.get('official_price_audit_status')
-                         in ('removed_unconfirmed','dose_price_anomaly','page_unavailable') and (c.get('previously_price_verified') or c.get('last_checked_prices') or c.get('official_price_audit_status')=='page_unavailable'))
+                         in ('removed_unconfirmed','dose_price_anomaly','page_unavailable'))
     return ((previously_verified or previously_rejected or imported_priced)
             # Even previously reviewed records require independent per-dose proof.
             and c.get('discovery') in ('national','auto')
@@ -155,6 +155,8 @@ def self_test():
               'official_domain':'femuse-clinic.jp',
               'price_unit_reviewed_at':'2026-11-23T18:00:00+09:00'}
     assert automatic(reviewed), 'legacy reviewed record must be independently rechecked'
+    for flag in ('removed_unconfirmed','dose_price_anomaly','page_unavailable'):
+        assert automatic({'status':'candidate','discovery':'national','official_url_hint':'https://example.com/price','official_price_audit_status':flag}), flag
     zep='<h3>ゼップバウンド</h3><p>マンジャロと同成分</p><p>10mg（1ヶ月分）33,000円</p>'
     assert extract_with_evidence(zep)[0]=={}
     partial={'id':'partial','status':'active','discovery':'national','prices':{'5':99000,'10':115000}}
