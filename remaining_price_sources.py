@@ -167,7 +167,7 @@ def rechecked_layout(soup,url,clinic):
         for row in soup.select('tr'):
             t=clean(row.get_text(' ',strip=True))
             m=re.fullmatch(r'マンジャロ\s*'+ds+r'\s*mg\s*4本\s*4週間分\s*([\d,]+)円',t)
-            if m:add(m[1],4,int(m[2].replace(',','')),t,'세금 포함' if 'いずれも税込み' in page else '세금 포함 여부는 병원 안내 확인')
+            if m:add(m[1],4,int(m[2].replace(',','')),f'{m[1]}mg | 4本 | {m[2]}円','세금 포함' if 'いずれも税込み' in page else '세금 포함 여부는 병원 안내 확인')
     elif clinic=='national-98760a47e1c99f':
         if 'マンジャロ' not in page:return {},{}
         for table in soup.select('table'):
