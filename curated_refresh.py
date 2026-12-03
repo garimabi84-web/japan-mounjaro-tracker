@@ -238,6 +238,53 @@ def monline_four_pen_prices(html,url):
     if len(matches)!=1:return {},{}
     return matches[0]
 
+def column_price_tables(html,url,clinic):
+    """Verify explicit product-specific columns or dosage-specific package totals."""
+    from price_engine_v2 import norm
+    if urlsplit(url).hostname not in {'now':'now-clinic.com','sdh':'www.sdh-clinic.com'}.get(clinic,'').split(','):return {},{}
+    soup=BeautifulSoup(html,'html.parser')
+    clean=lambda x:re.sub(r'\s+','',norm(x))
+    out={};bad=set()
+    def add(d,p,q):
+        if d in out and out[d]['raw_yen']!=p:bad.add(d)
+        out[d]={'dose':d,'raw_yen':p,'pens':12,'equivalent_12':p,'quote':q,'source_url':url,'tax':'세금 포함','source_type':'12펜 직접가','unit_label':'12펜 직접가','method':'공식 표 제품·용량·총액 열 교차검증'}
+    for table in soup.select('table'):
+        rows=[[clean(c.get_text(' ',strip=True)) for c in tr.find_all(['th','td'],recursive=False)] for tr in table.select('tr')]
+        rows=[r for r in rows if r]
+        if not rows:continue
+        if clinic=='now':
+            section=table.find_previous('h2')
+            heading=table.find_previous('h3')
+            if not section or 'メディカルダイエット' not in clean(section.get_text()) or not heading:continue
+            d=re.fullmatch(r'(2\.5|5|7\.5|10|12\.5|15)mg',clean(heading.get_text()))
+            if not d:continue
+            h=rows[0]
+            if h!=['プラン','本数','総額(税込)','1ヶ月あたり(税込)']:continue
+            for r in rows[1:]:
+                if len(r)!=4 or r[:2]!=['3ヶ月分','12本']:continue
+                m=re.fullmatch(r'([\d,]+)円',r[2]);month=re.fullmatch(r'([\d,]+)円/月',r[3])
+                if m and month:
+                    p=int(m[1].replace(',',''));v=int(month[1].replace(',',''))
+                    if abs(p/3-v)<=1:add(d[1],p,f'{d[1]}mg | 12本 | 3ヶ月分 | {p:,}円(税込)')
+        elif clinic=='sdh':
+            for i,r in enumerate(rows):
+                if not r or r[0]!='薬剤':continue
+                for j,label in enumerate(r[1:],1):
+                    d=re.fullmatch(r'マンジャロ皮下注(2\.5|5|7\.5|10|12\.5|15)mgアテオス',label)
+                    if not d:continue
+                    totals=[];months=[]
+                    for row in rows[i+1:]:
+                        if len(row)<=j:continue
+                        m=re.fullmatch(r'([\d,]+)円\(税込\)(?:※送料無料)?',row[j])
+                        if not m:continue
+                        v=int(m[1].replace(',',''))
+                        if row[0]=='3ヶ月分処方価格':totals.append(v)
+                        if row[0]=='1ヶ月分処方価格':months.append(v)
+                    if len(totals)==len(months)==1 and totals[0]==3*months[0]:
+                        add(d[1],totals[0],f'{label} | 3ヶ月分 | {totals[0]:,}円(税込)')
+    ev={d:e for d,e in out.items() if d not in bad}
+    return {d:e['equivalent_12'] for d,e in ev.items()},ev
+
 def curated(c):
     return c.get('discovery') not in ('national','auto') and c.get('status')!='candidate'
 
@@ -257,6 +304,15 @@ def refresh(c,html,url,at,shared=False):
         prices,proof=silk_prices(html,url,c['id'])
         if not prices:return hold('실크 공식 방문·온라인 및 3개월 해당 월액 열 확인 실패','table_format_unconfirmed')
         effective=''
+    elif c.get('id') in ('now','sdh'):
+        prices,proof=column_price_tables(html,url,c['id'])
+        if not prices:return hold('공식 용량별 총액 열 확인 실패','table_format_unconfirmed')
+        effective=''
+        c['partial_price_verification']=not set(old)<=set(prices)
+        if c['id']=='now':
+            c['price_total_inclusive']=True
+            c['foreign']='no'
+            c['fees']='공식 총액에 진찰·시스템·기본 배송·세금 포함; 일본 거주자만 진료'
     elif c.get('id')=='monline':
         limited,limited_proof=monline_four_pen_prices(html,url)
         if limited:
@@ -466,6 +522,10 @@ def refresh(c,html,url,at,shared=False):
     return True
 
 def self_test():
+    h='<h2>メディカルダイエット</h2><h3>5 mg</h3><table><tr><th>プラン</th><th>本数</th><th>総額（税込）</th><th>１ヶ月あたり（税込）</th></tr><tr><td>3 ヶ月分</td><td>12 本</td><td>48,500 円</td><td>16,167 円 /月</td></tr></table><h2>スキンケア</h2><h3>10 mg</h3><table><tr><th>プラン</th><th>本数</th><th>総額（税込）</th><th>１ヶ月あたり（税込）</th></tr><tr><td>3ヶ月分</td><td>12本</td><td>14,000円</td><td>4,667円/月</td></tr></table>'
+    assert column_price_tables(h,'https://now-clinic.com/price/','now')[0]=={'5':48500}
+    h='<table><tr><td>薬剤</td><td>ﾏﾝｼﾞｬﾛ皮下注5mgｱﾃｵｽ</td><td>ｳｺﾞｰﾋﾞ0.5mg</td></tr><tr><td>3ヶ月分処方価格</td><td>52,500円（税込）※送料無料</td><td>111,000円（税込）</td></tr><tr><td>1ヶ月分処方価格</td><td>17,500円（税込）</td><td>37,000円（税込）</td></tr></table>'
+    assert column_price_tables(h,'https://www.sdh-clinic.com/treatment/medical-diet/','sdh')[0]=={'5':52500}
     rows=[]
     for d,p in zip(DOSES,(9000,22000,29000,36000,43000,51000)):
         rows.append(f'4개 / {d}mg×4 ¥{p+1215:,} 약¥{p:,}＋배송료¥1,215 3개월 12개 / {d}mg×12 ¥{3*p+1215:,}')
