@@ -283,9 +283,11 @@ def refresh(c,html,url,at,shared=False):
         prices,proof=recovery(html,url)
         if not prices or set(prices)!=set(proof) or suspicious(prices):return hold()
         effective=''
+    elif c.get('id')=='aurelia' and re.search(r'一部の診療サービスの新規受付を終了',BeautifulSoup(html,'html.parser').get_text(' ',strip=True)):
+        return hold('공식 가격 페이지가 일부 진료 서비스 신규 접수 종료 공지로 변경됨. 대상 서비스 및 현재 가격 미확인','service_notice')
     elif c.get('id') in ('marugoto','lapis-tenjin'):
         prices,proof,day=reviewed_table(html,url,c['id'],at)
-        if not prices:return hold('공식 개정일·명시 수량·현재 가격 열의 일치 확인 실패')
+        if not prices:return hold('공식 개정일·명시 수량·현재 가격 열의 일치 확인 실패','table_format_unconfirmed')
         c['price_effective_from']=day
         c['price_effective_scope']='진료일 기준' if c['id']=='lapis-tenjin' else '개정 가격'
         c['price_total_inclusive']=c['id']=='marugoto'
@@ -321,7 +323,9 @@ def refresh(c,html,url,at,shared=False):
         effective=''
     elif c.get('id')=='ckk':
         prices,proof=table_prices(html,url)
-        if not prices or not set(old)<=set(prices):return hold('공식 일반 플랜 12펜 열 확인 실패')
+        if not prices:return hold('공식 일반 플랜 12펜 열 확인 실패')
+        c['partial_price_verification']=not set(old)<=set(prices)
+        if c['partial_price_verification']:c['last_checked_prices']={**c.get('last_checked_prices',{}),**old}
         effective=''
     elif c.get('id') in ('mirai-medical-tokyo','sururim-tenjin'):
         prices,proof=table_prices(html,url)
@@ -351,7 +355,15 @@ def refresh(c,html,url,at,shared=False):
         effective=''
     elif c.get('id') in ('light-visit','light-online','ehealth','mil','japan-net-clinic','modena','kichijoji'):
         prices,proof=scoped_structured_prices(html,url,c['id'],at)
-        if not prices:return hold('공식 약값 열·판매 단위·현행 적용 조건을 확인하지 못함')
+        if c.get('id')=='modena' and not prices:
+            alt='https://modena-clinic.com/menu/4430/'
+            try:
+                r=requests.get(alt,timeout=(5,15));r.raise_for_status()
+                if urlsplit(r.url).hostname==urlsplit(alt).hostname:
+                    prices,proof=scoped_structured_prices(r.content,r.url,c['id'],at)
+                    if prices:c['url']=url=r.url
+            except requests.RequestException:pass
+        if not prices:return hold('공식 약값 열·판매 단위·현행 적용 조건을 확인하지 못함','table_format_unconfirmed')
         effective=''
         c['partial_price_verification']=not set(old)<=set(prices)
         if c['partial_price_verification']:c['last_checked_prices']={**c.get('last_checked_prices',{}),**old}
@@ -412,7 +424,7 @@ def refresh(c,html,url,at,shared=False):
         c['basis']='공식 12펜 진료·배송·세금 포함 총액; 12펜 열에 없는 용량은 미표시'
         c['fees']='진찰료·배송료·세금 포함'
     elif c.get('id')=='lapis-tenjin':
-        c['basis']='9월 1일 이후 진료일 적용 공식 4펜 가격 × 3; 12펜 일괄 처방 미확인'
+        c['basis']=c.get('price_effective_from','')+' 이후 진료일 적용 공식 4펜 가격 × 3; 12펜 일괄 처방 미확인'
         c['fees']='방일·해외 거주 초진 4,000엔, 국내 초진 2,000엔, 재진 무료, 증명서 3,000엔'
     elif c.get('id') in PLAN_LIST:
         c['basis']='공식 개별 치료 플랜 명시 수량·세금 포함 가격; 4펜 가격은 12펜 단순 환산이며 일괄 처방 보장 아님'

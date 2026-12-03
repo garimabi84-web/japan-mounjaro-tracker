@@ -67,8 +67,9 @@ def reviewed_table(html,url,clinic,at):
             m=re.fullmatch(r'マンジャロ\s*(2\.5|5|7\.5|10|12\.5|15)\s*mg\s*1本\s*([\d,]+)円(?:\s*\(週1回注射\))?',t)
             if m:add(m[1],1,int(m[2].replace(',','')),t,'세금 포함 여부는 병원 안내 확인')
     if clinic=='lapis-tenjin':
-        dm=re.search(r'新料金適用日\s*(20\d{2})年\s*(\d{1,2})月\s*(\d{1,2})日',page)
-        if not dm or 'マンジャロ' not in page or not re.search(r'税込\s*・\s*4本\s*/\s*4週間分',page):return {},{},''
+        dm=re.search(r'(?:新料金適用日|料金改定日|新料金適用開始日)\s*[:：]?\s*(20\d{2})年\s*(\d{1,2})月\s*(\d{1,2})日',page)
+        unit=bool(re.search(r'4\s*本\s*(?:/|\()\s*4\s*週(?:間)?分\)?',page))
+        if not dm or 'マンジャロ' not in page or '税込' not in page or not unit:return {},{},''
         day=date(*map(int,dm.groups()))
         if day>date.fromisoformat(at[:10]):return {},{},''
         effective=day.isoformat()
@@ -93,7 +94,11 @@ def reviewed_table(html,url,clinic,at):
         elif clinic=='lapis-tenjin':
             for i,h in enumerate(rows):
                 ix=[j for j,v in enumerate(h) if v==f'{day.month}月{day.day}日以降']
-                if len(ix)!=1 or '改定前' not in h:continue
+                if not ix and not any(re.search(r'改定前|旧料金|旧価格',v) for v in h):
+                    if not re.search(r'現在の料金|現行料金',page):continue
+                    ix=[j for j,v in enumerate(h) if re.fullmatch(r'(?:料金|価格)\s*\(\s*税込\s*\)',v)]
+                    if not any(v=='用量' for v in h):continue
+                if len(ix)!=1:continue
                 j=ix[0]
                 for row in rows[i+1:]:
                     if len(row)>j:
@@ -198,6 +203,9 @@ def self_test():
     h='<p>新料金適用日 2026年9月1日 マンジャロ 表示価格はすべて税込・4本／4週間分です</p><table><tr><th>用量</th><th>改定前</th><th>9月1日以降</th></tr><tr><td>5 mg</td><td>22,000円</td><td>21,000円</td></tr></table>'
     assert reviewed_table(h,'https://tenjin.lapis-clinic.com/news/3665/','lapis-tenjin','2026-11-30')[0]=={'5':63000}
     assert not reviewed_table(h,'https://tenjin.lapis-clinic.com/news/3665/','lapis-tenjin','2026-08-30')[0]
+    new='<p>料金改定日 2026年9月1日 現在の料金は、次のとおりです。表示価格はすべて税込で、4本（4週分）あたりの金額です。使う薬剤は、マンジャロです。</p><table><tr><th>用量</th><th>料金（税込）</th></tr><tr><td>5mg</td><td>21,000円</td></tr></table>'
+    assert reviewed_table(new,'https://tenjin.lapis-clinic.com/news/medical-diet-price-revision-2026-09/','lapis-tenjin','2026-12-03')[0]=={'5':63000}
+    assert not reviewed_table(new.replace('4本','1本'),'https://tenjin.lapis-clinic.com/news/3665/','lapis-tenjin','2026-12-03')[0]
     h='<h1>マンジャロ 〖5.0mg〗</h1><p>販売価格 ¥26,364 (税込価格¥29,000)</p><p>容量について 1ヶ月分（4本）のお値段となります。</p>'
     assert plan_page(h,'https://example.com')['equivalent_12']==87000
     assert not plan_page(h.replace('4本','12本'),'https://example.com')

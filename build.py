@@ -19,6 +19,8 @@ for c in cat.get('clinics',[]):
         state='처방 중단 기록';reason=c.get('price_review_reason') or '처방 재개 여부 확인 필요'
     elif code in ('quantity_limit','quantity_limit_unconfirmed') or c.get('purchase_limit_pens'):
         state='판매 수량 제한';reason=c.get('price_review_reason') or '일괄 처방 제한 확인 필요'
+    elif code=='service_notice':
+        state='신규 접수 변경 공지';reason=c.get('price_review_reason','')
     elif valid and c.get('partial_price_verification'):
         state='일부 용량 확인';reason=c.get('price_review_reason') or '일부 용량 재확인 필요'
     elif valid:
