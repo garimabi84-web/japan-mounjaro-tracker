@@ -1,11 +1,11 @@
 {
-  "at": "2026-12-03T19:16:50+09:00",
-  "checked": 184,
+  "at": "2026-12-03T19:18:42+09:00",
+  "checked": 193,
   "result": {
-    "removed": 15,
-    "unavailable": 2,
-    "corrected": 2,
-    "passed": 165
+    "removed": 18,
+    "corrected": 4,
+    "unavailable": 8,
+    "passed": 163
   },
   "review": [
     {
@@ -14,6 +14,27 @@
       "status": "removed",
       "url": "https://sanage-clinic.com/medicaldiet_aga/#medicaldiet_aga01",
       "message": "공식 페이지에서 마운자로·수량·가격의 연결 근거 부족"
+    },
+    {
+      "name": "つくば・土浦鶴町皮膚科クリニック",
+      "id": "national-0a5636309260a7",
+      "status": "removed",
+      "url": "https://tsurumachi.jp/price-guide/",
+      "message": "공식 페이지에서 마운자로·수량·가격의 연결 근거 부족"
+    },
+    {
+      "name": "男たちの 美容外科 広島院",
+      "id": "national-98760a47e1c99f",
+      "status": "corrected",
+      "url": "https://www.do-s.ne.jp/procedures/mounjaro/",
+      "message": "가격 재확인 후 갱신"
+    },
+    {
+      "name": "すみだブレインハートクリニック",
+      "id": "found-4b057da3a3c6",
+      "status": "corrected",
+      "url": "https://s-brainheart.com/%E3%83%9E%E3%83%B3%E3%82%B8%E3%83%A3%E3%83%AD",
+      "message": "가격 재확인 후 갱신"
     },
     {
       "name": "渋谷駅前おおしま皮膚科",
@@ -51,6 +72,13 @@
       "message": "공식 페이지에서 마운자로·수량·가격의 연결 근거 부족"
     },
     {
+      "name": "医療法人社団かなめ会　田口クリニック",
+      "id": "national-0d2f0ed437d70d",
+      "status": "removed",
+      "url": "https://taguchi-clinic.jp/medical-diet.html",
+      "message": "공식 페이지에서 마운자로·수량·가격의 연결 근거 부족"
+    },
+    {
       "name": "向ヶ丘胃腸・肛門クリニック",
       "id": "national-bfcaee9f13c810",
       "status": "removed",
@@ -58,17 +86,45 @@
       "message": "공식 공개 가격 충돌 또는 화면 확인 실패: 2.5, 5mg"
     },
     {
+      "name": "葛飾・金町駅前なか皮膚科",
+      "id": "national-9b9ab0e9526234",
+      "status": "removed",
+      "url": "https://naka-hifuka.com/price/",
+      "message": "공식 페이지에서 마운자로·수량·가격의 연결 근거 부족"
+    },
+    {
       "name": "マルベルクリニック",
       "id": "found-3d7887e35db2",
-      "status": "removed",
+      "status": "corrected",
       "url": "https://mulbell.online/medical-diet/mounjaro/",
-      "message": "공식 페이지에서 마운자로·수량·가격의 연결 근거 부족"
+      "message": "가격 재확인 후 갱신"
     },
     {
       "name": "みどり クリニック 千葉中央",
       "id": "national-16f3ddca8e8c5b",
-      "status": "removed",
+      "status": "unavailable",
       "url": "https://midoriclinic.jp/price/",
+      "message": "공식 페이지 접근 실패 · HTTPSConnectionPool(host='midoriclinic.jp', port=443): Read timed out. (read timeout=12)"
+    },
+    {
+      "name": "デジタルクリニック　渋谷院",
+      "id": "national-3ba16144280470",
+      "status": "removed",
+      "url": "https://digital-clinic.life/online/diet/",
+      "message": "공식 페이지에서 마운자로·수량·가격의 연결 근거 부족"
+    },
+    {
+      "name": "いけがき皮膚科",
+      "id": "national-af1c31d0f63e16",
+      "status": "removed",
+      "url": "https://ikegaki-hifuka.com/%E6%96%99%E9%87%91%E8%A1%A8",
+      "message": "공식 페이지에서 마운자로·수량·가격의 연결 근거 부족"
+    },
+    {
+      "name": "朝比奈クリニック",
+      "id": "national-74496af43d6b1b",
+      "status": "removed",
+      "url": "https://asahina-clinic.jp/index.html",
       "message": "공식 페이지에서 마운자로·수량·가격의 연결 근거 부족"
     },
     {
@@ -81,9 +137,9 @@
     {
       "name": "宮﨑胃腸科内科医院",
       "id": "national-26965c7e8c382c",
-      "status": "removed",
+      "status": "corrected",
       "url": "https://miyazaki-ichoclinic.com/other_menu/",
-      "message": "공식 페이지에서 마운자로·수량·가격의 연결 근거 부족"
+      "message": "가격 재확인 후 갱신"
     },
     {
       "name": "ＭＩＯ　ＳＫＩＮ　ＣＬＩＮＩＣ",
@@ -102,8 +158,15 @@
     {
       "name": "たきもと内科クリニック",
       "id": "national-688790a7357adb",
-      "status": "removed",
+      "status": "unavailable",
       "url": "https://takimoto-cl.com/menu/%E7%BE%8E%E5%AE%B9%E5%86%85%E7%A7%91/",
+      "message": "공식 페이지 접근 실패 · HTTPSConnectionPool(host='takimoto-cl.com', port=443): Read timed out. (read timeout=12)"
+    },
+    {
+      "name": "王子金田レディース・ペインクリニック",
+      "id": "national-d6d254b350b2f2",
+      "status": "removed",
+      "url": "https://kanedaclinic.com/price",
       "message": "공식 페이지에서 마운자로·수량·가격의 연결 근거 부족"
     },
     {
@@ -128,18 +191,32 @@
       "message": "공식 페이지에서 마운자로·수량·가격의 연결 근거 부족"
     },
     {
-      "name": "池袋メトロポリタンクリニック",
-      "id": "national-9c9cc51beac113",
-      "status": "corrected",
-      "url": "https://www.metropolitan-clinic.com/price/",
-      "message": "가격 재확인 후 갱신"
+      "name": "下北沢Ｄｏクリニック",
+      "id": "national-e32e451f3cd1ad",
+      "status": "unavailable",
+      "url": "https://shimokita-do.jp/cosmetic_dermatology/",
+      "message": "공식 페이지 접근 실패 · HTTPSConnectionPool(host='shimokita-do.jp', port=443): Read timed out. (read timeout=12)"
     },
     {
-      "name": "フェリス総合内科クリニック",
-      "id": "national-096abc24df2cd7",
-      "status": "corrected",
-      "url": "https://www.felizmedicalclinic.com/general-8",
-      "message": "가격 재확인 후 갱신"
+      "name": "医療法人社団幸神会　桜新町駅前神川クリニック",
+      "id": "national-db3898da7df897",
+      "status": "unavailable",
+      "url": "https://kamikuri.jp/menu/medical05/",
+      "message": "공식 페이지 접근 실패 · HTTPSConnectionPool(host='kamikuri.jp', port=443): Read timed out. (read timeout=12)"
+    },
+    {
+      "name": "品川ストリングスクリニック",
+      "id": "national-d57d8ae18a058d",
+      "status": "unavailable",
+      "url": "https://shinagawasc.com/menu/diet/",
+      "message": "공식 페이지 접근 실패 · HTTP 403"
+    },
+    {
+      "name": "東戸塚メディカルクリニック",
+      "id": "national-79bfa3585cb27e",
+      "status": "unavailable",
+      "url": "https://medicli.com/menu/diet/",
+      "message": "공식 페이지 접근 실패 · HTTP 403"
     }
   ]
 }
