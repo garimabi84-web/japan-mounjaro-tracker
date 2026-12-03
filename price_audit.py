@@ -33,7 +33,7 @@ def automatic(c):
     imported_priced=(c.get('discovery') in ('national','auto') and
                     any(isinstance(v,(int,float)) and v>0 for v in c.get('prices',{}).values()))
     previously_rejected=(c.get('status')=='candidate' and c.get('official_price_audit_status')
-                         in ('removed_unconfirmed','dose_price_anomaly'))
+                         in ('removed_unconfirmed','dose_price_anomaly','page_unavailable') and (c.get('previously_price_verified') or c.get('last_checked_prices') or c.get('official_price_audit_status')=='page_unavailable'))
     return ((previously_verified or previously_rejected or imported_priced)
             # Even previously reviewed records require independent per-dose proof.
             and c.get('discovery') in ('national','auto')
@@ -56,6 +56,8 @@ def inspect(c):
         diagnostics={}
         if c.get('id') in SOURCES:
             prices,evidence,_=reviewed_table(r.content,r.url,c['id'],now())
+            if not prices:
+                prices,evidence=extract_with_evidence(r.content,r.url,diagnostics)
         else:
             prices,evidence=extract_with_evidence(r.content,r.url,diagnostics)
         if diagnostics.get('conflicts'):
@@ -123,6 +125,8 @@ def correct_one(c,outcome):
     c['status']='active';c['price_verified']=True
     c['basis']=outcome['basis']+'; 12펜 환산 근거는 price_evidence에 용량별 저장'
     c['price_integrity']='strict_v2'
+    if c.get('notes','').startswith('처방 중단 판단이 아니라 가격 자동검증 보류.'):
+        c['notes']='공식 가격 재검증 완료. 처방 조건 및 일괄 구매 가능 여부 별도 확인.'
     c['price_evidence']=outcome.get('evidence',{})
     c['official_price_audit_status']='passed'
     c['price_review_pending']=False
