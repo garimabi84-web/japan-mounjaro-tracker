@@ -12,7 +12,16 @@ SOURCES={
  'marugoto':'marugotoclinic.jp','lapis-tenjin':'tenjin.lapis-clinic.com',
  'national-096abc24df2cd7':'felizmedicalclinic.com',
  'national-802b7e457b42e5':'furusato-naika.com',
- 'national-e57fb163c9070e':'harmo.clinic'
+ 'national-e57fb163c9070e':'harmo.clinic',
+ 'national-41d451dfa000ec':'ginan-skin-clinic.jp',
+ 'national-3b454e7b60d5ab':'yamauchiclinic.com',
+ 'national-6e7bb19eb643bf':'kty-clinic.com',
+ 'national-36c2f40a94c1b5':'reira-clinic.com',
+ 'national-7cbdccfa47a859':'kugayama-medical.clinic',
+ 'national-c42ded090a3d64':'ysclinic.jp',
+ 'national-95b2e4a7ebdd3a':'hiroodc.com',
+ 'national-d1a629b7ff2653':'umeda1010.com',
+ 'national-9c9cc51beac113':'metropolitan-clinic.com',
 }
 def host(u):return (urlsplit(u).hostname or '').removeprefix('www.')
 def clean(s):return re.sub(r'\s+',' ',norm(s)).strip()
@@ -50,9 +59,100 @@ def grid(table):
         carry=nextcarry
     return out
 
+
+def layout_prices(soup,url,clinic):
+    """Current reviewed layouts. Scope every amount to the drug and explicit
+    pack, reject ambiguous rows instead of using a nearby unrelated price."""
+    from price_engine_v2 import DOSE, BRAND, OTHER
+    out={};bad=set()
+    page=clean(soup.get_text(' ',strip=True))
+    def add(d,n,raw,q,tax='세금 포함 여부는 병원 안내 확인'):
+        if not d or not raw or not (1500<=raw<=900000):return
+        e=evidence(d,n,raw,q,url,tax)
+        if tax=='세전 가격에 소비세 10% 가산':e['equivalent_12']=round(round(raw*1.1)*12/n)
+        if d in out and out[d]['pens']>n:return
+        if d in out and out[d]['pens']==n and out[d]['equivalent_12']!=e['equivalent_12']:bad.add(d)
+        out[d]=e
+    def key(t):
+        h=DOSE.search(t)
+        return h[1].removesuffix('.0') if h else None
+    for table in soup.select('table'):
+        head=table.find_previous(['h1','h2','h3','h4','h5','h6'])
+        title=clean(head.get_text(' ',strip=True)) if head else ''
+        rows=grid(table)
+        if not rows:continue
+        if clinic=='national-41d451dfa000ec':
+            if not title.startswith('マンジャロ') or OTHER.search(title):continue
+            for i,h in enumerate(rows):
+                if '通常' not in h or 'お試し' not in h:continue
+                j=h.index('通常');current=None
+                for row in rows[i+1:]:
+                    if len(row)<=j:continue
+                    d=key(row[0])
+                    if d:current=d
+                    n=re.fullmatch(r'(1|2|12)本',row[j-2]) if j>=2 else None
+                    if n and current:
+                        p=yen(row[j]);add(current,int(n[1]),p,f'{current}mg | {n[1]}本 | 通常 | {row[j]}')
+        elif clinic in ('national-3b454e7b60d5ab','national-6e7bb19eb643bf'):
+            if clinic=='national-3b454e7b60d5ab':
+                if 'マンジャロの本数別薬剤価格' not in title:continue
+            elif not re.fullmatch(r'マンジャロ\s*\(個別\)',title):continue
+            for i,h in enumerate(rows):
+                if '用量' not in h:continue
+                cols=[j for j,v in enumerate(h) if re.fullmatch(r'4本\s*\(\s*(?:4週(?:間)?|1[ヶヵかカ]?月)\s*\)',v)]
+                if len(cols)!=1:continue
+                j=cols[0]
+                for row in rows[i+1:]:
+                    if len(row)<=j or '初回' in row[0]:continue
+                    d=key(row[0]);p=yen(row[j])
+                    if d and len(list(DOSE.finditer(row[0])))==1 and (d!='2.5' or clinic!='national-3b454e7b60d5ab' or '2回目以降' in row[0]):
+                        add(d,4,p,' | '.join([row[0],h[j],row[j]]))
+        elif clinic=='national-36c2f40a94c1b5':
+            if not BRAND.search(title) or OTHER.search(title):continue
+            for row in rows:
+                if len(row)!=2 or not BRAND.search(row[0]):continue
+                m=re.fullmatch(r'1本\s*¥\s*([\d,]+)\s*\(2本[〜～~]購入可\)',row[1])
+                if m:add(key(row[0]),1,int(m[1].replace(',','')),row[0]+' | 1本 ¥'+m[1])
+        elif clinic=='national-7cbdccfa47a859':
+            for row in rows:
+                if len(row)!=2 or not BRAND.search(row[0]) or OTHER.search(row[0]):continue
+                m=re.search(r'4本入り\)\s*([\d,]+)円\s*[〜～~]\s*12[ヶヵかカ]?月分\s*\([^)]*48本入り\)\s*([\d,]+)円',row[1])
+                if m and int(m[1].replace(',',''))*12==int(m[2].replace(',','')):add(key(row[0]),4,int(m[1].replace(',','')),row[0]+' | 4本 '+m[1]+'円','세금 포함')
+        elif clinic=='national-95b2e4a7ebdd3a':
+            for row in rows:
+                for cell in row:
+                    for m in re.finditer(r'マンジャロ\s*(2\.5|5(?:\.0)?|7\.5|10|12\.5|15)\s*mg\s*\(\s*1[ヶヵかカ]?月分\s*4本[^)]*\)\s*([\d,]+)円\s*\(税込\)',cell):
+                        add(m[1].removesuffix('.0'),4,int(m[2].replace(',','')),m[0],'세금 포함')
+        elif clinic=='national-c42ded090a3d64':
+            for row in rows:
+                for cell in row:
+                    for m in re.finditer(r'マンジャロ\s*(2\.5|5(?:\.0)?|7\.5|10|12\.5|15)\s*mg\s*4本\s*\(1[ヶヵかカ]?月分\)\s*([\d,]+)円',cell):
+                        add(m[1].removesuffix('.0'),4,int(m[2].replace(',','')),m[0],'세금 포함' if '価格は全て税込' in page else '세금 포함 여부는 병원 안내 확인')
+                if len(row)>=2:
+                    m=re.fullmatch(r'マンジャロ\s*(2\.5|5(?:\.0)?|7\.5|10|12\.5|15)\s*mg\s*4本\s*\(1[ヶヵかカ]?月分\)',row[-2])
+                    p=yen(row[-1])
+                    if m and p:add(m[1].removesuffix('.0'),4,p,' | '.join(row[-2:]),'세금 포함' if '価格は全て税込' in page else '세금 포함 여부는 병원 안내 확인')
+        elif clinic=='national-9c9cc51beac113':
+            prev=table.find_previous(['p','h1','h2','h3','h4','h5','h6'])
+            label=clean(prev.get_text(' ',strip=True)) if prev else ''
+            if not label.startswith('マンジャロ') or OTHER.search(label):continue
+            for row in rows:
+                if len(row)!=2:continue
+                m=re.fullmatch(r'1本\s*¥\s*([\d,]+)\s*\+\s*税',row[1])
+                if m:add(dose(row[0]),1,int(m[1].replace(',','')),' | '.join(row),'세전 가격에 소비세 10% 가산')
+    if clinic=='national-d1a629b7ff2653':
+        for node in soup.select('li,dl,tr'):
+            t=clean(node.get_text(' ',strip=True))
+            m=re.fullmatch(r'マンジャロ\s*(2\.5|5(?:\.0)?|7\.5|10|12\.5|15)\s*mg\s*1本\s*[\d,]+円\s*\(税抜\)\s*4本\s*([\d,]+)円\s*\(税抜\)',t)
+            if m:add(m[1].removesuffix('.0'),4,int(m[2].replace(',','')),m[1]+'mg | 4本 '+m[2]+'円(税抜)','세전 가격에 소비세 10% 가산')
+    proof={d:e for d,e in out.items() if d not in bad}
+    return {d:e['equivalent_12'] for d,e in proof.items()},proof,''
+
+
 def reviewed_table(html,url,clinic,at):
     if host(url)!=SOURCES.get(clinic):return {},{},''
     soup=BeautifulSoup(html,'html.parser');page=clean(soup.get_text(' ',strip=True))
+    if clinic in ["national-41d451dfa000ec","national-3b454e7b60d5ab","national-6e7bb19eb643bf","national-36c2f40a94c1b5","national-7cbdccfa47a859","national-c42ded090a3d64","national-95b2e4a7ebdd3a","national-d1a629b7ff2653","national-9c9cc51beac113"]:return layout_prices(soup,url,clinic)
     found={};conflicts=set();effective=''
     def add(d,n,p,quote,tax='세금 포함',kind='명시된 펜 단위'):
         if not d or not p:return
@@ -197,6 +297,13 @@ def treatment_prices(clinic):
     return {d:e['equivalent_12'] for d,e in proof.items()},proof
 
 def self_test():
+    g='<h3>ゼップバウンド（マンジャロと同成分）</h3><table><tr><td>2.5mg</td><td>12本</td><td>46,200円</td></tr></table><h3>マンジャロ（糖尿病治療薬）</h3><table><tr><th colspan="2"></th><th>お試し</th><th>通常</th></tr><tr><td rowspan="2">2.5mg</td><td>1本</td><td>3,700円</td><td>4,000円</td></tr><tr><td>12本</td><td>−</td><td>44,400円</td></tr></table>'
+    assert reviewed_table(g,'https://ginan-skin-clinic.jp/price/','national-41d451dfa000ec','2026-12-03')[0]=={'2.5':44400}
+    y='<h3>マンジャロの本数別薬剤価格</h3><table><tr><th>用量</th><th>4本（4週間）</th></tr><tr><td>2.5mg（初回）</td><td>13,800円</td></tr><tr><td>2.5mg（2回目以降）</td><td>15,800円</td></tr></table>'
+    assert reviewed_table(y,'https://yamauchiclinic.com/mounjaro/','national-3b454e7b60d5ab','2026-12-03')[0]=={'2.5':47400}
+    hagi='<h4>マンジャロ（個別）</h4><table><tr><th>用量</th><th>4本（1ヶ月）</th></tr><tr><td>5.0mg</td><td>33,000円</td></tr></table><h4>初診時パック料金</h4><p>マンジャロ5mg 4本 40,000円</p>'
+    assert reviewed_table(hagi,'https://kty-clinic.com/price/','national-6e7bb19eb643bf','2026-12-03')[0]=={'5':99000}
+
     h='<h2>マンジャロ料金表</h2><p>(2026年8月1日改定) ※ 全て診察料・送料・税込みです。(単位：円／端数切り上げ)</p><table><tr><th></th><th>4本</th><th>3ヶ月(12本)</th></tr><tr><td rowspan="2">5mg (1本あたり)</td><td>18,500</td><td>51,500</td></tr><tr><td>(4,625)</td><td>(4,291)</td></tr></table>'
     assert reviewed_table(h,'https://marugotoclinic.jp/beauty.html','marugoto','2026-11-30')[0]=={'5':51500}
     assert not reviewed_table(h.replace('12本','4本'),'https://marugotoclinic.jp/beauty.html','marugoto','2026-11-30')[0]
