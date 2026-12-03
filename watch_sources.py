@@ -64,7 +64,7 @@ def run() -> None:
     only = set(sys.argv[sys.argv.index('--only')+1].split(',')) if '--only' in sys.argv else None
     prior_sources = []
     if '--pending' in sys.argv:
-        only={c['id'] for c in cat['clinics'] if curated(c) and (c.get('price_review_pending') or not any(isinstance(v,(int,float)) and v>0 for v in c.get('prices',{}).values()))}
+        only={c['id'] for c in cat['clinics'] if curated(c) and (c.get('price_review_pending') or c.get('partial_price_verification') or c.get('purchase_limit_pens') or not any(isinstance(v,(int,float)) and v>0 for v in c.get('prices',{}).values()))}
         if DISPLAY.exists():
             prev=json.loads(DISPLAY.read_text(encoding='utf-8').strip().removeprefix('window.__PRICE_WATCH__ = ').removesuffix(';'))
             urls={normalize(x['url']) for x in prev.get('sources',[]) if x.get('price_refresh') in ('pending','partial') or x.get('status')=='error'}
@@ -111,7 +111,7 @@ def run() -> None:
             elif key in pending:
                 entry['review_pending_since'] = pending[key]['since']
             related=[c for c in members if curated(c)]
-            if related and (entry['status'] in ('new','changed') or only is not None or key in pending or any(c.get('price_review_pending') for c in related)):
+            if related and (entry['status'] in ('new','changed') or only is not None or key in pending or any(c.get('price_review_pending') or c.get('partial_price_verification') or c.get('purchase_limit_pens') for c in related)):
                 verified=[]
                 entry['clinic_results']={}
                 for c in related:
