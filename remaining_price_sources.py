@@ -9,6 +9,8 @@ from price_engine_v2 import norm
 
 DOSES=('2.5','5','7.5','10','12.5','15')
 SOURCES={
+ 'found-4b057da3a3c6':'s-brainheart.com',
+ 'national-98760a47e1c99f':'do-s.ne.jp',
  'marugoto':'marugotoclinic.jp','lapis-tenjin':'tenjin.lapis-clinic.com',
  'national-096abc24df2cd7':'felizmedicalclinic.com',
  'national-802b7e457b42e5':'furusato-naika.com',
@@ -24,7 +26,7 @@ SOURCES={
  'national-9c9cc51beac113':'metropolitan-clinic.com',
 }
 def host(u):return (urlsplit(u).hostname or '').removeprefix('www.')
-def clean(s):return re.sub(r'\s+',' ',norm(s)).strip()
+def clean(s):return re.sub(r'\s+',' ',re.sub(r'[\u200b\u200c\u200d\ufeff]','',norm(s))).strip()
 def yen(s,allow_bare=False):
     m=re.fullmatch(r'(?:¥\s*)?([\d,]+)\s*(?:円|円\s*\(税込\)|\(\s*税込\s*\))?',clean(s))
     if not m or not (allow_bare or re.search(r'¥|円',s)):return None
@@ -149,9 +151,52 @@ def layout_prices(soup,url,clinic):
     return {d:e['equivalent_12'] for d,e in proof.items()},proof,''
 
 
+def rechecked_layout(soup,url,clinic):
+    """Explicit current official fee layouts, including split cells and line breaks."""
+    out={};bad=set()
+    def add(d,n,raw,q,tax='세금 포함 여부는 병원 안내 확인'):
+        d=d.removesuffix('.0')
+        e=evidence(d,n,raw,q,url,tax)
+        if tax=='세전 가격에 소비세 10% 가산':
+            e['equivalent_12']=round(round(raw*1.1)*12/n)
+        if d in out and out[d]['equivalent_12']!=e['equivalent_12']:bad.add(d)
+        out[d]=e
+    ds=r'(2\.5|5(?:\.0)?|7\.5|10(?:\.0)?|12\.5|15(?:\.0)?)'
+    page=clean(soup.get_text(' ',strip=True))
+    if clinic=='found-4b057da3a3c6':
+        for row in soup.select('tr'):
+            t=clean(row.get_text(' ',strip=True))
+            m=re.fullmatch(r'マンジャロ\s*'+ds+r'\s*mg\s*4本\s*4週間分\s*([\d,]+)円',t)
+            if m:add(m[1],4,int(m[2].replace(',','')),t,'세금 포함' if 'いずれも税込み' in page else '세금 포함 여부는 병원 안내 확인')
+    elif clinic=='national-98760a47e1c99f':
+        if 'マンジャロ' not in page:return {},{}
+        for table in soup.select('table'):
+            for row in grid(table):
+                if len(row)!=3:continue
+                d=re.match(ds+r'\s*mg(?:\s|$)',row[0])
+                if not d:continue
+                if not re.fullmatch(r'1本\s*\(約1週間分\)\s*4本\s*\(約1ヶ月分\)',row[1]):continue
+                m=re.fullmatch(r'¥\s*([\d,]+)\s*¥\s*([\d,]+)',row[2])
+                if m:add(d[1],4,int(m[2].replace(',','')),f'{d[1]}mg | 4本 | ¥{m[2]}')
+    elif clinic=='national-d1a629b7ff2653':
+        for m in re.finditer(r'マンジャロ\s*'+ds+r'\s*mg\s*1本\s*[\d,]+円\s*\(税抜\)\s*4本\s*([\d,]+)円\s*\(税抜\)',page):
+            add(m[1],4,int(m[2].replace(',','')),f'{m[1]}mg | 4本 | {m[2]}円(税抜)','세전 가격에 소비세 10% 가산')
+    elif clinic=='national-9c9cc51beac113':
+        for block in re.finditer(r'マンジャロ\s*[・.]+\s*週1回自己注射\s*(.*?)(?=ウゴービ|ビクトーザ|リベルサス|$)',page):
+            for m in re.finditer(ds+r'\s*mg\s*1本\s*¥\s*([\d,]+)\s*\+\s*税',block[1]):
+                add(m[1],1,int(m[2].replace(',','')),m[0],'세전 가격에 소비세 10% 가산')
+    elif clinic=='national-096abc24df2cd7':
+        for m in re.finditer(r'マンジャロ\s*'+ds+r'\s*mg\s*1本\s*([\d,]+)円\s*\(週1回注射\)',page):
+            add(m[1],1,int(m[2].replace(',','')),m[0])
+    proof={d:e for d,e in out.items() if d not in bad}
+    return {d:e['equivalent_12'] for d,e in proof.items()},proof
+
 def reviewed_table(html,url,clinic,at):
     if host(url)!=SOURCES.get(clinic):return {},{},''
     soup=BeautifulSoup(html,'html.parser');page=clean(soup.get_text(' ',strip=True))
+    if clinic in ('found-4b057da3a3c6','national-98760a47e1c99f','national-d1a629b7ff2653','national-9c9cc51beac113','national-096abc24df2cd7'):
+        p,e=rechecked_layout(soup,url,clinic)
+        if p:return p,e,''
     if clinic in ["national-41d451dfa000ec","national-3b454e7b60d5ab","national-6e7bb19eb643bf","national-36c2f40a94c1b5","national-7cbdccfa47a859","national-c42ded090a3d64","national-95b2e4a7ebdd3a","national-d1a629b7ff2653","national-9c9cc51beac113"]:return layout_prices(soup,url,clinic)
     found={};conflicts=set();effective=''
     def add(d,n,p,quote,tax='세금 포함',kind='명시된 펜 단위'):
@@ -297,6 +342,16 @@ def treatment_prices(clinic):
     return {d:e['equivalent_12'] for d,e in proof.items()},proof
 
 def self_test():
+    h='<h3>医療ダイエット</h3><div>マンジャロ<br>5㎎<br>1本 9,000円（税抜）<br>4本 34,000円（税抜）</div>'
+    assert reviewed_table(h,'https://umeda1010.com/items.html','national-d1a629b7ff2653','2026-12-03')[0]=={'5':112200}
+    h='<p>マンジャロ・・・週1回自己注射</p><table><tr><td>5mg</td><td>1本￥9,600＋税</td></tr></table><p>ウゴービ</p><p>5mg 1本￥3,000＋税</p>'
+    assert reviewed_table(h,'https://www.metropolitan-clinic.com/price/','national-9c9cc51beac113','2026-12-03')[0]=={'5':126720}
+    h='<div>マンジャロ2.5mg 1本　9,900円（週1回注射）&#8203;</div>'
+    assert reviewed_table(h,'https://www.felizmedicalclinic.com/general-8','national-096abc24df2cd7','2026-12-03')[0]=={'2.5':118800}
+    h='<table><tr><td>マンジャロ5mg4本　4週間分</td><td>35000円</td></tr></table>'
+    assert reviewed_table(h,'https://s-brainheart.com/マンジャロ','found-4b057da3a3c6','2026-12-03')[0]=={'5':105000}
+    h='<h1>マンジャロ</h1><table><tr><td>5mg ※2.5mgを3ヶ月以上使用された方のみ処方可</td><td>1本（約1週間分）<br>4本（約1ヶ月分）</td><td>￥22,000<br>￥49,500</td></tr></table>'
+    assert reviewed_table(h,'https://www.do-s.ne.jp/procedures/mounjaro/','national-98760a47e1c99f','2026-12-03')[0]=={'5':148500}
     g='<h3>ゼップバウンド（マンジャロと同成分）</h3><table><tr><td>2.5mg</td><td>12本</td><td>46,200円</td></tr></table><h3>マンジャロ（糖尿病治療薬）</h3><table><tr><th colspan="2"></th><th>お試し</th><th>通常</th></tr><tr><td rowspan="2">2.5mg</td><td>1本</td><td>3,700円</td><td>4,000円</td></tr><tr><td>12本</td><td>−</td><td>44,400円</td></tr></table>'
     assert reviewed_table(g,'https://ginan-skin-clinic.jp/price/','national-41d451dfa000ec','2026-12-03')[0]=={'2.5':44400}
     y='<h3>マンジャロの本数別薬剤価格</h3><table><tr><th>用量</th><th>4本（4週間）</th></tr><tr><td>2.5mg（初回）</td><td>13,800円</td></tr><tr><td>2.5mg（2回目以降）</td><td>15,800円</td></tr></table>'
