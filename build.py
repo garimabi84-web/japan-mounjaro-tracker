@@ -14,7 +14,14 @@ read=lambda x:(ROOT/x).read_text(encoding='utf-8')
 from collections import Counter
 for c in cat.get('clinics',[]):
     valid=[d for d in DOSES if published_price(c,d) is not None]
-    if valid:
+    code=c.get('price_review_code','')
+    if c.get('status')=='paused':
+        state='처방 중단 기록';reason=c.get('price_review_reason') or '처방 재개 여부 확인 필요'
+    elif code in ('quantity_limit','quantity_limit_unconfirmed') or c.get('purchase_limit_pens'):
+        state='판매 수량 제한';reason=c.get('price_review_reason') or '일괄 처방 제한 확인 필요'
+    elif valid and c.get('partial_price_verification'):
+        state='일부 용량 확인';reason=c.get('price_review_reason') or '일부 용량 재확인 필요'
+    elif valid:
         state='가격 확인' if c.get('status')!='paused' else '가격 확인·처방 중단 기록'
         reason='확인된 용량 '+', '.join(valid)+'mg; 나머지 용량의 가격/취급 여부 별도'
     elif c.get('status')=='paused':
@@ -25,8 +32,12 @@ for c in cat.get('clinics',[]):
         state='기관 동일성 미확인';reason='동명 기관·주소·공식 사이트 대조 필요'
     elif c.get('official_price_audit_status')=='page_unavailable' or '접근 실패' in c.get('price_review_reason',''):
         state='접근 실패';reason=c.get('price_review_reason') or '공식 원문 접근 실패'
+    elif code=='table_format_unconfirmed':
+        state='가격표 구조 재확인';reason=c.get('price_review_reason','')
+    elif code=='parser_error':
+        state='가격 파서 오류';reason=c.get('price_review_reason','')
     elif c.get('price_review_reason'):
-        state='가격 검증 보류';reason=c['price_review_reason']
+        state='가격·단위 재확인';reason=c['price_review_reason']
     elif c.get('status')=='candidate':
         state='발굴 후보'
         reason=c.get('candidate_review_reason') or ('공식 페이지 가격·기관 검증 대기' if c.get('official_url_hint') else '공식 의료기관 페이지 미확인')

@@ -71,6 +71,8 @@ def correct_one(c,outcome):
         c['official_price_audit_status']='page_unavailable'
         c['price_review_reason']='공식 페이지 접근 실패'+(' · HTTP '+str(outcome['http']) if outcome.get('http') else '')
         c['price_review_pending']=True
+        c['price_review_code']='access_failed'
+        c['last_checked_prices']={**c.get('last_checked_prices',{}),**{d:v for d,v in c.get('prices',{}).items() if isinstance(v,(int,float))}}
         # A network outage is NOT proof of bad pricing. Keep the raw amount
         # for later verification; the UI/CSV must not rank it without V2 proof.
         return 'unavailable'
@@ -81,6 +83,8 @@ def correct_one(c,outcome):
         c['last_checked_prices']={**c.get('last_checked_prices',{}),**old}
         c['price_review_reason']=('공식 공개 가격 충돌 또는 화면 확인 실패: '+', '.join(outcome['conflicts'])+'mg' if outcome.get('conflicts') else '공식 페이지에서 마운자로·수량·가격의 연결 근거 부족')
         c['price_review_pending']=True
+        c['price_review_code']='conflict' if outcome.get('conflict_prices') else 'parse_unconfirmed'
+        if old:c['previously_price_verified']=True
         # No *machine-verifiable* unit evidence does not mean the clinic
         # does not sell Mounjaro; retain it as a discovery lead.
         c['prices']={d:None for d in DOSES}
@@ -89,12 +93,14 @@ def correct_one(c,outcome):
         c['notes']='처방 중단 판단이 아니라 가격 자동검증 보류. 실제 공식 판매표는 개별 확인 필요.'
         c['official_price_audit_status']='removed_unconfirmed'
         c['price_integrity']='unverified'
+        if c.get('price_evidence'):c['last_price_evidence']=c['price_evidence']
         c['price_evidence']={}
         c['updated']=now()[:10]
         return 'removed'
     if outcome.get('anomalies'):
         c['last_checked_prices']={**c.get('last_checked_prices',{}),**old}
         c['price_review_reason']='용량별 가격 이상치'
+        c['price_review_code']='anomaly'
         c['price_review_pending']=True
         c['prices']={d:None for d in DOSES}
         c['status']='candidate';c['price_verified']=False
@@ -106,6 +112,10 @@ def correct_one(c,outcome):
         c['updated']=now()[:10]
         return 'anomaly'
     c.pop('price_conflicts',None)
+    c.pop('price_review_code',None)
+    missing=[d for d in old if d not in prices]
+    c['partial_price_verification']=bool(missing)
+    if missing:c['last_checked_prices']={**c.get('last_checked_prices',{}),**old}
     c['prices']={d:prices.get(d) for d in DOSES}
     c['status']='active';c['price_verified']=True
     c['basis']=outcome['basis']+'; 12펜 환산 근거는 price_evidence에 용량별 저장'
@@ -114,6 +124,9 @@ def correct_one(c,outcome):
     c['official_price_audit_status']='passed'
     c['price_review_pending']=False
     c.pop('price_review_reason',None)
+    if missing:
+        c['price_review_code']='partial'
+        c['price_review_reason']='일부 용량 재확인 필요: '+', '.join(missing)+'mg'
     c['official_price_audited_at']=now()
     c['url']=outcome['url']
     if old!=prices:c['updated']=now()[:10]

@@ -149,8 +149,16 @@ def joy_current_prices(at):
         return prices,proof,day.isoformat(),r.url
     except Exception:return None
 
+def month_column_contains(label, months=3):
+    """A period label, not a pack size or a monthly subscription rate."""
+    label=unicodedata.normalize('NFKC',re.sub(r'\s+','',label))
+    m=re.fullmatch(r'(\d+)(?:[ヶヵかカ]?月分?)?[〜～~–−-](\d+)[ヶヵかカ]?月分?',label)
+    if m:return 1<=int(m[1])<=months<=int(m[2])<=24
+    m=re.fullmatch(r'(\d+)[ヶヵかカ]?月分?',label)
+    return bool(m and int(m[1])==months)
+
 def silk_prices(html,url,clinic):
-    """Two explicitly distinguished Mounjaro tables, using the 2–5 month monthly column."""
+    """Two independently scoped route tables with exactly one monthly-rate column covering month three."""
     u=urlsplit(url)
     if u.hostname!='tokyosilkclinic.com' or u.path.rstrip('/')!='/menu/909':return {},{}
     from remaining_price_sources import grid
@@ -173,7 +181,7 @@ def silk_prices(html,url,clinic):
         rows=grid(table)
         if not rows:continue
         hh=[clean(x) for x in rows[0]]
-        cols=[j for j,x in enumerate(hh) if re.fullmatch(r'2[〜～~–-]5[ヶヵかカ]?月分',x)]
+        cols=[j for j,x in enumerate(hh) if month_column_contains(x,3)]
         if len(cols)!=1:continue
         j=cols[0];prices={};proof={};bad=False
         for row in rows[1:]:
@@ -184,7 +192,7 @@ def silk_prices(html,url,clinic):
             d=m[1].removesuffix('.0');p=int((v[1] or v[2]).replace(',',''))
             if d in prices or p<=0:bad=True;break
             prices[d]=p*3
-            proof[d]={'dose':d,'raw_yen':p,'pens':4,'equivalent_12':p*3,'quote':' | '.join([own,row[0],rows[0][j],row[j]]),'source_url':url,'source_type':'2~5개월 처방의 4펜 월액','unit_label':'4펜 월액','method':'방문·온라인 구분된 표의 2~5개월 열 × 3','tax':'세금 포함'}
+            proof[d]={'dose':d,'raw_yen':p,'pens':4,'equivalent_12':p*3,'quote':' | '.join([own,row[0],rows[0][j],row[j]]),'source_url':url,'source_type':'3개월 포함 기간의 4펜 월액','unit_label':'4펜 월액','method':'방문·온라인 구분된 표의 3개월 해당 열 × 3','period_label':rows[0][j],'tax':'세금 포함'}
         if bad:continue
         if route in groups:return {},{}
         groups[route]=(prices,proof)
@@ -193,8 +201,42 @@ def silk_prices(html,url,clinic):
     # The online caption is explicit. The unmarked in-clinic table may
     # only be attributed when both route captions were identified.
     target='online' if clinic=='silk-online' else 'visit'
-    if target=='visit' and not {'visit','online'}<=set(groups):return {},{}
+    if not {'visit','online'}<=set(groups):return {},{}
     return groups.get(target,({},{}))
+
+def monline_four_pen_prices(html,url):
+    """An explicit current single 4-pen table, scoped to Mounjaro.
+    Never interpret a 4-only policy as an available 12-pen purchase."""
+    u=urlsplit(url)
+    if u.hostname not in ('www.m-onlineclinic.com','m-onlineclinic.com') or u.path.rstrip('/')!='/pricing':return {},{}
+    soup=BeautifulSoup(html,'html.parser')
+    from price_engine_v2 import norm
+    compact=lambda x:re.sub(r'\s+','',norm(x))
+    text=compact(soup.get_text(' ',strip=True))
+    if not re.search(r'マンジャロの新規お申し込みは単回[（(]4本[）)]のみ',text):return {},{}
+    if not re.search(r'定期便・まとめ買いの新規受付は現在行っておりません',text):return {},{}
+    matches=[]
+    for table in soup.select('table'):
+        rows=[[compact(cell.get_text(' ',strip=True)) for cell in tr.find_all(['td','th'],recursive=False)] for tr in table.select('tr')]
+        rows=[r for r in rows if r]
+        if not rows:continue
+        cols=[i for i,h in enumerate(rows[0]) if '単回' in h and '4本' in h and '税込' in h and '送料込み' in h]
+        if len(cols)!=1:continue
+        j=cols[0];amounts={};proof={};bad=False
+        for row in rows[1:]:
+            if len(row)<=j:continue
+            m=re.search(r'^マンジャロ(2\.5|5(?:\.0)?|7\.5|10(?:\.0)?|12\.5|15(?:\.0)?)mg',row[0])
+            if not m:continue
+            v=re.fullmatch(r'([\d,]+)円(?:4本・税込・送料込み)?',row[j])
+            d=m[1].removesuffix('.0')
+            if not v or d in amounts:bad=True;break
+            n=int(v[1].replace(',',''))
+            if not 1500<=n<=900000:bad=True;break
+            amounts[d]=n
+            proof[d]={'dose':d,'raw_yen':n,'pens':4,'quote':' | '.join((row[0],rows[0][j],row[j])),'source_url':url,'tax':'세금 포함','shipping':'배송 포함'}
+        if amounts and not bad:matches.append((amounts,proof))
+    if len(matches)!=1:return {},{}
+    return matches[0]
 
 def curated(c):
     return c.get('discovery') not in ('national','auto') and c.get('status')!='candidate'
@@ -202,17 +244,44 @@ def curated(c):
 def refresh(c,html,url,at,shared=False):
     """Keep the old data privately when extraction is ambiguous; suppress public price."""
     old={d:v for d,v in c.get('prices',{}).items() if d in DOSES and isinstance(v,(int,float)) and v>0}
-    def hold(reason='가격 원문 단위·조건 재확인 필요'):
+    def hold(reason='가격 원문 단위·조건 재확인 필요',code='parse_unconfirmed'):
         c['price_review_reason']=reason
+        c['price_review_code']=code
         c['price_review_attempted_at']=at
         c['price_review_pending']=True
         c['last_checked_prices']={**c.get('last_checked_prices',{}),**old}
         c['source_refresh_status']='pending'
         return False
-    if urlsplit(c.get('url','')).hostname!=urlsplit(url).hostname:return hold()
+    if urlsplit(c.get('url','')).hostname!=urlsplit(url).hostname:return hold('공식 출처 도메인 변경 확인 필요','source_unconfirmed')
     if c.get('id') in ('silk-visit','silk-online'):
         prices,proof=silk_prices(html,url,c['id'])
-        if not prices:return hold('실크 공식 방문·온라인 2~5개월 월액 표의 구분 확인 실패')
+        if not prices:return hold('실크 공식 방문·온라인 및 3개월 해당 월액 열 확인 실패','table_format_unconfirmed')
+        effective=''
+    elif c.get('id')=='monline':
+        limited,limited_proof=monline_four_pen_prices(html,url)
+        if limited:
+            if old:c['last_checked_prices']={**c.get('last_checked_prices',{}),**old}
+            c['prices']={d:None for d in DOSES}
+            c['limited_supply_prices']={d:{'pens':4,'amount':v,'source_url':url,'checked_at':at,'evidence':limited_proof[d]} for d,v in limited.items()}
+            c['purchase_limit_pens']=4
+            c['price_review_pending']=False
+            c['price_review_code']='quantity_limit'
+            c['price_review_reason']='신규 단회 4펜만 접수 · 정기배송 및 묶음 신규 접수 중단 · 12펜 일괄가 없음'
+            c['price_review_attempted_at']=at
+            c['source_refresh_status']='verified_limited'
+            c['official_price_audited_at']=at
+            c['price_source_verified_url']=url
+            c['price_verified']=False
+            c['partial_price_verification']=False
+            c['price_evidence']={}
+            c['basis']='공식 단회 4펜 가격 · 세금·배송 포함 · 12펜 일괄가 아님'
+            c['notes']='공식 신규 단회 4펜 접수만 가능. 정기배송·묶음 신규 접수 중단. 쓰시마 신규 배송 중단. 외국인 진료 여부 미확인.'
+            c['updated']=at[:10]
+            return True
+        # Existing restriction is not lifted merely because the parser fails.
+        if c.get('purchase_limit_pens'):return hold('4펜 판매 제한 해제·현재 가격표 확인 필요','quantity_limit_unconfirmed')
+        prices,proof=recovery(html,url)
+        if not prices or set(prices)!=set(proof) or suspicious(prices):return hold()
         effective=''
     elif c.get('id') in ('marugoto','lapis-tenjin'):
         prices,proof,day=reviewed_table(html,url,c['id'],at)
@@ -327,12 +396,15 @@ def refresh(c,html,url,at,shared=False):
     c['price_source_verified_url']=url
     c['price_verified']=True
     c['price_review_pending']=False
+    c.pop('price_review_code',None)
+    c.pop('limited_supply_prices',None)
+    c.pop('purchase_limit_pens',None)
     c['price_review_attempted_at']=at
     c.pop('price_review_reason',None)
     c['source_refresh_status']='verified'
     c['official_price_audited_at']=at
     if c.get('id') in ('silk-visit','silk-online'):
-        c['basis']='공식 '+('온라인' if c['id']=='silk-online' else '원내')+' 2~5개월 처방 4펜 월액 × 3; 실제 처방 여부 별도'
+        c['basis']='공식 '+('온라인' if c['id']=='silk-online' else '원내')+' '+str(next(iter(proof.values())).get('period_label','3개월 해당 기간'))+' 4펜 월액 × 3; 실제 처방 여부 별도'
         c['price_total_inclusive']=c['id']=='silk-online'
         c['fees']='온라인 진찰료·일반 배송료 0엔; 오키나와·일부 도서지역 추가 배송비 가능' if c['id']=='silk-online' else '원내 처방 금액; 별도 진찰료 적용 여부 확인 필요'
         c['partial_price_verification']=set(prices)!=set(DOSES)
@@ -375,6 +447,10 @@ def refresh(c,html,url,at,shared=False):
         if c.get('id')=='ehealth':c['basis']+=' · 7.5/10mg는 4펜 단위 가격 환산'
     elif old!=prices:
         c['basis']='공식 페이지 용량·판매 단위·가격 재검증; 12펜 환산'
+    if c.get('partial_price_verification'):
+        c['price_review_code']='partial'
+        missing=[d for d in DOSES if d in old and d not in prices]
+        c['price_review_reason']='일부 용량 재확인 필요'+(': '+', '.join(missing)+'mg' if missing else '')
     return True
 
 def self_test():
@@ -424,5 +500,17 @@ def self_test():
         assert c['prices']['10']==p and c['price_evidence']['10']['pens']==4
     assert not silk_prices(sh.replace('オンライン処方・',''),su,'silk-online')[0]
     assert not silk_prices(sh.replace('2〜5ヶ月分','6ヶ月分'),su,'silk-visit')[0]
+    for label in ('3〜5ヶ月分','2〜4ヶ月分','3ヶ月分','3～5か月分'):
+        assert month_column_contains(label)
+        assert silk_prices(sh.replace('2〜5ヶ月分',label),su,'silk-visit')[0]['10']==81000
+    for label in ('1〜2ヶ月分','4〜5ヶ月分','6ヶ月分〜','3ヶ月分/月','3ヶ月無料'):
+        assert not month_column_contains(label)
+    assert not silk_prices(sh.replace('1ヶ月分</th>','3ヶ月分</th>'),su,'silk-visit')[0]
+    mu='https://www.m-onlineclinic.com/pricing'
+    mh='<p>マンジャロの新規お申し込みは単回（4本）のみでの受付となります（定期便・まとめ買いの新規受付は現在行っておりません）。</p><table><tr><th>お薬</th><th>単回（4本・税込・送料込み）</th></tr><tr><td>マンジャロ10mg（月4本 / 週1回）注射薬</td><td>38,500円4本・税込・送料込み</td></tr></table>'
+    mc={'id':'monline','url':mu,'prices':{'10':88770}}
+    assert refresh(mc,mh,mu,'2026-12-03')
+    assert mc['limited_supply_prices']['10']['amount']==38500 and mc['prices']['10'] is None and mc['last_checked_prices']['10']==88770
+    assert not monline_four_pen_prices(mh.replace('4本・税込','8本・税込'),mu)[0]
     print('Curated refresh tests passed: explicit dosage/units, separate shipping, effective date, fail-closed')
 if __name__=='__main__':self_test()

@@ -85,6 +85,8 @@ def public_catalog(cat):
         previously=[d for d in DOSES if isinstance(c.get('prices',{}).get(d),(int,float))]
         c['prices']={d:published_price(c,d) for d in DOSES}
         if previously and not any(c['prices'].values()):
+            original=next((x for x in cat.get('clinics',[]) if x.get('id')==c.get('id')), {})
+            c['last_checked_prices']={**c.get('last_checked_prices',{}),**{d:v for d,v in original.get('prices',{}).items() if isinstance(v,(int,float))}}
             c['price_verified']=False
             if c.get('status')=='active':c['status']='candidate'
             c['price_review_pending']=True

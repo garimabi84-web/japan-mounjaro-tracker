@@ -125,6 +125,7 @@ def run() -> None:
                         ok=False
                         c['price_review_attempted_at']=now
                         c['price_review_reason']='가격 파서 오류: '+str(exc)[:120]
+                        c['price_review_code']='parser_error'
                         c['price_review_pending']=True
                         c['source_refresh_status']='pending'
                     verified.append(ok)
@@ -150,6 +151,7 @@ def run() -> None:
                 if normalize(c.get('url',''))==key and curated(c):
                     c['price_review_attempted_at']=now
                     c['price_review_reason']='공식 페이지 접근 실패: '+str(exc)[:120]
+                    c['price_review_code']='access_failed'
                     c['price_review_pending']=True
         sources.append(entry)
         print(f"{entry['status']:9} {entry['name'][:24]} {url}")
