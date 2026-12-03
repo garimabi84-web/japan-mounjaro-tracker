@@ -9,6 +9,10 @@ from price_engine_v2 import norm
 
 DOSES=('2.5','5','7.5','10','12.5','15')
 SOURCES={
+ 'national-3ba16144280470':'digital-clinic.life',
+ 'found-3d7887e35db2':'mulbell.online',
+ 'national-16f3ddca8e8c5b':'midoriclinic.jp',
+ 'national-26965c7e8c382c':'miyazaki-ichoclinic.com',
  'found-4b057da3a3c6':'s-brainheart.com',
  'national-98760a47e1c99f':'do-s.ne.jp',
  'marugoto':'marugotoclinic.jp','lapis-tenjin':'tenjin.lapis-clinic.com',
@@ -188,13 +192,56 @@ def rechecked_layout(soup,url,clinic):
     elif clinic=='national-096abc24df2cd7':
         for m in re.finditer(r'マンジャロ\s*'+ds+r'\s*mg\s*1本\s*([\d,]+)円\s*\(週1回注射\)',page):
             add(m[1],1,int(m[2].replace(',','')),m[0])
+    elif clinic in ('found-3d7887e35db2','national-16f3ddca8e8c5b','national-3ba16144280470','national-26965c7e8c382c'):
+        for table in soup.select('table'):
+            rows=grid(table)
+            head=table.find_previous(['h1','h2','h3','h4','h5','h6'])
+            title=clean(head.get_text(' ',strip=True)) if head else ''
+            if clinic=='national-26965c7e8c382c':
+                for row in rows:
+                    if len(row)<2 or not row[0].startswith('マンジャロ'):continue
+                    for m in re.finditer(ds+r'\s*mg\s*\(4週(?:間)?分\)\s*([\d,]+)円\s*\(税込\)',row[1]):
+                        add(m[1],4,int(m[2].replace(',','')),m[0],'세금 포함')
+                continue
+            for i,h in enumerate(rows):
+                if clinic=='found-3d7887e35db2':
+                    cols=[j for j,v in enumerate(h) if re.fullmatch(r'12本\s*\(3ヶ月分\)',v)]
+                    n=12
+                elif clinic=='national-16f3ddca8e8c5b':
+                    if title!='マンジャロ':continue
+                    cols=[j for j,v in enumerate(h) if re.fullmatch(r'価格\s*\(1本あたり\)',v)]
+                    n=1
+                else:
+                    if title!='マンジャロ':continue
+                    cols=[j for j,v in enumerate(h) if v=='3ヶ月定期']
+                    n=12
+                if len(cols)!=1:continue
+                j=cols[0]
+                for row in rows[i+1:]:
+                    if len(row)<=j or j==0:continue
+                    label=row[0]
+                    if clinic=='found-3d7887e35db2' and not label.startswith('マンジャロ'):continue
+                    d=re.fullmatch(r'(?:マンジャロ\s*)?'+ds+r'\s*mg',label)
+                    if not d:continue
+                    if clinic=='national-3ba16144280470':
+                        m=re.fullmatch(r'([\d,]+)円/月\s*\(税込([\d,]+)円/月\)\s*合計([\d,]+)円',row[j])
+                        if not m:continue
+                        pre,month,total=(int(x.replace(',','')) for x in m.groups())
+                        if round(pre*1.1)!=month or month*3!=total:continue
+                        add(d[1],12,total,f'{d[1]}mg | 3ヶ月定期 | 合計{total:,}円(税込)','세금 포함')
+                    else:
+                        m=re.fullmatch(r'([\d,]+)円\s*(?:\(\s*税込\s*([\d,]+)円\s*\)|([\d,]+)円\s*\(税込\))',row[j])
+                        if not m:continue
+                        pre=int(m[1].replace(',',''));total=int((m[2] or m[3]).replace(',',''))
+                        if round(pre*1.1)!=total:continue
+                        add(d[1],n,total,f'{d[1]}mg | {n}本 | {total:,}円(税込)','세금 포함')
     proof={d:e for d,e in out.items() if d not in bad}
     return {d:e['equivalent_12'] for d,e in proof.items()},proof
 
 def reviewed_table(html,url,clinic,at):
     if host(url)!=SOURCES.get(clinic):return {},{},''
     soup=BeautifulSoup(html,'html.parser');page=clean(soup.get_text(' ',strip=True))
-    if clinic in ('found-4b057da3a3c6','national-98760a47e1c99f','national-d1a629b7ff2653','national-9c9cc51beac113','national-096abc24df2cd7'):
+    if clinic in ('found-4b057da3a3c6','national-98760a47e1c99f','national-d1a629b7ff2653','national-9c9cc51beac113','national-096abc24df2cd7','national-3ba16144280470','found-3d7887e35db2','national-16f3ddca8e8c5b','national-26965c7e8c382c'):
         p,e=rechecked_layout(soup,url,clinic)
         if p:return p,e,''
     if clinic in ["national-41d451dfa000ec","national-3b454e7b60d5ab","national-6e7bb19eb643bf","national-36c2f40a94c1b5","national-7cbdccfa47a859","national-c42ded090a3d64","national-95b2e4a7ebdd3a","national-d1a629b7ff2653","national-9c9cc51beac113"]:return layout_prices(soup,url,clinic)
@@ -342,6 +389,15 @@ def treatment_prices(clinic):
     return {d:e['equivalent_12'] for d,e in proof.items()},proof
 
 def self_test():
+    h='<h3>マンジャロ</h3><table><tr><th>用量</th><th>3ヶ月定期</th></tr><tr><td>5mg</td><td>47,310円/月<br>(税込52,041円/月)<br>合計156,123円</td></tr></table>'
+    assert reviewed_table(h,'https://digital-clinic.life/online/diet/','national-3ba16144280470','2026-12-03')[0]=={'5':156123}
+    assert not reviewed_table(h.replace('156,123','156,124'),'https://digital-clinic.life/online/diet/','national-3ba16144280470','2026-12-03')[0]
+    h='<table><tr><th></th><th>4本(1ヶ月分)</th><th>12本(3ヶ月分)</th></tr><tr><td>マンジャロ<br>5mg</td><td>25,200円<br>27,720円(税込)</td><td>68,400円<br>75,240円(税込)</td></tr></table>'
+    assert reviewed_table(h,'https://mulbell.online/medical-diet/mounjaro/','found-3d7887e35db2','2026-12-03')[0]=={'5':75240}
+    h='<h4>マンジャロ</h4><table><tr><th></th><th>価格（1本あたり）</th></tr><tr><td>5.0mg</td><td>11,000円<br>（税込12,100円）</td></tr></table>'
+    assert reviewed_table(h,'https://midoriclinic.jp/price/','national-16f3ddca8e8c5b','2026-12-03')[0]=={'5':145200}
+    h='<table><tr><td>マンジャロ（GIP/GLP-1受容体作動薬）</td><td>2.5mg（4週分）15,000円（税込）<br>5mg（4週分）30,000円（税込）</td><td>説明</td></tr></table>'
+    assert reviewed_table(h,'https://miyazaki-ichoclinic.com/other_menu/','national-26965c7e8c382c','2026-12-03')[0]=={'2.5':45000,'5':90000}
     h='<h3>医療ダイエット</h3><div>マンジャロ<br>5㎎<br>1本 9,000円（税抜）<br>4本 34,000円（税抜）</div>'
     assert reviewed_table(h,'https://umeda1010.com/items.html','national-d1a629b7ff2653','2026-12-03')[0]=={'5':112200}
     h='<p>マンジャロ・・・週1回自己注射</p><table><tr><td>5mg</td><td>1本￥9,600＋税</td></tr></table><p>ウゴービ</p><p>5mg 1本￥3,000＋税</p>'
