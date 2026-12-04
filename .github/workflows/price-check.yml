@@ -30,8 +30,8 @@ on:
       - 'build.py'
       - '.github/workflows/price-check.yml'
   schedule:
-    # 12:00 KST/JST daily = 03:00 UTC (GitHub may start later under load)
-    - cron: '0 3 * * *'
+    # 09:00 KST/JST daily = 00:00 UTC (GitHub may start later under load)
+    - cron: '0 0 * * *'
 permissions:
   contents: write
 concurrency:
