@@ -27,7 +27,7 @@ CATALOG = ROOT / "catalog.json"
 OUTPUT = ROOT / "discoveries.json"
 DOSES = ["2.5", "5", "7.5", "10", "12.5", "15"]
 UA = "Mozilla/5.0 (compatible; JapanMounjaroPublicPriceResearch/2.0)"
-TERM = re.compile(r"マンジャロ|Mounjaro|마운자로|チルゼパチド", re.I)
+TERM = re.compile(r"マンジャロ|マウンジャロ|Mounjaro|마운자로|チルゼパチド", re.I)
 SOCIAL_HOSTS = ("x.com", "twitter.com", "instagram.com", "facebook.com", "threads.net")
 EVENT_TERMS = ("キャンペーン", "期間限定", "割引", "特価", "クーポン", "イベント", "행사", "할인", "한정", "今だけ")
 SUFFIX = r"(?:オンラインクリニック|美容クリニック|クリニック|CLINIC|Clinic|医院|美容皮膚科|皮膚科)"
@@ -77,6 +77,10 @@ CORE = [
     "일본 마운자로 병원 SNS 이벤트 10mg",
     "マンジャロ 10mg 12本 クリニック キャンペーン",
     "マンジャロ 観光客 価格改定 クリニック",
+    "일본 마운자로 신규 클리닉 개원",
+    "도쿄 마운자로 클리닉 가격",
+    "스시자로 클리닉 마운자로",
+    "일본 마운자로 병원 신규 예약",
 ]
 SOCIAL = [
     "site:x.com マンジャロ 韓国人 クリニック",
@@ -116,6 +120,9 @@ OFFICIAL_CORE = [
     "マンジャロ 外国人 処方 料金 クリニック",
     "マンジャロ 韓国語 予約 料金 医院",
     "マンジャロ 10mg 価格 月額 医療ダイエット",
+    "일본 마운자로 클리닉 가격 공식 홈페이지",
+    "도쿄 마운자로 클리닉 가격",
+    "스시자로 클리닉 마운자로",
 ]
 OFFICIAL_REGION_PATTERNS = [
     "マンジャロ 料金表 {region} クリニック",
@@ -176,7 +183,7 @@ def now():
     return dt.datetime.now(dt.timezone(dt.timedelta(hours=9))).isoformat(timespec="seconds")
 
 def norm_name(s):
-    return re.sub(r"[^a-z0-9ぁ-んァ-ヴ一-龥]", "", unicodedata.normalize("NFKC", s).lower())
+    return re.sub(r"[^a-z0-9가-힣ぁ-んァ-ヴ一-龥]", "", unicodedata.normalize("NFKC", s).lower())
 
 def candidate_names(text):
     """Extract brand-like institution names, never arbitrary text ending in クリニック."""
@@ -198,6 +205,19 @@ def candidate_names(text):
                 continue
             if name not in out:
                 out.append(name)
+    # Korean branding and multiword Latin branding are not Japanese tokens.
+    # Restrict each match to a small brand phrase ending in an institution suffix.
+    for section in re.split(r"[「」『』【】《》｜|:：/／（）()\n\t,·]+", txt):
+        for pattern in (
+            r"(?<![가-힣])((?:[가-힣A-Za-z0-9-]{2,20}\s+){0,3}[가-힣A-Za-z0-9-]{2,20}\s*(?:클리닉|의원|병원))",
+            r"(?<![A-Za-z])((?:[A-Za-z][A-Za-z0-9-]{1,19}\s+){1,3}CLINIC)\b",
+        ):
+            for m in re.finditer(pattern, section, re.I):
+                name = unicodedata.normalize("NFKC", m.group(1)).strip()
+                if any(w in name.lower() for w in ("마운자로", "일본 병원", "추천", "가격", "할인", "예약", "신규", "mounjaro", "best clinic", "nearby clinic", "price")):
+                    continue
+                if len(norm_name(name)) >= 5 and name not in out:
+                    out.append(name)
     return out[:4]
 
 def event_hints(txt):
@@ -241,6 +261,7 @@ def official_page_lead(url, page_html, query):
     if not potential_official_site(url):
         return None
     soup=BeautifulSoup(page_html, "html.parser")
+    footer = " ".join(n.get_text(" ", strip=True) for n in soup.select("footer"))
     for node in soup(["script","style","footer","nav"]):
         node.decompose()
     text=soup.get_text(" ",strip=True)
@@ -255,9 +276,14 @@ def official_page_lead(url, page_html, query):
     # institution name. An article title can mention a different clinic and
     # must not be treated as the site owner.
     brand=list(dict.fromkeys(candidate_names(site_name)+candidate_names(header)))[:1]
+    # A title on its own may name another clinic. Require the same brand
+    # in the site's footer when header metadata is missing.
+    if not brand:
+        repeated = [n for n in candidate_names(title) if norm_name(n) in norm_name(footer)]
+        brand = sorted(repeated, key=lambda n: (not n.isascii(), -len(n)))[:1]
     if not brand:
         return None
-    return {"url": url, "title": title[:160], "snippet": "Official-site page branding: "+site_name[:120],
+    return {"url": url, "title": title[:160], "snippet": "Official-site page branding: "+brand[0],
             "clinic_names": brand[:2], "channel": "official",
             "source": "official_site_search", "official_url_hint": url,
             "query": query, "event": None}
@@ -357,7 +383,7 @@ def planned_queries(full=False):
     region = REGIONS if full else [REGIONS[(day * 4 + i) % len(REGIONS)] for i in range(4)]
     return CORE + social + [f"マンジャロ 韓国人 旅行者 クリニック {x} 予約" for x in region]
 
-def directory_entries(source, base_url, limit=35):
+def directory_entries(source, base_url, limit=500):
     """Find names/links only in publicly accessible directories.
 
     These are discovery leads, not price confirmations or endorsements.
@@ -370,8 +396,13 @@ def directory_entries(source, base_url, limit=35):
         path = urllib.parse.urlsplit(url).path
         if not re.search(r"/(?:ja/|en/)?clinic/[^/#?]+", path, re.I):
             continue
-        if url in seen:
+        if hostname(url) != hostname(base_url):
             continue
+        # Locale and dose-query links identify the same directory record.
+        key = path.rstrip("/").split("/")[-1]
+        if key in seen:
+            continue
+        url = urllib.parse.urlunsplit(("https", urllib.parse.urlsplit(url).netloc, path, "", ""))
         label = a.get_text(" ", strip=True)
         if len(label) < 4:
             parent = a.parent
@@ -380,7 +411,10 @@ def directory_entries(source, base_url, limit=35):
         label = re.sub(r"\s+", " ", label).strip("- |")
         label = re.sub(r"^\d{1,3}\s+", "", label)
         label = re.sub(r"\s*(?:チャットボット|予約ページ|公式サイト)$", "", label).strip()
-        if not 4 <= len(label) <= 48:
+        # Cards often wrap the institution name together with price, region,
+        # eligibility and other badges. Strip only recognized card metadata.
+        label = re.split(r"\s+(?:東京|大阪|福岡|北海道|神奈川|京都|愛知|兵庫|沖縄|来院|オンライン|韓国語|公式|旅行者|도쿄|오사카|후쿠오카|방문|온라인|한국어|공식|총액|✓|\+[\d]+)(?=\s|$|・)", label, maxsplit=1)[0].strip()
+        if not 4 <= len(label) <= 80:
             continue
         # Directory location is precise: /clinic/slug. A readable clinic
         # brand is still required; never infer a name from the slug alone.
@@ -390,7 +424,7 @@ def directory_entries(source, base_url, limit=35):
             continue
         if re.search(r"(?:ランキング|比較|料金|値段|代わり|おすすめ)", label):
             continue
-        seen.add(url)
+        seen.add(key)
         found.append({"url": url, "title": label[:120], "snippet": "Mounjaro clinic listing (name lead only)",
                       "clinic_names": [label], "channel": "web", "source": "public_directory_lead",
                       "query": "foreign-traveler clinic directory", "event": None})
@@ -438,6 +472,10 @@ def fetch_directory_leads(session):
         ("https://sushijaro.app/ja/city/online", "sushijaro"),
         ("https://sushijaro.app/ja/?f=korean", "sushijaro"),
         ("https://sushijaro.app/ja/city/fukuoka", "sushijaro"),
+        ("https://sushijaro.app/ja/city/tokyo", "sushijaro"),
+        ("https://sushijaro.app/ja/city/osaka", "sushijaro"),
+        ("https://sushijaro.app/", "sushijaro"),
+        ("https://sushijaro.app/city/tokyo", "sushijaro"),
         ("https://manjaro-info.jp/clinic-search/", "comparison"),
         ("https://mounjaro-map.jobby-time.com/ja/", "comparison"),
         ("https://mounjaro-map.jobby-time.com/ja/online/", "comparison"),
@@ -449,19 +487,20 @@ def fetch_directory_leads(session):
         try:
             response = session.get(root, timeout=(6, 15))
             response.raise_for_status()
-            items = (directory_entries(response.text, root, limit=80) if kind == "sushijaro"
+            items = (directory_entries(response.text, root, limit=500) if kind == "sushijaro"
                      else comparison_link_entries(response.text, root))
             states.append({"source": "public_directory_lead", "query": root,
                            "ok": True, "items": len(items)})
             for item in items:
-                key = (norm_name(item["clinic_names"][0]), hostname(item["url"]))
+                parsed = urllib.parse.urlsplit(item["url"])
+                key = (hostname(item["url"]), parsed.path.rstrip("/").split("/")[-1]) if kind == "sushijaro" else (hostname(item["url"]), norm_name(item["clinic_names"][0]))
                 if key not in seen:
                     results.append(item)
                     seen.add(key)
         except Exception as exc:
             states.append({"source": "public_directory_lead", "query": root, "ok": False,
                            "reason": str(exc)[:110]})
-    return results[:200], states
+    return results, states
 
 def discover(session, limit=210, full=False):
     official_hits, public_hits, status, seen = [], [], [], set()
@@ -532,7 +571,7 @@ def discover(session, limit=210, full=False):
             status.append({"source": "official_site_search", "query": query, "ok": False,
                            "reason": str(exc)[:100]})
     # Independent public Japanese index to reduce single-engine blind spots.
-    for query in (OFFICIAL_CORE[0], OFFICIAL_CORE[2], OFFICIAL_CORE[4]):
+    for query in (OFFICIAL_CORE[0], OFFICIAL_CORE[2], OFFICIAL_CORE[4], *OFFICIAL_CORE[-3:]):
         try:
             ingest("official_site_search_yahoo", query, fetch_yahoo_web(session, query),
                    fallback=True, official=True)
@@ -554,16 +593,9 @@ def discover(session, limit=210, full=False):
     directory_hits, directory_status = fetch_directory_leads(session)
     status.extend(directory_status)
     directory_hits = [x for x in directory_hits if x["url"] not in seen]
-    # Rotate the directory window: a static first-page slice would keep
-    # rediscovering the same 80 names and never reach later clinics.
-    if directory_hits and not full:
-        offset=(dt.date.today().toordinal()*31) % len(directory_hits)
-        directory_hits=directory_hits[offset:]+directory_hits[:offset]
-    # Deep scans inspect up to 160 directory name leads; regular scans rotate
-    # through 80 to preserve time and keep official/SNS quotas independent.
-    directory_budget=160 if full else 80
-    return (official_hits[:70] + public_hits[:60] +
-            directory_hits[:directory_budget]), status
+    # All parsed directory records are cheap name-only leads. Do not truncate
+    # before deduplication against the existing catalog.
+    return (official_hits[:70] + public_hits[:60] + directory_hits), status
 
 def merge_into_catalog(cat, rawhits, archive):
     ids = {x["id"] for x in cat["clinics"]}
@@ -728,6 +760,17 @@ def self_test():
     cat3["clinics"].append({"id":"mirai-medical-tokyo","name":"미라이 메디컬(도쿄)","status":"active"})
     dup,_=merge_into_catalog(cat3,[tokyo],{})
     assert not dup,dup
+    # Regression: Korean-language brands, multiword English names,
+    # localized directory links, and missing header branding.
+    assert "도쿄 스시자로 클리닉" in candidate_names("도쿄 스시자로 클리닉 시나가와")
+    assert "TOKYO SUSHIJARO CLINIC" in candidate_names("TOKYO SUSHIJARO CLINIC")
+    assert norm_name("도쿄 스시자로 클리닉") == "도쿄스시자로클리닉"
+    korean_page = '<title>도쿄 마운자로 처방 | 도쿄 스시자로 클리닉 (TOKYO SUSHIJARO CLINIC)</title><main>마운자로 가격 안내</main><footer>TOKYO SUSHIJARO CLINIC</footer>'
+    recovered = official_page_lead("https://tokyo-sushi-clinic.pages.dev/", korean_page, "test")
+    assert recovered and recovered["clinic_names"] == ["TOKYO SUSHIJARO CLINIC"], recovered
+    localized = '<a href="/clinic/tokyo-sushi-clinic?dose=2.5">도쿄 스시자로 클리닉 도쿄 방문 한국어</a><a href="/ja/clinic/tokyo-sushi-clinic?dose=5">東京スシジャロクリニック</a>'
+    leads = directory_entries(localized, "https://sushijaro.app/")
+    assert len(leads) == 1 and leads[0]["clinic_names"] == ["도쿄 스시자로 클리닉"], leads
     print("discovery self-test passed: real name, false-positive rejection, safe candidates")
 
 def run():
@@ -743,11 +786,19 @@ def run():
     prior = json.loads(OUTPUT.read_text(encoding="utf-8")) if OUTPUT.exists() else {}
     archive = {x["key"]: x["hit"] for x in prior.get("archive", []) if "key" in x}
     # Reclassify legacy titles before keeping them; older parser captured sentences.
-    archive = {k: v for k, v in archive.items() if entry(v.get("url", ""), v.get("title", ""),
+    archive = {k: v for k, v in archive.items() if v.get("source") in ("public_directory_lead", "official_site_search") or entry(v.get("url", ""), v.get("title", ""),
                v.get("snippet", ""), v.get("source", "legacy"), v.get("query", ""))}
     session = requests.Session()
     session.headers.update({"User-Agent": UA, "Accept-Language": "ja,ko;q=0.9,en;q=0.7"})
     hits, sources = discover(session, full=args.full_scan)
+    # Backfill a reported missing public source. Still require the fetched
+    # site's own branding, and never seed prices or prescription eligibility.
+    recovery_url = "https://tokyo-sushi-clinic.pages.dev/"
+    recovered = probe_official_site(session, recovery_url, "reported missing official site")
+    sources.append({"source": "reported_source_backfill", "query": recovery_url,
+                    "ok": bool(recovered), "items": int(bool(recovered))})
+    if recovered:
+        hits.insert(0, recovered)
     fresh, archive = merge_into_catalog(cat, hits, archive)
     if args.dry_run:
         print(json.dumps({"hits": len(hits), "new_candidates": fresh,
