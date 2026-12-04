@@ -19,14 +19,14 @@ def official_link(session,name,hint=None):
     # verified until we actually fetch and validate the page below.
     if hint and potential_official_site(hint):
         return hint
-    for q in (f'"{name}" マンジャロ 料金',f'{name} マンジャロ 3ヶ月 価格'):
+    for q in (f'"{name}" マンジャロ 料金',f'{name} マンジャロ 3ヶ月 価格',f'"{name}" 마운자로 가격'):
         try:
             candidates=list(fetch_rss(session,q,'bing'))
             if not candidates:
                 candidates=list(fetch_bing_html(session,q))
             for title,url,desc in candidates:
                 if not potential_official_site(url):continue
-                if not re.search(r'マンジャロ|mounjaro',title+' '+desc,re.I):continue
+                if not re.search(r'マンジャロ|マウンジャロ|mounjaro|마운자로',title+' '+desc,re.I):continue
                 return url
         except Exception:pass
     return None
@@ -47,7 +47,7 @@ PREF_REGIONS={
  '간사이':'三重県 滋賀県 京都府 大阪府 兵庫県 奈良県 和歌山県',
  '주고쿠':'鳥取県 島根県 岡山県 広島県 山口県','시코쿠':'徳島県 香川県 愛媛県 高知県'}
 def normalize_name(value):
-    return re.sub(r'[^a-z0-9ぁ-んァ-ヴ一-龥]','',unicodedata.normalize('NFKC',value).lower())
+    return re.sub(r'[^a-z0-9가-힣ぁ-んァ-ヴ一-龥]','',unicodedata.normalize('NFKC',value).lower())
 
 def set_identity(item,url,text):
     key=normalize_name(item['name'])
@@ -102,6 +102,9 @@ def run():
         assert set_identity(sample,'https://koyama-naika.com/','こやま内科クリニック 〒811-2123 福岡県糟屋郡宇美町光正寺2-6-2')
         assert sample['region']=='규슈' and sample['city']=='福岡県' and sample['status']=='candidate' and not sample['prices']
         assert not set_identity({'name':'別の内科クリニック'},'https://koyama-naika.com/','こやま内科クリニック')
+        korean={'name':'도쿄 스시자로 클리닉','region':'미확인','city':'미확인','status':'candidate','prices':{}}
+        assert set_identity(korean,'https://example-clinic.pages.dev/','도쿄 스시자로 클리닉 마운자로 안내')
+        assert not set_identity({'name':'다른 한국어 클리닉'},'https://example-clinic.pages.dev/','도쿄 스시자로 클리닉')
         print('self-test OK: official prices, source hints and distinct same-name domains')
         return
     cat=json.loads(CATALOG.read_text(encoding='utf-8'))
