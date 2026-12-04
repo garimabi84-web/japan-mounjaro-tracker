@@ -12,6 +12,7 @@ from collections import defaultdict
 from pathlib import Path
 from urllib.robotparser import RobotFileParser
 import requests
+from urllib3.exceptions import HTTPError as Urllib3HTTPError
 from bs4 import BeautifulSoup
 
 ROOT=Path(__file__).resolve().parent
@@ -56,7 +57,9 @@ def clean_url(u):
         if p.username or p.password:return ''
         host=p.hostname.lower().removeprefix('www.')
         if any(host==h or host.endswith('.'+h) for h in BLOCKED):return ''
-        if not re.fullmatch(r'[a-z0-9][a-z0-9.\-]{2,250}',p.hostname.lower()):return ''
+        labels=p.hostname.lower().split('.')
+        if len(p.hostname)>253 or any(not re.fullmatch(r'[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?',label) for label in labels):return ''
+        if p.port not in (None,443):return ''
         return urllib.parse.urlunsplit(('https',p.netloc.lower(),p.path or '/','',''))
     except ValueError:return ''
 
@@ -300,15 +303,20 @@ def inspect_gov(session,registry,state,limit):
     for n in range(min(limit,len(eligible))):
         r=eligible[(cursor+n)%len(eligible)]
         tested+=1
+        url=clean_url(r.get('url',''))
+        if not url:
+            print('Registry site skipped: invalid URL',repr(r.get('url',''))[:180],flush=True)
+            continue
         try:
-            rsp=session.get(r['url'],timeout=(5,9))
+            rsp=session.get(url,timeout=(5,9))
             if not rsp.ok or len(rsp.content)>800000:continue
             body=BeautifulSoup(rsp.content,'html.parser').get_text(' ',strip=True)[:35000]
             if not PROMO_RE.search(body):continue
             leads.append({'name':r['name'],'name_hint':r['name'],'official_url':r['url'],
                           'referer':MHLW_PAGE,'prefecture':r['prefecture'],'address':r['address'],
                           'mhlw_id':r['id'],'gov_matched':True})
-        except requests.RequestException:pass
+        except (requests.RequestException,Urllib3HTTPError,ValueError,UnicodeError) as e:
+            print('Registry site skipped:',url,str(e)[:160],flush=True)
     state['mhlw_cursor']=(cursor+tested)%len(eligible)
     return leads,tested
 
@@ -320,6 +328,17 @@ def main():
     if args.self_test:
         assert clean_url('http://abc-clinic.jp/x?campaign=1')=='https://abc-clinic.jp/x'
         assert not clean_url('https://t.felmat.net/ad')
+        for bad in ('https://www.kamisugiclinic..com','https://-bad.jp','https://bad-.jp','https://'+('a'*64)+'.jp','https://good.jp:bad'):
+            assert not clean_url(bad),bad
+        from urllib3.exceptions import LocationParseError
+        class BrokenSession:
+            def get(self,url,**kwargs):
+                assert url=='https://valid-clinic.jp/'
+                raise LocationParseError(url)
+        state={}
+        fixtures=[{'name':'内科クリニック','url':'https://www.kamisugiclinic..com'},{'name':'内科クリニック','url':'https://valid-clinic.jp/'},{'name':'内科クリニック','url':'https://third-clinic.jp/'}]
+        assert inspect_gov(BrokenSession(),fixtures,state,2)==([],2)
+        assert state['mhlw_cursor']==2
         mock='''<h3>福岡テストクリニック</h3><a href="https://www.test-medical.jp/mounjaro/">公式サイトを見る</a>'''
         items=official_page_candidates(mock,SAYAKA,{})
         assert len(items)==1 and items[0]['name_hint']=='福岡テストクリニック',items
