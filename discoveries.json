@@ -1,5 +1,5 @@
 {
-  "ran_at": "2026-12-04T20:50:39+09:00",
+  "ran_at": "2026-12-04T21:15:39+09:00",
   "source_status": [
     {
       "source": "bing_html",
@@ -66,6 +66,14 @@
       "fallback": true
     },
     {
+      "source": "bing_rss",
+      "query": "일본 마운자로 병원 SNS 이벤트 10mg",
+      "ok": true,
+      "items": 1,
+      "qualified": 0,
+      "fallback": false
+    },
+    {
       "source": "bing_html",
       "query": "일본 마운자로 병원 SNS 이벤트 10mg",
       "ok": true,
@@ -80,14 +88,6 @@
       "items": 0,
       "qualified": 0,
       "fallback": true
-    },
-    {
-      "source": "bing_rss",
-      "query": "マンジャロ 観光客 価格改定 クリニック",
-      "ok": true,
-      "items": 10,
-      "qualified": 0,
-      "fallback": false
     },
     {
       "source": "bing_html",
@@ -106,6 +106,14 @@
       "fallback": true
     },
     {
+      "source": "bing_rss",
+      "query": "도쿄 마운자로 클리닉 가격",
+      "ok": true,
+      "items": 10,
+      "qualified": 0,
+      "fallback": false
+    },
+    {
       "source": "bing_html",
       "query": "도쿄 마운자로 클리닉 가격",
       "ok": true,
@@ -122,20 +130,20 @@
       "fallback": false
     },
     {
-      "source": "bing_rss",
-      "query": "일본 마운자로 병원 신규 예약",
-      "ok": true,
-      "items": 10,
-      "qualified": 0,
-      "fallback": false
-    },
-    {
       "source": "bing_html",
       "query": "일본 마운자로 병원 신규 예약",
       "ok": true,
       "items": 10,
       "qualified": 0,
       "fallback": true
+    },
+    {
+      "source": "bing_rss",
+      "query": "site:instagram.com マンジャロ 3ヶ月 予約",
+      "ok": true,
+      "items": 10,
+      "qualified": 0,
+      "fallback": false
     },
     {
       "source": "bing_html",
@@ -189,7 +197,7 @@
       "source": "bing_html",
       "query": "マンジャロ 韓国人 旅行者 クリニック 京都 予約",
       "ok": true,
-      "items": 10,
+      "items": 0,
       "qualified": 0,
       "fallback": true
     },
@@ -221,7 +229,7 @@
       "source": "official_site_search",
       "query": "マンジャロ 10mg 料金 4本 クリニック",
       "ok": true,
-      "items": 0,
+      "items": 10,
       "qualified": 0,
       "fallback": true
     },
@@ -237,7 +245,7 @@
       "source": "official_site_search",
       "query": "マンジャロ 自由診療 料金表 クリニック",
       "ok": true,
-      "items": 1,
+      "items": 0,
       "qualified": 0,
       "fallback": true
     },
@@ -253,7 +261,7 @@
       "source": "official_site_search",
       "query": "マンジャロ 外国人 処方 料金 クリニック",
       "ok": true,
-      "items": 10,
+      "items": 0,
       "qualified": 0,
       "fallback": true
     },
@@ -285,7 +293,7 @@
       "source": "official_site_search",
       "query": "도쿄 마운자로 클리닉 가격",
       "ok": true,
-      "items": 0,
+      "items": 10,
       "qualified": 0,
       "fallback": true
     },
@@ -309,6 +317,14 @@
       "source": "official_site_search",
       "query": "マンジャロ 料金表 広島 クリニック",
       "ok": true,
+      "items": 10,
+      "qualified": 0,
+      "fallback": false
+    },
+    {
+      "source": "official_site_search",
+      "query": "マンジャロ 料金表 広島 クリニック",
+      "ok": true,
       "items": 0,
       "qualified": 0,
       "fallback": true
@@ -317,9 +333,17 @@
       "source": "official_site_search",
       "query": "マンジャロ 10mg 価格 札幌 医院",
       "ok": true,
-      "items": 10,
+      "items": 0,
       "qualified": 0,
       "fallback": true
+    },
+    {
+      "source": "official_site_search",
+      "query": "マンジャロ 料金表 京都 クリニック",
+      "ok": true,
+      "items": 10,
+      "qualified": 0,
+      "fallback": false
     },
     {
       "source": "official_site_search",
@@ -349,7 +373,7 @@
       "source": "official_site_search_yahoo",
       "query": "マンジャロ 外国人 処方 料金 クリニック",
       "ok": true,
-      "items": 9,
+      "items": 10,
       "qualified": 1,
       "fallback": true
     },
@@ -421,7 +445,7 @@
       "source": "google_news",
       "query": "マンジャロ 韓国人 クリニック 値段 予約",
       "ok": true,
-      "items": 14,
+      "items": 13,
       "qualified": 3,
       "fallback": false
     },
@@ -436,10 +460,8 @@
     {
       "source": "google_news",
       "query": "マンジャロ クリニック 韓国語 ホテル 配送",
-      "ok": true,
-      "items": 13,
-      "qualified": 0,
-      "fallback": false
+      "ok": false,
+      "reason": "429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=%E3%83%9E%E3%83%B3"
     },
     {
       "source": "public_directory_lead",
@@ -538,211 +560,7 @@
     "sns": 7,
     "web": 209
   },
-  "new_candidates": [
-    {
-      "id": "found-9934ba42db54",
-      "name": "TOKYO SUSHIJARO CLINIC",
-      "source_url": "https://tokyo-sushi-clinic.pages.dev/",
-      "source": "official_site_search",
-      "channel": "official"
-    },
-    {
-      "id": "found-ab57bb85fe13",
-      "name": "Mercy Clinic",
-      "source_url": "https://mercy-clinic.jp/mounjaro-international.php",
-      "source": "official_site_search",
-      "channel": "official"
-    },
-    {
-      "id": "found-c042b795ddda",
-      "name": "도시별 병원",
-      "source_url": "https://sushijaro.app/",
-      "source": "bing_rss",
-      "channel": "web"
-    },
-    {
-      "id": "found-d9589e718428",
-      "name": "실제 후기와 병원",
-      "source_url": "https://sushijaro.net/guide",
-      "source": "bing_rss",
-      "channel": "web"
-    },
-    {
-      "id": "found-437dc09b7ade",
-      "name": "아몬드클리닉",
-      "source_url": "https://almond.clinic/column/ko/19382/",
-      "source": "bing_rss",
-      "channel": "web"
-    },
-    {
-      "id": "found-df087961a4a8",
-      "name": "그나르 미용클리닉",
-      "source_url": "https://x.com/VvhUf9?utm_source=yjrealtime&utm_medium=search",
-      "source": "yahoo_x",
-      "channel": "sns"
-    },
-    {
-      "id": "found-3b5b4054eb4f",
-      "name": "渋谷きむらクリニック 泌尿器科・皮フ科・内科",
-      "source_url": "https://sushijaro.app/ja/clinic/shibuyakimuraclinic",
-      "source": "public_directory_lead",
-      "channel": "web"
-    },
-    {
-      "id": "found-e28290b4f71b",
-      "name": "ヤマダ医院",
-      "source_url": "https://sushijaro.app/ja/clinic/yamadain",
-      "source": "public_directory_lead",
-      "channel": "web"
-    },
-    {
-      "id": "found-4b902f32b909",
-      "name": "美容皮膚科Bella Beauty CLINIC",
-      "source_url": "https://sushijaro.app/ja/clinic/bella-beauty",
-      "source": "public_directory_lead",
-      "channel": "web"
-    },
-    {
-      "id": "found-75da3753c853",
-      "name": "大石内科循環器科医院 静岡",
-      "source_url": "https://sushijaro.app/ja/clinic/oishi-shunkei",
-      "source": "public_directory_lead",
-      "channel": "web"
-    },
-    {
-      "id": "found-59966e38a643",
-      "name": "パーソナルケアクリニック",
-      "source_url": "https://sushijaro.app/ja/clinic/personalcareclinic",
-      "source": "public_directory_lead",
-      "channel": "web"
-    },
-    {
-      "id": "found-cb9251f84adb",
-      "name": "医療法人友心会 福元クリニック 鹿児島",
-      "source_url": "https://sushijaro.app/ja/clinic/fukumoto-clinic",
-      "source": "public_directory_lead",
-      "channel": "web"
-    },
-    {
-      "id": "found-34b0487cb70a",
-      "name": "UnMed Clinic Motomachi 横浜",
-      "source_url": "https://sushijaro.app/ja/clinic/unmed-clinic",
-      "source": "public_directory_lead",
-      "channel": "web"
-    },
-    {
-      "id": "found-d39f8cc06156",
-      "name": "ビー・ファインクリニック",
-      "source_url": "https://sushijaro.app/ja/clinic/befine-clinic",
-      "source": "public_directory_lead",
-      "channel": "web"
-    },
-    {
-      "id": "found-b3455f90bce4",
-      "name": "레비오스 멘즈 클리닉 신사이바시점 신사이바시",
-      "source_url": "https://sushijaro.app/clinic/revios-shinsaibashi",
-      "source": "public_directory_lead",
-      "channel": "web"
-    },
-    {
-      "id": "found-2f19e17cc9c9",
-      "name": "랩클리닉 삿포로 오도리 삿포로",
-      "source_url": "https://sushijaro.app/clinic/lab-cl",
-      "source": "public_directory_lead",
-      "channel": "web"
-    },
-    {
-      "id": "found-b1654318a9b3",
-      "name": "K 클리닉 마쓰야마",
-      "source_url": "https://sushijaro.app/clinic/kclinic-matsuyama",
-      "source": "public_directory_lead",
-      "channel": "web"
-    },
-    {
-      "id": "found-2ee0302c3839",
-      "name": "Megami Clinic",
-      "source_url": "https://mounjaro-map.jobby-time.com/ja/clinic/megami-clinic/",
-      "source": "public_directory_lead",
-      "channel": "web"
-    },
-    {
-      "id": "found-9b57234d97fb",
-      "name": "Yushin Naika Clinic",
-      "source_url": "https://mounjaro-map.jobby-time.com/ja/clinic/yushin-naika-sapporo/",
-      "source": "public_directory_lead",
-      "channel": "web"
-    },
-    {
-      "id": "found-0f759588c253",
-      "name": "Ikegawa Clinic",
-      "source_url": "https://mounjaro-map.jobby-time.com/ja/clinic/ikegawa-clinic/",
-      "source": "public_directory_lead",
-      "channel": "web"
-    },
-    {
-      "id": "found-aba205b40dd9",
-      "name": "MIL CLINIC",
-      "source_url": "https://mounjaro-map.jobby-time.com/ja/clinic/mil-clinic-osaka/",
-      "source": "public_directory_lead",
-      "channel": "web"
-    },
-    {
-      "id": "found-672ed55705b0",
-      "name": "Japan WEB CLINIC",
-      "source_url": "https://mounjaro-map.jobby-time.com/ja/clinic/ritz-osaka-japan-web-clinic/",
-      "source": "public_directory_lead",
-      "channel": "web"
-    },
-    {
-      "id": "found-079d93a16f24",
-      "name": "FONTANA CLINIC",
-      "source_url": "https://mounjaro-map.jobby-time.com/ja/clinic/fontana-clinic-tenjin/",
-      "source": "public_directory_lead",
-      "channel": "web"
-    },
-    {
-      "id": "found-51f89223d412",
-      "name": "ONE CLINIC",
-      "source_url": "https://mounjaro-map.jobby-time.com/ja/clinic/one-clinic-umeda/",
-      "source": "public_directory_lead",
-      "channel": "web"
-    },
-    {
-      "id": "found-75758a9e6d93",
-      "name": "Almond Clinic",
-      "source_url": "https://mounjaro-map.jobby-time.com/ja/clinic/almond-ichigaya/",
-      "source": "public_directory_lead",
-      "channel": "web"
-    },
-    {
-      "id": "found-e5e3429adf76",
-      "name": "eHealth Clinic",
-      "source_url": "https://mounjaro-map.jobby-time.com/ja/clinic/ehealth-clinic-shinjuku/",
-      "source": "public_directory_lead",
-      "channel": "web"
-    },
-    {
-      "id": "found-d69341302c9f",
-      "name": "Skin Lab Clinic",
-      "source_url": "https://mounjaro-map.jobby-time.com/ja/clinic/skinlab-tokyo/",
-      "source": "public_directory_lead",
-      "channel": "web"
-    },
-    {
-      "id": "found-51972956ac77",
-      "name": "JAPAN NET CLINIC",
-      "source_url": "https://mounjaro-map.jobby-time.com/ja/clinic/japannet-ginza/",
-      "source": "public_directory_lead",
-      "channel": "web"
-    },
-    {
-      "id": "found-9ef167c9ee7a",
-      "name": "HANI CLINIC",
-      "source_url": "https://mounjaro-map.jobby-time.com/ja/clinic/hani-clinic/",
-      "source": "public_directory_lead",
-      "channel": "web"
-    }
-  ],
+  "new_candidates": [],
   "archive": [
     {
       "key": "aa5890a7b9fcbdfd349f",
@@ -2641,7 +2459,7 @@
           "note": "행사 언급만 감지. 적용 기간과 12펜 가격은 공식 검증 전"
         },
         "first_seen": "2026-11-21T12:01:22+09:00",
-        "last_seen": "2026-12-04T20:50:39+09:00"
+        "last_seen": "2026-12-04T21:15:39+09:00"
       }
     },
     {
@@ -2658,7 +2476,7 @@
         "query": "マンジャロ 外国人 予約",
         "event": null,
         "first_seen": "2026-11-22T12:46:52+09:00",
-        "last_seen": "2026-12-04T20:50:39+09:00"
+        "last_seen": "2026-12-04T21:15:39+09:00"
       }
     },
     {
@@ -2930,7 +2748,7 @@
         "query": "マンジャロ 外国人 予約",
         "event": null,
         "first_seen": "2026-11-26T12:51:58+09:00",
-        "last_seen": "2026-12-04T20:50:39+09:00"
+        "last_seen": "2026-12-04T21:15:39+09:00"
       }
     },
     {
@@ -3033,7 +2851,7 @@
         "query": "マンジャロ 10mg 料金 4本 クリニック",
         "event": null,
         "first_seen": "2026-11-30T12:59:39+09:00",
-        "last_seen": "2026-12-04T20:50:39+09:00"
+        "last_seen": "2026-12-04T21:15:39+09:00"
       }
     },
     {
@@ -3153,7 +2971,7 @@
         "query": "マンジャロ 外国人 処方 料金 クリニック",
         "event": null,
         "first_seen": "2026-11-30T18:15:34+09:00",
-        "last_seen": "2026-12-03T16:05:13+09:00"
+        "last_seen": "2026-12-04T21:15:39+09:00"
       }
     },
     {
@@ -3171,7 +2989,7 @@
         "query": "マンジャロ 韓国人 クリニック",
         "event": null,
         "first_seen": "2026-12-02T12:58:40+09:00",
-        "last_seen": "2026-12-04T20:50:39+09:00"
+        "last_seen": "2026-12-04T21:15:39+09:00"
       }
     },
     {
@@ -3189,7 +3007,7 @@
         "query": "マンジャロ 韓国人 クリニック",
         "event": null,
         "first_seen": "2026-12-02T12:58:40+09:00",
-        "last_seen": "2026-12-04T20:50:39+09:00"
+        "last_seen": "2026-12-04T21:15:39+09:00"
       }
     },
     {
@@ -3243,7 +3061,7 @@
         "query": "マンジャロ 韓国人 クリニック 値段 予約",
         "event": null,
         "first_seen": "2026-12-02T13:59:37+09:00",
-        "last_seen": "2026-12-04T20:50:39+09:00"
+        "last_seen": "2026-12-04T21:15:39+09:00"
       }
     },
     {
@@ -3262,7 +3080,7 @@
         "query": "マンジャロ 韓国人 クリニック",
         "event": null,
         "first_seen": "2026-12-03T14:01:56+09:00",
-        "last_seen": "2026-12-04T20:50:39+09:00"
+        "last_seen": "2026-12-04T21:15:39+09:00"
       }
     },
     {
@@ -3279,7 +3097,7 @@
         "query": "マンジャロ 韓国人 クリニック",
         "event": null,
         "first_seen": "2026-12-03T14:01:56+09:00",
-        "last_seen": "2026-12-04T20:50:39+09:00"
+        "last_seen": "2026-12-04T21:15:39+09:00"
       }
     },
     {
@@ -3297,7 +3115,7 @@
         "query": "マンジャロ 韓国人 クリニック 値段 予約",
         "event": null,
         "first_seen": "2026-12-03T14:01:56+09:00",
-        "last_seen": "2026-12-04T20:50:39+09:00"
+        "last_seen": "2026-12-04T21:15:39+09:00"
       }
     },
     {
@@ -3315,7 +3133,7 @@
         "query": "マンジャロ 韓国人 クリニック 値段 予約",
         "event": null,
         "first_seen": "2026-12-03T16:05:13+09:00",
-        "last_seen": "2026-12-04T20:50:39+09:00"
+        "last_seen": "2026-12-04T21:15:39+09:00"
       }
     },
     {
@@ -3333,7 +3151,7 @@
         "query": "reported missing official site",
         "event": null,
         "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-04T20:50:39+09:00"
+        "last_seen": "2026-12-04T21:15:39+09:00"
       }
     },
     {
@@ -3368,7 +3186,7 @@
         "query": "스시자로 클리닉 마운자로",
         "event": null,
         "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-04T20:50:39+09:00"
+        "last_seen": "2026-12-04T21:15:39+09:00"
       }
     },
     {
@@ -3385,24 +3203,7 @@
         "query": "스시자로 클리닉 마운자로",
         "event": null,
         "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-04T20:50:39+09:00"
-      }
-    },
-    {
-      "key": "d75cdec824409a0e781a",
-      "hit": {
-        "url": "https://jarojaro.com/",
-        "title": "자로자로닷컴 | 스시자로 가격 비교 사이트",
-        "snippet": "자로자로닷컴 | 스시자로 가격 비교 사이트 M온라인클리닉은 아직 멈추지 않았지만 앞으로 들어오는 양이 불안정해질 수 있다고 알렸어요 (공식 X). 일본 마운자로 (스시자로) 가격을 도시·클리닉별로 비교해요. 오사카·후쿠오카·도쿄 가격과 후기, 12펜 반입 기준까지 매일 정리해요.",
-        "clinic_names": [
-          "M온라인클리닉"
-        ],
-        "channel": "web",
-        "source": "bing_rss",
-        "query": "스시자로 클리닉 마운자로",
-        "event": null,
-        "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-04T20:50:39+09:00"
+        "last_seen": "2026-12-04T21:15:39+09:00"
       }
     },
     {
@@ -3419,7 +3220,7 @@
         "query": "스시자로 클리닉 마운자로",
         "event": null,
         "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-04T20:50:39+09:00"
+        "last_seen": "2026-12-04T21:15:39+09:00"
       }
     },
     {
@@ -3436,7 +3237,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-04T20:50:39+09:00"
+        "last_seen": "2026-12-04T21:15:39+09:00"
       }
     },
     {
@@ -3487,7 +3288,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-04T20:50:39+09:00"
+        "last_seen": "2026-12-04T21:15:39+09:00"
       }
     },
     {
@@ -3658,7 +3459,7 @@
         "event": null,
         "official_url_hint": "",
         "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-04T20:50:39+09:00"
+        "last_seen": "2026-12-04T21:15:39+09:00"
       }
     },
     {
@@ -3676,7 +3477,7 @@
         "event": null,
         "official_url_hint": "",
         "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-04T20:50:39+09:00"
+        "last_seen": "2026-12-04T21:15:39+09:00"
       }
     },
     {
@@ -3694,7 +3495,7 @@
         "event": null,
         "official_url_hint": "",
         "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-04T20:50:39+09:00"
+        "last_seen": "2026-12-04T21:15:39+09:00"
       }
     },
     {
@@ -3712,7 +3513,7 @@
         "event": null,
         "official_url_hint": "",
         "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-04T20:50:39+09:00"
+        "last_seen": "2026-12-04T21:15:39+09:00"
       }
     },
     {
@@ -3730,7 +3531,7 @@
         "event": null,
         "official_url_hint": "",
         "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-04T20:50:39+09:00"
+        "last_seen": "2026-12-04T21:15:39+09:00"
       }
     },
     {
@@ -3748,7 +3549,7 @@
         "event": null,
         "official_url_hint": "",
         "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-04T20:50:39+09:00"
+        "last_seen": "2026-12-04T21:15:39+09:00"
       }
     },
     {
@@ -3766,7 +3567,7 @@
         "event": null,
         "official_url_hint": "",
         "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-04T20:50:39+09:00"
+        "last_seen": "2026-12-04T21:15:39+09:00"
       }
     },
     {
@@ -3784,7 +3585,7 @@
         "event": null,
         "official_url_hint": "",
         "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-04T20:50:39+09:00"
+        "last_seen": "2026-12-04T21:15:39+09:00"
       }
     },
     {
@@ -3802,7 +3603,7 @@
         "event": null,
         "official_url_hint": "",
         "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-04T20:50:39+09:00"
+        "last_seen": "2026-12-04T21:15:39+09:00"
       }
     },
     {
@@ -3820,7 +3621,7 @@
         "event": null,
         "official_url_hint": "",
         "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-04T20:50:39+09:00"
+        "last_seen": "2026-12-04T21:15:39+09:00"
       }
     },
     {
@@ -3838,7 +3639,7 @@
         "event": null,
         "official_url_hint": "",
         "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-04T20:50:39+09:00"
+        "last_seen": "2026-12-04T21:15:39+09:00"
       }
     },
     {
@@ -3856,7 +3657,7 @@
         "event": null,
         "official_url_hint": "",
         "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-04T20:50:39+09:00"
+        "last_seen": "2026-12-04T21:15:39+09:00"
       }
     },
     {
@@ -3874,7 +3675,7 @@
         "event": null,
         "official_url_hint": "",
         "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-04T20:50:39+09:00"
+        "last_seen": "2026-12-04T21:15:39+09:00"
       }
     },
     {
@@ -3892,7 +3693,7 @@
         "event": null,
         "official_url_hint": "",
         "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-04T20:50:39+09:00"
+        "last_seen": "2026-12-04T21:15:39+09:00"
       }
     },
     {
@@ -3910,7 +3711,7 @@
         "event": null,
         "official_url_hint": "",
         "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-04T20:50:39+09:00"
+        "last_seen": "2026-12-04T21:15:39+09:00"
       }
     },
     {
@@ -3928,7 +3729,7 @@
         "event": null,
         "official_url_hint": "",
         "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-04T20:50:39+09:00"
+        "last_seen": "2026-12-04T21:15:39+09:00"
       }
     },
     {
@@ -3946,7 +3747,7 @@
         "event": null,
         "official_url_hint": "",
         "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-04T20:50:39+09:00"
+        "last_seen": "2026-12-04T21:15:39+09:00"
       }
     },
     {
@@ -3964,7 +3765,7 @@
         "event": null,
         "official_url_hint": "",
         "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-04T20:50:39+09:00"
+        "last_seen": "2026-12-04T21:15:39+09:00"
       }
     },
     {
@@ -3982,7 +3783,7 @@
         "event": null,
         "official_url_hint": "",
         "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-04T20:50:39+09:00"
+        "last_seen": "2026-12-04T21:15:39+09:00"
       }
     },
     {
@@ -4000,7 +3801,7 @@
         "event": null,
         "official_url_hint": "",
         "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-04T20:50:39+09:00"
+        "last_seen": "2026-12-04T21:15:39+09:00"
       }
     },
     {
@@ -4018,7 +3819,7 @@
         "event": null,
         "official_url_hint": "",
         "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-04T20:50:39+09:00"
+        "last_seen": "2026-12-04T21:15:39+09:00"
       }
     },
     {
@@ -4036,7 +3837,7 @@
         "event": null,
         "official_url_hint": "",
         "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-04T20:50:39+09:00"
+        "last_seen": "2026-12-04T21:15:39+09:00"
       }
     },
     {
@@ -4054,7 +3855,7 @@
         "event": null,
         "official_url_hint": "",
         "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-04T20:50:39+09:00"
+        "last_seen": "2026-12-04T21:15:39+09:00"
       }
     },
     {
@@ -4072,7 +3873,7 @@
         "event": null,
         "official_url_hint": "",
         "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-04T20:50:39+09:00"
+        "last_seen": "2026-12-04T21:15:39+09:00"
       }
     },
     {
@@ -4090,7 +3891,7 @@
         "event": null,
         "official_url_hint": "",
         "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-04T20:50:39+09:00"
+        "last_seen": "2026-12-04T21:15:39+09:00"
       }
     },
     {
@@ -4108,7 +3909,7 @@
         "event": null,
         "official_url_hint": "",
         "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-04T20:50:39+09:00"
+        "last_seen": "2026-12-04T21:15:39+09:00"
       }
     },
     {
@@ -4126,7 +3927,7 @@
         "event": null,
         "official_url_hint": "",
         "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-04T20:50:39+09:00"
+        "last_seen": "2026-12-04T21:15:39+09:00"
       }
     },
     {
@@ -4144,7 +3945,7 @@
         "event": null,
         "official_url_hint": "",
         "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-04T20:50:39+09:00"
+        "last_seen": "2026-12-04T21:15:39+09:00"
       }
     },
     {
@@ -4162,7 +3963,7 @@
         "event": null,
         "official_url_hint": "",
         "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-04T20:50:39+09:00"
+        "last_seen": "2026-12-04T21:15:39+09:00"
       }
     },
     {
@@ -4180,7 +3981,7 @@
         "event": null,
         "official_url_hint": "",
         "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-04T20:50:39+09:00"
+        "last_seen": "2026-12-04T21:15:39+09:00"
       }
     },
     {
@@ -4198,7 +3999,7 @@
         "event": null,
         "official_url_hint": "",
         "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-04T20:50:39+09:00"
+        "last_seen": "2026-12-04T21:15:39+09:00"
       }
     },
     {
@@ -4216,7 +4017,7 @@
         "event": null,
         "official_url_hint": "",
         "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-04T20:50:39+09:00"
+        "last_seen": "2026-12-04T21:15:39+09:00"
       }
     },
     {
@@ -4234,7 +4035,7 @@
         "event": null,
         "official_url_hint": "",
         "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-04T20:50:39+09:00"
+        "last_seen": "2026-12-04T21:15:39+09:00"
       }
     },
     {
@@ -4252,7 +4053,7 @@
         "event": null,
         "official_url_hint": "",
         "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-04T20:50:39+09:00"
+        "last_seen": "2026-12-04T21:15:39+09:00"
       }
     },
     {
@@ -4270,7 +4071,7 @@
         "event": null,
         "official_url_hint": "",
         "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-04T20:50:39+09:00"
+        "last_seen": "2026-12-04T21:15:39+09:00"
       }
     },
     {
@@ -4288,7 +4089,7 @@
         "event": null,
         "official_url_hint": "",
         "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-04T20:50:39+09:00"
+        "last_seen": "2026-12-04T21:15:39+09:00"
       }
     },
     {
@@ -4306,7 +4107,7 @@
         "event": null,
         "official_url_hint": "",
         "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-04T20:50:39+09:00"
+        "last_seen": "2026-12-04T21:15:39+09:00"
       }
     },
     {
@@ -4324,7 +4125,7 @@
         "event": null,
         "official_url_hint": "",
         "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-04T20:50:39+09:00"
+        "last_seen": "2026-12-04T21:15:39+09:00"
       }
     },
     {
@@ -4342,7 +4143,7 @@
         "event": null,
         "official_url_hint": "",
         "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-04T20:50:39+09:00"
+        "last_seen": "2026-12-04T21:15:39+09:00"
       }
     },
     {
@@ -4360,7 +4161,7 @@
         "event": null,
         "official_url_hint": "",
         "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-04T20:50:39+09:00"
+        "last_seen": "2026-12-04T21:15:39+09:00"
       }
     },
     {
@@ -4378,7 +4179,7 @@
         "event": null,
         "official_url_hint": "",
         "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-04T20:50:39+09:00"
+        "last_seen": "2026-12-04T21:15:39+09:00"
       }
     },
     {
@@ -4396,7 +4197,7 @@
         "event": null,
         "official_url_hint": "",
         "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-04T20:50:39+09:00"
+        "last_seen": "2026-12-04T21:15:39+09:00"
       }
     },
     {
@@ -4414,7 +4215,7 @@
         "event": null,
         "official_url_hint": "",
         "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-04T20:50:39+09:00"
+        "last_seen": "2026-12-04T21:15:39+09:00"
       }
     },
     {
@@ -4432,7 +4233,7 @@
         "event": null,
         "official_url_hint": "",
         "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-04T20:50:39+09:00"
+        "last_seen": "2026-12-04T21:15:39+09:00"
       }
     },
     {
@@ -4450,7 +4251,7 @@
         "event": null,
         "official_url_hint": "",
         "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-04T20:50:39+09:00"
+        "last_seen": "2026-12-04T21:15:39+09:00"
       }
     },
     {
@@ -4468,7 +4269,7 @@
         "event": null,
         "official_url_hint": "",
         "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-04T20:50:39+09:00"
+        "last_seen": "2026-12-04T21:15:39+09:00"
       }
     },
     {
@@ -4486,7 +4287,7 @@
         "event": null,
         "official_url_hint": "",
         "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-04T20:50:39+09:00"
+        "last_seen": "2026-12-04T21:15:39+09:00"
       }
     },
     {
@@ -4504,7 +4305,7 @@
         "event": null,
         "official_url_hint": "",
         "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-04T20:50:39+09:00"
+        "last_seen": "2026-12-04T21:15:39+09:00"
       }
     },
     {
@@ -4522,7 +4323,7 @@
         "event": null,
         "official_url_hint": "",
         "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-04T20:50:39+09:00"
+        "last_seen": "2026-12-04T21:15:39+09:00"
       }
     },
     {
@@ -4540,7 +4341,7 @@
         "event": null,
         "official_url_hint": "",
         "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-04T20:50:39+09:00"
+        "last_seen": "2026-12-04T21:15:39+09:00"
       }
     },
     {
@@ -4558,7 +4359,7 @@
         "event": null,
         "official_url_hint": "",
         "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-04T20:50:39+09:00"
+        "last_seen": "2026-12-04T21:15:39+09:00"
       }
     },
     {
@@ -4576,7 +4377,7 @@
         "event": null,
         "official_url_hint": "",
         "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-04T20:50:39+09:00"
+        "last_seen": "2026-12-04T21:15:39+09:00"
       }
     },
     {
@@ -4594,7 +4395,7 @@
         "event": null,
         "official_url_hint": "",
         "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-04T20:50:39+09:00"
+        "last_seen": "2026-12-04T21:15:39+09:00"
       }
     },
     {
@@ -4612,7 +4413,7 @@
         "event": null,
         "official_url_hint": "https://ubikebukuro.com/price",
         "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-04T20:50:39+09:00"
+        "last_seen": "2026-12-04T21:15:39+09:00"
       }
     },
     {
@@ -4630,7 +4431,7 @@
         "event": null,
         "official_url_hint": "https://aurelia-online.jp/",
         "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-04T20:50:39+09:00"
+        "last_seen": "2026-12-04T21:15:39+09:00"
       }
     },
     {
@@ -4648,7 +4449,7 @@
         "event": null,
         "official_url_hint": "https://kichijojiclinic.com/price/",
         "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-04T20:50:39+09:00"
+        "last_seen": "2026-12-04T21:15:39+09:00"
       }
     },
     {
@@ -4666,7 +4467,24 @@
         "event": null,
         "official_url_hint": "https://www.glp1online.jp/index.html",
         "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-04T20:50:39+09:00"
+        "last_seen": "2026-12-04T21:15:39+09:00"
+      }
+    },
+    {
+      "key": "d75cdec824409a0e781a",
+      "hit": {
+        "url": "https://jarojaro.com/",
+        "title": "자로자로닷컴 | 스시자로 가격 비교 사이트",
+        "snippet": "자로자로닷컴 | 스시자로 가격 비교 사이트 M온라인클리닉은 아직 멈추지 않았지만 앞으로 들어오는 양이 불안정해질 수 있다고 알렸어요 (공식 X). 일본 마운자로 (스시자로) 가격을 도시·클리닉별로 비교해요. 오사카·후쿠오카·도쿄 가격과 후기, 12펜 반입 기준까지 매일 정리해요.",
+        "clinic_names": [
+          "M온라인클리닉"
+        ],
+        "channel": "web",
+        "source": "bing_rss",
+        "query": "스시자로 클리닉 마운자로",
+        "event": null,
+        "first_seen": "2026-12-04T21:15:39+09:00",
+        "last_seen": "2026-12-04T21:15:39+09:00"
       }
     }
   ],

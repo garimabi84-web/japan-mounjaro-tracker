@@ -1,469 +1,130 @@
 {
   "schema": 2,
   "latest": {
-    "at": "2026-12-04T20:50:39+09:00",
-    "total": 43,
+    "at": "2026-12-04T21:15:39+09:00",
+    "total": 11,
     "counts": {
-      "new": 34,
+      "new": 2,
       "verified": 0,
       "price": 0,
       "evidence": 0,
       "promotion": 0,
-      "info": 7,
+      "info": 8,
       "status": 0,
-      "source": 2
+      "source": 1
     },
     "clinic_ids": [
-      "national-d57d8ae18a058d",
-      "national-79bfa3585cb27e",
-      "national-fd79c80585f4da",
-      "national-593affbd422807",
-      "national-59c93c634adbd2",
-      "national-58b15daa4c5d6c",
-      "national-9ccd075f19fe94",
-      "national-d24e1dd53b8143",
-      "found-9934ba42db54",
-      "found-ab57bb85fe13",
-      "found-c042b795ddda",
-      "found-d9589e718428",
-      "found-437dc09b7ade",
-      "found-df087961a4a8",
-      "found-3b5b4054eb4f",
-      "found-e28290b4f71b",
-      "found-4b902f32b909",
-      "found-75da3753c853",
-      "found-59966e38a643",
-      "found-cb9251f84adb",
-      "found-34b0487cb70a",
-      "found-d39f8cc06156",
-      "found-b3455f90bce4",
-      "found-2f19e17cc9c9",
-      "found-b1654318a9b3",
-      "found-2ee0302c3839",
-      "found-9b57234d97fb",
-      "found-0f759588c253",
-      "found-aba205b40dd9",
-      "found-672ed55705b0",
-      "found-079d93a16f24",
-      "found-51f89223d412",
-      "found-75758a9e6d93",
-      "found-e5e3429adf76",
-      "found-d69341302c9f",
-      "found-51972956ac77",
-      "found-9ef167c9ee7a",
-      "national-61b12ebb9a8c3e",
+      "national-afa5126cdbfcb0",
+      "national-9fd7020398ce92",
+      "national-d15f1d073eb389",
+      "national-fd0ace42d8acc7",
+      "national-49025ac53ce99f",
+      "national-6dc0c0c84cbe01",
+      "national-73bfea1fffb92f",
+      "national-bd2b17263210a0",
+      "national-cfab4bf2c9534a",
+      "national-f2e1f616bc47a4",
       "national-14d89a77299a56"
     ],
     "by_clinic": {
-      "national-d57d8ae18a058d": [
+      "national-afa5126cdbfcb0": [
         {
           "type": "info",
-          "clinic_id": "national-d57d8ae18a058d",
-          "clinic": "品川ストリングスクリニック",
-          "label": "공식 가격 감사 상태 변경",
-          "before": "page_unavailable",
-          "after": "passed"
-        },
-        {
-          "type": "info",
-          "clinic_id": "national-d57d8ae18a058d",
-          "clinic": "品川ストリングスクリニック",
-          "label": "가격 재검증 보류 상태 변경",
-          "before": true,
-          "after": false
-        },
-        {
-          "type": "info",
-          "clinic_id": "national-d57d8ae18a058d",
-          "clinic": "品川ストリングスクリニック",
-          "label": "가격 검증 사유 변경",
-          "before": "access_failed",
-          "after": ""
-        }
-      ],
-      "national-79bfa3585cb27e": [
-        {
-          "type": "info",
-          "clinic_id": "national-79bfa3585cb27e",
-          "clinic": "東戸塚メディカルクリニック",
-          "label": "공식 가격 감사 상태 변경",
-          "before": "page_unavailable",
-          "after": "passed"
-        },
-        {
-          "type": "info",
-          "clinic_id": "national-79bfa3585cb27e",
-          "clinic": "東戸塚メディカルクリニック",
-          "label": "가격 재검증 보류 상태 변경",
-          "before": true,
-          "after": false
-        },
-        {
-          "type": "info",
-          "clinic_id": "national-79bfa3585cb27e",
-          "clinic": "東戸塚メディカルクリニック",
-          "label": "가격 검증 사유 변경",
-          "before": "access_failed",
-          "after": ""
-        }
-      ],
-      "national-fd79c80585f4da": [
-        {
-          "type": "info",
-          "clinic_id": "national-fd79c80585f4da",
-          "clinic": "ＭＡｅ　Ｃｌｉｎｉｃ　Ｔｏｋｙｏ",
+          "clinic_id": "national-afa5126cdbfcb0",
+          "clinic": "シンシア ガーデン クリニック 太田院",
           "label": "병원 추가 정보 변경",
           "before": "후생노동성 등록 기관/공개 비교 사이트 공식 URL 단서. 마운자로 취급과 가격·방문 조건은 검증 전.",
-          "after": "공식 가격 페이지 후보 발견, 기간 한정/쿠폰 조건 때문에 자동 비교가 보류: https://maecli.com/pricelist/"
+          "after": "공식 사이트 후보 발견, 병원명 교차 검증 실패: https://sincere-gc.com/"
         }
       ],
-      "national-593affbd422807": [
+      "national-9fd7020398ce92": [
+        {
+          "type": "info",
+          "clinic_id": "national-9fd7020398ce92",
+          "clinic": "小倉 美容外科ネビュラ クリニックは 1本5,000円",
+          "label": "병원 추가 정보 변경",
+          "before": "후생노동성 등록 기관/공개 비교 사이트 공식 URL 단서. 마운자로 취급과 가격·방문 조건은 검증 전.",
+          "after": "공식 사이트 후보 발견, 병원명 교차 검증 실패: https://nebula-clinic.jp/"
+        }
+      ],
+      "national-d15f1d073eb389": [
+        {
+          "type": "info",
+          "clinic_id": "national-d15f1d073eb389",
+          "clinic": "東郷 美容形成外科 福岡は 1本5,500円",
+          "label": "병원 추가 정보 변경",
+          "before": "후생노동성 등록 기관/공개 비교 사이트 공식 URL 단서. 마운자로 취급과 가격·방문 조건은 검증 전.",
+          "after": "공식 사이트 후보 발견, 병원명 교차 검증 실패: https://fuku01.com/"
+        }
+      ],
+      "national-fd0ace42d8acc7": [
+        {
+          "type": "info",
+          "clinic_id": "national-fd0ace42d8acc7",
+          "clinic": "沖縄 スキン ケア クリニックは 1本5,500円",
+          "label": "병원 추가 정보 변경",
+          "before": "후생노동성 등록 기관/공개 비교 사이트 공식 URL 단서. 마운자로 취급과 가격·방문 조건은 검증 전.",
+          "after": "공식 사이트 후보 발견, 병원명 교차 검증 실패: https://okinawa-skincare.com/"
+        }
+      ],
+      "national-49025ac53ce99f": [
+        {
+          "type": "info",
+          "clinic_id": "national-49025ac53ce99f",
+          "clinic": "静岡 美容外科橋本 クリニック 三島院は 1本13,750円",
+          "label": "병원 추가 정보 변경",
+          "before": "후생노동성 등록 기관/공개 비교 사이트 공식 URL 단서. 마운자로 취급과 가격·방문 조건은 검증 전.",
+          "after": "공식 사이트 후보 발견, 병원명 교차 검증 실패: https://hashimotoclinic.co.jp/"
+        }
+      ],
+      "national-6dc0c0c84cbe01": [
+        {
+          "type": "info",
+          "clinic_id": "national-6dc0c0c84cbe01",
+          "clinic": "Mauve Beauty Clinicは 1本13,500円",
+          "label": "병원 추가 정보 변경",
+          "before": "후생노동성 등록 기관/공개 비교 사이트 공식 URL 단서. 마운자로 취급과 가격·방문 조건은 검증 전.",
+          "after": "공식 사이트 후보 발견, 병원명 교차 검증 실패: https://mauve-beauty.com/"
+        }
+      ],
+      "national-73bfea1fffb92f": [
+        {
+          "type": "info",
+          "clinic_id": "national-73bfea1fffb92f",
+          "clinic": "PERSONAL BEAUTY CLINICは 1本4,950円",
+          "label": "병원 추가 정보 변경",
+          "before": "후생노동성 등록 기관/공개 비교 사이트 공식 URL 단서. 마운자로 취급과 가격·방문 조건은 검증 전.",
+          "after": "공식 사이트 후보 발견, 병원명 교차 검증 실패: https://pbc-tokyo.jp/"
+        }
+      ],
+      "national-bd2b17263210a0": [
+        {
+          "type": "info",
+          "clinic_id": "national-bd2b17263210a0",
+          "clinic": "PGC CLINIC SHINJUKUは 1本3,975円",
+          "label": "병원 추가 정보 변경",
+          "before": "후생노동성 등록 기관/공개 비교 사이트 공식 URL 단서. 마운자로 취급과 가격·방문 조건은 검증 전.",
+          "after": "공식 사이트 후보 발견, 병원명 교차 검증 실패: https://shinjuku.pgc-clinic.jp/"
+        }
+      ],
+      "national-cfab4bf2c9534a": [
         {
           "type": "new",
-          "clinic_id": "national-593affbd422807",
-          "clinic": "ドーズ 美容外科長崎院は 1本11,000円",
+          "clinic_id": "national-cfab4bf2c9534a",
+          "clinic": "神野 美容形成外科 クリニックは 1本6,600円",
           "label": "신규 병원 후보",
           "before": "미등록",
           "after": "candidate"
         }
       ],
-      "national-59c93c634adbd2": [
+      "national-f2e1f616bc47a4": [
         {
           "type": "new",
-          "clinic_id": "national-59c93c634adbd2",
-          "clinic": "八戸タウン 形成外科 クリニックは 1本8,800円",
+          "clinic_id": "national-f2e1f616bc47a4",
+          "clinic": "郡山タウン 形成外科 クリニックは 1本8,800円",
           "label": "신규 병원 후보",
           "before": "미등록",
           "after": "candidate"
-        }
-      ],
-      "national-58b15daa4c5d6c": [
-        {
-          "type": "new",
-          "clinic_id": "national-58b15daa4c5d6c",
-          "clinic": "大田屋 クリニックは 1本6,100円",
-          "label": "신규 병원 후보",
-          "before": "미등록",
-          "after": "candidate"
-        }
-      ],
-      "national-9ccd075f19fe94": [
-        {
-          "type": "new",
-          "clinic_id": "national-9ccd075f19fe94",
-          "clinic": "山本 クリニックは 1本2,000円",
-          "label": "신규 병원 후보",
-          "before": "미등록",
-          "after": "candidate"
-        }
-      ],
-      "national-d24e1dd53b8143": [
-        {
-          "type": "new",
-          "clinic_id": "national-d24e1dd53b8143",
-          "clinic": "東京 美容外科山口院は 1本4,750円",
-          "label": "신규 병원 후보",
-          "before": "미등록",
-          "after": "candidate"
-        }
-      ],
-      "found-9934ba42db54": [
-        {
-          "type": "new",
-          "clinic_id": "found-9934ba42db54",
-          "clinic": "TOKYO SUSHIJARO CLINIC",
-          "label": "신규 병원 후보",
-          "before": "미등록",
-          "after": "candidate"
-        }
-      ],
-      "found-ab57bb85fe13": [
-        {
-          "type": "new",
-          "clinic_id": "found-ab57bb85fe13",
-          "clinic": "Mercy Clinic",
-          "label": "신규 병원 후보",
-          "before": "미등록",
-          "after": "candidate"
-        }
-      ],
-      "found-c042b795ddda": [
-        {
-          "type": "new",
-          "clinic_id": "found-c042b795ddda",
-          "clinic": "도시별 병원",
-          "label": "신규 병원 후보",
-          "before": "미등록",
-          "after": "candidate"
-        }
-      ],
-      "found-d9589e718428": [
-        {
-          "type": "new",
-          "clinic_id": "found-d9589e718428",
-          "clinic": "실제 후기와 병원",
-          "label": "신규 병원 후보",
-          "before": "미등록",
-          "after": "candidate"
-        }
-      ],
-      "found-437dc09b7ade": [
-        {
-          "type": "new",
-          "clinic_id": "found-437dc09b7ade",
-          "clinic": "아몬드클리닉",
-          "label": "신규 병원 후보",
-          "before": "미등록",
-          "after": "candidate"
-        }
-      ],
-      "found-df087961a4a8": [
-        {
-          "type": "new",
-          "clinic_id": "found-df087961a4a8",
-          "clinic": "그나르 미용클리닉",
-          "label": "신규 병원 후보",
-          "before": "미등록",
-          "after": "candidate"
-        }
-      ],
-      "found-3b5b4054eb4f": [
-        {
-          "type": "new",
-          "clinic_id": "found-3b5b4054eb4f",
-          "clinic": "渋谷きむらクリニック 泌尿器科・皮フ科・内科",
-          "label": "신규 병원 후보",
-          "before": "미등록",
-          "after": "candidate"
-        }
-      ],
-      "found-e28290b4f71b": [
-        {
-          "type": "new",
-          "clinic_id": "found-e28290b4f71b",
-          "clinic": "ヤマダ医院",
-          "label": "신규 병원 후보",
-          "before": "미등록",
-          "after": "candidate"
-        }
-      ],
-      "found-4b902f32b909": [
-        {
-          "type": "new",
-          "clinic_id": "found-4b902f32b909",
-          "clinic": "美容皮膚科Bella Beauty CLINIC",
-          "label": "신규 병원 후보",
-          "before": "미등록",
-          "after": "candidate"
-        }
-      ],
-      "found-75da3753c853": [
-        {
-          "type": "new",
-          "clinic_id": "found-75da3753c853",
-          "clinic": "大石内科循環器科医院 静岡",
-          "label": "신규 병원 후보",
-          "before": "미등록",
-          "after": "candidate"
-        }
-      ],
-      "found-59966e38a643": [
-        {
-          "type": "new",
-          "clinic_id": "found-59966e38a643",
-          "clinic": "パーソナルケアクリニック",
-          "label": "신규 병원 후보",
-          "before": "미등록",
-          "after": "candidate"
-        }
-      ],
-      "found-cb9251f84adb": [
-        {
-          "type": "new",
-          "clinic_id": "found-cb9251f84adb",
-          "clinic": "医療法人友心会 福元クリニック 鹿児島",
-          "label": "신규 병원 후보",
-          "before": "미등록",
-          "after": "candidate"
-        }
-      ],
-      "found-34b0487cb70a": [
-        {
-          "type": "new",
-          "clinic_id": "found-34b0487cb70a",
-          "clinic": "UnMed Clinic Motomachi 横浜",
-          "label": "신규 병원 후보",
-          "before": "미등록",
-          "after": "candidate"
-        }
-      ],
-      "found-d39f8cc06156": [
-        {
-          "type": "new",
-          "clinic_id": "found-d39f8cc06156",
-          "clinic": "ビー・ファインクリニック",
-          "label": "신규 병원 후보",
-          "before": "미등록",
-          "after": "candidate"
-        }
-      ],
-      "found-b3455f90bce4": [
-        {
-          "type": "new",
-          "clinic_id": "found-b3455f90bce4",
-          "clinic": "레비오스 멘즈 클리닉 신사이바시점 신사이바시",
-          "label": "신규 병원 후보",
-          "before": "미등록",
-          "after": "candidate"
-        }
-      ],
-      "found-2f19e17cc9c9": [
-        {
-          "type": "new",
-          "clinic_id": "found-2f19e17cc9c9",
-          "clinic": "랩클리닉 삿포로 오도리 삿포로",
-          "label": "신규 병원 후보",
-          "before": "미등록",
-          "after": "candidate"
-        }
-      ],
-      "found-b1654318a9b3": [
-        {
-          "type": "new",
-          "clinic_id": "found-b1654318a9b3",
-          "clinic": "K 클리닉 마쓰야마",
-          "label": "신규 병원 후보",
-          "before": "미등록",
-          "after": "candidate"
-        }
-      ],
-      "found-2ee0302c3839": [
-        {
-          "type": "new",
-          "clinic_id": "found-2ee0302c3839",
-          "clinic": "Megami Clinic",
-          "label": "신규 병원 후보",
-          "before": "미등록",
-          "after": "candidate"
-        }
-      ],
-      "found-9b57234d97fb": [
-        {
-          "type": "new",
-          "clinic_id": "found-9b57234d97fb",
-          "clinic": "Yushin Naika Clinic",
-          "label": "신규 병원 후보",
-          "before": "미등록",
-          "after": "candidate"
-        }
-      ],
-      "found-0f759588c253": [
-        {
-          "type": "new",
-          "clinic_id": "found-0f759588c253",
-          "clinic": "Ikegawa Clinic",
-          "label": "신규 병원 후보",
-          "before": "미등록",
-          "after": "candidate"
-        }
-      ],
-      "found-aba205b40dd9": [
-        {
-          "type": "new",
-          "clinic_id": "found-aba205b40dd9",
-          "clinic": "MIL CLINIC",
-          "label": "신규 병원 후보",
-          "before": "미등록",
-          "after": "candidate"
-        }
-      ],
-      "found-672ed55705b0": [
-        {
-          "type": "new",
-          "clinic_id": "found-672ed55705b0",
-          "clinic": "Japan WEB CLINIC",
-          "label": "신규 병원 후보",
-          "before": "미등록",
-          "after": "candidate"
-        }
-      ],
-      "found-079d93a16f24": [
-        {
-          "type": "new",
-          "clinic_id": "found-079d93a16f24",
-          "clinic": "FONTANA CLINIC",
-          "label": "신규 병원 후보",
-          "before": "미등록",
-          "after": "candidate"
-        }
-      ],
-      "found-51f89223d412": [
-        {
-          "type": "new",
-          "clinic_id": "found-51f89223d412",
-          "clinic": "ONE CLINIC",
-          "label": "신규 병원 후보",
-          "before": "미등록",
-          "after": "candidate"
-        }
-      ],
-      "found-75758a9e6d93": [
-        {
-          "type": "new",
-          "clinic_id": "found-75758a9e6d93",
-          "clinic": "Almond Clinic",
-          "label": "신규 병원 후보",
-          "before": "미등록",
-          "after": "candidate"
-        }
-      ],
-      "found-e5e3429adf76": [
-        {
-          "type": "new",
-          "clinic_id": "found-e5e3429adf76",
-          "clinic": "eHealth Clinic",
-          "label": "신규 병원 후보",
-          "before": "미등록",
-          "after": "candidate"
-        }
-      ],
-      "found-d69341302c9f": [
-        {
-          "type": "new",
-          "clinic_id": "found-d69341302c9f",
-          "clinic": "Skin Lab Clinic",
-          "label": "신규 병원 후보",
-          "before": "미등록",
-          "after": "candidate"
-        }
-      ],
-      "found-51972956ac77": [
-        {
-          "type": "new",
-          "clinic_id": "found-51972956ac77",
-          "clinic": "JAPAN NET CLINIC",
-          "label": "신규 병원 후보",
-          "before": "미등록",
-          "after": "candidate"
-        }
-      ],
-      "found-9ef167c9ee7a": [
-        {
-          "type": "new",
-          "clinic_id": "found-9ef167c9ee7a",
-          "clinic": "HANI CLINIC",
-          "label": "신규 병원 후보",
-          "before": "미등록",
-          "after": "candidate"
-        }
-      ],
-      "national-61b12ebb9a8c3e": [
-        {
-          "type": "source",
-          "clinic_id": "national-61b12ebb9a8c3e",
-          "clinic": "ｔｏ　ｃｌｉｎｉｃ　ｓｈｉｂｕｙａ",
-          "source_url": "https://toclinic.jp/price_list",
-          "label": "공식 출처 내용 변경 감지 · 가격 재확인 필요"
         }
       ],
       "national-14d89a77299a56": [
@@ -479,338 +140,83 @@
     "items": [
       {
         "type": "info",
-        "clinic_id": "national-d57d8ae18a058d",
-        "clinic": "品川ストリングスクリニック",
-        "label": "공식 가격 감사 상태 변경",
-        "before": "page_unavailable",
-        "after": "passed"
-      },
-      {
-        "type": "info",
-        "clinic_id": "national-d57d8ae18a058d",
-        "clinic": "品川ストリングスクリニック",
-        "label": "가격 재검증 보류 상태 변경",
-        "before": true,
-        "after": false
-      },
-      {
-        "type": "info",
-        "clinic_id": "national-d57d8ae18a058d",
-        "clinic": "品川ストリングスクリニック",
-        "label": "가격 검증 사유 변경",
-        "before": "access_failed",
-        "after": ""
-      },
-      {
-        "type": "info",
-        "clinic_id": "national-79bfa3585cb27e",
-        "clinic": "東戸塚メディカルクリニック",
-        "label": "공식 가격 감사 상태 변경",
-        "before": "page_unavailable",
-        "after": "passed"
-      },
-      {
-        "type": "info",
-        "clinic_id": "national-79bfa3585cb27e",
-        "clinic": "東戸塚メディカルクリニック",
-        "label": "가격 재검증 보류 상태 변경",
-        "before": true,
-        "after": false
-      },
-      {
-        "type": "info",
-        "clinic_id": "national-79bfa3585cb27e",
-        "clinic": "東戸塚メディカルクリニック",
-        "label": "가격 검증 사유 변경",
-        "before": "access_failed",
-        "after": ""
-      },
-      {
-        "type": "info",
-        "clinic_id": "national-fd79c80585f4da",
-        "clinic": "ＭＡｅ　Ｃｌｉｎｉｃ　Ｔｏｋｙｏ",
+        "clinic_id": "national-afa5126cdbfcb0",
+        "clinic": "シンシア ガーデン クリニック 太田院",
         "label": "병원 추가 정보 변경",
         "before": "후생노동성 등록 기관/공개 비교 사이트 공식 URL 단서. 마운자로 취급과 가격·방문 조건은 검증 전.",
-        "after": "공식 가격 페이지 후보 발견, 기간 한정/쿠폰 조건 때문에 자동 비교가 보류: https://maecli.com/pricelist/"
+        "after": "공식 사이트 후보 발견, 병원명 교차 검증 실패: https://sincere-gc.com/"
+      },
+      {
+        "type": "info",
+        "clinic_id": "national-9fd7020398ce92",
+        "clinic": "小倉 美容外科ネビュラ クリニックは 1本5,000円",
+        "label": "병원 추가 정보 변경",
+        "before": "후생노동성 등록 기관/공개 비교 사이트 공식 URL 단서. 마운자로 취급과 가격·방문 조건은 검증 전.",
+        "after": "공식 사이트 후보 발견, 병원명 교차 검증 실패: https://nebula-clinic.jp/"
+      },
+      {
+        "type": "info",
+        "clinic_id": "national-d15f1d073eb389",
+        "clinic": "東郷 美容形成外科 福岡は 1本5,500円",
+        "label": "병원 추가 정보 변경",
+        "before": "후생노동성 등록 기관/공개 비교 사이트 공식 URL 단서. 마운자로 취급과 가격·방문 조건은 검증 전.",
+        "after": "공식 사이트 후보 발견, 병원명 교차 검증 실패: https://fuku01.com/"
+      },
+      {
+        "type": "info",
+        "clinic_id": "national-fd0ace42d8acc7",
+        "clinic": "沖縄 スキン ケア クリニックは 1本5,500円",
+        "label": "병원 추가 정보 변경",
+        "before": "후생노동성 등록 기관/공개 비교 사이트 공식 URL 단서. 마운자로 취급과 가격·방문 조건은 검증 전.",
+        "after": "공식 사이트 후보 발견, 병원명 교차 검증 실패: https://okinawa-skincare.com/"
+      },
+      {
+        "type": "info",
+        "clinic_id": "national-49025ac53ce99f",
+        "clinic": "静岡 美容外科橋本 クリニック 三島院は 1本13,750円",
+        "label": "병원 추가 정보 변경",
+        "before": "후생노동성 등록 기관/공개 비교 사이트 공식 URL 단서. 마운자로 취급과 가격·방문 조건은 검증 전.",
+        "after": "공식 사이트 후보 발견, 병원명 교차 검증 실패: https://hashimotoclinic.co.jp/"
+      },
+      {
+        "type": "info",
+        "clinic_id": "national-6dc0c0c84cbe01",
+        "clinic": "Mauve Beauty Clinicは 1本13,500円",
+        "label": "병원 추가 정보 변경",
+        "before": "후생노동성 등록 기관/공개 비교 사이트 공식 URL 단서. 마운자로 취급과 가격·방문 조건은 검증 전.",
+        "after": "공식 사이트 후보 발견, 병원명 교차 검증 실패: https://mauve-beauty.com/"
+      },
+      {
+        "type": "info",
+        "clinic_id": "national-73bfea1fffb92f",
+        "clinic": "PERSONAL BEAUTY CLINICは 1本4,950円",
+        "label": "병원 추가 정보 변경",
+        "before": "후생노동성 등록 기관/공개 비교 사이트 공식 URL 단서. 마운자로 취급과 가격·방문 조건은 검증 전.",
+        "after": "공식 사이트 후보 발견, 병원명 교차 검증 실패: https://pbc-tokyo.jp/"
+      },
+      {
+        "type": "info",
+        "clinic_id": "national-bd2b17263210a0",
+        "clinic": "PGC CLINIC SHINJUKUは 1本3,975円",
+        "label": "병원 추가 정보 변경",
+        "before": "후생노동성 등록 기관/공개 비교 사이트 공식 URL 단서. 마운자로 취급과 가격·방문 조건은 검증 전.",
+        "after": "공식 사이트 후보 발견, 병원명 교차 검증 실패: https://shinjuku.pgc-clinic.jp/"
       },
       {
         "type": "new",
-        "clinic_id": "national-593affbd422807",
-        "clinic": "ドーズ 美容外科長崎院は 1本11,000円",
+        "clinic_id": "national-cfab4bf2c9534a",
+        "clinic": "神野 美容形成外科 クリニックは 1本6,600円",
         "label": "신규 병원 후보",
         "before": "미등록",
         "after": "candidate"
       },
       {
         "type": "new",
-        "clinic_id": "national-59c93c634adbd2",
-        "clinic": "八戸タウン 形成外科 クリニックは 1本8,800円",
+        "clinic_id": "national-f2e1f616bc47a4",
+        "clinic": "郡山タウン 形成外科 クリニックは 1本8,800円",
         "label": "신규 병원 후보",
         "before": "미등록",
         "after": "candidate"
-      },
-      {
-        "type": "new",
-        "clinic_id": "national-58b15daa4c5d6c",
-        "clinic": "大田屋 クリニックは 1本6,100円",
-        "label": "신규 병원 후보",
-        "before": "미등록",
-        "after": "candidate"
-      },
-      {
-        "type": "new",
-        "clinic_id": "national-9ccd075f19fe94",
-        "clinic": "山本 クリニックは 1本2,000円",
-        "label": "신규 병원 후보",
-        "before": "미등록",
-        "after": "candidate"
-      },
-      {
-        "type": "new",
-        "clinic_id": "national-d24e1dd53b8143",
-        "clinic": "東京 美容外科山口院は 1本4,750円",
-        "label": "신규 병원 후보",
-        "before": "미등록",
-        "after": "candidate"
-      },
-      {
-        "type": "new",
-        "clinic_id": "found-9934ba42db54",
-        "clinic": "TOKYO SUSHIJARO CLINIC",
-        "label": "신규 병원 후보",
-        "before": "미등록",
-        "after": "candidate"
-      },
-      {
-        "type": "new",
-        "clinic_id": "found-ab57bb85fe13",
-        "clinic": "Mercy Clinic",
-        "label": "신규 병원 후보",
-        "before": "미등록",
-        "after": "candidate"
-      },
-      {
-        "type": "new",
-        "clinic_id": "found-c042b795ddda",
-        "clinic": "도시별 병원",
-        "label": "신규 병원 후보",
-        "before": "미등록",
-        "after": "candidate"
-      },
-      {
-        "type": "new",
-        "clinic_id": "found-d9589e718428",
-        "clinic": "실제 후기와 병원",
-        "label": "신규 병원 후보",
-        "before": "미등록",
-        "after": "candidate"
-      },
-      {
-        "type": "new",
-        "clinic_id": "found-437dc09b7ade",
-        "clinic": "아몬드클리닉",
-        "label": "신규 병원 후보",
-        "before": "미등록",
-        "after": "candidate"
-      },
-      {
-        "type": "new",
-        "clinic_id": "found-df087961a4a8",
-        "clinic": "그나르 미용클리닉",
-        "label": "신규 병원 후보",
-        "before": "미등록",
-        "after": "candidate"
-      },
-      {
-        "type": "new",
-        "clinic_id": "found-3b5b4054eb4f",
-        "clinic": "渋谷きむらクリニック 泌尿器科・皮フ科・内科",
-        "label": "신규 병원 후보",
-        "before": "미등록",
-        "after": "candidate"
-      },
-      {
-        "type": "new",
-        "clinic_id": "found-e28290b4f71b",
-        "clinic": "ヤマダ医院",
-        "label": "신규 병원 후보",
-        "before": "미등록",
-        "after": "candidate"
-      },
-      {
-        "type": "new",
-        "clinic_id": "found-4b902f32b909",
-        "clinic": "美容皮膚科Bella Beauty CLINIC",
-        "label": "신규 병원 후보",
-        "before": "미등록",
-        "after": "candidate"
-      },
-      {
-        "type": "new",
-        "clinic_id": "found-75da3753c853",
-        "clinic": "大石内科循環器科医院 静岡",
-        "label": "신규 병원 후보",
-        "before": "미등록",
-        "after": "candidate"
-      },
-      {
-        "type": "new",
-        "clinic_id": "found-59966e38a643",
-        "clinic": "パーソナルケアクリニック",
-        "label": "신규 병원 후보",
-        "before": "미등록",
-        "after": "candidate"
-      },
-      {
-        "type": "new",
-        "clinic_id": "found-cb9251f84adb",
-        "clinic": "医療法人友心会 福元クリニック 鹿児島",
-        "label": "신규 병원 후보",
-        "before": "미등록",
-        "after": "candidate"
-      },
-      {
-        "type": "new",
-        "clinic_id": "found-34b0487cb70a",
-        "clinic": "UnMed Clinic Motomachi 横浜",
-        "label": "신규 병원 후보",
-        "before": "미등록",
-        "after": "candidate"
-      },
-      {
-        "type": "new",
-        "clinic_id": "found-d39f8cc06156",
-        "clinic": "ビー・ファインクリニック",
-        "label": "신규 병원 후보",
-        "before": "미등록",
-        "after": "candidate"
-      },
-      {
-        "type": "new",
-        "clinic_id": "found-b3455f90bce4",
-        "clinic": "레비오스 멘즈 클리닉 신사이바시점 신사이바시",
-        "label": "신규 병원 후보",
-        "before": "미등록",
-        "after": "candidate"
-      },
-      {
-        "type": "new",
-        "clinic_id": "found-2f19e17cc9c9",
-        "clinic": "랩클리닉 삿포로 오도리 삿포로",
-        "label": "신규 병원 후보",
-        "before": "미등록",
-        "after": "candidate"
-      },
-      {
-        "type": "new",
-        "clinic_id": "found-b1654318a9b3",
-        "clinic": "K 클리닉 마쓰야마",
-        "label": "신규 병원 후보",
-        "before": "미등록",
-        "after": "candidate"
-      },
-      {
-        "type": "new",
-        "clinic_id": "found-2ee0302c3839",
-        "clinic": "Megami Clinic",
-        "label": "신규 병원 후보",
-        "before": "미등록",
-        "after": "candidate"
-      },
-      {
-        "type": "new",
-        "clinic_id": "found-9b57234d97fb",
-        "clinic": "Yushin Naika Clinic",
-        "label": "신규 병원 후보",
-        "before": "미등록",
-        "after": "candidate"
-      },
-      {
-        "type": "new",
-        "clinic_id": "found-0f759588c253",
-        "clinic": "Ikegawa Clinic",
-        "label": "신규 병원 후보",
-        "before": "미등록",
-        "after": "candidate"
-      },
-      {
-        "type": "new",
-        "clinic_id": "found-aba205b40dd9",
-        "clinic": "MIL CLINIC",
-        "label": "신규 병원 후보",
-        "before": "미등록",
-        "after": "candidate"
-      },
-      {
-        "type": "new",
-        "clinic_id": "found-672ed55705b0",
-        "clinic": "Japan WEB CLINIC",
-        "label": "신규 병원 후보",
-        "before": "미등록",
-        "after": "candidate"
-      },
-      {
-        "type": "new",
-        "clinic_id": "found-079d93a16f24",
-        "clinic": "FONTANA CLINIC",
-        "label": "신규 병원 후보",
-        "before": "미등록",
-        "after": "candidate"
-      },
-      {
-        "type": "new",
-        "clinic_id": "found-51f89223d412",
-        "clinic": "ONE CLINIC",
-        "label": "신규 병원 후보",
-        "before": "미등록",
-        "after": "candidate"
-      },
-      {
-        "type": "new",
-        "clinic_id": "found-75758a9e6d93",
-        "clinic": "Almond Clinic",
-        "label": "신규 병원 후보",
-        "before": "미등록",
-        "after": "candidate"
-      },
-      {
-        "type": "new",
-        "clinic_id": "found-e5e3429adf76",
-        "clinic": "eHealth Clinic",
-        "label": "신규 병원 후보",
-        "before": "미등록",
-        "after": "candidate"
-      },
-      {
-        "type": "new",
-        "clinic_id": "found-d69341302c9f",
-        "clinic": "Skin Lab Clinic",
-        "label": "신규 병원 후보",
-        "before": "미등록",
-        "after": "candidate"
-      },
-      {
-        "type": "new",
-        "clinic_id": "found-51972956ac77",
-        "clinic": "JAPAN NET CLINIC",
-        "label": "신규 병원 후보",
-        "before": "미등록",
-        "after": "candidate"
-      },
-      {
-        "type": "new",
-        "clinic_id": "found-9ef167c9ee7a",
-        "clinic": "HANI CLINIC",
-        "label": "신규 병원 후보",
-        "before": "미등록",
-        "after": "candidate"
-      },
-      {
-        "type": "source",
-        "clinic_id": "national-61b12ebb9a8c3e",
-        "clinic": "ｔｏ　ｃｌｉｎｉｃ　ｓｈｉｂｕｙａ",
-        "source_url": "https://toclinic.jp/price_list",
-        "label": "공식 출처 내용 변경 감지 · 가격 재확인 필요"
       },
       {
         "type": "source",
@@ -822,6 +228,233 @@
     ]
   },
   "runs": [
+    {
+      "at": "2026-12-04T21:15:39+09:00",
+      "total": 11,
+      "counts": {
+        "new": 2,
+        "verified": 0,
+        "price": 0,
+        "evidence": 0,
+        "promotion": 0,
+        "info": 8,
+        "status": 0,
+        "source": 1
+      },
+      "clinic_ids": [
+        "national-afa5126cdbfcb0",
+        "national-9fd7020398ce92",
+        "national-d15f1d073eb389",
+        "national-fd0ace42d8acc7",
+        "national-49025ac53ce99f",
+        "national-6dc0c0c84cbe01",
+        "national-73bfea1fffb92f",
+        "national-bd2b17263210a0",
+        "national-cfab4bf2c9534a",
+        "national-f2e1f616bc47a4",
+        "national-14d89a77299a56"
+      ],
+      "by_clinic": {
+        "national-afa5126cdbfcb0": [
+          {
+            "type": "info",
+            "clinic_id": "national-afa5126cdbfcb0",
+            "clinic": "シンシア ガーデン クリニック 太田院",
+            "label": "병원 추가 정보 변경",
+            "before": "후생노동성 등록 기관/공개 비교 사이트 공식 URL 단서. 마운자로 취급과 가격·방문 조건은 검증 전.",
+            "after": "공식 사이트 후보 발견, 병원명 교차 검증 실패: https://sincere-gc.com/"
+          }
+        ],
+        "national-9fd7020398ce92": [
+          {
+            "type": "info",
+            "clinic_id": "national-9fd7020398ce92",
+            "clinic": "小倉 美容外科ネビュラ クリニックは 1本5,000円",
+            "label": "병원 추가 정보 변경",
+            "before": "후생노동성 등록 기관/공개 비교 사이트 공식 URL 단서. 마운자로 취급과 가격·방문 조건은 검증 전.",
+            "after": "공식 사이트 후보 발견, 병원명 교차 검증 실패: https://nebula-clinic.jp/"
+          }
+        ],
+        "national-d15f1d073eb389": [
+          {
+            "type": "info",
+            "clinic_id": "national-d15f1d073eb389",
+            "clinic": "東郷 美容形成外科 福岡は 1本5,500円",
+            "label": "병원 추가 정보 변경",
+            "before": "후생노동성 등록 기관/공개 비교 사이트 공식 URL 단서. 마운자로 취급과 가격·방문 조건은 검증 전.",
+            "after": "공식 사이트 후보 발견, 병원명 교차 검증 실패: https://fuku01.com/"
+          }
+        ],
+        "national-fd0ace42d8acc7": [
+          {
+            "type": "info",
+            "clinic_id": "national-fd0ace42d8acc7",
+            "clinic": "沖縄 スキン ケア クリニックは 1本5,500円",
+            "label": "병원 추가 정보 변경",
+            "before": "후생노동성 등록 기관/공개 비교 사이트 공식 URL 단서. 마운자로 취급과 가격·방문 조건은 검증 전.",
+            "after": "공식 사이트 후보 발견, 병원명 교차 검증 실패: https://okinawa-skincare.com/"
+          }
+        ],
+        "national-49025ac53ce99f": [
+          {
+            "type": "info",
+            "clinic_id": "national-49025ac53ce99f",
+            "clinic": "静岡 美容外科橋本 クリニック 三島院は 1本13,750円",
+            "label": "병원 추가 정보 변경",
+            "before": "후생노동성 등록 기관/공개 비교 사이트 공식 URL 단서. 마운자로 취급과 가격·방문 조건은 검증 전.",
+            "after": "공식 사이트 후보 발견, 병원명 교차 검증 실패: https://hashimotoclinic.co.jp/"
+          }
+        ],
+        "national-6dc0c0c84cbe01": [
+          {
+            "type": "info",
+            "clinic_id": "national-6dc0c0c84cbe01",
+            "clinic": "Mauve Beauty Clinicは 1本13,500円",
+            "label": "병원 추가 정보 변경",
+            "before": "후생노동성 등록 기관/공개 비교 사이트 공식 URL 단서. 마운자로 취급과 가격·방문 조건은 검증 전.",
+            "after": "공식 사이트 후보 발견, 병원명 교차 검증 실패: https://mauve-beauty.com/"
+          }
+        ],
+        "national-73bfea1fffb92f": [
+          {
+            "type": "info",
+            "clinic_id": "national-73bfea1fffb92f",
+            "clinic": "PERSONAL BEAUTY CLINICは 1本4,950円",
+            "label": "병원 추가 정보 변경",
+            "before": "후생노동성 등록 기관/공개 비교 사이트 공식 URL 단서. 마운자로 취급과 가격·방문 조건은 검증 전.",
+            "after": "공식 사이트 후보 발견, 병원명 교차 검증 실패: https://pbc-tokyo.jp/"
+          }
+        ],
+        "national-bd2b17263210a0": [
+          {
+            "type": "info",
+            "clinic_id": "national-bd2b17263210a0",
+            "clinic": "PGC CLINIC SHINJUKUは 1本3,975円",
+            "label": "병원 추가 정보 변경",
+            "before": "후생노동성 등록 기관/공개 비교 사이트 공식 URL 단서. 마운자로 취급과 가격·방문 조건은 검증 전.",
+            "after": "공식 사이트 후보 발견, 병원명 교차 검증 실패: https://shinjuku.pgc-clinic.jp/"
+          }
+        ],
+        "national-cfab4bf2c9534a": [
+          {
+            "type": "new",
+            "clinic_id": "national-cfab4bf2c9534a",
+            "clinic": "神野 美容形成外科 クリニックは 1本6,600円",
+            "label": "신규 병원 후보",
+            "before": "미등록",
+            "after": "candidate"
+          }
+        ],
+        "national-f2e1f616bc47a4": [
+          {
+            "type": "new",
+            "clinic_id": "national-f2e1f616bc47a4",
+            "clinic": "郡山タウン 形成外科 クリニックは 1本8,800円",
+            "label": "신규 병원 후보",
+            "before": "미등록",
+            "after": "candidate"
+          }
+        ],
+        "national-14d89a77299a56": [
+          {
+            "type": "source",
+            "clinic_id": "national-14d89a77299a56",
+            "clinic": "日本橋クリニック人形町院内科皮膚科心療内科",
+            "source_url": "https://nihonbashi.clinic/",
+            "label": "공식 출처 내용 변경 감지 · 가격 재확인 필요"
+          }
+        ]
+      },
+      "items": [
+        {
+          "type": "info",
+          "clinic_id": "national-afa5126cdbfcb0",
+          "clinic": "シンシア ガーデン クリニック 太田院",
+          "label": "병원 추가 정보 변경",
+          "before": "후생노동성 등록 기관/공개 비교 사이트 공식 URL 단서. 마운자로 취급과 가격·방문 조건은 검증 전.",
+          "after": "공식 사이트 후보 발견, 병원명 교차 검증 실패: https://sincere-gc.com/"
+        },
+        {
+          "type": "info",
+          "clinic_id": "national-9fd7020398ce92",
+          "clinic": "小倉 美容外科ネビュラ クリニックは 1本5,000円",
+          "label": "병원 추가 정보 변경",
+          "before": "후생노동성 등록 기관/공개 비교 사이트 공식 URL 단서. 마운자로 취급과 가격·방문 조건은 검증 전.",
+          "after": "공식 사이트 후보 발견, 병원명 교차 검증 실패: https://nebula-clinic.jp/"
+        },
+        {
+          "type": "info",
+          "clinic_id": "national-d15f1d073eb389",
+          "clinic": "東郷 美容形成外科 福岡は 1本5,500円",
+          "label": "병원 추가 정보 변경",
+          "before": "후생노동성 등록 기관/공개 비교 사이트 공식 URL 단서. 마운자로 취급과 가격·방문 조건은 검증 전.",
+          "after": "공식 사이트 후보 발견, 병원명 교차 검증 실패: https://fuku01.com/"
+        },
+        {
+          "type": "info",
+          "clinic_id": "national-fd0ace42d8acc7",
+          "clinic": "沖縄 スキン ケア クリニックは 1本5,500円",
+          "label": "병원 추가 정보 변경",
+          "before": "후생노동성 등록 기관/공개 비교 사이트 공식 URL 단서. 마운자로 취급과 가격·방문 조건은 검증 전.",
+          "after": "공식 사이트 후보 발견, 병원명 교차 검증 실패: https://okinawa-skincare.com/"
+        },
+        {
+          "type": "info",
+          "clinic_id": "national-49025ac53ce99f",
+          "clinic": "静岡 美容外科橋本 クリニック 三島院は 1本13,750円",
+          "label": "병원 추가 정보 변경",
+          "before": "후생노동성 등록 기관/공개 비교 사이트 공식 URL 단서. 마운자로 취급과 가격·방문 조건은 검증 전.",
+          "after": "공식 사이트 후보 발견, 병원명 교차 검증 실패: https://hashimotoclinic.co.jp/"
+        },
+        {
+          "type": "info",
+          "clinic_id": "national-6dc0c0c84cbe01",
+          "clinic": "Mauve Beauty Clinicは 1本13,500円",
+          "label": "병원 추가 정보 변경",
+          "before": "후생노동성 등록 기관/공개 비교 사이트 공식 URL 단서. 마운자로 취급과 가격·방문 조건은 검증 전.",
+          "after": "공식 사이트 후보 발견, 병원명 교차 검증 실패: https://mauve-beauty.com/"
+        },
+        {
+          "type": "info",
+          "clinic_id": "national-73bfea1fffb92f",
+          "clinic": "PERSONAL BEAUTY CLINICは 1本4,950円",
+          "label": "병원 추가 정보 변경",
+          "before": "후생노동성 등록 기관/공개 비교 사이트 공식 URL 단서. 마운자로 취급과 가격·방문 조건은 검증 전.",
+          "after": "공식 사이트 후보 발견, 병원명 교차 검증 실패: https://pbc-tokyo.jp/"
+        },
+        {
+          "type": "info",
+          "clinic_id": "national-bd2b17263210a0",
+          "clinic": "PGC CLINIC SHINJUKUは 1本3,975円",
+          "label": "병원 추가 정보 변경",
+          "before": "후생노동성 등록 기관/공개 비교 사이트 공식 URL 단서. 마운자로 취급과 가격·방문 조건은 검증 전.",
+          "after": "공식 사이트 후보 발견, 병원명 교차 검증 실패: https://shinjuku.pgc-clinic.jp/"
+        },
+        {
+          "type": "new",
+          "clinic_id": "national-cfab4bf2c9534a",
+          "clinic": "神野 美容形成外科 クリニックは 1本6,600円",
+          "label": "신규 병원 후보",
+          "before": "미등록",
+          "after": "candidate"
+        },
+        {
+          "type": "new",
+          "clinic_id": "national-f2e1f616bc47a4",
+          "clinic": "郡山タウン 形成外科 クリニックは 1本8,800円",
+          "label": "신규 병원 후보",
+          "before": "미등록",
+          "after": "candidate"
+        },
+        {
+          "type": "source",
+          "clinic_id": "national-14d89a77299a56",
+          "clinic": "日本橋クリニック人形町院内科皮膚科心療内科",
+          "source_url": "https://nihonbashi.clinic/",
+          "label": "공식 출처 내용 변경 감지 · 가격 재확인 필요"
+        }
+      ]
+    },
     {
       "at": "2026-12-04T20:50:39+09:00",
       "total": 43,
@@ -24084,229 +23717,6 @@
           "label": "가격 재검증 보류 상태 변경",
           "before": "",
           "after": false
-        }
-      ]
-    },
-    {
-      "at": "2026-11-30T18:07:10.815250+09:00",
-      "total": 12,
-      "counts": {
-        "new": 0,
-        "verified": 0,
-        "price": 4,
-        "evidence": 0,
-        "promotion": 0,
-        "info": 8,
-        "status": 0,
-        "source": 0
-      },
-      "clinic_ids": [
-        "nagoya-joy"
-      ],
-      "by_clinic": {
-        "nagoya-joy": [
-          {
-            "type": "price",
-            "clinic_id": "nagoya-joy",
-            "clinic": "나고야 조이 클리닉",
-            "dose": "2.5",
-            "before": 35600,
-            "after": 31980,
-            "label": "2.5mg 12펜 비교가 변경"
-          },
-          {
-            "type": "price",
-            "clinic_id": "nagoya-joy",
-            "clinic": "나고야 조이 클리닉",
-            "dose": "5",
-            "before": 66000,
-            "after": 62880,
-            "label": "5mg 12펜 비교가 변경"
-          },
-          {
-            "type": "price",
-            "clinic_id": "nagoya-joy",
-            "clinic": "나고야 조이 클리닉",
-            "dose": "7.5",
-            "before": 93600,
-            "after": 89880,
-            "label": "7.5mg 12펜 비교가 변경"
-          },
-          {
-            "type": "price",
-            "clinic_id": "nagoya-joy",
-            "clinic": "나고야 조이 클리닉",
-            "dose": "10",
-            "before": 118400,
-            "after": 105980,
-            "label": "10mg 12펜 비교가 변경"
-          },
-          {
-            "type": "info",
-            "clinic_id": "nagoya-joy",
-            "clinic": "나고야 조이 클리닉",
-            "label": "외국인 처방 정보 변경",
-            "before": "unknown",
-            "after": "yes"
-          },
-          {
-            "type": "info",
-            "clinic_id": "nagoya-joy",
-            "clinic": "나고야 조이 클리닉",
-            "label": "진료·배송 비용 변경",
-            "before": "별도 냉장배송 1,100엔, 초진 1,100엔 명시",
-            "after": "진료비·냉장배송·세금 포함, 한국어 FAQ의 영문 증명서 무료"
-          },
-          {
-            "type": "info",
-            "clinic_id": "nagoya-joy",
-            "clinic": "나고야 조이 클리닉",
-            "label": "공식/등록 원문 주소 변경",
-            "before": "https://nagoya-joy-clinic.com/news/mounjaro-price-revision-0801/",
-            "after": "https://nagoya-joy-clinic.com/news/mounjaro-price-revision-0926/"
-          },
-          {
-            "type": "info",
-            "clinic_id": "nagoya-joy",
-            "clinic": "나고야 조이 클리닉",
-            "label": "가격 산정 근거 변경",
-            "before": "공식 12펜 · 재진 한정",
-            "after": "공식 12펜 총액 (약값·진료·냉장배송·세금 포함; 약값만 분리 불가). 초진·재진 동일; 처방 여부 의사 판단"
-          },
-          {
-            "type": "info",
-            "clinic_id": "nagoya-joy",
-            "clinic": "나고야 조이 클리닉",
-            "label": "병원 추가 정보 변경",
-            "before": "공식 3개월 묶음가는 재진 환자 대상. 초진에서 바로 같은 가격으로 처방받을 수 있다는 뜻이 아님.",
-            "after": "9/26 개정 및 한국어 FAQ 교차검증. 12.5·15mg 미취급. 대면 진료·직접 수령 불가. 실제 재고 및 처방 가능 여부 별도."
-          },
-          {
-            "type": "info",
-            "clinic_id": "nagoya-joy",
-            "clinic": "나고야 조이 클리닉",
-            "label": "가격 재검증 보류 상태 변경",
-            "before": true,
-            "after": false
-          },
-          {
-            "type": "info",
-            "clinic_id": "nagoya-joy",
-            "clinic": "나고야 조이 클리닉",
-            "label": "가격 적용일 변경",
-            "before": "",
-            "after": "2026-09-26"
-          },
-          {
-            "type": "info",
-            "clinic_id": "nagoya-joy",
-            "clinic": "나고야 조이 클리닉",
-            "label": "가격 적용 조건 변경",
-            "before": "",
-            "after": "처방분 · 진료·배송 포함 총액"
-          }
-        ]
-      },
-      "items": [
-        {
-          "type": "price",
-          "clinic_id": "nagoya-joy",
-          "clinic": "나고야 조이 클리닉",
-          "dose": "2.5",
-          "before": 35600,
-          "after": 31980,
-          "label": "2.5mg 12펜 비교가 변경"
-        },
-        {
-          "type": "price",
-          "clinic_id": "nagoya-joy",
-          "clinic": "나고야 조이 클리닉",
-          "dose": "5",
-          "before": 66000,
-          "after": 62880,
-          "label": "5mg 12펜 비교가 변경"
-        },
-        {
-          "type": "price",
-          "clinic_id": "nagoya-joy",
-          "clinic": "나고야 조이 클리닉",
-          "dose": "7.5",
-          "before": 93600,
-          "after": 89880,
-          "label": "7.5mg 12펜 비교가 변경"
-        },
-        {
-          "type": "price",
-          "clinic_id": "nagoya-joy",
-          "clinic": "나고야 조이 클리닉",
-          "dose": "10",
-          "before": 118400,
-          "after": 105980,
-          "label": "10mg 12펜 비교가 변경"
-        },
-        {
-          "type": "info",
-          "clinic_id": "nagoya-joy",
-          "clinic": "나고야 조이 클리닉",
-          "label": "외국인 처방 정보 변경",
-          "before": "unknown",
-          "after": "yes"
-        },
-        {
-          "type": "info",
-          "clinic_id": "nagoya-joy",
-          "clinic": "나고야 조이 클리닉",
-          "label": "진료·배송 비용 변경",
-          "before": "별도 냉장배송 1,100엔, 초진 1,100엔 명시",
-          "after": "진료비·냉장배송·세금 포함, 한국어 FAQ의 영문 증명서 무료"
-        },
-        {
-          "type": "info",
-          "clinic_id": "nagoya-joy",
-          "clinic": "나고야 조이 클리닉",
-          "label": "공식/등록 원문 주소 변경",
-          "before": "https://nagoya-joy-clinic.com/news/mounjaro-price-revision-0801/",
-          "after": "https://nagoya-joy-clinic.com/news/mounjaro-price-revision-0926/"
-        },
-        {
-          "type": "info",
-          "clinic_id": "nagoya-joy",
-          "clinic": "나고야 조이 클리닉",
-          "label": "가격 산정 근거 변경",
-          "before": "공식 12펜 · 재진 한정",
-          "after": "공식 12펜 총액 (약값·진료·냉장배송·세금 포함; 약값만 분리 불가). 초진·재진 동일; 처방 여부 의사 판단"
-        },
-        {
-          "type": "info",
-          "clinic_id": "nagoya-joy",
-          "clinic": "나고야 조이 클리닉",
-          "label": "병원 추가 정보 변경",
-          "before": "공식 3개월 묶음가는 재진 환자 대상. 초진에서 바로 같은 가격으로 처방받을 수 있다는 뜻이 아님.",
-          "after": "9/26 개정 및 한국어 FAQ 교차검증. 12.5·15mg 미취급. 대면 진료·직접 수령 불가. 실제 재고 및 처방 가능 여부 별도."
-        },
-        {
-          "type": "info",
-          "clinic_id": "nagoya-joy",
-          "clinic": "나고야 조이 클리닉",
-          "label": "가격 재검증 보류 상태 변경",
-          "before": true,
-          "after": false
-        },
-        {
-          "type": "info",
-          "clinic_id": "nagoya-joy",
-          "clinic": "나고야 조이 클리닉",
-          "label": "가격 적용일 변경",
-          "before": "",
-          "after": "2026-09-26"
-        },
-        {
-          "type": "info",
-          "clinic_id": "nagoya-joy",
-          "clinic": "나고야 조이 클리닉",
-          "label": "가격 적용 조건 변경",
-          "before": "",
-          "after": "처방분 · 진료·배송 포함 총액"
         }
       ]
     }
