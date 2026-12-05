@@ -55,8 +55,14 @@ def set_identity(item,url,text):
         return False
     item['official_url_hint']=url
     item['official_domain']=official_host(url)
-    item['identity_verified']=True
+    item['website_name_matched']=True
     item['identity_checked_at']=now()
+    # A landing page on a shared hosting domain does not independently establish a licensed clinic's identity.
+    if official_host(url).endswith(('.pages.dev','.vercel.app','.netlify.app')) and not (item.get('mhlw_identity_matched') or item.get('identity_source')):
+        item['identity_verified']=False
+        item['candidate_review_reason']='웹사이트 명칭 확인 · 의료기관 등록명 및 운영 주체 별도 확인 필요'
+        return False
+    item['identity_verified']=True
     # Require a street-address-like Japanese postal code, and avoid ambiguous multi-site addresses.
     address_text=unicodedata.normalize('NFKC',text)
     prefs={pref for region,group in PREF_REGIONS.items() for pref in group.split()
@@ -81,6 +87,14 @@ def apply_confirmed_identity(cat):
                         identity_source='https://www.iryou.teikyouseido.mhlw.go.jp/znk-web/juminkanja/S2430/initialize?kikanCd=2400077130&kikanKbn=2&prefCd=40',
                         candidate_review_reason='공식 기관·주소 확인 완료; 가격/현재 처방 여부 별도 검증 대기')
 
+    for item in cat['clinics']:
+        if item.get('id')=='found-9934ba42db54' and official_host(item.get('official_url_hint',''))=='tokyo-sushi-clinic.pages.dev':
+            item['search_aliases']=sorted(set(item.get('search_aliases',[])+['도쿄 스시자로 클리닉','도쿄 스시자로 클리닉 시나가와','도쿄스시자로','스시자로','시나가와','TOKYO SUSHIJARO CLINIC','スシジャロ']))
+            if not (item.get('mhlw_identity_matched') or item.get('identity_source')):
+                item['website_name_matched']=True
+                item['identity_verified']=False
+                item['candidate_review_reason']='웹사이트 명칭 확인 · 의료기관 등록명 및 운영 주체 별도 확인 필요'
+                item['notes']='한국어 안내 페이지에 도쿄 시나가와 소재로 표시됨. 의료기관 등록명·운영 주체 미확인으로 확정 가격 비교 제외.'
     # Keep independently confirmed facts even when a price conflict remains.
     for item in cat['clinics']:
         if item['id']=='found-92e31deb5f1d' and item['name']=='こやま内科クリニック':
@@ -103,7 +117,9 @@ def run():
         assert sample['region']=='규슈' and sample['city']=='福岡県' and sample['status']=='candidate' and not sample['prices']
         assert not set_identity({'name':'別の内科クリニック'},'https://koyama-naika.com/','こやま内科クリニック')
         korean={'name':'도쿄 스시자로 클리닉','region':'미확인','city':'미확인','status':'candidate','prices':{}}
-        assert set_identity(korean,'https://example-clinic.pages.dev/','도쿄 스시자로 클리닉 마운자로 안내')
+        assert not set_identity(korean,'https://example-clinic.pages.dev/','도쿄 스시자로 클리닉 마운자로 안내')
+        assert korean.get('website_name_matched') and not korean.get('identity_verified')
+        assert set_identity(korean,'https://example-clinic.jp/','도쿄 스시자로 클리닉 마운자로 안내')
         assert not set_identity({'name':'다른 한국어 클리닉'},'https://example-clinic.pages.dev/','도쿄 스시자로 클리닉')
         print('self-test OK: official prices, source hints and distinct same-name domains')
         return
@@ -129,7 +145,11 @@ def run():
     # official clinic website, without starving older name-only candidates.
     linked = [x for x in queue if x.get('official_url_hint')]
     name_only = [x for x in queue if not x.get('official_url_hint')]
-    batch = linked[:(48 if os.environ.get('FULL_SCAN')=='true' else 32)] + name_only[:(24 if os.environ.get('FULL_SCAN')=='true' else 12)]
+    linked_limit=48 if os.environ.get('FULL_SCAN')=='true' else 32
+    # Reserve one quarter of the linked slots for new official-site leads; rotate the rest by oldest attempt.
+    recent=sorted((x for x in linked if x.get('channel')=='공식 홈페이지 검색 후보' and int(x.get('official_attempts',0))<2),key=lambda x:x.get('first_seen',''),reverse=True)[:linked_limit//4]
+    recent_ids={x['id'] for x in recent}
+    batch = recent + [x for x in linked if x['id'] not in recent_ids][:linked_limit-len(recent)] + name_only[:(24 if os.environ.get('FULL_SCAN')=='true' else 12)]
     done=0
     for item in batch:
         done+=1
@@ -189,7 +209,7 @@ def run():
                             soup=BeautifulSoup(follow.content,'html.parser');text=soup.get_text(' ',strip=True)
                             break
                     except requests.RequestException:pass
-            if not re.search('マンジャロ|mounjaro',text,re.I):continue
+            if not re.search('マンジャロ|mounjaro|마운자로|만자로',text,re.I):continue
             # A price table is useful only if it actually belongs to the named
             # institution. Do not attribute comparison articles to a clinic.
             normalized=lambda x:re.sub(r'[^a-z0-9ぁ-んァ-ヴ一-龥]','',unicodedata.normalize('NFKC',x).lower())
