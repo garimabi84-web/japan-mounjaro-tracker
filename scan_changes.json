@@ -1,145 +1,90 @@
 {
   "schema": 2,
   "latest": {
-    "at": "2026-12-04T22:47:15+09:00",
-    "total": 14,
+    "at": "2026-12-05T09:52:36+09:00",
+    "total": 8,
     "counts": {
-      "new": 2,
+      "new": 0,
       "verified": 0,
       "price": 0,
       "evidence": 0,
       "promotion": 0,
-      "info": 8,
+      "info": 3,
       "status": 0,
-      "source": 4
+      "source": 5
     },
     "clinic_ids": [
-      "silk-visit",
-      "silk-online",
-      "national-018aa34568e506",
-      "national-ee7a91731f8e5d",
-      "national-5d11f9f8a4a3c5",
-      "national-58fc977ef4445c",
-      "national-de5588b71acd4d",
-      "national-af777a647daa11",
-      "national-0e5be4c94ab117",
-      "national-07b573f6a5b46e",
-      "national-14d89a77299a56",
-      "modena"
+      "mirai-medical-tokyo",
+      "sururim-tenjin",
+      "found-cbf6c279612d",
+      "shinjuku-eki",
+      "found-5603b6ae84fe",
+      "national-1a05485e884ae8",
+      "national-14d89a77299a56"
     ],
     "by_clinic": {
-      "silk-visit": [
+      "mirai-medical-tokyo": [
         {
           "type": "info",
-          "clinic_id": "silk-visit",
-          "clinic": "도쿄 실크 클리닉 · 방문",
+          "clinic_id": "mirai-medical-tokyo",
+          "clinic": "미라이 메디컬 클리닉 · 도쿄 온라인",
           "label": "가격 산정 근거 변경",
-          "before": "공식 원내 3〜5 ヶ月分 4펜 월액 × 3; 실제 처방 여부 별도",
-          "after": "공식 원내 3 ヶ月分 4펜 월액 × 3; 실제 처방 여부 별도"
+          "before": "공식 3개월(12펜) 약값 · 원문 기준 2026-11-19 · 조회일 2026-12-04; 12.5·15mg 금액 미확인",
+          "after": "공식 3개월(12펜) 약값 · 원문 기준 2026-11-19 · 조회일 2026-12-05; 12.5·15mg 금액 미확인"
+        }
+      ],
+      "sururim-tenjin": [
+        {
+          "type": "info",
+          "clinic_id": "sururim-tenjin",
+          "clinic": "슬림클리닉 · 후쿠오카 텐진 제휴지점",
+          "label": "가격 산정 근거 변경",
+          "before": "공식 3개월(12펜) 약값 · 원문 기준 2026-12-01 · 조회일 2026-12-01",
+          "after": "공식 3개월(12펜) 약값 · 원문 기준 2026-12-01 · 조회일 2026-12-05"
         },
         {
           "type": "source",
-          "clinic_id": "silk-visit",
-          "clinic": "도쿄 실크 클리닉 · 방문",
-          "source_url": "https://tokyosilkclinic.com/menu/909",
+          "clinic_id": "sururim-tenjin",
+          "clinic": "슬림클리닉 · 후쿠오카 텐진 제휴지점",
+          "source_url": "https://kr.slim-clinic.beauty/",
           "label": "공식 출처 변경 · 가격 재검증 완료"
         }
       ],
-      "silk-online": [
+      "found-cbf6c279612d": [
         {
           "type": "info",
-          "clinic_id": "silk-online",
-          "clinic": "도쿄 실크 클리닉 · 온라인",
-          "label": "가격 산정 근거 변경",
-          "before": "공식 온라인 3〜5 ヶ月分 4펜 월액 × 3; 실제 처방 여부 별도",
-          "after": "공식 온라인 3 ヶ月分 4펜 월액 × 3; 실제 처방 여부 별도"
-        },
+          "clinic_id": "found-cbf6c279612d",
+          "clinic": "GLP-1オンラインクリニック",
+          "label": "병원 추가 정보 변경",
+          "before": "공개 검색에서 발견된 이름으로 실제 의료기관 여부부터 확인해야 합니다.",
+          "after": "공식 사이트 후보 발견, 병원명 교차 검증 실패: https://www.healthline.com/health/drugs/glp-1-long-term-side-effects"
+        }
+      ],
+      "shinjuku-eki": [
         {
           "type": "source",
-          "clinic_id": "silk-online",
-          "clinic": "도쿄 실크 클리닉 · 온라인",
-          "source_url": "https://tokyosilkclinic.com/menu/909",
+          "clinic_id": "shinjuku-eki",
+          "clinic": "신주쿠역앞 클리닉",
+          "source_url": "https://www.shinjyuku-ekimae-clinic.info/naika/mounjaro.html",
           "label": "공식 출처 변경 · 가격 재검증 완료"
         }
       ],
-      "national-018aa34568e506": [
+      "found-5603b6ae84fe": [
         {
-          "type": "info",
-          "clinic_id": "national-018aa34568e506",
-          "clinic": "三光 クリニック 蒲田駅前院",
-          "label": "병원 추가 정보 변경",
-          "before": "후생노동성 등록 기관/공개 비교 사이트 공식 URL 단서. 마운자로 취급과 가격·방문 조건은 검증 전.",
-          "after": "공식 사이트 후보 발견, 병원명 교차 검증 실패: https://www.sanko-clinic.com/"
+          "type": "source",
+          "clinic_id": "found-5603b6ae84fe",
+          "clinic": "西台仁愛歯科クリニック",
+          "source_url": "https://jinai.net/clinicfor-glp1",
+          "label": "공식 출처 내용 변경 감지 · 가격 재확인 필요"
         }
       ],
-      "national-ee7a91731f8e5d": [
+      "national-1a05485e884ae8": [
         {
-          "type": "info",
-          "clinic_id": "national-ee7a91731f8e5d",
-          "clinic": "みどり クリニック 千葉中央は 1本7,700円",
-          "label": "병원 추가 정보 변경",
-          "before": "공식 사이트 후보 발견, 병원명 교차 검증 실패: https://midoriclinic.jp/",
-          "after": "다른 등록 병원 공식 도메인에 속하는 가격표. 기관 동일성 확인 전 자동 등록 보류: https://midoriclinic.jp/"
-        }
-      ],
-      "national-5d11f9f8a4a3c5": [
-        {
-          "type": "info",
-          "clinic_id": "national-5d11f9f8a4a3c5",
-          "clinic": "ジョイ クリニックは 1本5,500円",
-          "label": "병원 추가 정보 변경",
-          "before": "후생노동성 등록 기관/공개 비교 사이트 공식 URL 단서. 마운자로 취급과 가격·방문 조건은 검증 전.",
-          "after": "공식 사이트 후보 발견, 병원명 교차 검증 실패: https://joy-clinic.jp/"
-        }
-      ],
-      "national-58fc977ef4445c": [
-        {
-          "type": "info",
-          "clinic_id": "national-58fc977ef4445c",
-          "clinic": "ネビュラ クリニック 京都院は 1本5,000円",
-          "label": "병원 추가 정보 변경",
-          "before": "후생노동성 등록 기관/공개 비교 사이트 공식 URL 단서. 마운자로 취급과 가격·방문 조건은 검증 전.",
-          "after": "공식 사이트 후보 발견, 병원명 교차 검증 실패: https://nebula-clinic.jp/"
-        }
-      ],
-      "national-de5588b71acd4d": [
-        {
-          "type": "info",
-          "clinic_id": "national-de5588b71acd4d",
-          "clinic": "京都烏丸駅前 皮フ科 スキン クリニック・ クリニーク京都烏丸は 1本7,150円",
-          "label": "병원 추가 정보 변경",
-          "before": "후생노동성 등록 기관/공개 비교 사이트 공식 URL 단서. 마운자로 취급과 가격·방문 조건은 검증 전.",
-          "after": "공식 사이트 후보 발견, 병원명 교차 검증 실패: https://clinique-kyoto.com/"
-        }
-      ],
-      "national-af777a647daa11": [
-        {
-          "type": "info",
-          "clinic_id": "national-af777a647daa11",
-          "clinic": "仙台TA クリニックは 1本2,450円",
-          "label": "병원 추가 정보 변경",
-          "before": "후생노동성 등록 기관/공개 비교 사이트 공식 URL 단서. 마운자로 취급과 가격·방문 조건은 검증 전.",
-          "after": "공식 사이트 후보 발견, 병원명 교차 검증 실패: https://sendai.taclinic.jp/"
-        }
-      ],
-      "national-0e5be4c94ab117": [
-        {
-          "type": "new",
-          "clinic_id": "national-0e5be4c94ab117",
-          "clinic": "はまもと クリニックは 1本5,500円",
-          "label": "신규 병원 후보",
-          "before": "미등록",
-          "after": "candidate"
-        }
-      ],
-      "national-07b573f6a5b46e": [
-        {
-          "type": "new",
-          "clinic_id": "national-07b573f6a5b46e",
-          "clinic": "新発田ひらた 内科 クリニックは 1本4,500円",
-          "label": "신규 병원 후보",
-          "before": "미등록",
-          "after": "candidate"
+          "type": "source",
+          "clinic_id": "national-1a05485e884ae8",
+          "clinic": "ノアクリニック",
+          "source_url": "https://noa-clinic.jp/cosmetic-dermatology/price",
+          "label": "공식 출처 내용 변경 감지 · 가격 재확인 필요"
         }
       ],
       "national-14d89a77299a56": [
@@ -150,111 +95,60 @@
           "source_url": "https://nihonbashi.clinic/",
           "label": "공식 출처 내용 변경 감지 · 가격 재확인 필요"
         }
-      ],
-      "modena": [
-        {
-          "type": "source",
-          "clinic_id": "modena",
-          "clinic": "모데나 클리닉 텐진",
-          "source_url": "https://modena-clinic.com/menu/4430",
-          "label": "공식 출처 변경 · 가격 재검증 완료"
-        }
       ]
     },
     "items": [
       {
         "type": "info",
-        "clinic_id": "silk-visit",
-        "clinic": "도쿄 실크 클리닉 · 방문",
+        "clinic_id": "mirai-medical-tokyo",
+        "clinic": "미라이 메디컬 클리닉 · 도쿄 온라인",
         "label": "가격 산정 근거 변경",
-        "before": "공식 원내 3〜5 ヶ月分 4펜 월액 × 3; 실제 처방 여부 별도",
-        "after": "공식 원내 3 ヶ月分 4펜 월액 × 3; 실제 처방 여부 별도"
+        "before": "공식 3개월(12펜) 약값 · 원문 기준 2026-11-19 · 조회일 2026-12-04; 12.5·15mg 금액 미확인",
+        "after": "공식 3개월(12펜) 약값 · 원문 기준 2026-11-19 · 조회일 2026-12-05; 12.5·15mg 금액 미확인"
       },
       {
         "type": "info",
-        "clinic_id": "silk-online",
-        "clinic": "도쿄 실크 클리닉 · 온라인",
+        "clinic_id": "sururim-tenjin",
+        "clinic": "슬림클리닉 · 후쿠오카 텐진 제휴지점",
         "label": "가격 산정 근거 변경",
-        "before": "공식 온라인 3〜5 ヶ月分 4펜 월액 × 3; 실제 처방 여부 별도",
-        "after": "공식 온라인 3 ヶ月分 4펜 월액 × 3; 실제 처방 여부 별도"
+        "before": "공식 3개월(12펜) 약값 · 원문 기준 2026-12-01 · 조회일 2026-12-01",
+        "after": "공식 3개월(12펜) 약값 · 원문 기준 2026-12-01 · 조회일 2026-12-05"
       },
       {
         "type": "info",
-        "clinic_id": "national-018aa34568e506",
-        "clinic": "三光 クリニック 蒲田駅前院",
+        "clinic_id": "found-cbf6c279612d",
+        "clinic": "GLP-1オンラインクリニック",
         "label": "병원 추가 정보 변경",
-        "before": "후생노동성 등록 기관/공개 비교 사이트 공식 URL 단서. 마운자로 취급과 가격·방문 조건은 검증 전.",
-        "after": "공식 사이트 후보 발견, 병원명 교차 검증 실패: https://www.sanko-clinic.com/"
-      },
-      {
-        "type": "info",
-        "clinic_id": "national-ee7a91731f8e5d",
-        "clinic": "みどり クリニック 千葉中央は 1本7,700円",
-        "label": "병원 추가 정보 변경",
-        "before": "공식 사이트 후보 발견, 병원명 교차 검증 실패: https://midoriclinic.jp/",
-        "after": "다른 등록 병원 공식 도메인에 속하는 가격표. 기관 동일성 확인 전 자동 등록 보류: https://midoriclinic.jp/"
-      },
-      {
-        "type": "info",
-        "clinic_id": "national-5d11f9f8a4a3c5",
-        "clinic": "ジョイ クリニックは 1本5,500円",
-        "label": "병원 추가 정보 변경",
-        "before": "후생노동성 등록 기관/공개 비교 사이트 공식 URL 단서. 마운자로 취급과 가격·방문 조건은 검증 전.",
-        "after": "공식 사이트 후보 발견, 병원명 교차 검증 실패: https://joy-clinic.jp/"
-      },
-      {
-        "type": "info",
-        "clinic_id": "national-58fc977ef4445c",
-        "clinic": "ネビュラ クリニック 京都院は 1本5,000円",
-        "label": "병원 추가 정보 변경",
-        "before": "후생노동성 등록 기관/공개 비교 사이트 공식 URL 단서. 마운자로 취급과 가격·방문 조건은 검증 전.",
-        "after": "공식 사이트 후보 발견, 병원명 교차 검증 실패: https://nebula-clinic.jp/"
-      },
-      {
-        "type": "info",
-        "clinic_id": "national-de5588b71acd4d",
-        "clinic": "京都烏丸駅前 皮フ科 スキン クリニック・ クリニーク京都烏丸は 1本7,150円",
-        "label": "병원 추가 정보 변경",
-        "before": "후생노동성 등록 기관/공개 비교 사이트 공식 URL 단서. 마운자로 취급과 가격·방문 조건은 검증 전.",
-        "after": "공식 사이트 후보 발견, 병원명 교차 검증 실패: https://clinique-kyoto.com/"
-      },
-      {
-        "type": "info",
-        "clinic_id": "national-af777a647daa11",
-        "clinic": "仙台TA クリニックは 1本2,450円",
-        "label": "병원 추가 정보 변경",
-        "before": "후생노동성 등록 기관/공개 비교 사이트 공식 URL 단서. 마운자로 취급과 가격·방문 조건은 검증 전.",
-        "after": "공식 사이트 후보 발견, 병원명 교차 검증 실패: https://sendai.taclinic.jp/"
-      },
-      {
-        "type": "new",
-        "clinic_id": "national-0e5be4c94ab117",
-        "clinic": "はまもと クリニックは 1本5,500円",
-        "label": "신규 병원 후보",
-        "before": "미등록",
-        "after": "candidate"
-      },
-      {
-        "type": "new",
-        "clinic_id": "national-07b573f6a5b46e",
-        "clinic": "新発田ひらた 内科 クリニックは 1本4,500円",
-        "label": "신규 병원 후보",
-        "before": "미등록",
-        "after": "candidate"
+        "before": "공개 검색에서 발견된 이름으로 실제 의료기관 여부부터 확인해야 합니다.",
+        "after": "공식 사이트 후보 발견, 병원명 교차 검증 실패: https://www.healthline.com/health/drugs/glp-1-long-term-side-effects"
       },
       {
         "type": "source",
-        "clinic_id": "silk-visit",
-        "clinic": "도쿄 실크 클리닉 · 방문",
-        "source_url": "https://tokyosilkclinic.com/menu/909",
+        "clinic_id": "shinjuku-eki",
+        "clinic": "신주쿠역앞 클리닉",
+        "source_url": "https://www.shinjyuku-ekimae-clinic.info/naika/mounjaro.html",
         "label": "공식 출처 변경 · 가격 재검증 완료"
       },
       {
         "type": "source",
-        "clinic_id": "silk-online",
-        "clinic": "도쿄 실크 클리닉 · 온라인",
-        "source_url": "https://tokyosilkclinic.com/menu/909",
+        "clinic_id": "sururim-tenjin",
+        "clinic": "슬림클리닉 · 후쿠오카 텐진 제휴지점",
+        "source_url": "https://kr.slim-clinic.beauty/",
         "label": "공식 출처 변경 · 가격 재검증 완료"
+      },
+      {
+        "type": "source",
+        "clinic_id": "found-5603b6ae84fe",
+        "clinic": "西台仁愛歯科クリニック",
+        "source_url": "https://jinai.net/clinicfor-glp1",
+        "label": "공식 출처 내용 변경 감지 · 가격 재확인 필요"
+      },
+      {
+        "type": "source",
+        "clinic_id": "national-1a05485e884ae8",
+        "clinic": "ノアクリニック",
+        "source_url": "https://noa-clinic.jp/cosmetic-dermatology/price",
+        "label": "공식 출처 내용 변경 감지 · 가격 재확인 필요"
       },
       {
         "type": "source",
@@ -262,17 +156,169 @@
         "clinic": "日本橋クリニック人形町院内科皮膚科心療内科",
         "source_url": "https://nihonbashi.clinic/",
         "label": "공식 출처 내용 변경 감지 · 가격 재확인 필요"
-      },
-      {
-        "type": "source",
-        "clinic_id": "modena",
-        "clinic": "모데나 클리닉 텐진",
-        "source_url": "https://modena-clinic.com/menu/4430",
-        "label": "공식 출처 변경 · 가격 재검증 완료"
       }
     ]
   },
   "runs": [
+    {
+      "at": "2026-12-05T09:52:36+09:00",
+      "total": 8,
+      "counts": {
+        "new": 0,
+        "verified": 0,
+        "price": 0,
+        "evidence": 0,
+        "promotion": 0,
+        "info": 3,
+        "status": 0,
+        "source": 5
+      },
+      "clinic_ids": [
+        "mirai-medical-tokyo",
+        "sururim-tenjin",
+        "found-cbf6c279612d",
+        "shinjuku-eki",
+        "found-5603b6ae84fe",
+        "national-1a05485e884ae8",
+        "national-14d89a77299a56"
+      ],
+      "by_clinic": {
+        "mirai-medical-tokyo": [
+          {
+            "type": "info",
+            "clinic_id": "mirai-medical-tokyo",
+            "clinic": "미라이 메디컬 클리닉 · 도쿄 온라인",
+            "label": "가격 산정 근거 변경",
+            "before": "공식 3개월(12펜) 약값 · 원문 기준 2026-11-19 · 조회일 2026-12-04; 12.5·15mg 금액 미확인",
+            "after": "공식 3개월(12펜) 약값 · 원문 기준 2026-11-19 · 조회일 2026-12-05; 12.5·15mg 금액 미확인"
+          }
+        ],
+        "sururim-tenjin": [
+          {
+            "type": "info",
+            "clinic_id": "sururim-tenjin",
+            "clinic": "슬림클리닉 · 후쿠오카 텐진 제휴지점",
+            "label": "가격 산정 근거 변경",
+            "before": "공식 3개월(12펜) 약값 · 원문 기준 2026-12-01 · 조회일 2026-12-01",
+            "after": "공식 3개월(12펜) 약값 · 원문 기준 2026-12-01 · 조회일 2026-12-05"
+          },
+          {
+            "type": "source",
+            "clinic_id": "sururim-tenjin",
+            "clinic": "슬림클리닉 · 후쿠오카 텐진 제휴지점",
+            "source_url": "https://kr.slim-clinic.beauty/",
+            "label": "공식 출처 변경 · 가격 재검증 완료"
+          }
+        ],
+        "found-cbf6c279612d": [
+          {
+            "type": "info",
+            "clinic_id": "found-cbf6c279612d",
+            "clinic": "GLP-1オンラインクリニック",
+            "label": "병원 추가 정보 변경",
+            "before": "공개 검색에서 발견된 이름으로 실제 의료기관 여부부터 확인해야 합니다.",
+            "after": "공식 사이트 후보 발견, 병원명 교차 검증 실패: https://www.healthline.com/health/drugs/glp-1-long-term-side-effects"
+          }
+        ],
+        "shinjuku-eki": [
+          {
+            "type": "source",
+            "clinic_id": "shinjuku-eki",
+            "clinic": "신주쿠역앞 클리닉",
+            "source_url": "https://www.shinjyuku-ekimae-clinic.info/naika/mounjaro.html",
+            "label": "공식 출처 변경 · 가격 재검증 완료"
+          }
+        ],
+        "found-5603b6ae84fe": [
+          {
+            "type": "source",
+            "clinic_id": "found-5603b6ae84fe",
+            "clinic": "西台仁愛歯科クリニック",
+            "source_url": "https://jinai.net/clinicfor-glp1",
+            "label": "공식 출처 내용 변경 감지 · 가격 재확인 필요"
+          }
+        ],
+        "national-1a05485e884ae8": [
+          {
+            "type": "source",
+            "clinic_id": "national-1a05485e884ae8",
+            "clinic": "ノアクリニック",
+            "source_url": "https://noa-clinic.jp/cosmetic-dermatology/price",
+            "label": "공식 출처 내용 변경 감지 · 가격 재확인 필요"
+          }
+        ],
+        "national-14d89a77299a56": [
+          {
+            "type": "source",
+            "clinic_id": "national-14d89a77299a56",
+            "clinic": "日本橋クリニック人形町院内科皮膚科心療内科",
+            "source_url": "https://nihonbashi.clinic/",
+            "label": "공식 출처 내용 변경 감지 · 가격 재확인 필요"
+          }
+        ]
+      },
+      "items": [
+        {
+          "type": "info",
+          "clinic_id": "mirai-medical-tokyo",
+          "clinic": "미라이 메디컬 클리닉 · 도쿄 온라인",
+          "label": "가격 산정 근거 변경",
+          "before": "공식 3개월(12펜) 약값 · 원문 기준 2026-11-19 · 조회일 2026-12-04; 12.5·15mg 금액 미확인",
+          "after": "공식 3개월(12펜) 약값 · 원문 기준 2026-11-19 · 조회일 2026-12-05; 12.5·15mg 금액 미확인"
+        },
+        {
+          "type": "info",
+          "clinic_id": "sururim-tenjin",
+          "clinic": "슬림클리닉 · 후쿠오카 텐진 제휴지점",
+          "label": "가격 산정 근거 변경",
+          "before": "공식 3개월(12펜) 약값 · 원문 기준 2026-12-01 · 조회일 2026-12-01",
+          "after": "공식 3개월(12펜) 약값 · 원문 기준 2026-12-01 · 조회일 2026-12-05"
+        },
+        {
+          "type": "info",
+          "clinic_id": "found-cbf6c279612d",
+          "clinic": "GLP-1オンラインクリニック",
+          "label": "병원 추가 정보 변경",
+          "before": "공개 검색에서 발견된 이름으로 실제 의료기관 여부부터 확인해야 합니다.",
+          "after": "공식 사이트 후보 발견, 병원명 교차 검증 실패: https://www.healthline.com/health/drugs/glp-1-long-term-side-effects"
+        },
+        {
+          "type": "source",
+          "clinic_id": "shinjuku-eki",
+          "clinic": "신주쿠역앞 클리닉",
+          "source_url": "https://www.shinjyuku-ekimae-clinic.info/naika/mounjaro.html",
+          "label": "공식 출처 변경 · 가격 재검증 완료"
+        },
+        {
+          "type": "source",
+          "clinic_id": "sururim-tenjin",
+          "clinic": "슬림클리닉 · 후쿠오카 텐진 제휴지점",
+          "source_url": "https://kr.slim-clinic.beauty/",
+          "label": "공식 출처 변경 · 가격 재검증 완료"
+        },
+        {
+          "type": "source",
+          "clinic_id": "found-5603b6ae84fe",
+          "clinic": "西台仁愛歯科クリニック",
+          "source_url": "https://jinai.net/clinicfor-glp1",
+          "label": "공식 출처 내용 변경 감지 · 가격 재확인 필요"
+        },
+        {
+          "type": "source",
+          "clinic_id": "national-1a05485e884ae8",
+          "clinic": "ノアクリニック",
+          "source_url": "https://noa-clinic.jp/cosmetic-dermatology/price",
+          "label": "공식 출처 내용 변경 감지 · 가격 재확인 필요"
+        },
+        {
+          "type": "source",
+          "clinic_id": "national-14d89a77299a56",
+          "clinic": "日本橋クリニック人形町院内科皮膚科心療内科",
+          "source_url": "https://nihonbashi.clinic/",
+          "label": "공식 출처 내용 변경 감지 · 가격 재확인 필요"
+        }
+      ]
+    },
     {
       "at": "2026-12-04T22:47:15+09:00",
       "total": 14,
@@ -19710,970 +19756,6 @@
           "clinic": "https://ckk-onlineclinic.tokyo/?page_id=16",
           "source_url": "https://ckk-onlineclinic.tokyo/?page_id=16",
           "label": "공식 출처 내용 변경 감지 · 가격 재확인 필요"
-        }
-      ]
-    },
-    {
-      "at": "2026-11-30T18:15:34+09:00",
-      "total": 49,
-      "counts": {
-        "new": 0,
-        "verified": 1,
-        "price": 11,
-        "evidence": 10,
-        "promotion": 0,
-        "info": 27,
-        "status": 0,
-        "source": 0
-      },
-      "clinic_ids": [
-        "marugoto",
-        "origami",
-        "mt-diet",
-        "lapis-tenjin",
-        "national-d57d8ae18a058d",
-        "national-3b4f3febae2b7a"
-      ],
-      "by_clinic": {
-        "marugoto": [
-          {
-            "type": "evidence",
-            "clinic_id": "marugoto",
-            "clinic": "마루고토 뷰티",
-            "dose": "2.5",
-            "before": null,
-            "after": {
-              "pens": 12,
-              "raw_yen": 28000,
-              "source_url": "https://marugotoclinic.jp/beauty.html",
-              "tax": "세금 포함"
-            },
-            "label": "2.5mg 공식 가격 근거 변경"
-          },
-          {
-            "type": "evidence",
-            "clinic_id": "marugoto",
-            "clinic": "마루고토 뷰티",
-            "dose": "5",
-            "before": null,
-            "after": {
-              "pens": 12,
-              "raw_yen": 51500,
-              "source_url": "https://marugotoclinic.jp/beauty.html",
-              "tax": "세금 포함"
-            },
-            "label": "5mg 공식 가격 근거 변경"
-          },
-          {
-            "type": "evidence",
-            "clinic_id": "marugoto",
-            "clinic": "마루고토 뷰티",
-            "dose": "7.5",
-            "before": null,
-            "after": {
-              "pens": 12,
-              "raw_yen": 70500,
-              "source_url": "https://marugotoclinic.jp/beauty.html",
-              "tax": "세금 포함"
-            },
-            "label": "7.5mg 공식 가격 근거 변경"
-          },
-          {
-            "type": "evidence",
-            "clinic_id": "marugoto",
-            "clinic": "마루고토 뷰티",
-            "dose": "10",
-            "before": null,
-            "after": {
-              "pens": 12,
-              "raw_yen": 92500,
-              "source_url": "https://marugotoclinic.jp/beauty.html",
-              "tax": "세금 포함"
-            },
-            "label": "10mg 공식 가격 근거 변경"
-          },
-          {
-            "type": "info",
-            "clinic_id": "marugoto",
-            "clinic": "마루고토 뷰티",
-            "label": "진료·배송 비용 변경",
-            "before": "진찰료·배송료 포함",
-            "after": "진찰료·배송료·세금 포함"
-          },
-          {
-            "type": "info",
-            "clinic_id": "marugoto",
-            "clinic": "마루고토 뷰티",
-            "label": "가격 산정 근거 변경",
-            "before": "공식 12펜 묶음",
-            "after": "공식 12펜 진료·배송·세금 포함 총액; 12펜 열에 없는 용량은 미표시"
-          },
-          {
-            "type": "info",
-            "clinic_id": "marugoto",
-            "clinic": "마루고토 뷰티",
-            "label": "가격 재검증 보류 상태 변경",
-            "before": true,
-            "after": false
-          },
-          {
-            "type": "info",
-            "clinic_id": "marugoto",
-            "clinic": "마루고토 뷰티",
-            "label": "가격 적용일 변경",
-            "before": "",
-            "after": "2026-08-01"
-          },
-          {
-            "type": "info",
-            "clinic_id": "marugoto",
-            "clinic": "마루고토 뷰티",
-            "label": "가격 적용 조건 변경",
-            "before": "",
-            "after": "개정 가격"
-          }
-        ],
-        "origami": [
-          {
-            "type": "evidence",
-            "clinic_id": "origami",
-            "clinic": "ORIGAMI CLINIC",
-            "dose": "2.5",
-            "before": null,
-            "after": {
-              "pens": 12,
-              "raw_yen": 35970,
-              "source_url": "https://origami-clinic.com/products/%E3%83%9E%E3%83%B3%E3%82%B8%E3%83%A3%E3%83%AD-3%E3%83%B6%E6%9C%88%E5%88%86-25mg",
-              "tax": "세금 포함"
-            },
-            "label": "2.5mg 공식 가격 근거 변경"
-          },
-          {
-            "type": "evidence",
-            "clinic_id": "origami",
-            "clinic": "ORIGAMI CLINIC",
-            "dose": "5",
-            "before": null,
-            "after": {
-              "pens": 12,
-              "raw_yen": 69000,
-              "source_url": "https://origami-clinic.com/products/%E3%83%9E%E3%83%B3%E3%82%B8%E3%83%A3%E3%83%AD-3%E3%83%B6%E6%9C%88%E5%88%86-50mg",
-              "tax": "세금 포함"
-            },
-            "label": "5mg 공식 가격 근거 변경"
-          },
-          {
-            "type": "evidence",
-            "clinic_id": "origami",
-            "clinic": "ORIGAMI CLINIC",
-            "dose": "7.5",
-            "before": null,
-            "after": {
-              "pens": 12,
-              "raw_yen": 102000,
-              "source_url": "https://origami-clinic.com/products/%E3%83%9E%E3%83%B3%E3%82%B8%E3%83%A3%E3%83%AD-3%E3%83%B6%E6%9C%88%E5%88%86-75mg",
-              "tax": "세금 포함"
-            },
-            "label": "7.5mg 공식 가격 근거 변경"
-          },
-          {
-            "type": "evidence",
-            "clinic_id": "origami",
-            "clinic": "ORIGAMI CLINIC",
-            "dose": "10",
-            "before": null,
-            "after": {
-              "pens": 4,
-              "raw_yen": 46000,
-              "source_url": "https://origami-clinic.com/products/%E3%83%9E%E3%83%B3%E3%82%B8%E3%83%A3%E3%83%AD-100mg",
-              "tax": "세금 포함"
-            },
-            "label": "10mg 공식 가격 근거 변경"
-          },
-          {
-            "type": "evidence",
-            "clinic_id": "origami",
-            "clinic": "ORIGAMI CLINIC",
-            "dose": "12.5",
-            "before": null,
-            "after": {
-              "pens": 4,
-              "raw_yen": 58000,
-              "source_url": "https://origami-clinic.com/products/%E3%83%9E%E3%83%B3%E3%82%B8%E3%83%A3%E3%83%AD-125mg",
-              "tax": "세금 포함"
-            },
-            "label": "12.5mg 공식 가격 근거 변경"
-          },
-          {
-            "type": "evidence",
-            "clinic_id": "origami",
-            "clinic": "ORIGAMI CLINIC",
-            "dose": "15",
-            "before": null,
-            "after": {
-              "pens": 4,
-              "raw_yen": 70000,
-              "source_url": "https://origami-clinic.com/products/%E3%83%9E%E3%83%B3%E3%82%B8%E3%83%A3%E3%83%AD-150mg",
-              "tax": "세금 포함"
-            },
-            "label": "15mg 공식 가격 근거 변경"
-          },
-          {
-            "type": "info",
-            "clinic_id": "origami",
-            "clinic": "ORIGAMI CLINIC",
-            "label": "공식/등록 원문 주소 변경",
-            "before": "https://origami-clinic.com/",
-            "after": "https://origami-clinic.com/collections/mounjaro-zepbound"
-          },
-          {
-            "type": "info",
-            "clinic_id": "origami",
-            "clinic": "ORIGAMI CLINIC",
-            "label": "가격 산정 근거 변경",
-            "before": "2.5·5·7.5mg 공식 12펜, 고용량 4펜×3",
-            "after": "공식 개별 치료 플랜 명시 수량·세금 포함 가격; 4펜 가격은 12펜 단순 환산이며 일괄 처방 보장 아님"
-          },
-          {
-            "type": "info",
-            "clinic_id": "origami",
-            "clinic": "ORIGAMI CLINIC",
-            "label": "가격 재검증 보류 상태 변경",
-            "before": true,
-            "after": false
-          },
-          {
-            "type": "info",
-            "clinic_id": "origami",
-            "clinic": "ORIGAMI CLINIC",
-            "label": "예약 상태 변경",
-            "before": "",
-            "after": "공식 안내: 정기 신규 접수 일시 중단; 일반 진료 여부 별도 확인"
-          }
-        ],
-        "mt-diet": [
-          {
-            "type": "price",
-            "clinic_id": "mt-diet",
-            "clinic": "MT 온라인 클리닉",
-            "dose": "2.5",
-            "before": null,
-            "after": 43500,
-            "label": "2.5mg 12펜 비교가 변경"
-          },
-          {
-            "type": "price",
-            "clinic_id": "mt-diet",
-            "clinic": "MT 온라인 클리닉",
-            "dose": "5",
-            "before": null,
-            "after": 87000,
-            "label": "5mg 12펜 비교가 변경"
-          },
-          {
-            "type": "price",
-            "clinic_id": "mt-diet",
-            "clinic": "MT 온라인 클리닉",
-            "dose": "7.5",
-            "before": null,
-            "after": 120000,
-            "label": "7.5mg 12펜 비교가 변경"
-          },
-          {
-            "type": "price",
-            "clinic_id": "mt-diet",
-            "clinic": "MT 온라인 클리닉",
-            "dose": "10",
-            "before": null,
-            "after": 164100,
-            "label": "10mg 12펜 비교가 변경"
-          },
-          {
-            "type": "price",
-            "clinic_id": "mt-diet",
-            "clinic": "MT 온라인 클리닉",
-            "dose": "12.5",
-            "before": null,
-            "after": 203100,
-            "label": "12.5mg 12펜 비교가 변경"
-          },
-          {
-            "type": "price",
-            "clinic_id": "mt-diet",
-            "clinic": "MT 온라인 클리닉",
-            "dose": "15",
-            "before": null,
-            "after": 238800,
-            "label": "15mg 12펜 비교가 변경"
-          },
-          {
-            "type": "info",
-            "clinic_id": "mt-diet",
-            "clinic": "MT 온라인 클리닉",
-            "label": "공식/등록 원문 주소 변경",
-            "before": "https://x.com/MT_DIET_CLINIC",
-            "after": "https://mt-diet-clinic.com/shop/products"
-          },
-          {
-            "type": "info",
-            "clinic_id": "mt-diet",
-            "clinic": "MT 온라인 클리닉",
-            "label": "가격 산정 근거 변경",
-            "before": "SNS 6개월 묶음 단가 홍보만, 12펜 가격 미검증",
-            "after": "공식 개별 치료 플랜 명시 수량·세금 포함 가격; 4펜 가격은 12펜 단순 환산이며 일괄 처방 보장 아님"
-          },
-          {
-            "type": "info",
-            "clinic_id": "mt-diet",
-            "clinic": "MT 온라인 클리닉",
-            "label": "가격 재검증 보류 상태 변경",
-            "before": true,
-            "after": false
-          }
-        ],
-        "lapis-tenjin": [
-          {
-            "type": "price",
-            "clinic_id": "lapis-tenjin",
-            "clinic": "LPC 라피스 클리닉 텐진",
-            "dose": "2.5",
-            "before": null,
-            "after": 39000,
-            "label": "2.5mg 12펜 비교가 변경"
-          },
-          {
-            "type": "price",
-            "clinic_id": "lapis-tenjin",
-            "clinic": "LPC 라피스 클리닉 텐진",
-            "dose": "5",
-            "before": null,
-            "after": 63000,
-            "label": "5mg 12펜 비교가 변경"
-          },
-          {
-            "type": "price",
-            "clinic_id": "lapis-tenjin",
-            "clinic": "LPC 라피스 클리닉 텐진",
-            "dose": "7.5",
-            "before": null,
-            "after": 81000,
-            "label": "7.5mg 12펜 비교가 변경"
-          },
-          {
-            "type": "price",
-            "clinic_id": "lapis-tenjin",
-            "clinic": "LPC 라피스 클리닉 텐진",
-            "dose": "10",
-            "before": null,
-            "after": 99000,
-            "label": "10mg 12펜 비교가 변경"
-          },
-          {
-            "type": "info",
-            "clinic_id": "lapis-tenjin",
-            "clinic": "LPC 라피스 클리닉 텐진",
-            "label": "진료·배송 비용 변경",
-            "before": "방일·해외 거주자 초진료 약 4,000엔 안내; 공식 최신 가격·조건 재확인",
-            "after": "방일·해외 거주 초진 4,000엔, 국내 초진 2,000엔, 재진 무료, 증명서 3,000엔"
-          },
-          {
-            "type": "info",
-            "clinic_id": "lapis-tenjin",
-            "clinic": "LPC 라피스 클리닉 텐진",
-            "label": "가격 검증 상태 변경",
-            "before": false,
-            "after": true
-          },
-          {
-            "type": "info",
-            "clinic_id": "lapis-tenjin",
-            "clinic": "LPC 라피스 클리닉 텐진",
-            "label": "가격 산정 근거 변경",
-            "before": "공식 용량별 12주 가격 재확인 전 (가격 비교 제외)",
-            "after": "9월 1일 이후 진료일 적용 공식 4펜 가격 × 3; 12펜 일괄 처방 미확인"
-          },
-          {
-            "type": "info",
-            "clinic_id": "lapis-tenjin",
-            "clinic": "LPC 라피스 클리닉 텐진",
-            "label": "가격 재검증 보류 상태 변경",
-            "before": true,
-            "after": false
-          },
-          {
-            "type": "info",
-            "clinic_id": "lapis-tenjin",
-            "clinic": "LPC 라피스 클리닉 텐진",
-            "label": "가격 적용일 변경",
-            "before": "",
-            "after": "2026-09-01"
-          },
-          {
-            "type": "info",
-            "clinic_id": "lapis-tenjin",
-            "clinic": "LPC 라피스 클리닉 텐진",
-            "label": "가격 적용 조건 변경",
-            "before": "",
-            "after": "진료일 기준"
-          }
-        ],
-        "national-d57d8ae18a058d": [
-          {
-            "type": "info",
-            "clinic_id": "national-d57d8ae18a058d",
-            "clinic": "品川ストリングスクリニック",
-            "label": "공식 가격 감사 상태 변경",
-            "before": "passed",
-            "after": "page_unavailable"
-          },
-          {
-            "type": "info",
-            "clinic_id": "national-d57d8ae18a058d",
-            "clinic": "品川ストリングスクリニック",
-            "label": "가격 재검증 보류 상태 변경",
-            "before": false,
-            "after": true
-          }
-        ],
-        "national-3b4f3febae2b7a": [
-          {
-            "type": "verified",
-            "clinic_id": "national-3b4f3febae2b7a",
-            "clinic": "医療法人社団鳳凰会 フェニックスメディカルクリニック",
-            "label": "병원 등록/검증 상태 변경",
-            "before": "candidate",
-            "after": "active"
-          },
-          {
-            "type": "price",
-            "clinic_id": "national-3b4f3febae2b7a",
-            "clinic": "医療法人社団鳳凰会 フェニックスメディカルクリニック",
-            "dose": "2.5",
-            "before": null,
-            "after": 72000,
-            "label": "2.5mg 12펜 비교가 변경"
-          },
-          {
-            "type": "info",
-            "clinic_id": "national-3b4f3febae2b7a",
-            "clinic": "医療法人社団鳳凰会 フェニックスメディカルクリニック",
-            "label": "공식/등록 원문 주소 변경",
-            "before": "https://md.mirai-medical.clinic/prefectures13/",
-            "after": "https://phoenix.gr.jp/outpatient/specialty/medical-diet/"
-          },
-          {
-            "type": "info",
-            "clinic_id": "national-3b4f3febae2b7a",
-            "clinic": "医療法人社団鳳凰会 フェニックスメディカルクリニック",
-            "label": "가격 검증 상태 변경",
-            "before": false,
-            "after": true
-          },
-          {
-            "type": "info",
-            "clinic_id": "national-3b4f3febae2b7a",
-            "clinic": "医療法人社団鳳凰会 フェニックスメディカルクリニック",
-            "label": "가격 검증 방식 변경",
-            "before": "",
-            "after": "strict_v2"
-          },
-          {
-            "type": "info",
-            "clinic_id": "national-3b4f3febae2b7a",
-            "clinic": "医療法人社団鳳凰会 フェニックスメディカルクリニック",
-            "label": "공식 가격 감사 상태 변경",
-            "before": "",
-            "after": "passed"
-          },
-          {
-            "type": "info",
-            "clinic_id": "national-3b4f3febae2b7a",
-            "clinic": "医療法人社団鳳凰会 フェニックスメディカルクリニック",
-            "label": "가격 산정 근거 변경",
-            "before": "공식 의료기관 DB·비교 사이트에서 발견한 후보, 가격 원문 검증 전",
-            "after": "독립 증거검증: 원문 단위·용량·금액 확인; 12펜 환산 근거는 price_evidence에 용량별 저장"
-          },
-          {
-            "type": "info",
-            "clinic_id": "national-3b4f3febae2b7a",
-            "clinic": "医療法人社団鳳凰会 フェニックスメディカルクリニック",
-            "label": "병원 추가 정보 변경",
-            "before": "공식 사이트 후보 발견, 병원명 교차 검증 실패: https://phoenix.gr.jp/outpatient/specialty/medical-diet/",
-            "after": "공식 페이지의 용량·단위가 명확한 금액만 등록. 외국인 처방·배송·12펜 일괄 구매 여부 별도 확인."
-          },
-          {
-            "type": "info",
-            "clinic_id": "national-3b4f3febae2b7a",
-            "clinic": "医療法人社団鳳凰会 フェニックスメディカルクリニック",
-            "label": "가격 재검증 보류 상태 변경",
-            "before": "",
-            "after": false
-          }
-        ]
-      },
-      "items": [
-        {
-          "type": "evidence",
-          "clinic_id": "marugoto",
-          "clinic": "마루고토 뷰티",
-          "dose": "2.5",
-          "before": null,
-          "after": {
-            "pens": 12,
-            "raw_yen": 28000,
-            "source_url": "https://marugotoclinic.jp/beauty.html",
-            "tax": "세금 포함"
-          },
-          "label": "2.5mg 공식 가격 근거 변경"
-        },
-        {
-          "type": "evidence",
-          "clinic_id": "marugoto",
-          "clinic": "마루고토 뷰티",
-          "dose": "5",
-          "before": null,
-          "after": {
-            "pens": 12,
-            "raw_yen": 51500,
-            "source_url": "https://marugotoclinic.jp/beauty.html",
-            "tax": "세금 포함"
-          },
-          "label": "5mg 공식 가격 근거 변경"
-        },
-        {
-          "type": "evidence",
-          "clinic_id": "marugoto",
-          "clinic": "마루고토 뷰티",
-          "dose": "7.5",
-          "before": null,
-          "after": {
-            "pens": 12,
-            "raw_yen": 70500,
-            "source_url": "https://marugotoclinic.jp/beauty.html",
-            "tax": "세금 포함"
-          },
-          "label": "7.5mg 공식 가격 근거 변경"
-        },
-        {
-          "type": "evidence",
-          "clinic_id": "marugoto",
-          "clinic": "마루고토 뷰티",
-          "dose": "10",
-          "before": null,
-          "after": {
-            "pens": 12,
-            "raw_yen": 92500,
-            "source_url": "https://marugotoclinic.jp/beauty.html",
-            "tax": "세금 포함"
-          },
-          "label": "10mg 공식 가격 근거 변경"
-        },
-        {
-          "type": "info",
-          "clinic_id": "marugoto",
-          "clinic": "마루고토 뷰티",
-          "label": "진료·배송 비용 변경",
-          "before": "진찰료·배송료 포함",
-          "after": "진찰료·배송료·세금 포함"
-        },
-        {
-          "type": "info",
-          "clinic_id": "marugoto",
-          "clinic": "마루고토 뷰티",
-          "label": "가격 산정 근거 변경",
-          "before": "공식 12펜 묶음",
-          "after": "공식 12펜 진료·배송·세금 포함 총액; 12펜 열에 없는 용량은 미표시"
-        },
-        {
-          "type": "info",
-          "clinic_id": "marugoto",
-          "clinic": "마루고토 뷰티",
-          "label": "가격 재검증 보류 상태 변경",
-          "before": true,
-          "after": false
-        },
-        {
-          "type": "info",
-          "clinic_id": "marugoto",
-          "clinic": "마루고토 뷰티",
-          "label": "가격 적용일 변경",
-          "before": "",
-          "after": "2026-08-01"
-        },
-        {
-          "type": "info",
-          "clinic_id": "marugoto",
-          "clinic": "마루고토 뷰티",
-          "label": "가격 적용 조건 변경",
-          "before": "",
-          "after": "개정 가격"
-        },
-        {
-          "type": "evidence",
-          "clinic_id": "origami",
-          "clinic": "ORIGAMI CLINIC",
-          "dose": "2.5",
-          "before": null,
-          "after": {
-            "pens": 12,
-            "raw_yen": 35970,
-            "source_url": "https://origami-clinic.com/products/%E3%83%9E%E3%83%B3%E3%82%B8%E3%83%A3%E3%83%AD-3%E3%83%B6%E6%9C%88%E5%88%86-25mg",
-            "tax": "세금 포함"
-          },
-          "label": "2.5mg 공식 가격 근거 변경"
-        },
-        {
-          "type": "evidence",
-          "clinic_id": "origami",
-          "clinic": "ORIGAMI CLINIC",
-          "dose": "5",
-          "before": null,
-          "after": {
-            "pens": 12,
-            "raw_yen": 69000,
-            "source_url": "https://origami-clinic.com/products/%E3%83%9E%E3%83%B3%E3%82%B8%E3%83%A3%E3%83%AD-3%E3%83%B6%E6%9C%88%E5%88%86-50mg",
-            "tax": "세금 포함"
-          },
-          "label": "5mg 공식 가격 근거 변경"
-        },
-        {
-          "type": "evidence",
-          "clinic_id": "origami",
-          "clinic": "ORIGAMI CLINIC",
-          "dose": "7.5",
-          "before": null,
-          "after": {
-            "pens": 12,
-            "raw_yen": 102000,
-            "source_url": "https://origami-clinic.com/products/%E3%83%9E%E3%83%B3%E3%82%B8%E3%83%A3%E3%83%AD-3%E3%83%B6%E6%9C%88%E5%88%86-75mg",
-            "tax": "세금 포함"
-          },
-          "label": "7.5mg 공식 가격 근거 변경"
-        },
-        {
-          "type": "evidence",
-          "clinic_id": "origami",
-          "clinic": "ORIGAMI CLINIC",
-          "dose": "10",
-          "before": null,
-          "after": {
-            "pens": 4,
-            "raw_yen": 46000,
-            "source_url": "https://origami-clinic.com/products/%E3%83%9E%E3%83%B3%E3%82%B8%E3%83%A3%E3%83%AD-100mg",
-            "tax": "세금 포함"
-          },
-          "label": "10mg 공식 가격 근거 변경"
-        },
-        {
-          "type": "evidence",
-          "clinic_id": "origami",
-          "clinic": "ORIGAMI CLINIC",
-          "dose": "12.5",
-          "before": null,
-          "after": {
-            "pens": 4,
-            "raw_yen": 58000,
-            "source_url": "https://origami-clinic.com/products/%E3%83%9E%E3%83%B3%E3%82%B8%E3%83%A3%E3%83%AD-125mg",
-            "tax": "세금 포함"
-          },
-          "label": "12.5mg 공식 가격 근거 변경"
-        },
-        {
-          "type": "evidence",
-          "clinic_id": "origami",
-          "clinic": "ORIGAMI CLINIC",
-          "dose": "15",
-          "before": null,
-          "after": {
-            "pens": 4,
-            "raw_yen": 70000,
-            "source_url": "https://origami-clinic.com/products/%E3%83%9E%E3%83%B3%E3%82%B8%E3%83%A3%E3%83%AD-150mg",
-            "tax": "세금 포함"
-          },
-          "label": "15mg 공식 가격 근거 변경"
-        },
-        {
-          "type": "info",
-          "clinic_id": "origami",
-          "clinic": "ORIGAMI CLINIC",
-          "label": "공식/등록 원문 주소 변경",
-          "before": "https://origami-clinic.com/",
-          "after": "https://origami-clinic.com/collections/mounjaro-zepbound"
-        },
-        {
-          "type": "info",
-          "clinic_id": "origami",
-          "clinic": "ORIGAMI CLINIC",
-          "label": "가격 산정 근거 변경",
-          "before": "2.5·5·7.5mg 공식 12펜, 고용량 4펜×3",
-          "after": "공식 개별 치료 플랜 명시 수량·세금 포함 가격; 4펜 가격은 12펜 단순 환산이며 일괄 처방 보장 아님"
-        },
-        {
-          "type": "info",
-          "clinic_id": "origami",
-          "clinic": "ORIGAMI CLINIC",
-          "label": "가격 재검증 보류 상태 변경",
-          "before": true,
-          "after": false
-        },
-        {
-          "type": "info",
-          "clinic_id": "origami",
-          "clinic": "ORIGAMI CLINIC",
-          "label": "예약 상태 변경",
-          "before": "",
-          "after": "공식 안내: 정기 신규 접수 일시 중단; 일반 진료 여부 별도 확인"
-        },
-        {
-          "type": "price",
-          "clinic_id": "mt-diet",
-          "clinic": "MT 온라인 클리닉",
-          "dose": "2.5",
-          "before": null,
-          "after": 43500,
-          "label": "2.5mg 12펜 비교가 변경"
-        },
-        {
-          "type": "price",
-          "clinic_id": "mt-diet",
-          "clinic": "MT 온라인 클리닉",
-          "dose": "5",
-          "before": null,
-          "after": 87000,
-          "label": "5mg 12펜 비교가 변경"
-        },
-        {
-          "type": "price",
-          "clinic_id": "mt-diet",
-          "clinic": "MT 온라인 클리닉",
-          "dose": "7.5",
-          "before": null,
-          "after": 120000,
-          "label": "7.5mg 12펜 비교가 변경"
-        },
-        {
-          "type": "price",
-          "clinic_id": "mt-diet",
-          "clinic": "MT 온라인 클리닉",
-          "dose": "10",
-          "before": null,
-          "after": 164100,
-          "label": "10mg 12펜 비교가 변경"
-        },
-        {
-          "type": "price",
-          "clinic_id": "mt-diet",
-          "clinic": "MT 온라인 클리닉",
-          "dose": "12.5",
-          "before": null,
-          "after": 203100,
-          "label": "12.5mg 12펜 비교가 변경"
-        },
-        {
-          "type": "price",
-          "clinic_id": "mt-diet",
-          "clinic": "MT 온라인 클리닉",
-          "dose": "15",
-          "before": null,
-          "after": 238800,
-          "label": "15mg 12펜 비교가 변경"
-        },
-        {
-          "type": "info",
-          "clinic_id": "mt-diet",
-          "clinic": "MT 온라인 클리닉",
-          "label": "공식/등록 원문 주소 변경",
-          "before": "https://x.com/MT_DIET_CLINIC",
-          "after": "https://mt-diet-clinic.com/shop/products"
-        },
-        {
-          "type": "info",
-          "clinic_id": "mt-diet",
-          "clinic": "MT 온라인 클리닉",
-          "label": "가격 산정 근거 변경",
-          "before": "SNS 6개월 묶음 단가 홍보만, 12펜 가격 미검증",
-          "after": "공식 개별 치료 플랜 명시 수량·세금 포함 가격; 4펜 가격은 12펜 단순 환산이며 일괄 처방 보장 아님"
-        },
-        {
-          "type": "info",
-          "clinic_id": "mt-diet",
-          "clinic": "MT 온라인 클리닉",
-          "label": "가격 재검증 보류 상태 변경",
-          "before": true,
-          "after": false
-        },
-        {
-          "type": "price",
-          "clinic_id": "lapis-tenjin",
-          "clinic": "LPC 라피스 클리닉 텐진",
-          "dose": "2.5",
-          "before": null,
-          "after": 39000,
-          "label": "2.5mg 12펜 비교가 변경"
-        },
-        {
-          "type": "price",
-          "clinic_id": "lapis-tenjin",
-          "clinic": "LPC 라피스 클리닉 텐진",
-          "dose": "5",
-          "before": null,
-          "after": 63000,
-          "label": "5mg 12펜 비교가 변경"
-        },
-        {
-          "type": "price",
-          "clinic_id": "lapis-tenjin",
-          "clinic": "LPC 라피스 클리닉 텐진",
-          "dose": "7.5",
-          "before": null,
-          "after": 81000,
-          "label": "7.5mg 12펜 비교가 변경"
-        },
-        {
-          "type": "price",
-          "clinic_id": "lapis-tenjin",
-          "clinic": "LPC 라피스 클리닉 텐진",
-          "dose": "10",
-          "before": null,
-          "after": 99000,
-          "label": "10mg 12펜 비교가 변경"
-        },
-        {
-          "type": "info",
-          "clinic_id": "lapis-tenjin",
-          "clinic": "LPC 라피스 클리닉 텐진",
-          "label": "진료·배송 비용 변경",
-          "before": "방일·해외 거주자 초진료 약 4,000엔 안내; 공식 최신 가격·조건 재확인",
-          "after": "방일·해외 거주 초진 4,000엔, 국내 초진 2,000엔, 재진 무료, 증명서 3,000엔"
-        },
-        {
-          "type": "info",
-          "clinic_id": "lapis-tenjin",
-          "clinic": "LPC 라피스 클리닉 텐진",
-          "label": "가격 검증 상태 변경",
-          "before": false,
-          "after": true
-        },
-        {
-          "type": "info",
-          "clinic_id": "lapis-tenjin",
-          "clinic": "LPC 라피스 클리닉 텐진",
-          "label": "가격 산정 근거 변경",
-          "before": "공식 용량별 12주 가격 재확인 전 (가격 비교 제외)",
-          "after": "9월 1일 이후 진료일 적용 공식 4펜 가격 × 3; 12펜 일괄 처방 미확인"
-        },
-        {
-          "type": "info",
-          "clinic_id": "lapis-tenjin",
-          "clinic": "LPC 라피스 클리닉 텐진",
-          "label": "가격 재검증 보류 상태 변경",
-          "before": true,
-          "after": false
-        },
-        {
-          "type": "info",
-          "clinic_id": "lapis-tenjin",
-          "clinic": "LPC 라피스 클리닉 텐진",
-          "label": "가격 적용일 변경",
-          "before": "",
-          "after": "2026-09-01"
-        },
-        {
-          "type": "info",
-          "clinic_id": "lapis-tenjin",
-          "clinic": "LPC 라피스 클리닉 텐진",
-          "label": "가격 적용 조건 변경",
-          "before": "",
-          "after": "진료일 기준"
-        },
-        {
-          "type": "info",
-          "clinic_id": "national-d57d8ae18a058d",
-          "clinic": "品川ストリングスクリニック",
-          "label": "공식 가격 감사 상태 변경",
-          "before": "passed",
-          "after": "page_unavailable"
-        },
-        {
-          "type": "info",
-          "clinic_id": "national-d57d8ae18a058d",
-          "clinic": "品川ストリングスクリニック",
-          "label": "가격 재검증 보류 상태 변경",
-          "before": false,
-          "after": true
-        },
-        {
-          "type": "verified",
-          "clinic_id": "national-3b4f3febae2b7a",
-          "clinic": "医療法人社団鳳凰会 フェニックスメディカルクリニック",
-          "label": "병원 등록/검증 상태 변경",
-          "before": "candidate",
-          "after": "active"
-        },
-        {
-          "type": "price",
-          "clinic_id": "national-3b4f3febae2b7a",
-          "clinic": "医療法人社団鳳凰会 フェニックスメディカルクリニック",
-          "dose": "2.5",
-          "before": null,
-          "after": 72000,
-          "label": "2.5mg 12펜 비교가 변경"
-        },
-        {
-          "type": "info",
-          "clinic_id": "national-3b4f3febae2b7a",
-          "clinic": "医療法人社団鳳凰会 フェニックスメディカルクリニック",
-          "label": "공식/등록 원문 주소 변경",
-          "before": "https://md.mirai-medical.clinic/prefectures13/",
-          "after": "https://phoenix.gr.jp/outpatient/specialty/medical-diet/"
-        },
-        {
-          "type": "info",
-          "clinic_id": "national-3b4f3febae2b7a",
-          "clinic": "医療法人社団鳳凰会 フェニックスメディカルクリニック",
-          "label": "가격 검증 상태 변경",
-          "before": false,
-          "after": true
-        },
-        {
-          "type": "info",
-          "clinic_id": "national-3b4f3febae2b7a",
-          "clinic": "医療法人社団鳳凰会 フェニックスメディカルクリニック",
-          "label": "가격 검증 방식 변경",
-          "before": "",
-          "after": "strict_v2"
-        },
-        {
-          "type": "info",
-          "clinic_id": "national-3b4f3febae2b7a",
-          "clinic": "医療法人社団鳳凰会 フェニックスメディカルクリニック",
-          "label": "공식 가격 감사 상태 변경",
-          "before": "",
-          "after": "passed"
-        },
-        {
-          "type": "info",
-          "clinic_id": "national-3b4f3febae2b7a",
-          "clinic": "医療法人社団鳳凰会 フェニックスメディカルクリニック",
-          "label": "가격 산정 근거 변경",
-          "before": "공식 의료기관 DB·비교 사이트에서 발견한 후보, 가격 원문 검증 전",
-          "after": "독립 증거검증: 원문 단위·용량·금액 확인; 12펜 환산 근거는 price_evidence에 용량별 저장"
-        },
-        {
-          "type": "info",
-          "clinic_id": "national-3b4f3febae2b7a",
-          "clinic": "医療法人社団鳳凰会 フェニックスメディカルクリニック",
-          "label": "병원 추가 정보 변경",
-          "before": "공식 사이트 후보 발견, 병원명 교차 검증 실패: https://phoenix.gr.jp/outpatient/specialty/medical-diet/",
-          "after": "공식 페이지의 용량·단위가 명확한 금액만 등록. 외국인 처방·배송·12펜 일괄 구매 여부 별도 확인."
-        },
-        {
-          "type": "info",
-          "clinic_id": "national-3b4f3febae2b7a",
-          "clinic": "医療法人社団鳳凰会 フェニックスメディカルクリニック",
-          "label": "가격 재검증 보류 상태 변경",
-          "before": "",
-          "after": false
         }
       ]
     }
