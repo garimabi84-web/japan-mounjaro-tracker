@@ -11,12 +11,12 @@ from discover import CATALOG, UA, now
 from enrich_official import official_host, set_identity, apply_confirmed_identity
 from strict_price_parser import extract_with_evidence, store_price_conflicts
 
-DRUG=re.compile('マンジャロ|mounjaro',re.I)
-FOLLOW=re.compile('マンジャロ|mounjaro|medical[-_/ ]?diet|glp[-_/]?1|ダイエット|自由診療|料金|価格|美容',re.I)
+DRUG=re.compile('マンジャロ|mounjaro|마운자로|만자로',re.I)
+FOLLOW=re.compile('マンジャロ|mounjaro|마운자로|만자로|가격|요금|medical[-_/ ]?diet|glp[-_/]?1|ダイエット|自由診療|料金|価格|美容',re.I)
 TEMPORARY=re.compile('期間限定|初回限定|キャンペーン価格|クーポン適用')
 
 def normalized(s):
-    return re.sub(r'[^a-z0-9ぁ-んァ-ヴ一-龥]','',unicodedata.normalize('NFKC',str(s)).lower())
+    return re.sub(r'[^a-z0-9가-힣ぁ-んァ-ヴ一-龥]','',unicodedata.normalize('NFKC',str(s)).lower())
 
 def parse_price(html,source_url=''):
     prices,evidence=extract_with_evidence(html,source_url)
@@ -26,6 +26,7 @@ def validate_page(item,original,response):
     root=official_host(original)
     if not response.ok or official_host(response.url)!=root:return None
     if len(response.content)>5_000_000:return None
+    if root.endswith(('.pages.dev','.vercel.app','.netlify.app')) and not (item.get('mhlw_identity_matched') or item.get('identity_source')):return None
     soup=BeautifulSoup(response.content,'html.parser')
     txt=soup.get_text(' ',strip=True)
     if not DRUG.search(txt) or TEMPORARY.search(txt[:5000]):return None
@@ -139,7 +140,9 @@ def run():
         item['official_checked_at']=now()
         item['official_attempts']=item.get('official_attempts',0)+1
         if not data:
-            item['candidate_review_reason']='공식 페이지 접근·기관 동일성·제품별 가격 단위 중 하나 이상 검증 실패'
+            if item.get('website_name_matched') and not item.get('identity_verified'):
+                item['candidate_review_reason']='웹사이트 명칭 확인 · 의료기관 등록명 및 운영 주체 별도 확인 필요'
+            else:item['candidate_review_reason']='공식 페이지 접근·기관 동일성·제품별 가격 단위 중 하나 이상 검증 실패'
             continue
         if data.get('conflicts'):
             store_price_conflicts(item,data,data.get('url',''),now())
