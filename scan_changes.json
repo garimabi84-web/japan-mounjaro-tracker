@@ -1,72 +1,53 @@
 {
   "schema": 2,
   "latest": {
-    "at": "2026-12-05T09:52:36+09:00",
-    "total": 8,
+    "at": "2026-12-05T13:36:27+09:00",
+    "total": 6,
     "counts": {
       "new": 0,
       "verified": 0,
       "price": 0,
       "evidence": 0,
       "promotion": 0,
-      "info": 3,
+      "info": 1,
       "status": 0,
       "source": 5
     },
     "clinic_ids": [
-      "mirai-medical-tokyo",
-      "sururim-tenjin",
-      "found-cbf6c279612d",
-      "shinjuku-eki",
+      "found-9934ba42db54",
+      "japan-net-clinic",
+      "national-eb9ce7a53b11a3",
       "found-5603b6ae84fe",
-      "national-1a05485e884ae8",
-      "national-14d89a77299a56"
+      "national-14d89a77299a56",
+      "modena"
     ],
     "by_clinic": {
-      "mirai-medical-tokyo": [
+      "found-9934ba42db54": [
         {
           "type": "info",
-          "clinic_id": "mirai-medical-tokyo",
-          "clinic": "미라이 메디컬 클리닉 · 도쿄 온라인",
-          "label": "가격 산정 근거 변경",
-          "before": "공식 3개월(12펜) 약값 · 원문 기준 2026-11-19 · 조회일 2026-12-04; 12.5·15mg 금액 미확인",
-          "after": "공식 3개월(12펜) 약값 · 원문 기준 2026-11-19 · 조회일 2026-12-05; 12.5·15mg 금액 미확인"
-        }
-      ],
-      "sururim-tenjin": [
-        {
-          "type": "info",
-          "clinic_id": "sururim-tenjin",
-          "clinic": "슬림클리닉 · 후쿠오카 텐진 제휴지점",
-          "label": "가격 산정 근거 변경",
-          "before": "공식 3개월(12펜) 약값 · 원문 기준 2026-12-01 · 조회일 2026-12-01",
-          "after": "공식 3개월(12펜) 약값 · 원문 기준 2026-12-01 · 조회일 2026-12-05"
-        },
-        {
-          "type": "source",
-          "clinic_id": "sururim-tenjin",
-          "clinic": "슬림클리닉 · 후쿠오카 텐진 제휴지점",
-          "source_url": "https://kr.slim-clinic.beauty/",
-          "label": "공식 출처 변경 · 가격 재검증 완료"
-        }
-      ],
-      "found-cbf6c279612d": [
-        {
-          "type": "info",
-          "clinic_id": "found-cbf6c279612d",
-          "clinic": "GLP-1オンラインクリニック",
+          "clinic_id": "found-9934ba42db54",
+          "clinic": "TOKYO SUSHIJARO CLINIC",
           "label": "병원 추가 정보 변경",
-          "before": "공개 검색에서 발견된 이름으로 실제 의료기관 여부부터 확인해야 합니다.",
-          "after": "공식 사이트 후보 발견, 병원명 교차 검증 실패: https://www.healthline.com/health/drugs/glp-1-long-term-side-effects"
+          "before": "공개 공식 사이트 검색에서 발견된 페이지. 실제 의료기관·기관명·가격 확인 전.",
+          "after": "공식 사이트 후보 발견, 병원명 교차 검증 실패: https://tokyo-sushi-clinic.pages.dev/"
         }
       ],
-      "shinjuku-eki": [
+      "japan-net-clinic": [
         {
           "type": "source",
-          "clinic_id": "shinjuku-eki",
-          "clinic": "신주쿠역앞 클리닉",
-          "source_url": "https://www.shinjyuku-ekimae-clinic.info/naika/mounjaro.html",
+          "clinic_id": "japan-net-clinic",
+          "clinic": "JAPAN NET CLINIC (긴자)",
+          "source_url": "https://japannetclinic.com/",
           "label": "공식 출처 변경 · 가격 재검증 완료"
+        }
+      ],
+      "national-eb9ce7a53b11a3": [
+        {
+          "type": "source",
+          "clinic_id": "national-eb9ce7a53b11a3",
+          "clinic": "ピオーネ ビューティー クリニック",
+          "source_url": "https://pione-beautyclinic.com/price",
+          "label": "공식 출처 내용 변경 감지 · 가격 재확인 필요"
         }
       ],
       "found-5603b6ae84fe": [
@@ -78,15 +59,6 @@
           "label": "공식 출처 내용 변경 감지 · 가격 재확인 필요"
         }
       ],
-      "national-1a05485e884ae8": [
-        {
-          "type": "source",
-          "clinic_id": "national-1a05485e884ae8",
-          "clinic": "ノアクリニック",
-          "source_url": "https://noa-clinic.jp/cosmetic-dermatology/price",
-          "label": "공식 출처 내용 변경 감지 · 가격 재확인 필요"
-        }
-      ],
       "national-14d89a77299a56": [
         {
           "type": "source",
@@ -95,46 +67,39 @@
           "source_url": "https://nihonbashi.clinic/",
           "label": "공식 출처 내용 변경 감지 · 가격 재확인 필요"
         }
+      ],
+      "modena": [
+        {
+          "type": "source",
+          "clinic_id": "modena",
+          "clinic": "모데나 클리닉 텐진",
+          "source_url": "https://modena-clinic.com/menu/4430",
+          "label": "공식 출처 변경 · 가격 재검증 완료"
+        }
       ]
     },
     "items": [
       {
         "type": "info",
-        "clinic_id": "mirai-medical-tokyo",
-        "clinic": "미라이 메디컬 클리닉 · 도쿄 온라인",
-        "label": "가격 산정 근거 변경",
-        "before": "공식 3개월(12펜) 약값 · 원문 기준 2026-11-19 · 조회일 2026-12-04; 12.5·15mg 금액 미확인",
-        "after": "공식 3개월(12펜) 약값 · 원문 기준 2026-11-19 · 조회일 2026-12-05; 12.5·15mg 금액 미확인"
-      },
-      {
-        "type": "info",
-        "clinic_id": "sururim-tenjin",
-        "clinic": "슬림클리닉 · 후쿠오카 텐진 제휴지점",
-        "label": "가격 산정 근거 변경",
-        "before": "공식 3개월(12펜) 약값 · 원문 기준 2026-12-01 · 조회일 2026-12-01",
-        "after": "공식 3개월(12펜) 약값 · 원문 기준 2026-12-01 · 조회일 2026-12-05"
-      },
-      {
-        "type": "info",
-        "clinic_id": "found-cbf6c279612d",
-        "clinic": "GLP-1オンラインクリニック",
+        "clinic_id": "found-9934ba42db54",
+        "clinic": "TOKYO SUSHIJARO CLINIC",
         "label": "병원 추가 정보 변경",
-        "before": "공개 검색에서 발견된 이름으로 실제 의료기관 여부부터 확인해야 합니다.",
-        "after": "공식 사이트 후보 발견, 병원명 교차 검증 실패: https://www.healthline.com/health/drugs/glp-1-long-term-side-effects"
+        "before": "공개 공식 사이트 검색에서 발견된 페이지. 실제 의료기관·기관명·가격 확인 전.",
+        "after": "공식 사이트 후보 발견, 병원명 교차 검증 실패: https://tokyo-sushi-clinic.pages.dev/"
       },
       {
         "type": "source",
-        "clinic_id": "shinjuku-eki",
-        "clinic": "신주쿠역앞 클리닉",
-        "source_url": "https://www.shinjyuku-ekimae-clinic.info/naika/mounjaro.html",
+        "clinic_id": "japan-net-clinic",
+        "clinic": "JAPAN NET CLINIC (긴자)",
+        "source_url": "https://japannetclinic.com/",
         "label": "공식 출처 변경 · 가격 재검증 완료"
       },
       {
         "type": "source",
-        "clinic_id": "sururim-tenjin",
-        "clinic": "슬림클리닉 · 후쿠오카 텐진 제휴지점",
-        "source_url": "https://kr.slim-clinic.beauty/",
-        "label": "공식 출처 변경 · 가격 재검증 완료"
+        "clinic_id": "national-eb9ce7a53b11a3",
+        "clinic": "ピオーネ ビューティー クリニック",
+        "source_url": "https://pione-beautyclinic.com/price",
+        "label": "공식 출처 내용 변경 감지 · 가격 재확인 필요"
       },
       {
         "type": "source",
@@ -145,21 +110,145 @@
       },
       {
         "type": "source",
-        "clinic_id": "national-1a05485e884ae8",
-        "clinic": "ノアクリニック",
-        "source_url": "https://noa-clinic.jp/cosmetic-dermatology/price",
-        "label": "공식 출처 내용 변경 감지 · 가격 재확인 필요"
-      },
-      {
-        "type": "source",
         "clinic_id": "national-14d89a77299a56",
         "clinic": "日本橋クリニック人形町院内科皮膚科心療内科",
         "source_url": "https://nihonbashi.clinic/",
         "label": "공식 출처 내용 변경 감지 · 가격 재확인 필요"
+      },
+      {
+        "type": "source",
+        "clinic_id": "modena",
+        "clinic": "모데나 클리닉 텐진",
+        "source_url": "https://modena-clinic.com/menu/4430",
+        "label": "공식 출처 변경 · 가격 재검증 완료"
       }
     ]
   },
   "runs": [
+    {
+      "at": "2026-12-05T13:36:27+09:00",
+      "total": 6,
+      "counts": {
+        "new": 0,
+        "verified": 0,
+        "price": 0,
+        "evidence": 0,
+        "promotion": 0,
+        "info": 1,
+        "status": 0,
+        "source": 5
+      },
+      "clinic_ids": [
+        "found-9934ba42db54",
+        "japan-net-clinic",
+        "national-eb9ce7a53b11a3",
+        "found-5603b6ae84fe",
+        "national-14d89a77299a56",
+        "modena"
+      ],
+      "by_clinic": {
+        "found-9934ba42db54": [
+          {
+            "type": "info",
+            "clinic_id": "found-9934ba42db54",
+            "clinic": "TOKYO SUSHIJARO CLINIC",
+            "label": "병원 추가 정보 변경",
+            "before": "공개 공식 사이트 검색에서 발견된 페이지. 실제 의료기관·기관명·가격 확인 전.",
+            "after": "공식 사이트 후보 발견, 병원명 교차 검증 실패: https://tokyo-sushi-clinic.pages.dev/"
+          }
+        ],
+        "japan-net-clinic": [
+          {
+            "type": "source",
+            "clinic_id": "japan-net-clinic",
+            "clinic": "JAPAN NET CLINIC (긴자)",
+            "source_url": "https://japannetclinic.com/",
+            "label": "공식 출처 변경 · 가격 재검증 완료"
+          }
+        ],
+        "national-eb9ce7a53b11a3": [
+          {
+            "type": "source",
+            "clinic_id": "national-eb9ce7a53b11a3",
+            "clinic": "ピオーネ ビューティー クリニック",
+            "source_url": "https://pione-beautyclinic.com/price",
+            "label": "공식 출처 내용 변경 감지 · 가격 재확인 필요"
+          }
+        ],
+        "found-5603b6ae84fe": [
+          {
+            "type": "source",
+            "clinic_id": "found-5603b6ae84fe",
+            "clinic": "西台仁愛歯科クリニック",
+            "source_url": "https://jinai.net/clinicfor-glp1",
+            "label": "공식 출처 내용 변경 감지 · 가격 재확인 필요"
+          }
+        ],
+        "national-14d89a77299a56": [
+          {
+            "type": "source",
+            "clinic_id": "national-14d89a77299a56",
+            "clinic": "日本橋クリニック人形町院内科皮膚科心療内科",
+            "source_url": "https://nihonbashi.clinic/",
+            "label": "공식 출처 내용 변경 감지 · 가격 재확인 필요"
+          }
+        ],
+        "modena": [
+          {
+            "type": "source",
+            "clinic_id": "modena",
+            "clinic": "모데나 클리닉 텐진",
+            "source_url": "https://modena-clinic.com/menu/4430",
+            "label": "공식 출처 변경 · 가격 재검증 완료"
+          }
+        ]
+      },
+      "items": [
+        {
+          "type": "info",
+          "clinic_id": "found-9934ba42db54",
+          "clinic": "TOKYO SUSHIJARO CLINIC",
+          "label": "병원 추가 정보 변경",
+          "before": "공개 공식 사이트 검색에서 발견된 페이지. 실제 의료기관·기관명·가격 확인 전.",
+          "after": "공식 사이트 후보 발견, 병원명 교차 검증 실패: https://tokyo-sushi-clinic.pages.dev/"
+        },
+        {
+          "type": "source",
+          "clinic_id": "japan-net-clinic",
+          "clinic": "JAPAN NET CLINIC (긴자)",
+          "source_url": "https://japannetclinic.com/",
+          "label": "공식 출처 변경 · 가격 재검증 완료"
+        },
+        {
+          "type": "source",
+          "clinic_id": "national-eb9ce7a53b11a3",
+          "clinic": "ピオーネ ビューティー クリニック",
+          "source_url": "https://pione-beautyclinic.com/price",
+          "label": "공식 출처 내용 변경 감지 · 가격 재확인 필요"
+        },
+        {
+          "type": "source",
+          "clinic_id": "found-5603b6ae84fe",
+          "clinic": "西台仁愛歯科クリニック",
+          "source_url": "https://jinai.net/clinicfor-glp1",
+          "label": "공식 출처 내용 변경 감지 · 가격 재확인 필요"
+        },
+        {
+          "type": "source",
+          "clinic_id": "national-14d89a77299a56",
+          "clinic": "日本橋クリニック人形町院内科皮膚科心療内科",
+          "source_url": "https://nihonbashi.clinic/",
+          "label": "공식 출처 내용 변경 감지 · 가격 재확인 필요"
+        },
+        {
+          "type": "source",
+          "clinic_id": "modena",
+          "clinic": "모데나 클리닉 텐진",
+          "source_url": "https://modena-clinic.com/menu/4430",
+          "label": "공식 출처 변경 · 가격 재검증 완료"
+        }
+      ]
+    },
     {
       "at": "2026-12-05T09:52:36+09:00",
       "total": 8,
@@ -19113,649 +19202,6 @@
           "label": "가격 재검증 보류 상태 변경",
           "before": true,
           "after": false
-        }
-      ]
-    },
-    {
-      "at": "2026-12-01T10:33:35+09:00",
-      "total": 37,
-      "counts": {
-        "new": 0,
-        "verified": 1,
-        "price": 7,
-        "evidence": 0,
-        "promotion": 0,
-        "info": 17,
-        "status": 0,
-        "source": 12
-      },
-      "clinic_ids": [
-        "silk-visit",
-        "silk-online",
-        "aurelia",
-        "modena",
-        "ckk",
-        "sururim-tenjin",
-        "national-5f22927fd64d20",
-        "national-bb6508527203ad",
-        "national-d57d8ae18a058d",
-        "shinjuku-eki",
-        "koyomi",
-        "ub-online",
-        "japan-net-clinic",
-        "national-8f744e0ac87a1a",
-        "found-5603b6ae84fe",
-        "national-bf5d703eefa05b"
-      ],
-      "by_clinic": {
-        "silk-visit": [
-          {
-            "type": "info",
-            "clinic_id": "silk-visit",
-            "clinic": "도쿄 실크 클리닉 · 방문",
-            "label": "가격 재검증 보류 상태 변경",
-            "before": "",
-            "after": true
-          },
-          {
-            "type": "source",
-            "clinic_id": "silk-visit",
-            "clinic": "도쿄 실크 클리닉 · 방문",
-            "source_url": "https://tokyosilkclinic.com/menu/909",
-            "label": "공식 출처 내용 변경 감지 · 가격 재확인 필요"
-          }
-        ],
-        "silk-online": [
-          {
-            "type": "info",
-            "clinic_id": "silk-online",
-            "clinic": "도쿄 실크 클리닉 · 온라인",
-            "label": "가격 재검증 보류 상태 변경",
-            "before": "",
-            "after": true
-          }
-        ],
-        "aurelia": [
-          {
-            "type": "info",
-            "clinic_id": "aurelia",
-            "clinic": "AURELIA ONLINE / Chiaro 클리닉",
-            "label": "가격 재검증 보류 상태 변경",
-            "before": false,
-            "after": true
-          },
-          {
-            "type": "source",
-            "clinic_id": "aurelia",
-            "clinic": "AURELIA ONLINE / Chiaro 클리닉",
-            "source_url": "https://aurelia-online.jp/price.html",
-            "label": "공식 출처 내용 변경 감지 · 가격 재확인 필요"
-          }
-        ],
-        "modena": [
-          {
-            "type": "info",
-            "clinic_id": "modena",
-            "clinic": "모데나 클리닉 텐진",
-            "label": "가격 재검증 보류 상태 변경",
-            "before": false,
-            "after": true
-          },
-          {
-            "type": "source",
-            "clinic_id": "modena",
-            "clinic": "모데나 클리닉 텐진",
-            "source_url": "https://modena-clinic.com/price",
-            "label": "공식 출처 내용 변경 감지 · 가격 재확인 필요"
-          }
-        ],
-        "ckk": [
-          {
-            "type": "info",
-            "clinic_id": "ckk",
-            "clinic": "CKK 온라인 클리닉",
-            "label": "가격 재검증 보류 상태 변경",
-            "before": false,
-            "after": true
-          }
-        ],
-        "sururim-tenjin": [
-          {
-            "type": "price",
-            "clinic_id": "sururim-tenjin",
-            "clinic": "슬림클리닉 · 후쿠오카 텐진 제휴지점",
-            "dose": "2.5",
-            "before": 29400,
-            "after": 30900,
-            "label": "2.5mg 12펜 비교가 변경"
-          },
-          {
-            "type": "price",
-            "clinic_id": "sururim-tenjin",
-            "clinic": "슬림클리닉 · 후쿠오카 텐진 제휴지점",
-            "dose": "5",
-            "before": 52200,
-            "after": 63000,
-            "label": "5mg 12펜 비교가 변경"
-          },
-          {
-            "type": "price",
-            "clinic_id": "sururim-tenjin",
-            "clinic": "슬림클리닉 · 후쿠오카 텐진 제휴지점",
-            "dose": "7.5",
-            "before": 73200,
-            "after": 94200,
-            "label": "7.5mg 12펜 비교가 변경"
-          },
-          {
-            "type": "price",
-            "clinic_id": "sururim-tenjin",
-            "clinic": "슬림클리닉 · 후쿠오카 텐진 제휴지점",
-            "dose": "10",
-            "before": 103200,
-            "after": 129600,
-            "label": "10mg 12펜 비교가 변경"
-          },
-          {
-            "type": "price",
-            "clinic_id": "sururim-tenjin",
-            "clinic": "슬림클리닉 · 후쿠오카 텐진 제휴지점",
-            "dose": "12.5",
-            "before": 148200,
-            "after": 166200,
-            "label": "12.5mg 12펜 비교가 변경"
-          },
-          {
-            "type": "price",
-            "clinic_id": "sururim-tenjin",
-            "clinic": "슬림클리닉 · 후쿠오카 텐진 제휴지점",
-            "dose": "15",
-            "before": 178200,
-            "after": 210600,
-            "label": "15mg 12펜 비교가 변경"
-          },
-          {
-            "type": "info",
-            "clinic_id": "sururim-tenjin",
-            "clinic": "슬림클리닉 · 후쿠오카 텐진 제휴지점",
-            "label": "가격 산정 근거 변경",
-            "before": "공식 3개월(12펜) 약값 · 원문 기준 2026-11-20 · 조회일 2026-11-30",
-            "after": "공식 3개월(12펜) 약값 · 원문 기준 2026-12-01 · 조회일 2026-12-01"
-          },
-          {
-            "type": "source",
-            "clinic_id": "sururim-tenjin",
-            "clinic": "슬림클리닉 · 후쿠오카 텐진 제휴지점",
-            "source_url": "https://kr.slim-clinic.beauty/",
-            "label": "공식 출처 변경 · 가격 재검증 완료"
-          }
-        ],
-        "national-5f22927fd64d20": [
-          {
-            "type": "info",
-            "clinic_id": "national-5f22927fd64d20",
-            "clinic": "森外科医院",
-            "label": "공식 가격 감사 상태 변경",
-            "before": "passed",
-            "after": "page_unavailable"
-          },
-          {
-            "type": "info",
-            "clinic_id": "national-5f22927fd64d20",
-            "clinic": "森外科医院",
-            "label": "가격 재검증 보류 상태 변경",
-            "before": false,
-            "after": true
-          }
-        ],
-        "national-bb6508527203ad": [
-          {
-            "type": "verified",
-            "clinic_id": "national-bb6508527203ad",
-            "clinic": "はやさか内科クリニック",
-            "label": "병원 등록/검증 상태 변경",
-            "before": "candidate",
-            "after": "active"
-          },
-          {
-            "type": "price",
-            "clinic_id": "national-bb6508527203ad",
-            "clinic": "はやさか内科クリニック",
-            "dose": "2.5",
-            "before": null,
-            "after": 72600,
-            "label": "2.5mg 12펜 비교가 변경"
-          },
-          {
-            "type": "info",
-            "clinic_id": "national-bb6508527203ad",
-            "clinic": "はやさか内科クリニック",
-            "label": "공식/등록 원문 주소 변경",
-            "before": "https://sayaka-biyou-clinic.com/mounjaro/hyogo/",
-            "after": "https://hayasaka-cl.com/menu/%E3%83%A1%E3%83%87%E3%82%A3%E3%82%AB%E3%83%AB%E3%83%80%E3%82%A4%E3%82%A8%E3%83%83%E3%83%88/"
-          },
-          {
-            "type": "info",
-            "clinic_id": "national-bb6508527203ad",
-            "clinic": "はやさか内科クリニック",
-            "label": "가격 검증 상태 변경",
-            "before": false,
-            "after": true
-          },
-          {
-            "type": "info",
-            "clinic_id": "national-bb6508527203ad",
-            "clinic": "はやさか内科クリニック",
-            "label": "가격 검증 방식 변경",
-            "before": "",
-            "after": "strict_v2"
-          },
-          {
-            "type": "info",
-            "clinic_id": "national-bb6508527203ad",
-            "clinic": "はやさか内科クリニック",
-            "label": "공식 가격 감사 상태 변경",
-            "before": "",
-            "after": "passed"
-          },
-          {
-            "type": "info",
-            "clinic_id": "national-bb6508527203ad",
-            "clinic": "はやさか内科クリニック",
-            "label": "가격 산정 근거 변경",
-            "before": "공식 의료기관 DB·비교 사이트에서 발견한 후보, 가격 원문 검증 전",
-            "after": "독립 증거검증: 원문 단위·용량·금액 확인; 12펜 환산 근거는 price_evidence에 용량별 저장"
-          },
-          {
-            "type": "info",
-            "clinic_id": "national-bb6508527203ad",
-            "clinic": "はやさか内科クリニック",
-            "label": "병원 추가 정보 변경",
-            "before": "후생노동성 등록 기관/공개 비교 사이트 공식 URL 단서. 마운자로 취급과 가격·방문 조건은 검증 전.",
-            "after": "공식 페이지의 용량·단위가 명확한 금액만 등록. 외국인 처방·배송·12펜 일괄 구매 여부 별도 확인."
-          },
-          {
-            "type": "info",
-            "clinic_id": "national-bb6508527203ad",
-            "clinic": "はやさか内科クリニック",
-            "label": "가격 재검증 보류 상태 변경",
-            "before": "",
-            "after": false
-          }
-        ],
-        "national-d57d8ae18a058d": [
-          {
-            "type": "info",
-            "clinic_id": "national-d57d8ae18a058d",
-            "clinic": "品川ストリングスクリニック",
-            "label": "공식 가격 감사 상태 변경",
-            "before": "page_unavailable",
-            "after": "passed"
-          },
-          {
-            "type": "info",
-            "clinic_id": "national-d57d8ae18a058d",
-            "clinic": "品川ストリングスクリニック",
-            "label": "가격 재검증 보류 상태 변경",
-            "before": true,
-            "after": false
-          }
-        ],
-        "shinjuku-eki": [
-          {
-            "type": "source",
-            "clinic_id": "shinjuku-eki",
-            "clinic": "신주쿠역앞 클리닉",
-            "source_url": "https://www.shinjyuku-ekimae-clinic.info/naika/mounjaro.html",
-            "label": "공식 출처 변경 · 가격 재검증 완료"
-          }
-        ],
-        "koyomi": [
-          {
-            "type": "source",
-            "clinic_id": "koyomi",
-            "clinic": "코요미 클리닉",
-            "source_url": "https://koyomi-clinic.com/",
-            "label": "공식 출처 내용 변경 감지 · 가격 재확인 필요"
-          }
-        ],
-        "ub-online": [
-          {
-            "type": "source",
-            "clinic_id": "ub-online",
-            "clinic": "UB 클리닉 온라인",
-            "source_url": "https://ubclinic-online.netlify.app/ko",
-            "label": "공식 출처 변경 · 가격 재검증 완료"
-          }
-        ],
-        "japan-net-clinic": [
-          {
-            "type": "source",
-            "clinic_id": "japan-net-clinic",
-            "clinic": "JAPAN NET CLINIC (긴자)",
-            "source_url": "https://japannetclinic.com/",
-            "label": "공식 출처 변경 · 가격 재검증 완료"
-          }
-        ],
-        "national-8f744e0ac87a1a": [
-          {
-            "type": "source",
-            "clinic_id": "national-8f744e0ac87a1a",
-            "clinic": "表参道ウィズ・クリニック",
-            "source_url": "https://wizclinic.jp/price",
-            "label": "공식 출처 내용 변경 감지 · 가격 재확인 필요"
-          }
-        ],
-        "found-5603b6ae84fe": [
-          {
-            "type": "source",
-            "clinic_id": "found-5603b6ae84fe",
-            "clinic": "西台仁愛歯科クリニック",
-            "source_url": "https://jinai.net/clinicfor-glp1",
-            "label": "공식 출처 내용 변경 감지 · 가격 재확인 필요"
-          }
-        ],
-        "national-bf5d703eefa05b": [
-          {
-            "type": "source",
-            "clinic_id": "national-bf5d703eefa05b",
-            "clinic": "神戸北野クリニック",
-            "source_url": "https://k-k-c.com/pricelist",
-            "label": "공식 출처 내용 변경 감지 · 가격 재확인 필요"
-          }
-        ]
-      },
-      "items": [
-        {
-          "type": "info",
-          "clinic_id": "silk-visit",
-          "clinic": "도쿄 실크 클리닉 · 방문",
-          "label": "가격 재검증 보류 상태 변경",
-          "before": "",
-          "after": true
-        },
-        {
-          "type": "info",
-          "clinic_id": "silk-online",
-          "clinic": "도쿄 실크 클리닉 · 온라인",
-          "label": "가격 재검증 보류 상태 변경",
-          "before": "",
-          "after": true
-        },
-        {
-          "type": "info",
-          "clinic_id": "aurelia",
-          "clinic": "AURELIA ONLINE / Chiaro 클리닉",
-          "label": "가격 재검증 보류 상태 변경",
-          "before": false,
-          "after": true
-        },
-        {
-          "type": "info",
-          "clinic_id": "modena",
-          "clinic": "모데나 클리닉 텐진",
-          "label": "가격 재검증 보류 상태 변경",
-          "before": false,
-          "after": true
-        },
-        {
-          "type": "info",
-          "clinic_id": "ckk",
-          "clinic": "CKK 온라인 클리닉",
-          "label": "가격 재검증 보류 상태 변경",
-          "before": false,
-          "after": true
-        },
-        {
-          "type": "price",
-          "clinic_id": "sururim-tenjin",
-          "clinic": "슬림클리닉 · 후쿠오카 텐진 제휴지점",
-          "dose": "2.5",
-          "before": 29400,
-          "after": 30900,
-          "label": "2.5mg 12펜 비교가 변경"
-        },
-        {
-          "type": "price",
-          "clinic_id": "sururim-tenjin",
-          "clinic": "슬림클리닉 · 후쿠오카 텐진 제휴지점",
-          "dose": "5",
-          "before": 52200,
-          "after": 63000,
-          "label": "5mg 12펜 비교가 변경"
-        },
-        {
-          "type": "price",
-          "clinic_id": "sururim-tenjin",
-          "clinic": "슬림클리닉 · 후쿠오카 텐진 제휴지점",
-          "dose": "7.5",
-          "before": 73200,
-          "after": 94200,
-          "label": "7.5mg 12펜 비교가 변경"
-        },
-        {
-          "type": "price",
-          "clinic_id": "sururim-tenjin",
-          "clinic": "슬림클리닉 · 후쿠오카 텐진 제휴지점",
-          "dose": "10",
-          "before": 103200,
-          "after": 129600,
-          "label": "10mg 12펜 비교가 변경"
-        },
-        {
-          "type": "price",
-          "clinic_id": "sururim-tenjin",
-          "clinic": "슬림클리닉 · 후쿠오카 텐진 제휴지점",
-          "dose": "12.5",
-          "before": 148200,
-          "after": 166200,
-          "label": "12.5mg 12펜 비교가 변경"
-        },
-        {
-          "type": "price",
-          "clinic_id": "sururim-tenjin",
-          "clinic": "슬림클리닉 · 후쿠오카 텐진 제휴지점",
-          "dose": "15",
-          "before": 178200,
-          "after": 210600,
-          "label": "15mg 12펜 비교가 변경"
-        },
-        {
-          "type": "info",
-          "clinic_id": "sururim-tenjin",
-          "clinic": "슬림클리닉 · 후쿠오카 텐진 제휴지점",
-          "label": "가격 산정 근거 변경",
-          "before": "공식 3개월(12펜) 약값 · 원문 기준 2026-11-20 · 조회일 2026-11-30",
-          "after": "공식 3개월(12펜) 약값 · 원문 기준 2026-12-01 · 조회일 2026-12-01"
-        },
-        {
-          "type": "info",
-          "clinic_id": "national-5f22927fd64d20",
-          "clinic": "森外科医院",
-          "label": "공식 가격 감사 상태 변경",
-          "before": "passed",
-          "after": "page_unavailable"
-        },
-        {
-          "type": "info",
-          "clinic_id": "national-5f22927fd64d20",
-          "clinic": "森外科医院",
-          "label": "가격 재검증 보류 상태 변경",
-          "before": false,
-          "after": true
-        },
-        {
-          "type": "verified",
-          "clinic_id": "national-bb6508527203ad",
-          "clinic": "はやさか内科クリニック",
-          "label": "병원 등록/검증 상태 변경",
-          "before": "candidate",
-          "after": "active"
-        },
-        {
-          "type": "price",
-          "clinic_id": "national-bb6508527203ad",
-          "clinic": "はやさか内科クリニック",
-          "dose": "2.5",
-          "before": null,
-          "after": 72600,
-          "label": "2.5mg 12펜 비교가 변경"
-        },
-        {
-          "type": "info",
-          "clinic_id": "national-bb6508527203ad",
-          "clinic": "はやさか内科クリニック",
-          "label": "공식/등록 원문 주소 변경",
-          "before": "https://sayaka-biyou-clinic.com/mounjaro/hyogo/",
-          "after": "https://hayasaka-cl.com/menu/%E3%83%A1%E3%83%87%E3%82%A3%E3%82%AB%E3%83%AB%E3%83%80%E3%82%A4%E3%82%A8%E3%83%83%E3%83%88/"
-        },
-        {
-          "type": "info",
-          "clinic_id": "national-bb6508527203ad",
-          "clinic": "はやさか内科クリニック",
-          "label": "가격 검증 상태 변경",
-          "before": false,
-          "after": true
-        },
-        {
-          "type": "info",
-          "clinic_id": "national-bb6508527203ad",
-          "clinic": "はやさか内科クリニック",
-          "label": "가격 검증 방식 변경",
-          "before": "",
-          "after": "strict_v2"
-        },
-        {
-          "type": "info",
-          "clinic_id": "national-bb6508527203ad",
-          "clinic": "はやさか内科クリニック",
-          "label": "공식 가격 감사 상태 변경",
-          "before": "",
-          "after": "passed"
-        },
-        {
-          "type": "info",
-          "clinic_id": "national-bb6508527203ad",
-          "clinic": "はやさか内科クリニック",
-          "label": "가격 산정 근거 변경",
-          "before": "공식 의료기관 DB·비교 사이트에서 발견한 후보, 가격 원문 검증 전",
-          "after": "독립 증거검증: 원문 단위·용량·금액 확인; 12펜 환산 근거는 price_evidence에 용량별 저장"
-        },
-        {
-          "type": "info",
-          "clinic_id": "national-bb6508527203ad",
-          "clinic": "はやさか内科クリニック",
-          "label": "병원 추가 정보 변경",
-          "before": "후생노동성 등록 기관/공개 비교 사이트 공식 URL 단서. 마운자로 취급과 가격·방문 조건은 검증 전.",
-          "after": "공식 페이지의 용량·단위가 명확한 금액만 등록. 외국인 처방·배송·12펜 일괄 구매 여부 별도 확인."
-        },
-        {
-          "type": "info",
-          "clinic_id": "national-bb6508527203ad",
-          "clinic": "はやさか内科クリニック",
-          "label": "가격 재검증 보류 상태 변경",
-          "before": "",
-          "after": false
-        },
-        {
-          "type": "info",
-          "clinic_id": "national-d57d8ae18a058d",
-          "clinic": "品川ストリングスクリニック",
-          "label": "공식 가격 감사 상태 변경",
-          "before": "page_unavailable",
-          "after": "passed"
-        },
-        {
-          "type": "info",
-          "clinic_id": "national-d57d8ae18a058d",
-          "clinic": "品川ストリングスクリニック",
-          "label": "가격 재검증 보류 상태 변경",
-          "before": true,
-          "after": false
-        },
-        {
-          "type": "source",
-          "clinic_id": "silk-visit",
-          "clinic": "도쿄 실크 클리닉 · 방문",
-          "source_url": "https://tokyosilkclinic.com/menu/909",
-          "label": "공식 출처 내용 변경 감지 · 가격 재확인 필요"
-        },
-        {
-          "type": "source",
-          "clinic_id": "aurelia",
-          "clinic": "AURELIA ONLINE / Chiaro 클리닉",
-          "source_url": "https://aurelia-online.jp/price.html",
-          "label": "공식 출처 내용 변경 감지 · 가격 재확인 필요"
-        },
-        {
-          "type": "source",
-          "clinic_id": "modena",
-          "clinic": "모데나 클리닉 텐진",
-          "source_url": "https://modena-clinic.com/price",
-          "label": "공식 출처 내용 변경 감지 · 가격 재확인 필요"
-        },
-        {
-          "type": "source",
-          "clinic_id": "shinjuku-eki",
-          "clinic": "신주쿠역앞 클리닉",
-          "source_url": "https://www.shinjyuku-ekimae-clinic.info/naika/mounjaro.html",
-          "label": "공식 출처 변경 · 가격 재검증 완료"
-        },
-        {
-          "type": "source",
-          "clinic_id": "koyomi",
-          "clinic": "코요미 클리닉",
-          "source_url": "https://koyomi-clinic.com/",
-          "label": "공식 출처 내용 변경 감지 · 가격 재확인 필요"
-        },
-        {
-          "type": "source",
-          "clinic_id": "sururim-tenjin",
-          "clinic": "슬림클리닉 · 후쿠오카 텐진 제휴지점",
-          "source_url": "https://kr.slim-clinic.beauty/",
-          "label": "공식 출처 변경 · 가격 재검증 완료"
-        },
-        {
-          "type": "source",
-          "clinic_id": "ub-online",
-          "clinic": "UB 클리닉 온라인",
-          "source_url": "https://ubclinic-online.netlify.app/ko",
-          "label": "공식 출처 변경 · 가격 재검증 완료"
-        },
-        {
-          "type": "source",
-          "clinic_id": "japan-net-clinic",
-          "clinic": "JAPAN NET CLINIC (긴자)",
-          "source_url": "https://japannetclinic.com/",
-          "label": "공식 출처 변경 · 가격 재검증 완료"
-        },
-        {
-          "type": "source",
-          "clinic_id": "national-8f744e0ac87a1a",
-          "clinic": "表参道ウィズ・クリニック",
-          "source_url": "https://wizclinic.jp/price",
-          "label": "공식 출처 내용 변경 감지 · 가격 재확인 필요"
-        },
-        {
-          "type": "source",
-          "clinic_id": "found-5603b6ae84fe",
-          "clinic": "西台仁愛歯科クリニック",
-          "source_url": "https://jinai.net/clinicfor-glp1",
-          "label": "공식 출처 내용 변경 감지 · 가격 재확인 필요"
-        },
-        {
-          "type": "source",
-          "clinic_id": "national-bf5d703eefa05b",
-          "clinic": "神戸北野クリニック",
-          "source_url": "https://k-k-c.com/pricelist",
-          "label": "공식 출처 내용 변경 감지 · 가격 재확인 필요"
-        },
-        {
-          "type": "source",
-          "clinic_id": "",
-          "clinic": "https://ckk-onlineclinic.tokyo/?page_id=16",
-          "source_url": "https://ckk-onlineclinic.tokyo/?page_id=16",
-          "label": "공식 출처 내용 변경 감지 · 가격 재확인 필요"
         }
       ]
     }
