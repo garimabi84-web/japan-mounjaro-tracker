@@ -1,23 +1,21 @@
 {
   "schema": 2,
   "latest": {
-    "at": "2026-12-05T13:36:27+09:00",
-    "total": 6,
+    "at": "2026-12-05T14:00:13+09:00",
+    "total": 4,
     "counts": {
-      "new": 0,
+      "new": 1,
       "verified": 0,
       "price": 0,
       "evidence": 0,
       "promotion": 0,
       "info": 1,
       "status": 0,
-      "source": 5
+      "source": 2
     },
     "clinic_ids": [
       "found-9934ba42db54",
-      "japan-net-clinic",
-      "national-eb9ce7a53b11a3",
-      "found-5603b6ae84fe",
+      "found-db6dff77ea42",
       "national-14d89a77299a56",
       "modena"
     ],
@@ -28,35 +26,18 @@
           "clinic_id": "found-9934ba42db54",
           "clinic": "TOKYO SUSHIJARO CLINIC",
           "label": "병원 추가 정보 변경",
-          "before": "공개 공식 사이트 검색에서 발견된 페이지. 실제 의료기관·기관명·가격 확인 전.",
-          "after": "공식 사이트 후보 발견, 병원명 교차 검증 실패: https://tokyo-sushi-clinic.pages.dev/"
+          "before": "공식 사이트 후보 발견, 병원명 교차 검증 실패: https://tokyo-sushi-clinic.pages.dev/",
+          "after": "한국어 안내 페이지에 도쿄 시나가와 소재로 표시됨. 의료기관 등록명·운영 주체 미확인으로 확정 가격 비교 제외."
         }
       ],
-      "japan-net-clinic": [
+      "found-db6dff77ea42": [
         {
-          "type": "source",
-          "clinic_id": "japan-net-clinic",
-          "clinic": "JAPAN NET CLINIC (긴자)",
-          "source_url": "https://japannetclinic.com/",
-          "label": "공식 출처 변경 · 가격 재검증 완료"
-        }
-      ],
-      "national-eb9ce7a53b11a3": [
-        {
-          "type": "source",
-          "clinic_id": "national-eb9ce7a53b11a3",
-          "clinic": "ピオーネ ビューティー クリニック",
-          "source_url": "https://pione-beautyclinic.com/price",
-          "label": "공식 출처 내용 변경 감지 · 가격 재확인 필요"
-        }
-      ],
-      "found-5603b6ae84fe": [
-        {
-          "type": "source",
-          "clinic_id": "found-5603b6ae84fe",
-          "clinic": "西台仁愛歯科クリニック",
-          "source_url": "https://jinai.net/clinicfor-glp1",
-          "label": "공식 출처 내용 변경 감지 · 가격 재확인 필요"
+          "type": "new",
+          "clinic_id": "found-db6dff77ea42",
+          "clinic": "제이엠가정의학과의원",
+          "label": "신규 병원 후보",
+          "before": "미등록",
+          "after": "candidate"
         }
       ],
       "national-14d89a77299a56": [
@@ -84,29 +65,16 @@
         "clinic_id": "found-9934ba42db54",
         "clinic": "TOKYO SUSHIJARO CLINIC",
         "label": "병원 추가 정보 변경",
-        "before": "공개 공식 사이트 검색에서 발견된 페이지. 실제 의료기관·기관명·가격 확인 전.",
-        "after": "공식 사이트 후보 발견, 병원명 교차 검증 실패: https://tokyo-sushi-clinic.pages.dev/"
+        "before": "공식 사이트 후보 발견, 병원명 교차 검증 실패: https://tokyo-sushi-clinic.pages.dev/",
+        "after": "한국어 안내 페이지에 도쿄 시나가와 소재로 표시됨. 의료기관 등록명·운영 주체 미확인으로 확정 가격 비교 제외."
       },
       {
-        "type": "source",
-        "clinic_id": "japan-net-clinic",
-        "clinic": "JAPAN NET CLINIC (긴자)",
-        "source_url": "https://japannetclinic.com/",
-        "label": "공식 출처 변경 · 가격 재검증 완료"
-      },
-      {
-        "type": "source",
-        "clinic_id": "national-eb9ce7a53b11a3",
-        "clinic": "ピオーネ ビューティー クリニック",
-        "source_url": "https://pione-beautyclinic.com/price",
-        "label": "공식 출처 내용 변경 감지 · 가격 재확인 필요"
-      },
-      {
-        "type": "source",
-        "clinic_id": "found-5603b6ae84fe",
-        "clinic": "西台仁愛歯科クリニック",
-        "source_url": "https://jinai.net/clinicfor-glp1",
-        "label": "공식 출처 내용 변경 감지 · 가격 재확인 필요"
+        "type": "new",
+        "clinic_id": "found-db6dff77ea42",
+        "clinic": "제이엠가정의학과의원",
+        "label": "신규 병원 후보",
+        "before": "미등록",
+        "after": "candidate"
       },
       {
         "type": "source",
@@ -125,6 +93,98 @@
     ]
   },
   "runs": [
+    {
+      "at": "2026-12-05T14:00:13+09:00",
+      "total": 4,
+      "counts": {
+        "new": 1,
+        "verified": 0,
+        "price": 0,
+        "evidence": 0,
+        "promotion": 0,
+        "info": 1,
+        "status": 0,
+        "source": 2
+      },
+      "clinic_ids": [
+        "found-9934ba42db54",
+        "found-db6dff77ea42",
+        "national-14d89a77299a56",
+        "modena"
+      ],
+      "by_clinic": {
+        "found-9934ba42db54": [
+          {
+            "type": "info",
+            "clinic_id": "found-9934ba42db54",
+            "clinic": "TOKYO SUSHIJARO CLINIC",
+            "label": "병원 추가 정보 변경",
+            "before": "공식 사이트 후보 발견, 병원명 교차 검증 실패: https://tokyo-sushi-clinic.pages.dev/",
+            "after": "한국어 안내 페이지에 도쿄 시나가와 소재로 표시됨. 의료기관 등록명·운영 주체 미확인으로 확정 가격 비교 제외."
+          }
+        ],
+        "found-db6dff77ea42": [
+          {
+            "type": "new",
+            "clinic_id": "found-db6dff77ea42",
+            "clinic": "제이엠가정의학과의원",
+            "label": "신규 병원 후보",
+            "before": "미등록",
+            "after": "candidate"
+          }
+        ],
+        "national-14d89a77299a56": [
+          {
+            "type": "source",
+            "clinic_id": "national-14d89a77299a56",
+            "clinic": "日本橋クリニック人形町院内科皮膚科心療内科",
+            "source_url": "https://nihonbashi.clinic/",
+            "label": "공식 출처 내용 변경 감지 · 가격 재확인 필요"
+          }
+        ],
+        "modena": [
+          {
+            "type": "source",
+            "clinic_id": "modena",
+            "clinic": "모데나 클리닉 텐진",
+            "source_url": "https://modena-clinic.com/menu/4430",
+            "label": "공식 출처 변경 · 가격 재검증 완료"
+          }
+        ]
+      },
+      "items": [
+        {
+          "type": "info",
+          "clinic_id": "found-9934ba42db54",
+          "clinic": "TOKYO SUSHIJARO CLINIC",
+          "label": "병원 추가 정보 변경",
+          "before": "공식 사이트 후보 발견, 병원명 교차 검증 실패: https://tokyo-sushi-clinic.pages.dev/",
+          "after": "한국어 안내 페이지에 도쿄 시나가와 소재로 표시됨. 의료기관 등록명·운영 주체 미확인으로 확정 가격 비교 제외."
+        },
+        {
+          "type": "new",
+          "clinic_id": "found-db6dff77ea42",
+          "clinic": "제이엠가정의학과의원",
+          "label": "신규 병원 후보",
+          "before": "미등록",
+          "after": "candidate"
+        },
+        {
+          "type": "source",
+          "clinic_id": "national-14d89a77299a56",
+          "clinic": "日本橋クリニック人形町院内科皮膚科心療内科",
+          "source_url": "https://nihonbashi.clinic/",
+          "label": "공식 출처 내용 변경 감지 · 가격 재확인 필요"
+        },
+        {
+          "type": "source",
+          "clinic_id": "modena",
+          "clinic": "모데나 클리닉 텐진",
+          "source_url": "https://modena-clinic.com/menu/4430",
+          "label": "공식 출처 변경 · 가격 재검증 완료"
+        }
+      ]
+    },
     {
       "at": "2026-12-05T13:36:27+09:00",
       "total": 6,
@@ -19147,61 +19207,6 @@
           "clinic": "水戸中央美容形成クリニック",
           "source_url": "https://mito-biyou.com/fee",
           "label": "공식 출처 내용 변경 감지 · 가격 재확인 필요"
-        }
-      ]
-    },
-    {
-      "at": "2026-12-01T10:52:17.875739+09:00",
-      "total": 2,
-      "counts": {
-        "new": 0,
-        "verified": 0,
-        "price": 0,
-        "evidence": 0,
-        "promotion": 0,
-        "info": 2,
-        "status": 0,
-        "source": 0
-      },
-      "clinic_ids": [
-        "national-5f22927fd64d20"
-      ],
-      "by_clinic": {
-        "national-5f22927fd64d20": [
-          {
-            "type": "info",
-            "clinic_id": "national-5f22927fd64d20",
-            "clinic": "森外科医院",
-            "label": "공식 가격 감사 상태 변경",
-            "before": "page_unavailable",
-            "after": "passed"
-          },
-          {
-            "type": "info",
-            "clinic_id": "national-5f22927fd64d20",
-            "clinic": "森外科医院",
-            "label": "가격 재검증 보류 상태 변경",
-            "before": true,
-            "after": false
-          }
-        ]
-      },
-      "items": [
-        {
-          "type": "info",
-          "clinic_id": "national-5f22927fd64d20",
-          "clinic": "森外科医院",
-          "label": "공식 가격 감사 상태 변경",
-          "before": "page_unavailable",
-          "after": "passed"
-        },
-        {
-          "type": "info",
-          "clinic_id": "national-5f22927fd64d20",
-          "clinic": "森外科医院",
-          "label": "가격 재검증 보류 상태 변경",
-          "before": true,
-          "after": false
         }
       ]
     }
