@@ -82,6 +82,14 @@ CORE = [
     "스시자로 클리닉 마운자로",
     "일본 마운자로 병원 신규 예약",
 ]
+X_DAILY = [
+    "site:x.com マンジャロ クリニック 価格",
+    "site:x.com マンジャロ 価格改定 クリニック",
+    "site:x.com 마운자로 일본 가격",
+    "site:x.com 마운자로 가격 인상 클리닉",
+    "site:x.com マンジャロ 10mg 12本 料金",
+    "site:x.com マンジャロ 4本 価格",
+]
 SOCIAL = [
     "site:x.com マンジャロ 韓国人 クリニック",
     "site:x.com マンジャロ 期間限定 クリニック 価格",
@@ -177,6 +185,12 @@ YAHOO = [
     "マンジャロ 期間限定 クリニック",
     "マンジャロ 10mg 3ヶ月 価格",
     "マンジャロ 福岡 LINE 予約",
+    "マンジャロ 価格改定 クリニック",
+    "マウンジャロ 料金表",
+    "마운자로 일본 가격",
+    "마운자로 클리닉 가격 인상",
+    "マンジャロ 東京 価格",
+    "マンジャロ 大阪 料金",
 ]
 
 def now():
@@ -248,7 +262,7 @@ def entry(url, title, desc, origin, query):
         has_yen = bool(re.search(r"(?:[¥￥]\s*[\d,]{4,8}|[\d,]{4,8}\s*(?:円|엔))", txt))
         if not (social and has_dose and has_pack and has_yen):
             return None
-    return {"url": url, "title": (title or "")[:160], "snippet": txt[:450],
+    return {"url": url, "title": (title or "")[:160], "snippet": txt[:900],
             "clinic_names": found, "channel": "sns" if social else "web",
             "source": origin, "query": query, "event": event_hints(txt)}
 
@@ -381,7 +395,7 @@ def planned_queries(full=False):
     day = dt.date.today().toordinal()
     social = SOCIAL if full else [SOCIAL[(day * 4 + i) % len(SOCIAL)] for i in range(4)]
     region = REGIONS if full else [REGIONS[(day * 4 + i) % len(REGIONS)] for i in range(4)]
-    return CORE + social + [f"マンジャロ 韓国人 旅行者 クリニック {x} 予約" for x in region]
+    return list(dict.fromkeys(CORE + X_DAILY + social + [f"マンジャロ 韓国人 旅行者 クリニック {x} 予約" for x in region]))
 
 def directory_entries(source, base_url, limit=500):
     """Find names/links only in publicly accessible directories.
@@ -595,7 +609,10 @@ def discover(session, limit=210, full=False):
     directory_hits = [x for x in directory_hits if x["url"] not in seen]
     # All parsed directory records are cheap name-only leads. Do not truncate
     # before deduplication against the existing catalog.
-    return (official_hits[:70] + public_hits[:60] + directory_hits), status
+    # Give public X posts their own budget; other web/SNS hits must not crowd them out.
+    x_hits = [h for h in public_hits if hostname(h["url"]) in ("x.com","twitter.com","mobile.twitter.com")]
+    other_hits = [h for h in public_hits if h not in x_hits]
+    return (official_hits[:70] + x_hits[:(300 if full else 160)] + other_hits[:60] + directory_hits), status
 
 def merge_into_catalog(cat, rawhits, archive):
     ids = {x["id"] for x in cat["clinics"]}
@@ -771,6 +788,7 @@ def self_test():
     localized = '<a href="/clinic/tokyo-sushi-clinic?dose=2.5">도쿄 스시자로 클리닉 도쿄 방문 한국어</a><a href="/ja/clinic/tokyo-sushi-clinic?dose=5">東京スシジャロクリニック</a>'
     leads = directory_entries(localized, "https://sushijaro.app/")
     assert len(leads) == 1 and leads[0]["clinic_names"] == ["도쿄 스시자로 클리닉"], leads
+    assert all(q in planned_queries(False) for q in X_DAILY)
     print("discovery self-test passed: real name, false-positive rejection, safe candidates")
 
 def run():
@@ -810,10 +828,14 @@ def run():
     channels = {"official": sum(h["channel"]=="official" for h in hits),
                 "sns": sum(h["channel"]=="sns" for h in hits),
                 "web": sum(h["channel"]=="web" for h in hits)}
+    # Preserve recently observed X posts independently of directory volume.
+    is_x = lambda v: hostname(v.get("url","")) in ("x.com","twitter.com","mobile.twitter.com")
+    archive_items = sorted(archive.items(), key=lambda kv: kv[1].get("last_seen",""))
+    kept = [kv for kv in archive_items if is_x(kv[1])][-1200:] + [kv for kv in archive_items if not is_x(kv[1])][-600:]
     outcome = {"ran_at": now(), "source_status": sources, "hits_this_run": len(hits),
                "channel_counts": channels,
                "new_candidates": fresh,
-               "archive": [{"key": k, "hit": v} for k, v in list(archive.items())[-600:]],
+               "archive": [{"key": k, "hit": v} for k, v in kept],
                "note": "Three leads: official site index, public SNS/web, comparison directories (name-only). 12-week price and visitor eligibility require official evidence."}
     OUTPUT.write_text(json.dumps(outcome, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print("New clinic name leads:", " | ".join(x["name"] for x in fresh[:50]))
