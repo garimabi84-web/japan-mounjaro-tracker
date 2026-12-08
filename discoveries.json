@@ -1,29 +1,13 @@
 {
-  "ran_at": "2026-12-08T09:46:48+09:00",
+  "ran_at": "2026-12-08T10:59:41+09:00",
   "source_status": [
-    {
-      "source": "bing_rss",
-      "query": "韓国人 観光客 マンジャロ クリニック 予約",
-      "ok": true,
-      "items": 10,
-      "qualified": 0,
-      "fallback": false
-    },
     {
       "source": "bing_html",
       "query": "韓国人 観光客 マンジャロ クリニック 予約",
       "ok": true,
-      "items": 10,
+      "items": 0,
       "qualified": 0,
       "fallback": true
-    },
-    {
-      "source": "bing_rss",
-      "query": "訪日韓国人 マンジャロ 処方 価格 LINE",
-      "ok": true,
-      "items": 10,
-      "qualified": 0,
-      "fallback": false
     },
     {
       "source": "bing_html",
@@ -58,26 +42,42 @@
       "fallback": true
     },
     {
-      "source": "bing_html",
+      "source": "bing_rss",
       "query": "마운자로 일본 병원 예약 할인 3개월",
+      "ok": true,
+      "items": 7,
+      "qualified": 1,
+      "fallback": false
+    },
+    {
+      "source": "bing_rss",
+      "query": "일본 마운자로 한국인 처방 클리닉 호텔 배송",
+      "ok": true,
+      "items": 10,
+      "qualified": 0,
+      "fallback": false
+    },
+    {
+      "source": "bing_html",
+      "query": "일본 마운자로 한국인 처방 클리닉 호텔 배송",
       "ok": true,
       "items": 10,
       "qualified": 0,
       "fallback": true
     },
     {
-      "source": "bing_html",
-      "query": "일본 마운자로 한국인 처방 클리닉 호텔 배송",
+      "source": "bing_rss",
+      "query": "일본 마운자로 병원 SNS 이벤트 10mg",
       "ok": true,
-      "items": 0,
+      "items": 10,
       "qualified": 0,
-      "fallback": true
+      "fallback": false
     },
     {
       "source": "bing_html",
       "query": "일본 마운자로 병원 SNS 이벤트 10mg",
       "ok": true,
-      "items": 0,
+      "items": 10,
       "qualified": 0,
       "fallback": true
     },
@@ -85,7 +85,7 @@
       "source": "bing_html",
       "query": "マンジャロ 10mg 12本 クリニック キャンペーン",
       "ok": true,
-      "items": 10,
+      "items": 0,
       "qualified": 0,
       "fallback": true
     },
@@ -98,10 +98,18 @@
       "fallback": true
     },
     {
+      "source": "bing_rss",
+      "query": "일본 마운자로 신규 클리닉 개원",
+      "ok": true,
+      "items": 10,
+      "qualified": 0,
+      "fallback": false
+    },
+    {
       "source": "bing_html",
       "query": "일본 마운자로 신규 클리닉 개원",
       "ok": true,
-      "items": 0,
+      "items": 10,
       "qualified": 0,
       "fallback": true
     },
@@ -114,16 +122,96 @@
       "fallback": true
     },
     {
-      "source": "bing_rss",
+      "source": "bing_html",
       "query": "스시자로 클리닉 마운자로",
       "ok": true,
-      "items": 7,
-      "qualified": 4,
+      "items": 0,
+      "qualified": 0,
+      "fallback": true
+    },
+    {
+      "source": "bing_rss",
+      "query": "일본 마운자로 병원 신규 예약",
+      "ok": true,
+      "items": 10,
+      "qualified": 0,
       "fallback": false
     },
     {
       "source": "bing_html",
       "query": "일본 마운자로 병원 신규 예약",
+      "ok": true,
+      "items": 10,
+      "qualified": 0,
+      "fallback": true
+    },
+    {
+      "source": "bing_html",
+      "query": "site:x.com マンジャロ クリニック 価格",
+      "ok": true,
+      "items": 0,
+      "qualified": 0,
+      "fallback": true
+    },
+    {
+      "source": "bing_html",
+      "query": "site:x.com マンジャロ 価格改定 クリニック",
+      "ok": true,
+      "items": 0,
+      "qualified": 0,
+      "fallback": true
+    },
+    {
+      "source": "bing_rss",
+      "query": "site:x.com 마운자로 일본 가격",
+      "ok": true,
+      "items": 7,
+      "qualified": 0,
+      "fallback": false
+    },
+    {
+      "source": "bing_html",
+      "query": "site:x.com 마운자로 일본 가격",
+      "ok": true,
+      "items": 7,
+      "qualified": 0,
+      "fallback": true
+    },
+    {
+      "source": "bing_rss",
+      "query": "site:x.com 마운자로 가격 인상 클리닉",
+      "ok": true,
+      "items": 7,
+      "qualified": 0,
+      "fallback": false
+    },
+    {
+      "source": "bing_html",
+      "query": "site:x.com 마운자로 가격 인상 클리닉",
+      "ok": true,
+      "items": 7,
+      "qualified": 0,
+      "fallback": true
+    },
+    {
+      "source": "bing_rss",
+      "query": "site:x.com マンジャロ 10mg 12本 料金",
+      "ok": true,
+      "items": 10,
+      "qualified": 0,
+      "fallback": false
+    },
+    {
+      "source": "bing_html",
+      "query": "site:x.com マンジャロ 10mg 12本 料金",
+      "ok": true,
+      "items": 0,
+      "qualified": 0,
+      "fallback": true
+    },
+    {
+      "source": "bing_html",
+      "query": "site:x.com マンジャロ 4本 価格",
       "ok": true,
       "items": 0,
       "qualified": 0,
@@ -136,6 +224,14 @@
       "items": 0,
       "qualified": 0,
       "fallback": true
+    },
+    {
+      "source": "bing_rss",
+      "query": "site:instagram.com マンジャロ クリニック 韓国人",
+      "ok": true,
+      "items": 10,
+      "qualified": 0,
+      "fallback": false
     },
     {
       "source": "bing_html",
@@ -154,10 +250,18 @@
       "fallback": true
     },
     {
+      "source": "bing_rss",
+      "query": "site:instagram.com 마운자로 일본 클리닉 예약",
+      "ok": true,
+      "items": 7,
+      "qualified": 0,
+      "fallback": false
+    },
+    {
       "source": "bing_html",
       "query": "site:instagram.com 마운자로 일본 클리닉 예약",
       "ok": true,
-      "items": 0,
+      "items": 7,
       "qualified": 0,
       "fallback": true
     },
@@ -176,6 +280,14 @@
       "items": 0,
       "qualified": 0,
       "fallback": true
+    },
+    {
+      "source": "bing_rss",
+      "query": "マンジャロ 韓国人 旅行者 クリニック 那覇 予約",
+      "ok": true,
+      "items": 10,
+      "qualified": 0,
+      "fallback": false
     },
     {
       "source": "bing_html",
@@ -197,7 +309,7 @@
       "source": "official_site_search",
       "query": "マンジャロ 10mg 料金 4本 クリニック",
       "ok": true,
-      "items": 10,
+      "items": 0,
       "qualified": 0,
       "fallback": true
     },
@@ -221,7 +333,15 @@
       "source": "official_site_search",
       "query": "マンジャロ 2.5mg 5mg 7.5mg 10mg 料金表",
       "ok": true,
-      "items": 0,
+      "items": 10,
+      "qualified": 0,
+      "fallback": false
+    },
+    {
+      "source": "official_site_search",
+      "query": "マンジャロ 2.5mg 5mg 7.5mg 10mg 料金表",
+      "ok": true,
+      "items": 10,
       "qualified": 0,
       "fallback": true
     },
@@ -232,6 +352,14 @@
       "items": 0,
       "qualified": 0,
       "fallback": true
+    },
+    {
+      "source": "official_site_search",
+      "query": "マンジャロ 韓国語 予約 料金 医院",
+      "ok": true,
+      "items": 10,
+      "qualified": 0,
+      "fallback": false
     },
     {
       "source": "official_site_search",
@@ -255,6 +383,14 @@
       "ok": true,
       "items": 10,
       "qualified": 0,
+      "fallback": false
+    },
+    {
+      "source": "official_site_search",
+      "query": "일본 마운자로 클리닉 가격 공식 홈페이지",
+      "ok": true,
+      "items": 10,
+      "qualified": 0,
       "fallback": true
     },
     {
@@ -269,15 +405,7 @@
       "source": "official_site_search",
       "query": "스시자로 클리닉 마운자로",
       "ok": true,
-      "items": 7,
-      "qualified": 0,
-      "fallback": false
-    },
-    {
-      "source": "official_site_search",
-      "query": "스시자로 클리닉 마운자로",
-      "ok": true,
-      "items": 7,
+      "items": 0,
       "qualified": 0,
       "fallback": true
     },
@@ -310,7 +438,7 @@
       "query": "マンジャロ 10mg 料金 4本 クリニック",
       "ok": true,
       "items": 11,
-      "qualified": 0,
+      "qualified": 1,
       "fallback": true
     },
     {
@@ -326,14 +454,14 @@
       "query": "マンジャロ 外国人 処方 料金 クリニック",
       "ok": true,
       "items": 11,
-      "qualified": 0,
+      "qualified": 1,
       "fallback": true
     },
     {
       "source": "official_site_search_yahoo",
       "query": "일본 마운자로 클리닉 가격 공식 홈페이지",
       "ok": true,
-      "items": 9,
+      "items": 11,
       "qualified": 0,
       "fallback": true
     },
@@ -394,6 +522,54 @@
       "fallback": false
     },
     {
+      "source": "yahoo_x",
+      "query": "マンジャロ 価格改定 クリニック",
+      "ok": true,
+      "items": 1,
+      "qualified": 0,
+      "fallback": false
+    },
+    {
+      "source": "yahoo_x",
+      "query": "マウンジャロ 料金表",
+      "ok": true,
+      "items": 0,
+      "qualified": 0,
+      "fallback": false
+    },
+    {
+      "source": "yahoo_x",
+      "query": "마운자로 일본 가격",
+      "ok": true,
+      "items": 4,
+      "qualified": 2,
+      "fallback": false
+    },
+    {
+      "source": "yahoo_x",
+      "query": "마운자로 클리닉 가격 인상",
+      "ok": true,
+      "items": 1,
+      "qualified": 1,
+      "fallback": false
+    },
+    {
+      "source": "yahoo_x",
+      "query": "マンジャロ 東京 価格",
+      "ok": true,
+      "items": 5,
+      "qualified": 2,
+      "fallback": false
+    },
+    {
+      "source": "yahoo_x",
+      "query": "マンジャロ 大阪 料金",
+      "ok": true,
+      "items": 0,
+      "qualified": 0,
+      "fallback": false
+    },
+    {
       "source": "google_news",
       "query": "マンジャロ 韓国人 クリニック 値段 予約",
       "ok": true,
@@ -413,7 +589,7 @@
       "source": "google_news",
       "query": "マンジャロ クリニック 韓国語 ホテル 配送",
       "ok": true,
-      "items": 11,
+      "items": 12,
       "qualified": 0,
       "fallback": false
     },
@@ -474,8 +650,8 @@
     {
       "source": "public_directory_lead",
       "query": "https://manjaro-info.jp/clinic-search/",
-      "ok": false,
-      "reason": "HTTPSConnectionPool(host='manjaro-info.jp', port=443): Max retries exceeded with url: /clinic-search/ (Caused "
+      "ok": true,
+      "items": 0
     },
     {
       "source": "public_directory_lead",
@@ -508,24 +684,38 @@
       "items": 1
     }
   ],
-  "hits_this_run": 211,
+  "hits_this_run": 214,
   "channel_counts": {
-    "official": 1,
-    "sns": 5,
-    "web": 205
+    "official": 3,
+    "sns": 10,
+    "web": 201
   },
   "new_candidates": [
     {
-      "id": "found-a17c4530e506",
-      "name": "게재한 병원",
-      "source_url": "https://xn--2o2b11q2e68p.com/",
-      "source": "bing_rss",
-      "channel": "web"
+      "id": "found-58f94227b57c",
+      "name": "app 일본 실제 병원",
+      "source_url": "https://x.com/Sela_Lady?utm_source=yjrealtime&utm_medium=search",
+      "source": "yahoo_x",
+      "channel": "sns"
     },
     {
-      "id": "found-50fbfe8e1ae2",
-      "name": "銀座美容クリニック",
-      "source_url": "https://x.com/VgF2kU6DV0ub4jp?utm_source=yjrealtime&utm_medium=search",
+      "id": "found-f9c21c3881a3",
+      "name": "HPdXZI1ZZT KOYOMI CLINIC",
+      "source_url": "https://x.com/koyomi_clinic_k?utm_source=yjrealtime&utm_medium=search",
+      "source": "yahoo_x",
+      "channel": "sns"
+    },
+    {
+      "id": "found-c702e43ef657",
+      "name": "후쿠오카 텐진 라이트 클리닉",
+      "source_url": "https://x.com/mounjaro_jp?utm_source=yjrealtime&utm_medium=search",
+      "source": "yahoo_x",
+      "channel": "sns"
+    },
+    {
+      "id": "found-dd6598696ca8",
+      "name": "mg CLINIC",
+      "source_url": "https://x.com/mounjaro_index?utm_source=yjrealtime&utm_medium=search",
       "source": "yahoo_x",
       "channel": "sns"
     }
@@ -770,6 +960,251 @@
       }
     },
     {
+      "key": "c98301ea37643b7d0083",
+      "hit": {
+        "url": "https://x.com/VvhUf9?utm_source=yjrealtime&utm_medium=search",
+        "title": "X public post",
+        "snippet": "X public post マンジャロクリニック が 韓国人 にLINE返信しろって言われてて草 x.com/geunal_online/… グナルクリニック大阪梅田 マンジャロ診療/그나르 미용클리닉 오사카 우메다점 @geunal_online 12月1日(火) 11:02 【マンジャロ価格改定のお知らせ】  昨今のマンジャロの流通・供給状況および仕入れ環境の変化に伴い、今後も安定した処方体制を維持するため、やむを得ず処方価格を改定させていただくこととなりました。  本日12月1日 11:00以降の新規ご予約分より、添付画像に記載の価格が適用となります。 腹痛の者 @ VvhUf9 12月1日(火) 21:58",
+        "clinic_names": [
+          "グナルクリニック",
+          "그나르 미용클리닉"
+        ],
+        "channel": "sns",
+        "source": "yahoo_x",
+        "query": "マンジャロ 韓国人 クリニック",
+        "event": null,
+        "first_seen": "2026-12-02T12:58:40+09:00",
+        "last_seen": "2026-12-06T09:37:09+09:00"
+      }
+    },
+    {
+      "key": "0bff4370800297319e0f",
+      "hit": {
+        "url": "https://x.com/geunal_online?utm_source=yjrealtime&utm_medium=search",
+        "title": "@geunal_online",
+        "snippet": "@geunal_online グナルクリニック大阪梅田 マンジャロ診療/그나르 미용클리닉 오사카 우메다점 @geunal_online 12月1日(火) 11:02",
+        "clinic_names": [
+          "グナルクリニック",
+          "그나르 미용클리닉"
+        ],
+        "channel": "sns",
+        "source": "yahoo_x",
+        "query": "マンジャロ 韓国人 クリニック",
+        "event": null,
+        "first_seen": "2026-12-02T12:58:40+09:00",
+        "last_seen": "2026-12-06T09:37:09+09:00"
+      }
+    },
+    {
+      "key": "441bd57ec5f5a3c9b7c7",
+      "hit": {
+        "url": "https://x.com/ihara_aile?utm_source=yjrealtime&utm_medium=search",
+        "title": "X public post",
+        "snippet": "X public post クリニック のホームページもろくに見ずに、sushijaroのサイトに載っている定型文を送りつけてくる マンジャロ韓国人 もはやテロだろ。  今までじゃんじゃん出してた クリニック が規制されて別のところを探しているんだろうけどお行儀悪いよ。 井原力哉　東京上野御徒町の美容外科美容皮膚科AILE Clinic エールクリニック　院長 @ ihara_aile 1 3 12月3日(木) 12:23",
+        "clinic_names": [
+          "東京上野御徒町の美容外科美容皮膚科",
+          "エールクリニック",
+          "AILE Clinic"
+        ],
+        "channel": "sns",
+        "source": "yahoo_x",
+        "query": "マンジャロ 韓国人 クリニック",
+        "event": null,
+        "first_seen": "2026-12-03T14:01:56+09:00",
+        "last_seen": "2026-12-07T09:37:04+09:00"
+      }
+    },
+    {
+      "key": "46b535f5d60be2c072a0",
+      "hit": {
+        "url": "https://x.com/sontakushimahen?utm_source=yjrealtime&utm_medium=search",
+        "title": "X public post",
+        "snippet": "X public post 美容 クリニック の前で マンジャロ の袋持った 韓国人 かめちゃくちゃたむろしてる！ 誰にも忖度しない美容皮膚科医 @ sontakushimahen 12月3日(木) 10:42",
+        "clinic_names": [
+          "誰にも忖度しない美容皮膚科"
+        ],
+        "channel": "sns",
+        "source": "yahoo_x",
+        "query": "マンジャロ 韓国人 クリニック",
+        "event": null,
+        "first_seen": "2026-12-03T14:01:56+09:00",
+        "last_seen": "2026-12-07T09:37:04+09:00"
+      }
+    },
+    {
+      "key": "ceabf2e5ef90a2d5a0f9",
+      "hit": {
+        "url": "https://x.com/dr_misaki_diet?utm_source=yjrealtime&utm_medium=search",
+        "title": "X public post",
+        "snippet": "X public post 【 マンジャロ 価格情報💉】 🏥ビー・ファイン クリニック の価格を更新しました。5mg・7.5mgがお安くなっています。 詳しくはこちら☺️ jihi-shohou.com 💉 5mg（4本） 24,900円 → 22,900円 💉 7.5mg（4本） 45,100円 → 41,100円 ※送料込み ※11月30日までの 期間限定 価格です。 みさき先生｜20kg痩せた女医 @ dr_misaki_diet 11月18日(水) 10:08",
+        "clinic_names": [],
+        "channel": "sns",
+        "source": "yahoo_x",
+        "query": "マンジャロ 期間限定 クリニック",
+        "event": {
+          "kind": "event_post",
+          "dates_mentioned": [],
+          "snippet": "X public post 【 マンジャロ 価格情報💉】 🏥ビー・ファイン クリニック の価格を更新しました。5mg・7.5mgがお安くなっています。 詳しくはこちら☺️ jihi-shohou.com 💉 5mg（4本） 24,900円 → 22,900円 💉 7.5mg（4本） 45,100円 → 41,100円 ※送料込み ※11月30日までの 期間限定 価格です。 みさき先生｜20kg痩せた女医 @ dr_misaki_diet 11月18日(水) 10:08",
+          "price_verified": false,
+          "note": "행사 언급만 감지. 적용 기간과 12펜 가격은 공식 검증 전"
+        },
+        "first_seen": "2026-11-21T12:01:22+09:00",
+        "last_seen": "2026-12-08T10:59:41+09:00"
+      }
+    },
+    {
+      "key": "87107495e0f52d990382",
+      "hit": {
+        "url": "https://x.com/cocoronoco_e?utm_source=yjrealtime&utm_medium=search",
+        "title": "X public post",
+        "snippet": "X public post 安いから買ってたシルククリニック。 マンジャロ外国人 に売りまくって在庫切れ起こしてる？そして発送も対応も遅れまくってるみたいでとりあえずやめておいた。ただイソトレチノイン1番安くてよかったのにそれも 予約 できない😿困ったねえ 雪 @ cocoronoco_e 11月22日(日) 10:28",
+        "clinic_names": [
+          "安いから買ってたシルククリニック"
+        ],
+        "channel": "sns",
+        "source": "yahoo_x",
+        "query": "マンジャロ 外国人 予約",
+        "event": null,
+        "first_seen": "2026-11-22T12:46:52+09:00",
+        "last_seen": "2026-12-08T10:59:41+09:00"
+      }
+    },
+    {
+      "key": "8a212367d1f9f9965e2c",
+      "hit": {
+        "url": "https://x.com/miu_uni_?utm_source=yjrealtime&utm_medium=search",
+        "title": "X public post",
+        "snippet": "X public post シルククリニックの マンジャロ のオンライン診察、 予約 取れないと思ったら 外国人 が マンジャロ 買いまくってるから？ miu @ miu_uni_ 1 11月25日(水) 20:05",
+        "clinic_names": [
+          "シルククリニック"
+        ],
+        "channel": "sns",
+        "source": "yahoo_x",
+        "query": "マンジャロ 外国人 予約",
+        "event": null,
+        "first_seen": "2026-11-26T12:51:58+09:00",
+        "last_seen": "2026-12-08T10:59:41+09:00"
+      }
+    },
+    {
+      "key": "ba6a816758e535099740",
+      "hit": {
+        "url": "https://x.com/VgF2kU6DV0ub4jp?utm_source=yjrealtime&utm_medium=search",
+        "title": "X public post",
+        "snippet": "X public post 【滋賀・南草津｜ マンジャロ 料金のご案内💉】  銀座美容 クリニック 南草津院 🇯🇵日本人も🇰🇷 韓国人 も同一料金！ ✨ マンジャロ 料金表（税込）✨  【4本セット】 ・2.5mg：11,980円 ・5mg：24,800円 ・7.5mg：34,800円 ・10mg：46,800円 ・12.5mg：59,800円 ・15mg：69,800円 銀座美容クリニック南草津院 @ VgF2kU6DV0ub4jp 8:46",
+        "clinic_names": [
+          "銀座美容クリニック"
+        ],
+        "channel": "sns",
+        "source": "yahoo_x",
+        "query": "マンジャロ 韓国人 クリニック",
+        "event": null,
+        "first_seen": "2026-12-08T09:46:48+09:00",
+        "last_seen": "2026-12-08T10:59:41+09:00"
+      }
+    },
+    {
+      "key": "45f3e8d95474d05af5cd",
+      "hit": {
+        "url": "https://x.com/chokubibanzai?utm_source=yjrealtime&utm_medium=search",
+        "title": "X public post",
+        "snippet": "X public post 【滋賀・南草津｜ マンジャロ 料金のご案内💉】 銀座美容 クリニック 南草津院  🇯🇵日本人も🇰🇷 韓国人 も同一料金！ ✨ マンジャロ 料金表（税込）✨ 【12本セット】 ・2.5mg：34,800円 ・5mg：69,800円 ・7.5mg：99,800円 ・10mg：134,800円 ・12.5mg：168,800円 ・15mg：203,800円 お問い合わせは公式LINEへ しょうご先生 滋賀の美容王子🤴 @ chokubibanzai 8:43",
+        "clinic_names": [],
+        "channel": "sns",
+        "source": "yahoo_x",
+        "query": "マンジャロ 韓国人 クリニック",
+        "event": null,
+        "first_seen": "2026-12-08T09:46:48+09:00",
+        "last_seen": "2026-12-08T10:59:41+09:00"
+      }
+    },
+    {
+      "key": "77538668cd55f1f8aa08",
+      "hit": {
+        "url": "https://x.com/Sela_Lady?utm_source=yjrealtime&utm_medium=search",
+        "title": "X public post",
+        "snippet": "X public post 마운자로 사러 일본 가는 사람들을 위해 스레드인이 만든 사이트 sushijaro.app 일본 실제 병원 용량+ 가격 정리되어 나와있음.. 오오. pic.x.com/zfQEZgOJbU 세라セラ @ Sela_Lady 8 867 2,460 11月16日(月) 2:39",
+        "clinic_names": [
+          "app 일본 실제 병원"
+        ],
+        "channel": "sns",
+        "source": "yahoo_x",
+        "query": "마운자로 일본 가격",
+        "event": null,
+        "first_seen": "2026-12-08T10:59:41+09:00",
+        "last_seen": "2026-12-08T10:59:41+09:00"
+      }
+    },
+    {
+      "key": "44d3c3cbc1efee930347",
+      "hit": {
+        "url": "https://x.com/koyomi_clinic_k?utm_source=yjrealtime&utm_medium=search",
+        "title": "X public post",
+        "snippet": "X public post 【🌿 마운자로 최저가 월 7,000엔~ 🌿】 8/21(금) 오픈!!  ━━━━━━━━━━━━ 마운자로 가격 (1개월당) ・2.5mg　7,000엔~ ・5.0mg　16,000엔~ ・7.5mg　24,500엔~ ━━━━━━━━━━━━  ※ 진료비 0엔 ※ 배송비 2,000엔 (냉장 배송 / 일본 국내 주소만 가능) ※ 진료 예약 제한 없음, pic.x.com/HPdXZI1ZZT KOYOMI CLINIC KOREA（코요미 클리닉） @ koyomi_clinic_k 4 147 430 2026年10月30日",
+        "clinic_names": [
+          "HPdXZI1ZZT KOYOMI CLINIC",
+          "코요미 클리닉"
+        ],
+        "channel": "sns",
+        "source": "yahoo_x",
+        "query": "마운자로 일본 가격",
+        "event": null,
+        "first_seen": "2026-12-08T10:59:41+09:00",
+        "last_seen": "2026-12-08T10:59:41+09:00"
+      }
+    },
+    {
+      "key": "e37f3a0e210ce4063bcd",
+      "hit": {
+        "url": "https://x.com/mounjaro_jp?utm_source=yjrealtime&utm_medium=search",
+        "title": "X public post",
+        "snippet": "X public post 후쿠오카 텐진 라이트 클리닉 입니다. · 마운자로 (マンジャロ / Mounjaro) 가격 그대로, 인상 없음 · 온라인·배송 없이 의사가 대면 문진·진찰 · 진찰 후 처방이 적합하다고 판단되면 그 자리에서 수령 오늘·내일도 예약 가능합니다. lin.ee/WBmtTCS # 마운자로 # 스시자로 # 후쿠오카 마운자로 처방公式｜マンジャロ処方 @ mounjaro_jp 昨日 14:39",
+        "clinic_names": [
+          "후쿠오카 텐진 라이트 클리닉"
+        ],
+        "channel": "sns",
+        "source": "yahoo_x",
+        "query": "마운자로 클리닉 가격 인상",
+        "event": null,
+        "first_seen": "2026-12-08T10:59:41+09:00",
+        "last_seen": "2026-12-08T10:59:41+09:00"
+      }
+    },
+    {
+      "key": "fd0facbf2896504ea37d",
+      "hit": {
+        "url": "https://x.com/KdQvp?utm_source=yjrealtime&utm_medium=search",
+        "title": "X public post",
+        "snippet": "X public post \"PRではありません\"  現在、 価格 競争の影響か マンジャロ は非常に安く、かつ手に入りやすくなっています。 断然オススメは【シルククリニック 東京 】  院内受取に限りですが２ヶ月分15000円で購入できます。 夢幻花(むげんばな) @ KdQvp 1 1 11月23日(月) 16:25",
+        "clinic_names": [
+          "シルククリニック"
+        ],
+        "channel": "sns",
+        "source": "yahoo_x",
+        "query": "マンジャロ 東京 価格",
+        "event": null,
+        "first_seen": "2026-12-08T10:59:41+09:00",
+        "last_seen": "2026-12-08T10:59:41+09:00"
+      }
+    },
+    {
+      "key": "f0e135aaf9ec181190f7",
+      "hit": {
+        "url": "https://x.com/mounjaro_index?utm_source=yjrealtime&utm_medium=search",
+        "title": "X public post",
+        "snippet": "X public post 【 マンジャロ 】用量別 価格 · 11/19  2.5mg こよみ 約¥7,833  5mg CLINIC UP大森 約¥13,980  7.5mg ライト高田馬場 約¥23,167  10mg 東京 シルク 約¥29,500  12.5mg now! 約¥33,500  15mg now! 約¥42,500  4週間・4本換算。まとめ買いあり。 全順位・場所・予約情報はこちら ↓ mounjarojp.com/ja/ マンジャロインデックス @ mounjaro_index 11月19日(木) 20:00",
+        "clinic_names": [
+          "mg CLINIC"
+        ],
+        "channel": "sns",
+        "source": "yahoo_x",
+        "query": "マンジャロ 東京 価格",
+        "event": null,
+        "first_seen": "2026-12-08T10:59:41+09:00",
+        "last_seen": "2026-12-08T10:59:41+09:00"
+      }
+    },
+    {
       "key": "d75fa3ed29c240e2e10a",
       "hit": {
         "url": "https://news.google.com/rss/articles/CBMiywJBVV95cUxPaUhuOGY5R2RLelZSSm5BT19nbjBDQWRkOGY1cXpQOWl5TWZGQXhIdFZETTJ5Qnp4Rk1Udi1feXNWNE1Wc1RJenpFd2dOaUNMU01taFlVQU5OYzBmMlNWU3h5eEJicmhDNE1lTXVMSmJsOUZXTVYtWFI0QWQ2U3hSYzdQVEJzbXdPRERJUEpMdWFack1SQ0ltRWtYSWdua1NsU0V1amNPNGNHS1dIcjgtTFlDWW01dlRmTTVvTFBGR21ScHBJT3FHMFZfT2dERjZCSVhNS3hYVFRXX016Vk03MjE0eXRYZkNtTmMwcU5QamlDTkMtdTdtYWV1X2tqWHhIMWFsY0JlWkNWdVNYQzZtcEtmbzBZWGZwRmhTQWRDTlNlc183LVJ6Tlg2U0JsSHQ0XzFjeVNkN1FzTTdmV1RnQk92UWlUY0o2amhv?oc=5",
@@ -801,23 +1236,6 @@
         "event": null,
         "first_seen": "2026-11-21T00:07:28+09:00",
         "last_seen": "2026-11-21T00:07:28+09:00"
-      }
-    },
-    {
-      "key": "501bd1a2bf54f4d6935f",
-      "hit": {
-        "url": "https://news.google.com/rss/articles/CBMiywJBVV95cUxNRzN3dUU3eTFudjM5RHJVRzFjcGJ1c1o0bkZiTWN3aWpReUU3RGhwT3pxVmktcFlXQUNZQmRXT0JLLW5LMmxPd2hNbUNfTnhwWDdvZVpQMGY0Y3JxUlJVLUJkemg4SHpaa2RLT3daQk84VzJ1a29tX2FGemJJV0JaeUl5WmhFYk9PU1pCdXpuTmY2blMtMDFsSDR4cHhSM1dhQlZqM0VSbGVQVy1TQU8zMVpvY2ctM3RXWlhaWlA5ZGVuLU1rcUFxb2g5UXU0Ql9IMzY3c3FvVUhhVmdlcjE0SGlFM3piUjVVQ2tJQUdxeVl4aXhISzlMZDRuV3l4NkJiNDRreHRpZHhURDZLY3JnejRsU3JodlhMV2d3LVZHZkJVU18zZGZNVUpJSzVVTVJnQW1uaUM1ckpOMU5EOG0yQ1RGQ1BjWi0wY2Fr?oc=5",
-        "title": "マンジャロで死亡することはある？安全な使い方を医師が解説 - ひろつ内科クリニック",
-        "snippet": "マンジャロで死亡することはある？安全な使い方を医師が解説 - ひろつ内科クリニック マンジャロで死亡することはある？安全な使い方を医師が解説 ひろつ内科クリニック",
-        "clinic_names": [
-          "ひろつ内科クリニック"
-        ],
-        "channel": "web",
-        "source": "google_news",
-        "query": "マンジャロ 韓国人 クリニック 値段 予約",
-        "event": null,
-        "first_seen": "2026-11-21T00:07:28+09:00",
-        "last_seen": "2026-12-04T19:24:48+09:00"
       }
     },
     {
@@ -887,23 +1305,6 @@
         "event": null,
         "first_seen": "2026-11-21T01:01:02+09:00",
         "last_seen": "2026-11-21T01:03:08+09:00"
-      }
-    },
-    {
-      "key": "a459d403e833d5f79090",
-      "hit": {
-        "url": "https://sushijaro.app/ja/clinic/mirai-medical?dose=2.5",
-        "title": "ミライメディカルクリニック",
-        "snippet": "Mounjaro clinic listing (name lead only)",
-        "clinic_names": [
-          "ミライメディカルクリニック"
-        ],
-        "channel": "web",
-        "source": "public_directory_lead",
-        "query": "foreign-traveler clinic directory",
-        "event": null,
-        "first_seen": "2026-11-21T01:01:02+09:00",
-        "last_seen": "2026-11-21T01:27:32+09:00"
       }
     },
     {
@@ -1499,6 +1900,23 @@
         "event": null,
         "first_seen": "2026-11-21T01:01:02+09:00",
         "last_seen": "2026-11-21T01:03:08+09:00"
+      }
+    },
+    {
+      "key": "a459d403e833d5f79090",
+      "hit": {
+        "url": "https://sushijaro.app/ja/clinic/mirai-medical?dose=2.5",
+        "title": "ミライメディカルクリニック",
+        "snippet": "Mounjaro clinic listing (name lead only)",
+        "clinic_names": [
+          "ミライメディカルクリニック"
+        ],
+        "channel": "web",
+        "source": "public_directory_lead",
+        "query": "foreign-traveler clinic directory",
+        "event": null,
+        "first_seen": "2026-11-21T01:01:02+09:00",
+        "last_seen": "2026-11-21T01:27:32+09:00"
       }
     },
     {
@@ -2216,24 +2634,6 @@
       }
     },
     {
-      "key": "ddeaf151d98f246fcc1d",
-      "hit": {
-        "url": "https://mame-clinic.net/articles/?p=112949",
-        "title": "マンジャロ最安値は？オンライン診療で安いクリニックを徹底比較！ | クリニックコラム | まめクリニック（新宿/蒲田/池袋/大宮）",
-        "snippet": "Official-site page branding: クリニックコラム | まめクリニック（新宿/蒲田/池袋/大宮）",
-        "clinic_names": [
-          "まめクリニック"
-        ],
-        "channel": "official",
-        "source": "official_site_search",
-        "official_url_hint": "https://mame-clinic.net/articles/?p=112949",
-        "query": "マンジャロ 10mg 料金 4本 クリニック",
-        "event": null,
-        "first_seen": "2026-11-21T11:17:45+09:00",
-        "last_seen": "2026-12-03T19:22:28+09:00"
-      }
-    },
-    {
       "key": "0467910ee20235f17cfa",
       "hit": {
         "url": "https://tamayose-cl.jp/blog/%E3%80%90%E7%B3%96%E5%B0%BF%E7%97%85%E5%B0%82%E9%96%80%E5%8C%BB%E3%81%8C%E8%A7%A3%E8%AA%AC%E3%80%91%E3%83%9E%E3%83%B3%E3%82%B8%E3%83%A3%E3%83%AD%E3%81%AF%E4%BF%9D%E9%99%BA%E3%81%A7%E3%81%84%E3%81%8F",
@@ -2372,80 +2772,6 @@
         "event": null,
         "first_seen": "2026-11-21T11:49:26+09:00",
         "last_seen": "2026-11-21T11:49:26+09:00"
-      }
-    },
-    {
-      "key": "4d6642922e24bd487c98",
-      "hit": {
-        "url": "https://mulbell.online/medical-diet/mounjaro/",
-        "title": "マンジャロ2.5mg【2,750円〜】オンライン診療｜全用量まとめ買い価格・値段｜【公式】マルベルクリニック東京",
-        "snippet": "Official-site page branding: 【公式】マルベルクリニック東京 - 【公式】マルベルクリニック東京は、オンライン診療でGLP-1（マンジャロ・リベルサス）によるダイエット治療をはじめ、ED・AGA・美容内服まで幅広く対応。通院不要・診察料と配送料込みのお値段で、皆様の悩み",
-        "clinic_names": [
-          "マルベルクリニック"
-        ],
-        "channel": "official",
-        "source": "official_site_search",
-        "official_url_hint": "https://mulbell.online/medical-diet/mounjaro/",
-        "query": "マンジャロ 外国人 処方 料金 クリニック",
-        "event": null,
-        "first_seen": "2026-11-21T11:52:14+09:00",
-        "last_seen": "2026-12-03T18:16:38+09:00"
-      }
-    },
-    {
-      "key": "a9515852c8afbcf3284c",
-      "hit": {
-        "url": "https://www.nihonbashiclinic.jp/medicine-online/mounjaro/",
-        "title": "マンジャロ（チルゼパチド）｜オンライン診療で処方｜2.5mg 1本6,000円〜｜診察料・送料無料 - 日本橋クリニック",
-        "snippet": "Official-site page branding: 日本橋クリニック",
-        "clinic_names": [
-          "日本橋クリニック"
-        ],
-        "channel": "official",
-        "source": "official_site_search",
-        "official_url_hint": "https://www.nihonbashiclinic.jp/medicine-online/mounjaro/",
-        "query": "マンジャロ 外国人 処方 料金 クリニック",
-        "event": null,
-        "first_seen": "2026-11-21T12:01:22+09:00",
-        "last_seen": "2026-12-05T13:36:26+09:00"
-      }
-    },
-    {
-      "key": "ceabf2e5ef90a2d5a0f9",
-      "hit": {
-        "url": "https://x.com/dr_misaki_diet?utm_source=yjrealtime&utm_medium=search",
-        "title": "X public post",
-        "snippet": "X public post 【 マンジャロ 価格情報💉】 🏥ビー・ファイン クリニック の価格を更新しました。5mg・7.5mgがお安くなっています。 詳しくはこちら☺️ jihi-shohou.com 💉 5mg（4本） 24,900円 → 22,900円 💉 7.5mg（4本） 45,100円 → 41,100円 ※送料込み ※11月30日までの 期間限定 価格です。 みさき先生｜20kg痩せた女医 @ dr_misaki_diet 11月18日(水) 10:08",
-        "clinic_names": [],
-        "channel": "sns",
-        "source": "yahoo_x",
-        "query": "マンジャロ 期間限定 クリニック",
-        "event": {
-          "kind": "event_post",
-          "dates_mentioned": [],
-          "snippet": "X public post 【 マンジャロ 価格情報💉】 🏥ビー・ファイン クリニック の価格を更新しました。5mg・7.5mgがお安くなっています。 詳しくはこちら☺️ jihi-shohou.com 💉 5mg（4本） 24,900円 → 22,900円 💉 7.5mg（4本） 45,100円 → 41,100円 ※送料込み ※11月30日までの 期間限定 価格です。 みさき先生｜20kg痩せた女医 @ dr_misaki_diet 11月18日(水) 10:08",
-          "price_verified": false,
-          "note": "행사 언급만 감지. 적용 기간과 12펜 가격은 공식 검증 전"
-        },
-        "first_seen": "2026-11-21T12:01:22+09:00",
-        "last_seen": "2026-12-08T09:46:48+09:00"
-      }
-    },
-    {
-      "key": "87107495e0f52d990382",
-      "hit": {
-        "url": "https://x.com/cocoronoco_e?utm_source=yjrealtime&utm_medium=search",
-        "title": "X public post",
-        "snippet": "X public post 安いから買ってたシルククリニック。 マンジャロ外国人 に売りまくって在庫切れ起こしてる？そして発送も対応も遅れまくってるみたいでとりあえずやめておいた。ただイソトレチノイン1番安くてよかったのにそれも 予約 できない😿困ったねえ 雪 @ cocoronoco_e 11月22日(日) 10:28",
-        "clinic_names": [
-          "安いから買ってたシルククリニック"
-        ],
-        "channel": "sns",
-        "source": "yahoo_x",
-        "query": "マンジャロ 外国人 予約",
-        "event": null,
-        "first_seen": "2026-11-22T12:46:52+09:00",
-        "last_seen": "2026-12-08T09:46:48+09:00"
       }
     },
     {
@@ -2704,23 +3030,6 @@
       }
     },
     {
-      "key": "8a212367d1f9f9965e2c",
-      "hit": {
-        "url": "https://x.com/miu_uni_?utm_source=yjrealtime&utm_medium=search",
-        "title": "X public post",
-        "snippet": "X public post シルククリニックの マンジャロ のオンライン診察、 予約 取れないと思ったら 外国人 が マンジャロ 買いまくってるから？ miu @ miu_uni_ 1 11月25日(水) 20:05",
-        "clinic_names": [
-          "シルククリニック"
-        ],
-        "channel": "sns",
-        "source": "yahoo_x",
-        "query": "マンジャロ 外国人 予約",
-        "event": null,
-        "first_seen": "2026-11-26T12:51:58+09:00",
-        "last_seen": "2026-12-08T09:46:48+09:00"
-      }
-    },
-    {
       "key": "aa7144a57909eb0149db",
       "hit": {
         "url": "https://sushijaro.app/ja/clinic/tokyoevery?dose=2.5",
@@ -2803,24 +3112,6 @@
         "event": null,
         "first_seen": "2026-11-28T12:49:54+09:00",
         "last_seen": "2026-11-28T12:49:54+09:00"
-      }
-    },
-    {
-      "key": "91044ca8cbc9481f8282",
-      "hit": {
-        "url": "https://shibuya-hifuka.jp/chiryou/detail/glp1.html",
-        "title": "渋谷駅前おおしま皮膚科",
-        "snippet": "Comparison directory clinic name lead only; no price copied.",
-        "clinic_names": [
-          "渋谷駅前おおしま皮膚科"
-        ],
-        "channel": "web",
-        "source": "public_directory_lead",
-        "query": "https://kusurigo.vercel.app/mounjaro-ja.html",
-        "event": null,
-        "official_url_hint": "https://shibuya-hifuka.jp/chiryou/detail/glp1.html",
-        "first_seen": "2026-11-30T12:59:39+09:00",
-        "last_seen": "2026-12-08T09:46:48+09:00"
       }
     },
     {
@@ -2926,57 +3217,39 @@
       }
     },
     {
-      "key": "ef6328de93cadc0249ab",
+      "key": "4d6642922e24bd487c98",
       "hit": {
-        "url": "https://osaka-bc.com/menu/mounjaro/",
-        "title": "マンジャロ | 大美会クリニック | 大阪・心斎橋・梅田・天王寺・京都烏丸・神戸・岡山の医療脱毛・美容皮膚科 大美会クリニック【公式】",
-        "snippet": "Official-site page branding: 大美会クリニック",
+        "url": "https://mulbell.online/medical-diet/mounjaro/",
+        "title": "マンジャロ2.5mg【2,750円〜】オンライン診療｜全用量まとめ買い価格・値段｜【公式】マルベルクリニック東京",
+        "snippet": "Official-site page branding: 【公式】マルベルクリニック東京 - 【公式】マルベルクリニック東京は、オンライン診療でGLP-1（マンジャロ・リベルサス）によるダイエット治療をはじめ、ED・AGA・美容内服まで幅広く対応。通院不要・診察料と配送料込みのお値段で、皆様の悩み",
         "clinic_names": [
-          "大美会クリニック"
+          "マルベルクリニック"
         ],
         "channel": "official",
         "source": "official_site_search",
-        "official_url_hint": "https://osaka-bc.com/menu/mounjaro/",
+        "official_url_hint": "https://mulbell.online/medical-diet/mounjaro/",
         "query": "マンジャロ 外国人 処方 料金 クリニック",
         "event": null,
-        "first_seen": "2026-11-30T18:15:34+09:00",
-        "last_seen": "2026-12-04T22:47:15+09:00"
+        "first_seen": "2026-11-21T11:52:14+09:00",
+        "last_seen": "2026-12-03T18:16:38+09:00"
       }
     },
     {
-      "key": "c98301ea37643b7d0083",
+      "key": "ddeaf151d98f246fcc1d",
       "hit": {
-        "url": "https://x.com/VvhUf9?utm_source=yjrealtime&utm_medium=search",
-        "title": "X public post",
-        "snippet": "X public post マンジャロクリニック が 韓国人 にLINE返信しろって言われてて草 x.com/geunal_online/… グナルクリニック大阪梅田 マンジャロ診療/그나르 미용클리닉 오사카 우메다점 @geunal_online 12月1日(火) 11:02 【マンジャロ価格改定のお知らせ】  昨今のマンジャロの流通・供給状況および仕入れ環境の変化に伴い、今後も安定した処方体制を維持するため、やむを得ず処方価格を改定させていただくこととなりました。  本日12月1日 11:00以降の新規ご予約分より、添付画像に記載の価格が適用となります。 腹痛の者 @ VvhUf9 12月1日(火) 21:58",
+        "url": "https://mame-clinic.net/articles/?p=112949",
+        "title": "マンジャロ最安値は？オンライン診療で安いクリニックを徹底比較！ | クリニックコラム | まめクリニック（新宿/蒲田/池袋/大宮）",
+        "snippet": "Official-site page branding: クリニックコラム | まめクリニック（新宿/蒲田/池袋/大宮）",
         "clinic_names": [
-          "グナルクリニック",
-          "그나르 미용클리닉"
+          "まめクリニック"
         ],
-        "channel": "sns",
-        "source": "yahoo_x",
-        "query": "マンジャロ 韓国人 クリニック",
+        "channel": "official",
+        "source": "official_site_search",
+        "official_url_hint": "https://mame-clinic.net/articles/?p=112949",
+        "query": "マンジャロ 10mg 料金 4本 クリニック",
         "event": null,
-        "first_seen": "2026-12-02T12:58:40+09:00",
-        "last_seen": "2026-12-06T09:37:09+09:00"
-      }
-    },
-    {
-      "key": "0bff4370800297319e0f",
-      "hit": {
-        "url": "https://x.com/geunal_online?utm_source=yjrealtime&utm_medium=search",
-        "title": "@geunal_online",
-        "snippet": "@geunal_online グナルクリニック大阪梅田 マンジャロ診療/그나르 미용클리닉 오사카 우메다점 @geunal_online 12月1日(火) 11:02",
-        "clinic_names": [
-          "グナルクリニック",
-          "그나르 미용클리닉"
-        ],
-        "channel": "sns",
-        "source": "yahoo_x",
-        "query": "マンジャロ 韓国人 クリニック",
-        "event": null,
-        "first_seen": "2026-12-02T12:58:40+09:00",
-        "last_seen": "2026-12-06T09:37:09+09:00"
+        "first_seen": "2026-11-21T11:17:45+09:00",
+        "last_seen": "2026-12-03T19:22:28+09:00"
       }
     },
     {
@@ -2998,215 +3271,20 @@
       }
     },
     {
-      "key": "a6471a7bfdae888f451a",
+      "key": "501bd1a2bf54f4d6935f",
       "hit": {
-        "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE5jVW5HWHozSnI0UklJZlhfTDdiUG5fM04wVDJfbzdmbm9sOUYwR1JxRUx4MHM3THdBZHRvUW5aNlRWblR5YThwU3E3cmpxdw?oc=5",
-        "title": "「“お土産”感覚はやめて」韓国人の“マンジャロ”ブーム関西にも 「買えるクリニック」まとめた“スシジャロマップ”も… 新たな顧客の獲得に動く関西のクリニックも 2型糖尿病患者からは不安の声 - FNNプライムオンライン",
-        "snippet": "「“お土産”感覚はやめて」韓国人の“マンジャロ”ブーム関西にも 「買えるクリニック」まとめた“スシジャロマップ”も… 新たな顧客の獲得に動く関西のクリニックも 2型糖尿病患者からは不安の声 - FNNプライムオンライン 「“お土産”感覚はやめて」韓国人の“マンジャロ”ブーム関西にも 「買えるクリニック」まとめた“スシジャロマップ”も… 新たな顧客の獲得に動く関西のクリニックも 2型糖尿病患者からは不安の声 FNNプライムオンライン",
+        "url": "https://news.google.com/rss/articles/CBMiywJBVV95cUxNRzN3dUU3eTFudjM5RHJVRzFjcGJ1c1o0bkZiTWN3aWpReUU3RGhwT3pxVmktcFlXQUNZQmRXT0JLLW5LMmxPd2hNbUNfTnhwWDdvZVpQMGY0Y3JxUlJVLUJkemg4SHpaa2RLT3daQk84VzJ1a29tX2FGemJJV0JaeUl5WmhFYk9PU1pCdXpuTmY2blMtMDFsSDR4cHhSM1dhQlZqM0VSbGVQVy1TQU8zMVpvY2ctM3RXWlhaWlA5ZGVuLU1rcUFxb2g5UXU0Ql9IMzY3c3FvVUhhVmdlcjE0SGlFM3piUjVVQ2tJQUdxeVl4aXhISzlMZDRuV3l4NkJiNDRreHRpZHhURDZLY3JnejRsU3JodlhMV2d3LVZHZkJVU18zZGZNVUpJSzVVTVJnQW1uaUM1ckpOMU5EOG0yQ1RGQ1BjWi0wY2Fr?oc=5",
+        "title": "マンジャロで死亡することはある？安全な使い方を医師が解説 - ひろつ内科クリニック",
+        "snippet": "マンジャロで死亡することはある？安全な使い方を医師が解説 - ひろつ内科クリニック マンジャロで死亡することはある？安全な使い方を医師が解説 ひろつ内科クリニック",
         "clinic_names": [
-          "買えるクリニック",
-          "新たな顧客の獲得に動く関西のクリニック"
+          "ひろつ内科クリニック"
         ],
         "channel": "web",
         "source": "google_news",
         "query": "マンジャロ 韓国人 クリニック 値段 予約",
         "event": null,
-        "first_seen": "2026-12-02T13:59:37+09:00",
-        "last_seen": "2026-12-07T09:37:04+09:00"
-      }
-    },
-    {
-      "key": "06fb870c7e4ba9c4be07",
-      "hit": {
-        "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOd3ZkNjRvSnpNbkJpUnpYVHlUT0J5TEllLW9sOUFHQW9JSzdEb1JXaXNZUVJyRTJuNVJKZ053ZHd4ZGtGS0owdVpYbThsWGZwX3BvdEJoQ1p6SF9KZmZJZWlZLWFsM2JtRnZKR0xMaF9sN21Vc3NoVTlFdWN0TFNGSlF4T1R3M3Z3?oc=5",
-        "title": "「“お土産”感覚はやめて」韓国人の“マンジャロ”ブーム関西にも 「買えるクリニック」まとめた“スシジャロマップ”も… 新たな顧客の獲得に動く関西のクリニックも 2型糖尿病患者からは不安の声（関西テレビ） - Yahoo!ニュース",
-        "snippet": "「“お土産”感覚はやめて」韓国人の“マンジャロ”ブーム関西にも 「買えるクリニック」まとめた“スシジャロマップ”も… 新たな顧客の獲得に動く関西のクリニックも 2型糖尿病患者からは不安の声（関西テレビ） - Yahoo!ニュース 「“お土産”感覚はやめて」韓国人の“マンジャロ”ブーム関西にも 「買えるクリニック」まとめた“スシジャロマップ”も… 新たな顧客の獲得に動く関西のクリニックも 2型糖尿病患者からは不安の声（関西テレビ） Yahoo!ニュース",
-        "clinic_names": [
-          "買えるクリニック",
-          "新たな顧客の獲得に動く関西のクリニック"
-        ],
-        "channel": "web",
-        "source": "google_news",
-        "query": "マンジャロ 韓国人 クリニック 値段 予約",
-        "event": null,
-        "first_seen": "2026-12-02T13:59:37+09:00",
-        "last_seen": "2026-12-08T09:46:48+09:00"
-      }
-    },
-    {
-      "key": "441bd57ec5f5a3c9b7c7",
-      "hit": {
-        "url": "https://x.com/ihara_aile?utm_source=yjrealtime&utm_medium=search",
-        "title": "X public post",
-        "snippet": "X public post クリニック のホームページもろくに見ずに、sushijaroのサイトに載っている定型文を送りつけてくる マンジャロ韓国人 もはやテロだろ。  今までじゃんじゃん出してた クリニック が規制されて別のところを探しているんだろうけどお行儀悪いよ。 井原力哉　東京上野御徒町の美容外科美容皮膚科AILE Clinic エールクリニック　院長 @ ihara_aile 1 3 12月3日(木) 12:23",
-        "clinic_names": [
-          "東京上野御徒町の美容外科美容皮膚科",
-          "エールクリニック",
-          "AILE Clinic"
-        ],
-        "channel": "sns",
-        "source": "yahoo_x",
-        "query": "マンジャロ 韓国人 クリニック",
-        "event": null,
-        "first_seen": "2026-12-03T14:01:56+09:00",
-        "last_seen": "2026-12-07T09:37:04+09:00"
-      }
-    },
-    {
-      "key": "46b535f5d60be2c072a0",
-      "hit": {
-        "url": "https://x.com/sontakushimahen?utm_source=yjrealtime&utm_medium=search",
-        "title": "X public post",
-        "snippet": "X public post 美容 クリニック の前で マンジャロ の袋持った 韓国人 かめちゃくちゃたむろしてる！ 誰にも忖度しない美容皮膚科医 @ sontakushimahen 12月3日(木) 10:42",
-        "clinic_names": [
-          "誰にも忖度しない美容皮膚科"
-        ],
-        "channel": "sns",
-        "source": "yahoo_x",
-        "query": "マンジャロ 韓国人 クリニック",
-        "event": null,
-        "first_seen": "2026-12-03T14:01:56+09:00",
-        "last_seen": "2026-12-07T09:37:04+09:00"
-      }
-    },
-    {
-      "key": "9f1e7154304de1408779",
-      "hit": {
-        "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNZHIwZ0ZZUExIR0o4MTlBSDF1d2txOEgwZklqdUc3cVR6TEZ0Q2xQMXVOd0NINkxfaW4xLTB3WHY0ZVAya2lRbWhKWTg0QVlQTTRQWEltcWprX0s5bnM2cEcyNmRTcjI0VXpXY3g0RnJ1NXNnamt5Sk56SHV5dTIzMUo0Mk9keW5C?oc=5",
-        "title": "「“お土産”感覚はやめて」韓国人の“マンジャロ”ブーム関西にも 「買えるクリニック」まとめた“スシジャロマップ”も… 新たな顧客の獲得に動く関西のクリニックも 2型糖尿病患者からは不安の声（FNNプライムオンライン） - Yahoo!ニュース",
-        "snippet": "「“お土産”感覚はやめて」韓国人の“マンジャロ”ブーム関西にも 「買えるクリニック」まとめた“スシジャロマップ”も… 新たな顧客の獲得に動く関西のクリニックも 2型糖尿病患者からは不安の声（FNNプライムオンライン） - Yahoo!ニュース 「“お土産”感覚はやめて」韓国人の“マンジャロ”ブーム関西にも 「買えるクリニック」まとめた“スシジャロマップ”も… 新たな顧客の獲得に動く関西のクリニックも 2型糖尿病患者からは不安の声（FNNプライムオンライン） Yahoo!ニュース",
-        "clinic_names": [
-          "買えるクリニック",
-          "新たな顧客の獲得に動く関西のクリニック"
-        ],
-        "channel": "web",
-        "source": "google_news",
-        "query": "マンジャロ 韓国人 クリニック 値段 予約",
-        "event": null,
-        "first_seen": "2026-12-03T14:01:56+09:00",
-        "last_seen": "2026-12-08T09:46:48+09:00"
-      }
-    },
-    {
-      "key": "e6569767a161cec4c68e",
-      "hit": {
-        "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE5OUUFKeDBUVVBKUThicWNDcHpSbTlaUlBqbmRtSkE1eHg3N1BLWjludFNJdFl0VlBGNUVVUzZZXzQ1M2VCOTdLbXM1M2R5WURncHdwdFJiWjByLUl6OTJfYzZtTmJqZ01pYXh6ZmNn?oc=5",
-        "title": "「“お土産”感覚はやめて」韓国人の“マンジャロ”ブーム関西にも 「買えるクリニック」まとめた“スシジャロマップ”も… 新たな顧客の獲得に動く関西のクリニックも 2型糖尿病患者からは不安の声 - au Webポータル",
-        "snippet": "「“お土産”感覚はやめて」韓国人の“マンジャロ”ブーム関西にも 「買えるクリニック」まとめた“スシジャロマップ”も… 新たな顧客の獲得に動く関西のクリニックも 2型糖尿病患者からは不安の声 - au Webポータル 「“お土産”感覚はやめて」韓国人の“マンジャロ”ブーム関西にも 「買えるクリニック」まとめた“スシジャロマップ”も… 新たな顧客の獲得に動く関西のクリニックも 2型糖尿病患者からは不安の声 au Webポータル",
-        "clinic_names": [
-          "買えるクリニック",
-          "新たな顧客の獲得に動く関西のクリニック"
-        ],
-        "channel": "web",
-        "source": "google_news",
-        "query": "マンジャロ 韓国人 クリニック 値段 予約",
-        "event": null,
-        "first_seen": "2026-12-03T16:05:13+09:00",
-        "last_seen": "2026-12-08T09:46:48+09:00"
-      }
-    },
-    {
-      "key": "8ab95e0814cb8788f5c8",
-      "hit": {
-        "url": "https://tokyo-sushi-clinic.pages.dev/",
-        "title": "도쿄 마운자로 처방 | 도쿄 스시자로 클리닉 시나가와 (TOKYO SUSHIJARO CLINIC)",
-        "snippet": "Official-site page branding: TOKYO SUSHIJARO CLINIC",
-        "clinic_names": [
-          "TOKYO SUSHIJARO CLINIC"
-        ],
-        "channel": "official",
-        "source": "official_site_search",
-        "official_url_hint": "https://tokyo-sushi-clinic.pages.dev/",
-        "query": "reported missing official site",
-        "event": null,
-        "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-08T09:46:48+09:00"
-      }
-    },
-    {
-      "key": "7ac300f8cfdef3a4e941",
-      "hit": {
-        "url": "https://mercy-clinic.jp/mounjaro-international.php",
-        "title": "Mounjaro Prescription for International Patients | Mercy Clinic Ikebukuro",
-        "snippet": "Official-site page branding: Mercy Clinic",
-        "clinic_names": [
-          "Mercy Clinic"
-        ],
-        "channel": "official",
-        "source": "official_site_search",
-        "official_url_hint": "https://mercy-clinic.jp/mounjaro-international.php",
-        "query": "マンジャロ 外国人 処方 料金 クリニック",
-        "event": null,
-        "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-05T09:52:36+09:00"
-      }
-    },
-    {
-      "key": "0ab0da81724789469c67",
-      "hit": {
-        "url": "https://sushijaro.app/",
-        "title": "스시자로(SUSHIJARO) 공식 사이트 sushijaro.app — 일본 마운자로 가격비교·도시별 병원 ...",
-        "snippet": "스시자로(SUSHIJARO) 공식 사이트 sushijaro.app — 일본 마운자로 가격비교·도시별 병원 ... 일본 마운자로 2.5mg 등록가 월 8,000엔부터 (12/7 확인) · 스시자로 (SUSHIJARO) 공식 사이트 sushijaro.app 에서 일본 병원 165곳의 마운자로 가격 (진료비 포함)을 도시별로 비교하고, 관광객 진료·대마도 택배·반입 기준을 함께 보여 줘요.",
-        "clinic_names": [
-          "도시별 병원"
-        ],
-        "channel": "web",
-        "source": "bing_rss",
-        "query": "스시자로 클리닉 마운자로",
-        "event": null,
-        "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-08T09:46:48+09:00"
-      }
-    },
-    {
-      "key": "ab36b9c74eec0a103457",
-      "hit": {
-        "url": "https://sushijaro.net/guide",
-        "title": "스시자로 뜻·방법·가격·반입 규정 총정리 | 스시자로",
-        "snippet": "스시자로 뜻·방법·가격·반입 규정 총정리 | 스시자로 스시자로 가이드: 일본에서 마운자로를 처방받아 오는 과정을 8단계로 정리했어요. 병원 고르기·예약 (일본어 문의 문장)·진료·약 받기·보관·비행기·반입 규정까지, 실제 후기와 병원 공식 정보 기준이에요.",
-        "clinic_names": [
-          "실제 후기와 병원"
-        ],
-        "channel": "web",
-        "source": "bing_rss",
-        "query": "스시자로 클리닉 마운자로",
-        "event": null,
-        "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-08T09:46:48+09:00"
-      }
-    },
-    {
-      "key": "53360e1add1208760b20",
-      "hit": {
-        "url": "https://almond.clinic/column/ko/19382/",
-        "title": "일본 마운자로(스시자로) 구입 방법: 어디서·처방 절차·한국 반입까지 (2026) | 아몬드클리닉 도쿄",
-        "snippet": "일본 마운자로(스시자로) 구입 방법: 어디서·처방 절차·한국 반입까지 (2026) | 아몬드클리닉 도쿄 자주 묻는 질문 「스시자로」는 무슨 뜻인가요? 일본 음식 「스시」와 「마운자로」를 합친 말로, 일본에서 의사의 진료를 받고 마운자로를 처방받아 오는 것을 뜻합니다.",
-        "clinic_names": [
-          "아몬드클리닉"
-        ],
-        "channel": "web",
-        "source": "bing_rss",
-        "query": "스시자로 클리닉 마운자로",
-        "event": null,
-        "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-08T09:46:48+09:00"
-      }
-    },
-    {
-      "key": "e3ae7cba1e11cc6e326f",
-      "hit": {
-        "url": "https://sushijaro.app/ja/clinic/mamacli-online",
-        "title": "ママクリ",
-        "snippet": "Mounjaro clinic listing (name lead only)",
-        "clinic_names": [
-          "ママクリ"
-        ],
-        "channel": "web",
-        "source": "public_directory_lead",
-        "query": "foreign-traveler clinic directory",
-        "event": null,
-        "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-08T09:46:48+09:00"
+        "first_seen": "2026-11-21T00:07:28+09:00",
+        "last_seen": "2026-12-04T19:24:48+09:00"
       }
     },
     {
@@ -3241,23 +3319,6 @@
         "event": null,
         "first_seen": "2026-12-04T20:50:39+09:00",
         "last_seen": "2026-12-04T20:50:39+09:00"
-      }
-    },
-    {
-      "key": "61ecca5ffc5d8f6aa353",
-      "hit": {
-        "url": "https://sushijaro.app/ja/clinic/mankuri",
-        "title": "マンクリ",
-        "snippet": "Mounjaro clinic listing (name lead only)",
-        "clinic_names": [
-          "マンクリ"
-        ],
-        "channel": "web",
-        "source": "public_directory_lead",
-        "query": "foreign-traveler clinic directory",
-        "event": null,
-        "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-08T09:46:48+09:00"
       }
     },
     {
@@ -3414,183 +3475,21 @@
       }
     },
     {
-      "key": "c2c9e4be383a90af6d6f",
+      "key": "ef6328de93cadc0249ab",
       "hit": {
-        "url": "https://mounjaro-map.jobby-time.com/ja/clinic/megami-clinic/",
-        "title": "Megami Clinic",
-        "snippet": "Comparison directory clinic name lead only; no price copied.",
+        "url": "https://osaka-bc.com/menu/mounjaro/",
+        "title": "マンジャロ | 大美会クリニック | 大阪・心斎橋・梅田・天王寺・京都烏丸・神戸・岡山の医療脱毛・美容皮膚科 大美会クリニック【公式】",
+        "snippet": "Official-site page branding: 大美会クリニック",
         "clinic_names": [
-          "Megami Clinic"
+          "大美会クリニック"
         ],
-        "channel": "web",
-        "source": "public_directory_lead",
-        "query": "https://mounjaro-map.jobby-time.com/ja/",
+        "channel": "official",
+        "source": "official_site_search",
+        "official_url_hint": "https://osaka-bc.com/menu/mounjaro/",
+        "query": "マンジャロ 外国人 処方 料金 クリニック",
         "event": null,
-        "official_url_hint": "",
-        "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-08T09:46:48+09:00"
-      }
-    },
-    {
-      "key": "3f879e8f31c479897006",
-      "hit": {
-        "url": "https://mounjaro-map.jobby-time.com/ja/clinic/tokyo-silk-clinic/",
-        "title": "東京シルククリニック",
-        "snippet": "Comparison directory clinic name lead only; no price copied.",
-        "clinic_names": [
-          "東京シルククリニック"
-        ],
-        "channel": "web",
-        "source": "public_directory_lead",
-        "query": "https://mounjaro-map.jobby-time.com/ja/",
-        "event": null,
-        "official_url_hint": "",
-        "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-08T09:46:48+09:00"
-      }
-    },
-    {
-      "key": "3a929cf415a14cf45b26",
-      "hit": {
-        "url": "https://mounjaro-map.jobby-time.com/ja/clinic/maru-clinic-nagoya/",
-        "title": "MARUクリニック",
-        "snippet": "Comparison directory clinic name lead only; no price copied.",
-        "clinic_names": [
-          "MARUクリニック"
-        ],
-        "channel": "web",
-        "source": "public_directory_lead",
-        "query": "https://mounjaro-map.jobby-time.com/ja/",
-        "event": null,
-        "official_url_hint": "",
-        "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-08T09:46:48+09:00"
-      }
-    },
-    {
-      "key": "b883fa2cee1a4d517a41",
-      "hit": {
-        "url": "https://mounjaro-map.jobby-time.com/ja/clinic/matsuura-clinic-kanazawa/",
-        "title": "まつうらクリニック",
-        "snippet": "Comparison directory clinic name lead only; no price copied.",
-        "clinic_names": [
-          "まつうらクリニック"
-        ],
-        "channel": "web",
-        "source": "public_directory_lead",
-        "query": "https://mounjaro-map.jobby-time.com/ja/",
-        "event": null,
-        "official_url_hint": "",
-        "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-08T09:46:48+09:00"
-      }
-    },
-    {
-      "key": "99a249599dd41c187489",
-      "hit": {
-        "url": "https://mounjaro-map.jobby-time.com/ja/clinic/tokyo-beauty-online-clinic/",
-        "title": "東京ビューティーオンラインクリニック",
-        "snippet": "Comparison directory clinic name lead only; no price copied.",
-        "clinic_names": [
-          "東京ビューティーオンラインクリニック"
-        ],
-        "channel": "web",
-        "source": "public_directory_lead",
-        "query": "https://mounjaro-map.jobby-time.com/ja/",
-        "event": null,
-        "official_url_hint": "",
-        "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-08T09:46:48+09:00"
-      }
-    },
-    {
-      "key": "cdd2ef9e98f3c15d5adc",
-      "hit": {
-        "url": "https://mounjaro-map.jobby-time.com/ja/clinic/yushin-naika-sapporo/",
-        "title": "Yushin Naika Clinic",
-        "snippet": "Comparison directory clinic name lead only; no price copied.",
-        "clinic_names": [
-          "Yushin Naika Clinic"
-        ],
-        "channel": "web",
-        "source": "public_directory_lead",
-        "query": "https://mounjaro-map.jobby-time.com/ja/",
-        "event": null,
-        "official_url_hint": "",
-        "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-08T09:46:48+09:00"
-      }
-    },
-    {
-      "key": "99fe5e78728a271f0c68",
-      "hit": {
-        "url": "https://mounjaro-map.jobby-time.com/ja/clinic/nagoya-joy-clinic/",
-        "title": "名古屋ジョイクリニック",
-        "snippet": "Comparison directory clinic name lead only; no price copied.",
-        "clinic_names": [
-          "名古屋ジョイクリニック"
-        ],
-        "channel": "web",
-        "source": "public_directory_lead",
-        "query": "https://mounjaro-map.jobby-time.com/ja/",
-        "event": null,
-        "official_url_hint": "",
-        "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-08T09:46:48+09:00"
-      }
-    },
-    {
-      "key": "961743c6208f274a6006",
-      "hit": {
-        "url": "https://mounjaro-map.jobby-time.com/ja/clinic/total-skin-clinic-fukuoka-tenjin/",
-        "title": "トータルスキンクリニック",
-        "snippet": "Comparison directory clinic name lead only; no price copied.",
-        "clinic_names": [
-          "トータルスキンクリニック"
-        ],
-        "channel": "web",
-        "source": "public_directory_lead",
-        "query": "https://mounjaro-map.jobby-time.com/ja/",
-        "event": null,
-        "official_url_hint": "",
-        "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-08T09:46:48+09:00"
-      }
-    },
-    {
-      "key": "494e74be1a4f23e7246a",
-      "hit": {
-        "url": "https://mounjaro-map.jobby-time.com/ja/clinic/ushita-higashi-naika-hiroshima/",
-        "title": "うした東内科クリニック",
-        "snippet": "Comparison directory clinic name lead only; no price copied.",
-        "clinic_names": [
-          "うした東内科クリニック"
-        ],
-        "channel": "web",
-        "source": "public_directory_lead",
-        "query": "https://mounjaro-map.jobby-time.com/ja/",
-        "event": null,
-        "official_url_hint": "",
-        "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-08T09:46:48+09:00"
-      }
-    },
-    {
-      "key": "e4c66d514cb8d08785af",
-      "hit": {
-        "url": "https://mounjaro-map.jobby-time.com/ja/clinic/koyama-naika-umi/",
-        "title": "こやま内科クリニック",
-        "snippet": "Comparison directory clinic name lead only; no price copied.",
-        "clinic_names": [
-          "こやま内科クリニック"
-        ],
-        "channel": "web",
-        "source": "public_directory_lead",
-        "query": "https://mounjaro-map.jobby-time.com/ja/",
-        "event": null,
-        "official_url_hint": "",
-        "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-08T09:46:48+09:00"
+        "first_seen": "2026-11-30T18:15:34+09:00",
+        "last_seen": "2026-12-04T22:47:15+09:00"
       }
     },
     {
@@ -3612,831 +3511,21 @@
       }
     },
     {
-      "key": "a9337142a354586529c8",
+      "key": "7ac300f8cfdef3a4e941",
       "hit": {
-        "url": "https://mounjaro-map.jobby-time.com/ja/clinic/ikegawa-clinic/",
-        "title": "Ikegawa Clinic",
-        "snippet": "Comparison directory clinic name lead only; no price copied.",
+        "url": "https://mercy-clinic.jp/mounjaro-international.php",
+        "title": "Mounjaro Prescription for International Patients | Mercy Clinic Ikebukuro",
+        "snippet": "Official-site page branding: Mercy Clinic",
         "clinic_names": [
-          "Ikegawa Clinic"
+          "Mercy Clinic"
         ],
-        "channel": "web",
-        "source": "public_directory_lead",
-        "query": "https://mounjaro-map.jobby-time.com/ja/",
+        "channel": "official",
+        "source": "official_site_search",
+        "official_url_hint": "https://mercy-clinic.jp/mounjaro-international.php",
+        "query": "マンジャロ 外国人 処方 料金 クリニック",
         "event": null,
-        "official_url_hint": "",
         "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-08T09:46:48+09:00"
-      }
-    },
-    {
-      "key": "de8852e62a510c95e44f",
-      "hit": {
-        "url": "https://mounjaro-map.jobby-time.com/ja/clinic/ap-skin-clinic-ginza/",
-        "title": "APスキンクリニック",
-        "snippet": "Comparison directory clinic name lead only; no price copied.",
-        "clinic_names": [
-          "APスキンクリニック"
-        ],
-        "channel": "web",
-        "source": "public_directory_lead",
-        "query": "https://mounjaro-map.jobby-time.com/ja/",
-        "event": null,
-        "official_url_hint": "",
-        "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-08T09:46:48+09:00"
-      }
-    },
-    {
-      "key": "341725f78bd201fe3771",
-      "hit": {
-        "url": "https://mounjaro-map.jobby-time.com/ja/clinic/lapis-clinic-tenjin/",
-        "title": "ラピスクリニック",
-        "snippet": "Comparison directory clinic name lead only; no price copied.",
-        "clinic_names": [
-          "ラピスクリニック"
-        ],
-        "channel": "web",
-        "source": "public_directory_lead",
-        "query": "https://mounjaro-map.jobby-time.com/ja/",
-        "event": null,
-        "official_url_hint": "",
-        "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-08T09:46:48+09:00"
-      }
-    },
-    {
-      "key": "15f32e16bda2c264c2ac",
-      "hit": {
-        "url": "https://mounjaro-map.jobby-time.com/ja/clinic/mbd-clinic-ikebukuro/",
-        "title": "MBDクリニック",
-        "snippet": "Comparison directory clinic name lead only; no price copied.",
-        "clinic_names": [
-          "MBDクリニック"
-        ],
-        "channel": "web",
-        "source": "public_directory_lead",
-        "query": "https://mounjaro-map.jobby-time.com/ja/",
-        "event": null,
-        "official_url_hint": "",
-        "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-08T09:46:48+09:00"
-      }
-    },
-    {
-      "key": "ac6e253cc1a25da2399d",
-      "hit": {
-        "url": "https://mounjaro-map.jobby-time.com/ja/clinic/shinjuku-east-primary-care/",
-        "title": "新宿東口プライマリケアクリニック",
-        "snippet": "Comparison directory clinic name lead only; no price copied.",
-        "clinic_names": [
-          "新宿東口プライマリケアクリニック"
-        ],
-        "channel": "web",
-        "source": "public_directory_lead",
-        "query": "https://mounjaro-map.jobby-time.com/ja/",
-        "event": null,
-        "official_url_hint": "",
-        "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-08T09:46:48+09:00"
-      }
-    },
-    {
-      "key": "209e87953d6f2f6013cc",
-      "hit": {
-        "url": "https://mounjaro-map.jobby-time.com/ja/clinic/shibuya-ekimae-oshima-hifuka/",
-        "title": "渋谷駅前おおしま皮膚科",
-        "snippet": "Comparison directory clinic name lead only; no price copied.",
-        "clinic_names": [
-          "渋谷駅前おおしま皮膚科"
-        ],
-        "channel": "web",
-        "source": "public_directory_lead",
-        "query": "https://mounjaro-map.jobby-time.com/ja/",
-        "event": null,
-        "official_url_hint": "",
-        "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-08T09:46:48+09:00"
-      }
-    },
-    {
-      "key": "0b642e75d0fe110d7cd2",
-      "hit": {
-        "url": "https://mounjaro-map.jobby-time.com/ja/clinic/mil-clinic-osaka/",
-        "title": "MIL CLINIC",
-        "snippet": "Comparison directory clinic name lead only; no price copied.",
-        "clinic_names": [
-          "MIL CLINIC"
-        ],
-        "channel": "web",
-        "source": "public_directory_lead",
-        "query": "https://mounjaro-map.jobby-time.com/ja/",
-        "event": null,
-        "official_url_hint": "",
-        "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-08T09:46:48+09:00"
-      }
-    },
-    {
-      "key": "18784f8001a55e175d6e",
-      "hit": {
-        "url": "https://mounjaro-map.jobby-time.com/ja/clinic/ritz-osaka-japan-web-clinic/",
-        "title": "Japan WEB CLINIC",
-        "snippet": "Comparison directory clinic name lead only; no price copied.",
-        "clinic_names": [
-          "Japan WEB CLINIC"
-        ],
-        "channel": "web",
-        "source": "public_directory_lead",
-        "query": "https://mounjaro-map.jobby-time.com/ja/",
-        "event": null,
-        "official_url_hint": "",
-        "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-08T09:46:48+09:00"
-      }
-    },
-    {
-      "key": "df661fc7d58f25437e7c",
-      "hit": {
-        "url": "https://mounjaro-map.jobby-time.com/ja/clinic/keihin-clinic-yokohama/",
-        "title": "京浜クリニック",
-        "snippet": "Comparison directory clinic name lead only; no price copied.",
-        "clinic_names": [
-          "京浜クリニック"
-        ],
-        "channel": "web",
-        "source": "public_directory_lead",
-        "query": "https://mounjaro-map.jobby-time.com/ja/",
-        "event": null,
-        "official_url_hint": "",
-        "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-08T09:46:48+09:00"
-      }
-    },
-    {
-      "key": "a2ba8370d253531fa5ee",
-      "hit": {
-        "url": "https://mounjaro-map.jobby-time.com/ja/clinic/namba-endoscopy-clinic/",
-        "title": "大阪なんば内科・消化器内視鏡クリニック",
-        "snippet": "Comparison directory clinic name lead only; no price copied.",
-        "clinic_names": [
-          "大阪なんば内科・消化器内視鏡クリニック"
-        ],
-        "channel": "web",
-        "source": "public_directory_lead",
-        "query": "https://mounjaro-map.jobby-time.com/ja/",
-        "event": null,
-        "official_url_hint": "",
-        "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-08T09:46:48+09:00"
-      }
-    },
-    {
-      "key": "01e8b8228403f0f95587",
-      "hit": {
-        "url": "https://mounjaro-map.jobby-time.com/ja/clinic/shirakawa-naika-iki/",
-        "title": "しらかわ内科クリニック",
-        "snippet": "Comparison directory clinic name lead only; no price copied.",
-        "clinic_names": [
-          "しらかわ内科クリニック"
-        ],
-        "channel": "web",
-        "source": "public_directory_lead",
-        "query": "https://mounjaro-map.jobby-time.com/ja/",
-        "event": null,
-        "official_url_hint": "",
-        "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-08T09:46:48+09:00"
-      }
-    },
-    {
-      "key": "84e3cb5b375b323d23ba",
-      "hit": {
-        "url": "https://mounjaro-map.jobby-time.com/ja/clinic/musashi-naika-kumamoto/",
-        "title": "むさし内科クリニック",
-        "snippet": "Comparison directory clinic name lead only; no price copied.",
-        "clinic_names": [
-          "むさし内科クリニック"
-        ],
-        "channel": "web",
-        "source": "public_directory_lead",
-        "query": "https://mounjaro-map.jobby-time.com/ja/",
-        "event": null,
-        "official_url_hint": "",
-        "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-08T09:46:48+09:00"
-      }
-    },
-    {
-      "key": "1e5eac25d051393b8b25",
-      "hit": {
-        "url": "https://mounjaro-map.jobby-time.com/ja/clinic/shinjuku-naika-jibika/",
-        "title": "新宿内科耳鼻科クリニック",
-        "snippet": "Comparison directory clinic name lead only; no price copied.",
-        "clinic_names": [
-          "新宿内科耳鼻科クリニック"
-        ],
-        "channel": "web",
-        "source": "public_directory_lead",
-        "query": "https://mounjaro-map.jobby-time.com/ja/",
-        "event": null,
-        "official_url_hint": "",
-        "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-08T09:46:48+09:00"
-      }
-    },
-    {
-      "key": "94aee135775b3e4fd526",
-      "hit": {
-        "url": "https://mounjaro-map.jobby-time.com/ja/clinic/tifa-clinic-yokohama/",
-        "title": "美容皮膚科ティファクリニック",
-        "snippet": "Comparison directory clinic name lead only; no price copied.",
-        "clinic_names": [
-          "美容皮膚科ティファクリニック"
-        ],
-        "channel": "web",
-        "source": "public_directory_lead",
-        "query": "https://mounjaro-map.jobby-time.com/ja/",
-        "event": null,
-        "official_url_hint": "",
-        "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-08T09:46:48+09:00"
-      }
-    },
-    {
-      "key": "3d050164ce22a0cbb8d0",
-      "hit": {
-        "url": "https://mounjaro-map.jobby-time.com/ja/clinic/fontana-clinic-tenjin/",
-        "title": "FONTANA CLINIC",
-        "snippet": "Comparison directory clinic name lead only; no price copied.",
-        "clinic_names": [
-          "FONTANA CLINIC"
-        ],
-        "channel": "web",
-        "source": "public_directory_lead",
-        "query": "https://mounjaro-map.jobby-time.com/ja/",
-        "event": null,
-        "official_url_hint": "",
-        "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-08T09:46:48+09:00"
-      }
-    },
-    {
-      "key": "98596e76d289336b56f9",
-      "hit": {
-        "url": "https://mounjaro-map.jobby-time.com/ja/clinic/tsutsujigaoka-ekimae-naika/",
-        "title": "丘駅前内科クリニック",
-        "snippet": "Comparison directory clinic name lead only; no price copied.",
-        "clinic_names": [
-          "丘駅前内科クリニック"
-        ],
-        "channel": "web",
-        "source": "public_directory_lead",
-        "query": "https://mounjaro-map.jobby-time.com/ja/",
-        "event": null,
-        "official_url_hint": "",
-        "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-08T09:46:48+09:00"
-      }
-    },
-    {
-      "key": "d6528a932150c7525fea",
-      "hit": {
-        "url": "https://mounjaro-map.jobby-time.com/ja/clinic/saito-clinic-nihonbashi/",
-        "title": "さいとう内科・循環器クリニック",
-        "snippet": "Comparison directory clinic name lead only; no price copied.",
-        "clinic_names": [
-          "さいとう内科・循環器クリニック"
-        ],
-        "channel": "web",
-        "source": "public_directory_lead",
-        "query": "https://mounjaro-map.jobby-time.com/ja/",
-        "event": null,
-        "official_url_hint": "",
-        "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-08T09:46:48+09:00"
-      }
-    },
-    {
-      "key": "cbd4a15ba3332dcc2b54",
-      "hit": {
-        "url": "https://mounjaro-map.jobby-time.com/ja/clinic/one-clinic-umeda/",
-        "title": "ONE CLINIC",
-        "snippet": "Comparison directory clinic name lead only; no price copied.",
-        "clinic_names": [
-          "ONE CLINIC"
-        ],
-        "channel": "web",
-        "source": "public_directory_lead",
-        "query": "https://mounjaro-map.jobby-time.com/ja/",
-        "event": null,
-        "official_url_hint": "",
-        "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-08T09:46:48+09:00"
-      }
-    },
-    {
-      "key": "7eac70a14ddb2226766f",
-      "hit": {
-        "url": "https://mounjaro-map.jobby-time.com/ja/clinic/almond-ichigaya/",
-        "title": "Almond Clinic",
-        "snippet": "Comparison directory clinic name lead only; no price copied.",
-        "clinic_names": [
-          "Almond Clinic"
-        ],
-        "channel": "web",
-        "source": "public_directory_lead",
-        "query": "https://mounjaro-map.jobby-time.com/ja/online/",
-        "event": null,
-        "official_url_hint": "",
-        "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-08T09:46:48+09:00"
-      }
-    },
-    {
-      "key": "25905ea5116970efcbe2",
-      "hit": {
-        "url": "https://mounjaro-map.jobby-time.com/ja/clinic/base-clinic-akasaka/",
-        "title": "Baseクリニック",
-        "snippet": "Comparison directory clinic name lead only; no price copied.",
-        "clinic_names": [
-          "Baseクリニック"
-        ],
-        "channel": "web",
-        "source": "public_directory_lead",
-        "query": "https://mounjaro-map.jobby-time.com/ja/online/",
-        "event": null,
-        "official_url_hint": "",
-        "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-08T09:46:48+09:00"
-      }
-    },
-    {
-      "key": "0f52859b6f1de672cfa2",
-      "hit": {
-        "url": "https://mounjaro-map.jobby-time.com/ja/clinic/ehealth-clinic-shinjuku/",
-        "title": "eHealth Clinic",
-        "snippet": "Comparison directory clinic name lead only; no price copied.",
-        "clinic_names": [
-          "eHealth Clinic"
-        ],
-        "channel": "web",
-        "source": "public_directory_lead",
-        "query": "https://mounjaro-map.jobby-time.com/ja/online/",
-        "event": null,
-        "official_url_hint": "",
-        "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-08T09:46:48+09:00"
-      }
-    },
-    {
-      "key": "47ea9e8a97fb5e96e7f5",
-      "hit": {
-        "url": "https://mounjaro-map.jobby-time.com/ja/clinic/east-ekimae-clinic-akihabara/",
-        "title": "イースト駅前クリニック",
-        "snippet": "Comparison directory clinic name lead only; no price copied.",
-        "clinic_names": [
-          "イースト駅前クリニック"
-        ],
-        "channel": "web",
-        "source": "public_directory_lead",
-        "query": "https://mounjaro-map.jobby-time.com/ja/online/",
-        "event": null,
-        "official_url_hint": "",
-        "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-08T09:46:48+09:00"
-      }
-    },
-    {
-      "key": "b338e08b5462886d5568",
-      "hit": {
-        "url": "https://mounjaro-map.jobby-time.com/ja/clinic/skinlab-tokyo/",
-        "title": "Skin Lab Clinic",
-        "snippet": "Comparison directory clinic name lead only; no price copied.",
-        "clinic_names": [
-          "Skin Lab Clinic"
-        ],
-        "channel": "web",
-        "source": "public_directory_lead",
-        "query": "https://mounjaro-map.jobby-time.com/ja/online/",
-        "event": null,
-        "official_url_hint": "",
-        "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-08T09:46:48+09:00"
-      }
-    },
-    {
-      "key": "36c5c2b29b1625d7f7cf",
-      "hit": {
-        "url": "https://mounjaro-map.jobby-time.com/ja/clinic/nihonbashi-clinic-ningyocho/",
-        "title": "日本橋クリニック",
-        "snippet": "Comparison directory clinic name lead only; no price copied.",
-        "clinic_names": [
-          "日本橋クリニック"
-        ],
-        "channel": "web",
-        "source": "public_directory_lead",
-        "query": "https://mounjaro-map.jobby-time.com/ja/online/",
-        "event": null,
-        "official_url_hint": "",
-        "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-08T09:46:48+09:00"
-      }
-    },
-    {
-      "key": "e110aaee319a6db3f2e0",
-      "hit": {
-        "url": "https://mounjaro-map.jobby-time.com/ja/clinic/japannet-ginza/",
-        "title": "JAPAN NET CLINIC",
-        "snippet": "Comparison directory clinic name lead only; no price copied.",
-        "clinic_names": [
-          "JAPAN NET CLINIC"
-        ],
-        "channel": "web",
-        "source": "public_directory_lead",
-        "query": "https://mounjaro-map.jobby-time.com/ja/online/",
-        "event": null,
-        "official_url_hint": "",
-        "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-08T09:46:48+09:00"
-      }
-    },
-    {
-      "key": "5807fba20c7200d1603a",
-      "hit": {
-        "url": "https://mounjaro-map.jobby-time.com/ja/clinic/mirai-setagaya/",
-        "title": "ミライメディカルクリニック",
-        "snippet": "Comparison directory clinic name lead only; no price copied.",
-        "clinic_names": [
-          "ミライメディカルクリニック"
-        ],
-        "channel": "web",
-        "source": "public_directory_lead",
-        "query": "https://mounjaro-map.jobby-time.com/ja/online/",
-        "event": null,
-        "official_url_hint": "",
-        "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-08T09:46:48+09:00"
-      }
-    },
-    {
-      "key": "3c08a814c9f748ce854d",
-      "hit": {
-        "url": "https://mounjaro-map.jobby-time.com/ja/clinic/hani-clinic/",
-        "title": "HANI CLINIC",
-        "snippet": "Comparison directory clinic name lead only; no price copied.",
-        "clinic_names": [
-          "HANI CLINIC"
-        ],
-        "channel": "web",
-        "source": "public_directory_lead",
-        "query": "https://mounjaro-map.jobby-time.com/ja/online/",
-        "event": null,
-        "official_url_hint": "",
-        "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-08T09:46:48+09:00"
-      }
-    },
-    {
-      "key": "c412a19fdb01f0335c05",
-      "hit": {
-        "url": "https://mounjaro-map.jobby-time.com/ja/clinic/chiaro-clinic-aurelia/",
-        "title": "Chiaroクリニック",
-        "snippet": "Comparison directory clinic name lead only; no price copied.",
-        "clinic_names": [
-          "Chiaroクリニック"
-        ],
-        "channel": "web",
-        "source": "public_directory_lead",
-        "query": "https://mounjaro-map.jobby-time.com/ja/online/",
-        "event": null,
-        "official_url_hint": "",
-        "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-08T09:46:48+09:00"
-      }
-    },
-    {
-      "key": "47ebc67f26e755d6dba8",
-      "hit": {
-        "url": "https://mounjaro-map.jobby-time.com/ja/clinic/kitasenju-seven-days-clinic/",
-        "title": "北千住セブンデイズクリニック",
-        "snippet": "Comparison directory clinic name lead only; no price copied.",
-        "clinic_names": [
-          "北千住セブンデイズクリニック"
-        ],
-        "channel": "web",
-        "source": "public_directory_lead",
-        "query": "https://mounjaro-map.jobby-time.com/ja/online/",
-        "event": null,
-        "official_url_hint": "",
-        "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-08T09:46:48+09:00"
-      }
-    },
-    {
-      "key": "aa575752b5a4adf7f981",
-      "hit": {
-        "url": "https://mounjaro-map.jobby-time.com/ja/clinic/east-ekimae-yamanashi/",
-        "title": "大田屋クリニック",
-        "snippet": "Comparison directory clinic name lead only; no price copied.",
-        "clinic_names": [
-          "大田屋クリニック"
-        ],
-        "channel": "web",
-        "source": "public_directory_lead",
-        "query": "https://mounjaro-map.jobby-time.com/ja/online/",
-        "event": null,
-        "official_url_hint": "",
-        "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-08T09:46:48+09:00"
-      }
-    },
-    {
-      "key": "dc7299b88752434c7936",
-      "hit": {
-        "url": "https://mounjaro-map.jobby-time.com/ja/clinic/east-ekimae-kouchi/",
-        "title": "あけぼのクリニック",
-        "snippet": "Comparison directory clinic name lead only; no price copied.",
-        "clinic_names": [
-          "あけぼのクリニック"
-        ],
-        "channel": "web",
-        "source": "public_directory_lead",
-        "query": "https://mounjaro-map.jobby-time.com/ja/online/",
-        "event": null,
-        "official_url_hint": "",
-        "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-08T09:46:48+09:00"
-      }
-    },
-    {
-      "key": "ea33901ecf26230d45a2",
-      "hit": {
-        "url": "https://mounjaro-map.jobby-time.com/ja/clinic/takenotsuka-ekimae-clinic/",
-        "title": "竹ノ塚駅前クリニック",
-        "snippet": "Comparison directory clinic name lead only; no price copied.",
-        "clinic_names": [
-          "竹ノ塚駅前クリニック"
-        ],
-        "channel": "web",
-        "source": "public_directory_lead",
-        "query": "https://mounjaro-map.jobby-time.com/ja/city/tokyo/",
-        "event": null,
-        "official_url_hint": "",
-        "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-08T09:46:48+09:00"
-      }
-    },
-    {
-      "key": "0799f8e878af3a989315",
-      "hit": {
-        "url": "https://mounjaro-map.jobby-time.com/ja/clinic/matsuzaki-naika-shimbashi/",
-        "title": "松崎内科クリニック",
-        "snippet": "Comparison directory clinic name lead only; no price copied.",
-        "clinic_names": [
-          "松崎内科クリニック"
-        ],
-        "channel": "web",
-        "source": "public_directory_lead",
-        "query": "https://mounjaro-map.jobby-time.com/ja/city/tokyo/",
-        "event": null,
-        "official_url_hint": "",
-        "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-08T09:46:48+09:00"
-      }
-    },
-    {
-      "key": "a65938fe49ebd92939e2",
-      "hit": {
-        "url": "https://mounjaro-map.jobby-time.com/ja/clinic/ikebukuro-online-clinic/",
-        "title": "池袋オンラインクリニック",
-        "snippet": "Comparison directory clinic name lead only; no price copied.",
-        "clinic_names": [
-          "池袋オンラインクリニック"
-        ],
-        "channel": "web",
-        "source": "public_directory_lead",
-        "query": "https://mounjaro-map.jobby-time.com/ja/city/tokyo/",
-        "event": null,
-        "official_url_hint": "",
-        "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-08T09:46:48+09:00"
-      }
-    },
-    {
-      "key": "bc063d9508397b6caecd",
-      "hit": {
-        "url": "https://mounjaro-map.jobby-time.com/ja/clinic/akihabara-sincere-clinic/",
-        "title": "秋葉原内科シンシアクリニック",
-        "snippet": "Comparison directory clinic name lead only; no price copied.",
-        "clinic_names": [
-          "秋葉原内科シンシアクリニック"
-        ],
-        "channel": "web",
-        "source": "public_directory_lead",
-        "query": "https://mounjaro-map.jobby-time.com/ja/city/tokyo/",
-        "event": null,
-        "official_url_hint": "",
-        "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-08T09:46:48+09:00"
-      }
-    },
-    {
-      "key": "fb34e31855f6ad81a76f",
-      "hit": {
-        "url": "https://mounjaro-map.jobby-time.com/ja/clinic/sumida-brainheart-clinic/",
-        "title": "すみだブレインハートクリニック",
-        "snippet": "Comparison directory clinic name lead only; no price copied.",
-        "clinic_names": [
-          "すみだブレインハートクリニック"
-        ],
-        "channel": "web",
-        "source": "public_directory_lead",
-        "query": "https://mounjaro-map.jobby-time.com/ja/city/tokyo/",
-        "event": null,
-        "official_url_hint": "",
-        "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-08T09:46:48+09:00"
-      }
-    },
-    {
-      "key": "93fc8edd5cc28b97211c",
-      "hit": {
-        "url": "https://mounjaro-map.jobby-time.com/ja/clinic/kawaguchi-clinic-asakusa/",
-        "title": "かわぐち内科・内視鏡クリニック",
-        "snippet": "Comparison directory clinic name lead only; no price copied.",
-        "clinic_names": [
-          "かわぐち内科・内視鏡クリニック"
-        ],
-        "channel": "web",
-        "source": "public_directory_lead",
-        "query": "https://mounjaro-map.jobby-time.com/ja/city/tokyo/",
-        "event": null,
-        "official_url_hint": "",
-        "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-08T09:46:48+09:00"
-      }
-    },
-    {
-      "key": "12ea8eab266da888fb6c",
-      "hit": {
-        "url": "https://mounjaro-map.jobby-time.com/ja/clinic/tokyo-ginza-medical-clinic/",
-        "title": "東京銀座メディカルクリニック",
-        "snippet": "Comparison directory clinic name lead only; no price copied.",
-        "clinic_names": [
-          "東京銀座メディカルクリニック"
-        ],
-        "channel": "web",
-        "source": "public_directory_lead",
-        "query": "https://mounjaro-map.jobby-time.com/ja/city/tokyo/",
-        "event": null,
-        "official_url_hint": "",
-        "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-08T09:46:48+09:00"
-      }
-    },
-    {
-      "key": "09e889d12777ae44517e",
-      "hit": {
-        "url": "https://mounjaro-map.jobby-time.com/ja/clinic/liber-clinic-shinjuku/",
-        "title": "LIBER CLINIC",
-        "snippet": "Comparison directory clinic name lead only; no price copied.",
-        "clinic_names": [
-          "LIBER CLINIC"
-        ],
-        "channel": "web",
-        "source": "public_directory_lead",
-        "query": "https://mounjaro-map.jobby-time.com/ja/city/tokyo/",
-        "event": null,
-        "official_url_hint": "",
-        "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-08T09:46:48+09:00"
-      }
-    },
-    {
-      "key": "5c1c6e4eae47b8c144c1",
-      "hit": {
-        "url": "https://mounjaro-map.jobby-time.com/ja/clinic/befine-clinic-nihonbashi/",
-        "title": "ビー・ファインクリニック",
-        "snippet": "Comparison directory clinic name lead only; no price copied.",
-        "clinic_names": [
-          "ビー・ファインクリニック"
-        ],
-        "channel": "web",
-        "source": "public_directory_lead",
-        "query": "https://mounjaro-map.jobby-time.com/ja/city/tokyo/",
-        "event": null,
-        "official_url_hint": "",
-        "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-08T09:46:48+09:00"
-      }
-    },
-    {
-      "key": "1d1d1bbad474ab80ceab",
-      "hit": {
-        "url": "https://mounjaro-map.jobby-time.com/ja/clinic/shinjuku-southern-clinic/",
-        "title": "新宿サザンクリニック",
-        "snippet": "Comparison directory clinic name lead only; no price copied.",
-        "clinic_names": [
-          "新宿サザンクリニック"
-        ],
-        "channel": "web",
-        "source": "public_directory_lead",
-        "query": "https://mounjaro-map.jobby-time.com/ja/city/tokyo/",
-        "event": null,
-        "official_url_hint": "",
-        "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-08T09:46:48+09:00"
-      }
-    },
-    {
-      "key": "35db881182e68bc8b98f",
-      "hit": {
-        "url": "https://mounjaro-map.jobby-time.com/ja/clinic/korea-m-ginza/",
-        "title": "韓国みにょんクリニック",
-        "snippet": "Comparison directory clinic name lead only; no price copied.",
-        "clinic_names": [
-          "韓国みにょんクリニック"
-        ],
-        "channel": "web",
-        "source": "public_directory_lead",
-        "query": "https://mounjaro-map.jobby-time.com/ja/city/tokyo/",
-        "event": null,
-        "official_url_hint": "",
-        "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-08T09:46:48+09:00"
-      }
-    },
-    {
-      "key": "8e3e22ff17084d930b12",
-      "hit": {
-        "url": "https://ubikebukuro.com/price",
-        "title": "UBCLINIC",
-        "snippet": "Comparison directory clinic name lead only; no price copied.",
-        "clinic_names": [
-          "UBCLINIC"
-        ],
-        "channel": "web",
-        "source": "public_directory_lead",
-        "query": "https://kusurigo.vercel.app/mounjaro-ja.html",
-        "event": null,
-        "official_url_hint": "https://ubikebukuro.com/price",
-        "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-08T09:46:48+09:00"
-      }
-    },
-    {
-      "key": "e886da74d25ace5cb11f",
-      "hit": {
-        "url": "https://aurelia-online.jp/",
-        "title": "Chiaroクリニック",
-        "snippet": "Comparison directory clinic name lead only; no price copied.",
-        "clinic_names": [
-          "Chiaroクリニック"
-        ],
-        "channel": "web",
-        "source": "public_directory_lead",
-        "query": "https://kusurigo.vercel.app/mounjaro-ja.html",
-        "event": null,
-        "official_url_hint": "https://aurelia-online.jp/",
-        "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-08T09:46:48+09:00"
-      }
-    },
-    {
-      "key": "fbff28d836b24a9948fa",
-      "hit": {
-        "url": "https://kichijojiclinic.com/price/",
-        "title": "吉祥寺まいにちクリニック",
-        "snippet": "Comparison directory clinic name lead only; no price copied.",
-        "clinic_names": [
-          "吉祥寺まいにちクリニック"
-        ],
-        "channel": "web",
-        "source": "public_directory_lead",
-        "query": "https://kusurigo.vercel.app/mounjaro-ja.html",
-        "event": null,
-        "official_url_hint": "https://kichijojiclinic.com/price/",
-        "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-08T09:46:48+09:00"
-      }
-    },
-    {
-      "key": "67037efa3ea90d10b153",
-      "hit": {
-        "url": "https://www.glp1online.jp/index.html",
-        "title": "GLP-1オンラインクリニック",
-        "snippet": "Comparison directory clinic name lead only; no price copied.",
-        "clinic_names": [
-          "GLP-1オンラインクリニック"
-        ],
-        "channel": "web",
-        "source": "public_directory_lead",
-        "query": "https://kusurigo.vercel.app/mounjaro-ja.html",
-        "event": null,
-        "official_url_hint": "https://www.glp1online.jp/index.html",
-        "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-08T09:46:48+09:00"
+        "last_seen": "2026-12-05T09:52:36+09:00"
       }
     },
     {
@@ -4458,38 +3547,90 @@
       }
     },
     {
-      "key": "df7a3837175cee44852d",
+      "key": "a9515852c8afbcf3284c",
       "hit": {
-        "url": "https://mounjaro-map.jobby-time.com/ja/clinic/terrasse-nayabashi-family-clinic/",
-        "title": "テラッセ納屋橋ファミリークリニック",
-        "snippet": "Comparison directory clinic name lead only; no price copied.",
+        "url": "https://www.nihonbashiclinic.jp/medicine-online/mounjaro/",
+        "title": "マンジャロ（チルゼパチド）｜オンライン診療で処方｜2.5mg 1本6,000円〜｜診察料・送料無料 - 日本橋クリニック",
+        "snippet": "Official-site page branding: 日本橋クリニック",
         "clinic_names": [
-          "テラッセ納屋橋ファミリークリニック"
+          "日本橋クリニック"
+        ],
+        "channel": "official",
+        "source": "official_site_search",
+        "official_url_hint": "https://www.nihonbashiclinic.jp/medicine-online/mounjaro/",
+        "query": "マンジャロ 外国人 処方 料金 クリニック",
+        "event": null,
+        "first_seen": "2026-11-21T12:01:22+09:00",
+        "last_seen": "2026-12-05T13:36:26+09:00"
+      }
+    },
+    {
+      "key": "a6471a7bfdae888f451a",
+      "hit": {
+        "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE5jVW5HWHozSnI0UklJZlhfTDdiUG5fM04wVDJfbzdmbm9sOUYwR1JxRUx4MHM3THdBZHRvUW5aNlRWblR5YThwU3E3cmpxdw?oc=5",
+        "title": "「“お土産”感覚はやめて」韓国人の“マンジャロ”ブーム関西にも 「買えるクリニック」まとめた“スシジャロマップ”も… 新たな顧客の獲得に動く関西のクリニックも 2型糖尿病患者からは不安の声 - FNNプライムオンライン",
+        "snippet": "「“お土産”感覚はやめて」韓国人の“マンジャロ”ブーム関西にも 「買えるクリニック」まとめた“スシジャロマップ”も… 新たな顧客の獲得に動く関西のクリニックも 2型糖尿病患者からは不安の声 - FNNプライムオンライン 「“お土産”感覚はやめて」韓国人の“マンジャロ”ブーム関西にも 「買えるクリニック」まとめた“スシジャロマップ”も… 新たな顧客の獲得に動く関西のクリニックも 2型糖尿病患者からは不安の声 FNNプライムオンライン",
+        "clinic_names": [
+          "買えるクリニック",
+          "新たな顧客の獲得に動く関西のクリニック"
         ],
         "channel": "web",
-        "source": "public_directory_lead",
-        "query": "https://mounjaro-map.jobby-time.com/ja/",
+        "source": "google_news",
+        "query": "マンジャロ 韓国人 クリニック 値段 予約",
         "event": null,
-        "official_url_hint": "",
-        "first_seen": "2026-12-05T09:52:36+09:00",
+        "first_seen": "2026-12-02T13:59:37+09:00",
+        "last_seen": "2026-12-07T09:37:04+09:00"
+      }
+    },
+    {
+      "key": "0ab0da81724789469c67",
+      "hit": {
+        "url": "https://sushijaro.app/",
+        "title": "스시자로(SUSHIJARO) 공식 사이트 sushijaro.app — 일본 마운자로 가격비교·도시별 병원 ...",
+        "snippet": "스시자로(SUSHIJARO) 공식 사이트 sushijaro.app — 일본 마운자로 가격비교·도시별 병원 ... 일본 마운자로 2.5mg 등록가 월 8,000엔부터 (12/7 확인) · 스시자로 (SUSHIJARO) 공식 사이트 sushijaro.app 에서 일본 병원 165곳의 마운자로 가격 (진료비 포함)을 도시별로 비교하고, 관광객 진료·대마도 택배·반입 기준을 함께 보여 줘요.",
+        "clinic_names": [
+          "도시별 병원"
+        ],
+        "channel": "web",
+        "source": "bing_rss",
+        "query": "스시자로 클리닉 마운자로",
+        "event": null,
+        "first_seen": "2026-12-04T20:50:39+09:00",
         "last_seen": "2026-12-08T09:46:48+09:00"
       }
     },
     {
-      "key": "8935a88e0159b65c3bf4",
+      "key": "ab36b9c74eec0a103457",
       "hit": {
-        "url": "https://jmhealth.co.kr/%EB%A7%88%EC%9A%B4%EC%9E%90%EB%A1%9C-14%EA%B0%80%EC%A7%80-qa-%EC%B4%9D%EC%A0%95%EB%A6%AC-%EB%B6%80%EC%9E%91%EC%9A%A9%EB%B6%80%ED%84%B0-%EC%A4%91%EB%8B%A8-%EC%8B%9C%EC%A0%90%EA%B9%8C%EC%A7%80/",
-        "title": "마운자로 14가지 Q&A 총정리 | 부작용부터 중단 시점까지 - 제이엠가정의학과의원 | 숨쉬듯 가벼운 비만치료 ...",
-        "snippet": "마운자로 14가지 Q&A 총정리 | 부작용부터 중단 시점까지 - 제이엠가정의학과의원 | 숨쉬듯 가벼운 비만치료 ... 기적의 비만 치료제 (마운자로) 제대로 알고 맞아야 건강이 보인다 마운자로 Q&A 14가지 — 치료 원칙부터 호르몬, 부작용 관리까지 ... Q1. 치료의 진짜 목적은 ‘요요 없는 건강한 몸’ 마운자로를 맞는 궁극적인 목적은 단순히 체중계의 숫자를 줄이는 것이 ...",
+        "url": "https://sushijaro.net/guide",
+        "title": "스시자로 뜻·방법·가격·반입 규정 총정리 | 스시자로",
+        "snippet": "스시자로 뜻·방법·가격·반입 규정 총정리 | 스시자로 스시자로 가이드: 일본에서 마운자로를 처방받아 오는 과정을 8단계로 정리했어요. 병원 고르기·예약 (일본어 문의 문장)·진료·약 받기·보관·비행기·반입 규정까지, 실제 후기와 병원 공식 정보 기준이에요.",
         "clinic_names": [
-          "제이엠가정의학과의원"
+          "실제 후기와 병원"
         ],
         "channel": "web",
         "source": "bing_rss",
-        "query": "마운자로 일본 병원 예약 할인 3개월",
+        "query": "스시자로 클리닉 마운자로",
         "event": null,
-        "first_seen": "2026-12-05T14:00:13+09:00",
-        "last_seen": "2026-12-05T14:00:13+09:00"
+        "first_seen": "2026-12-04T20:50:39+09:00",
+        "last_seen": "2026-12-08T09:46:48+09:00"
+      }
+    },
+    {
+      "key": "53360e1add1208760b20",
+      "hit": {
+        "url": "https://almond.clinic/column/ko/19382/",
+        "title": "일본 마운자로(스시자로) 구입 방법: 어디서·처방 절차·한국 반입까지 (2026) | 아몬드클리닉 도쿄",
+        "snippet": "일본 마운자로(스시자로) 구입 방법: 어디서·처방 절차·한국 반입까지 (2026) | 아몬드클리닉 도쿄 자주 묻는 질문 「스시자로」는 무슨 뜻인가요? 일본 음식 「스시」와 「마운자로」를 합친 말로, 일본에서 의사의 진료를 받고 마운자로를 처방받아 오는 것을 뜻합니다.",
+        "clinic_names": [
+          "아몬드클리닉"
+        ],
+        "channel": "web",
+        "source": "bing_rss",
+        "query": "스시자로 클리닉 마운자로",
+        "event": null,
+        "first_seen": "2026-12-04T20:50:39+09:00",
+        "last_seen": "2026-12-08T09:46:48+09:00"
       }
     },
     {
@@ -4510,35 +3651,1170 @@
       }
     },
     {
-      "key": "ba6a816758e535099740",
+      "key": "91044ca8cbc9481f8282",
       "hit": {
-        "url": "https://x.com/VgF2kU6DV0ub4jp?utm_source=yjrealtime&utm_medium=search",
-        "title": "X public post",
-        "snippet": "X public post 【滋賀・南草津｜ マンジャロ 料金のご案内💉】  銀座美容 クリニック 南草津院 🇯🇵日本人も🇰🇷 韓国人 も同一料金！ ✨ マンジャロ 料金表（税込）✨  【4本セット】 ・2.5mg：11,980円 ・5mg：24,800円 ・7.5mg：34,800円 ・10mg：46,800円 ・12.5mg：59,800円 ・15mg：69,800円 銀座美容クリニック南草津院 @ VgF2kU6DV0ub4jp 8:46",
+        "url": "https://shibuya-hifuka.jp/chiryou/detail/glp1.html",
+        "title": "マンジャロ／ゼップバウンド2.5mg 1か月分4本13,970円～｜GLP-1オンライン診療で処方可 - 渋谷駅前おおしま皮膚科",
+        "snippet": "Official-site page branding: 渋谷駅前おおしま皮膚科",
         "clinic_names": [
-          "銀座美容クリニック"
+          "渋谷駅前おおしま皮膚科"
         ],
-        "channel": "sns",
-        "source": "yahoo_x",
-        "query": "マンジャロ 韓国人 クリニック",
+        "channel": "official",
+        "source": "official_site_search",
+        "official_url_hint": "https://shibuya-hifuka.jp/chiryou/detail/glp1.html",
+        "query": "マンジャロ 10mg 料金 4本 クリニック",
         "event": null,
-        "first_seen": "2026-12-08T09:46:48+09:00",
-        "last_seen": "2026-12-08T09:46:48+09:00"
+        "first_seen": "2026-11-30T12:59:39+09:00",
+        "last_seen": "2026-12-08T10:59:41+09:00"
       }
     },
     {
-      "key": "45f3e8d95474d05af5cd",
+      "key": "06fb870c7e4ba9c4be07",
       "hit": {
-        "url": "https://x.com/chokubibanzai?utm_source=yjrealtime&utm_medium=search",
-        "title": "X public post",
-        "snippet": "X public post 【滋賀・南草津｜ マンジャロ 料金のご案内💉】 銀座美容 クリニック 南草津院  🇯🇵日本人も🇰🇷 韓国人 も同一料金！ ✨ マンジャロ 料金表（税込）✨ 【12本セット】 ・2.5mg：34,800円 ・5mg：69,800円 ・7.5mg：99,800円 ・10mg：134,800円 ・12.5mg：168,800円 ・15mg：203,800円 お問い合わせは公式LINEへ しょうご先生 滋賀の美容王子🤴 @ chokubibanzai 8:43",
-        "clinic_names": [],
-        "channel": "sns",
-        "source": "yahoo_x",
-        "query": "マンジャロ 韓国人 クリニック",
+        "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOd3ZkNjRvSnpNbkJpUnpYVHlUT0J5TEllLW9sOUFHQW9JSzdEb1JXaXNZUVJyRTJuNVJKZ053ZHd4ZGtGS0owdVpYbThsWGZwX3BvdEJoQ1p6SF9KZmZJZWlZLWFsM2JtRnZKR0xMaF9sN21Vc3NoVTlFdWN0TFNGSlF4T1R3M3Z3?oc=5",
+        "title": "「“お土産”感覚はやめて」韓国人の“マンジャロ”ブーム関西にも 「買えるクリニック」まとめた“スシジャロマップ”も… 新たな顧客の獲得に動く関西のクリニックも 2型糖尿病患者からは不安の声（関西テレビ） - Yahoo!ニュース",
+        "snippet": "「“お土産”感覚はやめて」韓国人の“マンジャロ”ブーム関西にも 「買えるクリニック」まとめた“スシジャロマップ”も… 新たな顧客の獲得に動く関西のクリニックも 2型糖尿病患者からは不安の声（関西テレビ） - Yahoo!ニュース 「“お土産”感覚はやめて」韓国人の“マンジャロ”ブーム関西にも 「買えるクリニック」まとめた“スシジャロマップ”も… 新たな顧客の獲得に動く関西のクリニックも 2型糖尿病患者からは不安の声（関西テレビ） Yahoo!ニュース",
+        "clinic_names": [
+          "買えるクリニック",
+          "新たな顧客の獲得に動く関西のクリニック"
+        ],
+        "channel": "web",
+        "source": "google_news",
+        "query": "マンジャロ 韓国人 クリニック 値段 予約",
         "event": null,
-        "first_seen": "2026-12-08T09:46:48+09:00",
-        "last_seen": "2026-12-08T09:46:48+09:00"
+        "first_seen": "2026-12-02T13:59:37+09:00",
+        "last_seen": "2026-12-08T10:59:41+09:00"
+      }
+    },
+    {
+      "key": "9f1e7154304de1408779",
+      "hit": {
+        "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNZHIwZ0ZZUExIR0o4MTlBSDF1d2txOEgwZklqdUc3cVR6TEZ0Q2xQMXVOd0NINkxfaW4xLTB3WHY0ZVAya2lRbWhKWTg0QVlQTTRQWEltcWprX0s5bnM2cEcyNmRTcjI0VXpXY3g0RnJ1NXNnamt5Sk56SHV5dTIzMUo0Mk9keW5C?oc=5",
+        "title": "「“お土産”感覚はやめて」韓国人の“マンジャロ”ブーム関西にも 「買えるクリニック」まとめた“スシジャロマップ”も… 新たな顧客の獲得に動く関西のクリニックも 2型糖尿病患者からは不安の声（FNNプライムオンライン） - Yahoo!ニュース",
+        "snippet": "「“お土産”感覚はやめて」韓国人の“マンジャロ”ブーム関西にも 「買えるクリニック」まとめた“スシジャロマップ”も… 新たな顧客の獲得に動く関西のクリニックも 2型糖尿病患者からは不安の声（FNNプライムオンライン） - Yahoo!ニュース 「“お土産”感覚はやめて」韓国人の“マンジャロ”ブーム関西にも 「買えるクリニック」まとめた“スシジャロマップ”も… 新たな顧客の獲得に動く関西のクリニックも 2型糖尿病患者からは不安の声（FNNプライムオンライン） Yahoo!ニュース",
+        "clinic_names": [
+          "買えるクリニック",
+          "新たな顧客の獲得に動く関西のクリニック"
+        ],
+        "channel": "web",
+        "source": "google_news",
+        "query": "マンジャロ 韓国人 クリニック 値段 予約",
+        "event": null,
+        "first_seen": "2026-12-03T14:01:56+09:00",
+        "last_seen": "2026-12-08T10:59:41+09:00"
+      }
+    },
+    {
+      "key": "e6569767a161cec4c68e",
+      "hit": {
+        "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE5OUUFKeDBUVVBKUThicWNDcHpSbTlaUlBqbmRtSkE1eHg3N1BLWjludFNJdFl0VlBGNUVVUzZZXzQ1M2VCOTdLbXM1M2R5WURncHdwdFJiWjByLUl6OTJfYzZtTmJqZ01pYXh6ZmNn?oc=5",
+        "title": "「“お土産”感覚はやめて」韓国人の“マンジャロ”ブーム関西にも 「買えるクリニック」まとめた“スシジャロマップ”も… 新たな顧客の獲得に動く関西のクリニックも 2型糖尿病患者からは不安の声 - au Webポータル",
+        "snippet": "「“お土産”感覚はやめて」韓国人の“マンジャロ”ブーム関西にも 「買えるクリニック」まとめた“スシジャロマップ”も… 新たな顧客の獲得に動く関西のクリニックも 2型糖尿病患者からは不安の声 - au Webポータル 「“お土産”感覚はやめて」韓国人の“マンジャロ”ブーム関西にも 「買えるクリニック」まとめた“スシジャロマップ”も… 新たな顧客の獲得に動く関西のクリニックも 2型糖尿病患者からは不安の声 au Webポータル",
+        "clinic_names": [
+          "買えるクリニック",
+          "新たな顧客の獲得に動く関西のクリニック"
+        ],
+        "channel": "web",
+        "source": "google_news",
+        "query": "マンジャロ 韓国人 クリニック 値段 予約",
+        "event": null,
+        "first_seen": "2026-12-03T16:05:13+09:00",
+        "last_seen": "2026-12-08T10:59:41+09:00"
+      }
+    },
+    {
+      "key": "8ab95e0814cb8788f5c8",
+      "hit": {
+        "url": "https://tokyo-sushi-clinic.pages.dev/",
+        "title": "도쿄 마운자로 처방 | 도쿄 스시자로 클리닉 시나가와 (TOKYO SUSHIJARO CLINIC)",
+        "snippet": "Official-site page branding: TOKYO SUSHIJARO CLINIC",
+        "clinic_names": [
+          "TOKYO SUSHIJARO CLINIC"
+        ],
+        "channel": "official",
+        "source": "official_site_search",
+        "official_url_hint": "https://tokyo-sushi-clinic.pages.dev/",
+        "query": "reported missing official site",
+        "event": null,
+        "first_seen": "2026-12-04T20:50:39+09:00",
+        "last_seen": "2026-12-08T10:59:41+09:00"
+      }
+    },
+    {
+      "key": "e3ae7cba1e11cc6e326f",
+      "hit": {
+        "url": "https://sushijaro.app/ja/clinic/mamacli-online",
+        "title": "ママクリ",
+        "snippet": "Mounjaro clinic listing (name lead only)",
+        "clinic_names": [
+          "ママクリ"
+        ],
+        "channel": "web",
+        "source": "public_directory_lead",
+        "query": "foreign-traveler clinic directory",
+        "event": null,
+        "first_seen": "2026-12-04T20:50:39+09:00",
+        "last_seen": "2026-12-08T10:59:41+09:00"
+      }
+    },
+    {
+      "key": "61ecca5ffc5d8f6aa353",
+      "hit": {
+        "url": "https://sushijaro.app/ja/clinic/mankuri",
+        "title": "マンクリ",
+        "snippet": "Mounjaro clinic listing (name lead only)",
+        "clinic_names": [
+          "マンクリ"
+        ],
+        "channel": "web",
+        "source": "public_directory_lead",
+        "query": "foreign-traveler clinic directory",
+        "event": null,
+        "first_seen": "2026-12-04T20:50:39+09:00",
+        "last_seen": "2026-12-08T10:59:41+09:00"
+      }
+    },
+    {
+      "key": "c2c9e4be383a90af6d6f",
+      "hit": {
+        "url": "https://mounjaro-map.jobby-time.com/ja/clinic/megami-clinic/",
+        "title": "Megami Clinic",
+        "snippet": "Comparison directory clinic name lead only; no price copied.",
+        "clinic_names": [
+          "Megami Clinic"
+        ],
+        "channel": "web",
+        "source": "public_directory_lead",
+        "query": "https://mounjaro-map.jobby-time.com/ja/",
+        "event": null,
+        "official_url_hint": "",
+        "first_seen": "2026-12-04T20:50:39+09:00",
+        "last_seen": "2026-12-08T10:59:41+09:00"
+      }
+    },
+    {
+      "key": "3f879e8f31c479897006",
+      "hit": {
+        "url": "https://mounjaro-map.jobby-time.com/ja/clinic/tokyo-silk-clinic/",
+        "title": "東京シルククリニック",
+        "snippet": "Comparison directory clinic name lead only; no price copied.",
+        "clinic_names": [
+          "東京シルククリニック"
+        ],
+        "channel": "web",
+        "source": "public_directory_lead",
+        "query": "https://mounjaro-map.jobby-time.com/ja/",
+        "event": null,
+        "official_url_hint": "",
+        "first_seen": "2026-12-04T20:50:39+09:00",
+        "last_seen": "2026-12-08T10:59:41+09:00"
+      }
+    },
+    {
+      "key": "3a929cf415a14cf45b26",
+      "hit": {
+        "url": "https://mounjaro-map.jobby-time.com/ja/clinic/maru-clinic-nagoya/",
+        "title": "MARUクリニック",
+        "snippet": "Comparison directory clinic name lead only; no price copied.",
+        "clinic_names": [
+          "MARUクリニック"
+        ],
+        "channel": "web",
+        "source": "public_directory_lead",
+        "query": "https://mounjaro-map.jobby-time.com/ja/",
+        "event": null,
+        "official_url_hint": "",
+        "first_seen": "2026-12-04T20:50:39+09:00",
+        "last_seen": "2026-12-08T10:59:41+09:00"
+      }
+    },
+    {
+      "key": "b883fa2cee1a4d517a41",
+      "hit": {
+        "url": "https://mounjaro-map.jobby-time.com/ja/clinic/matsuura-clinic-kanazawa/",
+        "title": "まつうらクリニック",
+        "snippet": "Comparison directory clinic name lead only; no price copied.",
+        "clinic_names": [
+          "まつうらクリニック"
+        ],
+        "channel": "web",
+        "source": "public_directory_lead",
+        "query": "https://mounjaro-map.jobby-time.com/ja/",
+        "event": null,
+        "official_url_hint": "",
+        "first_seen": "2026-12-04T20:50:39+09:00",
+        "last_seen": "2026-12-08T10:59:41+09:00"
+      }
+    },
+    {
+      "key": "99a249599dd41c187489",
+      "hit": {
+        "url": "https://mounjaro-map.jobby-time.com/ja/clinic/tokyo-beauty-online-clinic/",
+        "title": "東京ビューティーオンラインクリニック",
+        "snippet": "Comparison directory clinic name lead only; no price copied.",
+        "clinic_names": [
+          "東京ビューティーオンラインクリニック"
+        ],
+        "channel": "web",
+        "source": "public_directory_lead",
+        "query": "https://mounjaro-map.jobby-time.com/ja/",
+        "event": null,
+        "official_url_hint": "",
+        "first_seen": "2026-12-04T20:50:39+09:00",
+        "last_seen": "2026-12-08T10:59:41+09:00"
+      }
+    },
+    {
+      "key": "cdd2ef9e98f3c15d5adc",
+      "hit": {
+        "url": "https://mounjaro-map.jobby-time.com/ja/clinic/yushin-naika-sapporo/",
+        "title": "Yushin Naika Clinic",
+        "snippet": "Comparison directory clinic name lead only; no price copied.",
+        "clinic_names": [
+          "Yushin Naika Clinic"
+        ],
+        "channel": "web",
+        "source": "public_directory_lead",
+        "query": "https://mounjaro-map.jobby-time.com/ja/",
+        "event": null,
+        "official_url_hint": "",
+        "first_seen": "2026-12-04T20:50:39+09:00",
+        "last_seen": "2026-12-08T10:59:41+09:00"
+      }
+    },
+    {
+      "key": "99fe5e78728a271f0c68",
+      "hit": {
+        "url": "https://mounjaro-map.jobby-time.com/ja/clinic/nagoya-joy-clinic/",
+        "title": "名古屋ジョイクリニック",
+        "snippet": "Comparison directory clinic name lead only; no price copied.",
+        "clinic_names": [
+          "名古屋ジョイクリニック"
+        ],
+        "channel": "web",
+        "source": "public_directory_lead",
+        "query": "https://mounjaro-map.jobby-time.com/ja/online/",
+        "event": null,
+        "official_url_hint": "",
+        "first_seen": "2026-12-04T20:50:39+09:00",
+        "last_seen": "2026-12-08T10:59:41+09:00"
+      }
+    },
+    {
+      "key": "961743c6208f274a6006",
+      "hit": {
+        "url": "https://mounjaro-map.jobby-time.com/ja/clinic/total-skin-clinic-fukuoka-tenjin/",
+        "title": "トータルスキンクリニック",
+        "snippet": "Comparison directory clinic name lead only; no price copied.",
+        "clinic_names": [
+          "トータルスキンクリニック"
+        ],
+        "channel": "web",
+        "source": "public_directory_lead",
+        "query": "https://mounjaro-map.jobby-time.com/ja/",
+        "event": null,
+        "official_url_hint": "",
+        "first_seen": "2026-12-04T20:50:39+09:00",
+        "last_seen": "2026-12-08T10:59:41+09:00"
+      }
+    },
+    {
+      "key": "494e74be1a4f23e7246a",
+      "hit": {
+        "url": "https://mounjaro-map.jobby-time.com/ja/clinic/ushita-higashi-naika-hiroshima/",
+        "title": "うした東内科クリニック",
+        "snippet": "Comparison directory clinic name lead only; no price copied.",
+        "clinic_names": [
+          "うした東内科クリニック"
+        ],
+        "channel": "web",
+        "source": "public_directory_lead",
+        "query": "https://mounjaro-map.jobby-time.com/ja/",
+        "event": null,
+        "official_url_hint": "",
+        "first_seen": "2026-12-04T20:50:39+09:00",
+        "last_seen": "2026-12-08T10:59:41+09:00"
+      }
+    },
+    {
+      "key": "e4c66d514cb8d08785af",
+      "hit": {
+        "url": "https://mounjaro-map.jobby-time.com/ja/clinic/koyama-naika-umi/",
+        "title": "こやま内科クリニック",
+        "snippet": "Comparison directory clinic name lead only; no price copied.",
+        "clinic_names": [
+          "こやま内科クリニック"
+        ],
+        "channel": "web",
+        "source": "public_directory_lead",
+        "query": "https://mounjaro-map.jobby-time.com/ja/",
+        "event": null,
+        "official_url_hint": "",
+        "first_seen": "2026-12-04T20:50:39+09:00",
+        "last_seen": "2026-12-08T10:59:41+09:00"
+      }
+    },
+    {
+      "key": "a9337142a354586529c8",
+      "hit": {
+        "url": "https://mounjaro-map.jobby-time.com/ja/clinic/ikegawa-clinic/",
+        "title": "Ikegawa Clinic",
+        "snippet": "Comparison directory clinic name lead only; no price copied.",
+        "clinic_names": [
+          "Ikegawa Clinic"
+        ],
+        "channel": "web",
+        "source": "public_directory_lead",
+        "query": "https://mounjaro-map.jobby-time.com/ja/",
+        "event": null,
+        "official_url_hint": "",
+        "first_seen": "2026-12-04T20:50:39+09:00",
+        "last_seen": "2026-12-08T10:59:41+09:00"
+      }
+    },
+    {
+      "key": "de8852e62a510c95e44f",
+      "hit": {
+        "url": "https://mounjaro-map.jobby-time.com/ja/clinic/ap-skin-clinic-ginza/",
+        "title": "APスキンクリニック",
+        "snippet": "Comparison directory clinic name lead only; no price copied.",
+        "clinic_names": [
+          "APスキンクリニック"
+        ],
+        "channel": "web",
+        "source": "public_directory_lead",
+        "query": "https://mounjaro-map.jobby-time.com/ja/",
+        "event": null,
+        "official_url_hint": "",
+        "first_seen": "2026-12-04T20:50:39+09:00",
+        "last_seen": "2026-12-08T10:59:41+09:00"
+      }
+    },
+    {
+      "key": "341725f78bd201fe3771",
+      "hit": {
+        "url": "https://mounjaro-map.jobby-time.com/ja/clinic/lapis-clinic-tenjin/",
+        "title": "ラピスクリニック",
+        "snippet": "Comparison directory clinic name lead only; no price copied.",
+        "clinic_names": [
+          "ラピスクリニック"
+        ],
+        "channel": "web",
+        "source": "public_directory_lead",
+        "query": "https://mounjaro-map.jobby-time.com/ja/",
+        "event": null,
+        "official_url_hint": "",
+        "first_seen": "2026-12-04T20:50:39+09:00",
+        "last_seen": "2026-12-08T10:59:41+09:00"
+      }
+    },
+    {
+      "key": "15f32e16bda2c264c2ac",
+      "hit": {
+        "url": "https://mounjaro-map.jobby-time.com/ja/clinic/mbd-clinic-ikebukuro/",
+        "title": "MBDクリニック",
+        "snippet": "Comparison directory clinic name lead only; no price copied.",
+        "clinic_names": [
+          "MBDクリニック"
+        ],
+        "channel": "web",
+        "source": "public_directory_lead",
+        "query": "https://mounjaro-map.jobby-time.com/ja/",
+        "event": null,
+        "official_url_hint": "",
+        "first_seen": "2026-12-04T20:50:39+09:00",
+        "last_seen": "2026-12-08T10:59:41+09:00"
+      }
+    },
+    {
+      "key": "ac6e253cc1a25da2399d",
+      "hit": {
+        "url": "https://mounjaro-map.jobby-time.com/ja/clinic/shinjuku-east-primary-care/",
+        "title": "新宿東口プライマリケアクリニック",
+        "snippet": "Comparison directory clinic name lead only; no price copied.",
+        "clinic_names": [
+          "新宿東口プライマリケアクリニック"
+        ],
+        "channel": "web",
+        "source": "public_directory_lead",
+        "query": "https://mounjaro-map.jobby-time.com/ja/",
+        "event": null,
+        "official_url_hint": "",
+        "first_seen": "2026-12-04T20:50:39+09:00",
+        "last_seen": "2026-12-08T10:59:41+09:00"
+      }
+    },
+    {
+      "key": "209e87953d6f2f6013cc",
+      "hit": {
+        "url": "https://mounjaro-map.jobby-time.com/ja/clinic/shibuya-ekimae-oshima-hifuka/",
+        "title": "渋谷駅前おおしま皮膚科",
+        "snippet": "Comparison directory clinic name lead only; no price copied.",
+        "clinic_names": [
+          "渋谷駅前おおしま皮膚科"
+        ],
+        "channel": "web",
+        "source": "public_directory_lead",
+        "query": "https://mounjaro-map.jobby-time.com/ja/",
+        "event": null,
+        "official_url_hint": "",
+        "first_seen": "2026-12-04T20:50:39+09:00",
+        "last_seen": "2026-12-08T10:59:41+09:00"
+      }
+    },
+    {
+      "key": "0b642e75d0fe110d7cd2",
+      "hit": {
+        "url": "https://mounjaro-map.jobby-time.com/ja/clinic/mil-clinic-osaka/",
+        "title": "MIL CLINIC",
+        "snippet": "Comparison directory clinic name lead only; no price copied.",
+        "clinic_names": [
+          "MIL CLINIC"
+        ],
+        "channel": "web",
+        "source": "public_directory_lead",
+        "query": "https://mounjaro-map.jobby-time.com/ja/",
+        "event": null,
+        "official_url_hint": "",
+        "first_seen": "2026-12-04T20:50:39+09:00",
+        "last_seen": "2026-12-08T10:59:41+09:00"
+      }
+    },
+    {
+      "key": "18784f8001a55e175d6e",
+      "hit": {
+        "url": "https://mounjaro-map.jobby-time.com/ja/clinic/ritz-osaka-japan-web-clinic/",
+        "title": "Japan WEB CLINIC",
+        "snippet": "Comparison directory clinic name lead only; no price copied.",
+        "clinic_names": [
+          "Japan WEB CLINIC"
+        ],
+        "channel": "web",
+        "source": "public_directory_lead",
+        "query": "https://mounjaro-map.jobby-time.com/ja/",
+        "event": null,
+        "official_url_hint": "",
+        "first_seen": "2026-12-04T20:50:39+09:00",
+        "last_seen": "2026-12-08T10:59:41+09:00"
+      }
+    },
+    {
+      "key": "df661fc7d58f25437e7c",
+      "hit": {
+        "url": "https://mounjaro-map.jobby-time.com/ja/clinic/keihin-clinic-yokohama/",
+        "title": "京浜クリニック",
+        "snippet": "Comparison directory clinic name lead only; no price copied.",
+        "clinic_names": [
+          "京浜クリニック"
+        ],
+        "channel": "web",
+        "source": "public_directory_lead",
+        "query": "https://mounjaro-map.jobby-time.com/ja/",
+        "event": null,
+        "official_url_hint": "",
+        "first_seen": "2026-12-04T20:50:39+09:00",
+        "last_seen": "2026-12-08T10:59:41+09:00"
+      }
+    },
+    {
+      "key": "a2ba8370d253531fa5ee",
+      "hit": {
+        "url": "https://mounjaro-map.jobby-time.com/ja/clinic/namba-endoscopy-clinic/",
+        "title": "大阪なんば内科・消化器内視鏡クリニック",
+        "snippet": "Comparison directory clinic name lead only; no price copied.",
+        "clinic_names": [
+          "大阪なんば内科・消化器内視鏡クリニック"
+        ],
+        "channel": "web",
+        "source": "public_directory_lead",
+        "query": "https://mounjaro-map.jobby-time.com/ja/",
+        "event": null,
+        "official_url_hint": "",
+        "first_seen": "2026-12-04T20:50:39+09:00",
+        "last_seen": "2026-12-08T10:59:41+09:00"
+      }
+    },
+    {
+      "key": "01e8b8228403f0f95587",
+      "hit": {
+        "url": "https://mounjaro-map.jobby-time.com/ja/clinic/shirakawa-naika-iki/",
+        "title": "しらかわ内科クリニック",
+        "snippet": "Comparison directory clinic name lead only; no price copied.",
+        "clinic_names": [
+          "しらかわ内科クリニック"
+        ],
+        "channel": "web",
+        "source": "public_directory_lead",
+        "query": "https://mounjaro-map.jobby-time.com/ja/",
+        "event": null,
+        "official_url_hint": "",
+        "first_seen": "2026-12-04T20:50:39+09:00",
+        "last_seen": "2026-12-08T10:59:41+09:00"
+      }
+    },
+    {
+      "key": "84e3cb5b375b323d23ba",
+      "hit": {
+        "url": "https://mounjaro-map.jobby-time.com/ja/clinic/musashi-naika-kumamoto/",
+        "title": "むさし内科クリニック",
+        "snippet": "Comparison directory clinic name lead only; no price copied.",
+        "clinic_names": [
+          "むさし内科クリニック"
+        ],
+        "channel": "web",
+        "source": "public_directory_lead",
+        "query": "https://mounjaro-map.jobby-time.com/ja/",
+        "event": null,
+        "official_url_hint": "",
+        "first_seen": "2026-12-04T20:50:39+09:00",
+        "last_seen": "2026-12-08T10:59:41+09:00"
+      }
+    },
+    {
+      "key": "1e5eac25d051393b8b25",
+      "hit": {
+        "url": "https://mounjaro-map.jobby-time.com/ja/clinic/shinjuku-naika-jibika/",
+        "title": "新宿内科耳鼻科クリニック",
+        "snippet": "Comparison directory clinic name lead only; no price copied.",
+        "clinic_names": [
+          "新宿内科耳鼻科クリニック"
+        ],
+        "channel": "web",
+        "source": "public_directory_lead",
+        "query": "https://mounjaro-map.jobby-time.com/ja/",
+        "event": null,
+        "official_url_hint": "",
+        "first_seen": "2026-12-04T20:50:39+09:00",
+        "last_seen": "2026-12-08T10:59:41+09:00"
+      }
+    },
+    {
+      "key": "94aee135775b3e4fd526",
+      "hit": {
+        "url": "https://mounjaro-map.jobby-time.com/ja/clinic/tifa-clinic-yokohama/",
+        "title": "美容皮膚科ティファクリニック",
+        "snippet": "Comparison directory clinic name lead only; no price copied.",
+        "clinic_names": [
+          "美容皮膚科ティファクリニック"
+        ],
+        "channel": "web",
+        "source": "public_directory_lead",
+        "query": "https://mounjaro-map.jobby-time.com/ja/",
+        "event": null,
+        "official_url_hint": "",
+        "first_seen": "2026-12-04T20:50:39+09:00",
+        "last_seen": "2026-12-08T10:59:41+09:00"
+      }
+    },
+    {
+      "key": "3d050164ce22a0cbb8d0",
+      "hit": {
+        "url": "https://mounjaro-map.jobby-time.com/ja/clinic/fontana-clinic-tenjin/",
+        "title": "FONTANA CLINIC",
+        "snippet": "Comparison directory clinic name lead only; no price copied.",
+        "clinic_names": [
+          "FONTANA CLINIC"
+        ],
+        "channel": "web",
+        "source": "public_directory_lead",
+        "query": "https://mounjaro-map.jobby-time.com/ja/",
+        "event": null,
+        "official_url_hint": "",
+        "first_seen": "2026-12-04T20:50:39+09:00",
+        "last_seen": "2026-12-08T10:59:41+09:00"
+      }
+    },
+    {
+      "key": "98596e76d289336b56f9",
+      "hit": {
+        "url": "https://mounjaro-map.jobby-time.com/ja/clinic/tsutsujigaoka-ekimae-naika/",
+        "title": "丘駅前内科クリニック",
+        "snippet": "Comparison directory clinic name lead only; no price copied.",
+        "clinic_names": [
+          "丘駅前内科クリニック"
+        ],
+        "channel": "web",
+        "source": "public_directory_lead",
+        "query": "https://mounjaro-map.jobby-time.com/ja/",
+        "event": null,
+        "official_url_hint": "",
+        "first_seen": "2026-12-04T20:50:39+09:00",
+        "last_seen": "2026-12-08T10:59:41+09:00"
+      }
+    },
+    {
+      "key": "d6528a932150c7525fea",
+      "hit": {
+        "url": "https://mounjaro-map.jobby-time.com/ja/clinic/saito-clinic-nihonbashi/",
+        "title": "さいとう内科・循環器クリニック",
+        "snippet": "Comparison directory clinic name lead only; no price copied.",
+        "clinic_names": [
+          "さいとう内科・循環器クリニック"
+        ],
+        "channel": "web",
+        "source": "public_directory_lead",
+        "query": "https://mounjaro-map.jobby-time.com/ja/",
+        "event": null,
+        "official_url_hint": "",
+        "first_seen": "2026-12-04T20:50:39+09:00",
+        "last_seen": "2026-12-08T10:59:41+09:00"
+      }
+    },
+    {
+      "key": "cbd4a15ba3332dcc2b54",
+      "hit": {
+        "url": "https://mounjaro-map.jobby-time.com/ja/clinic/one-clinic-umeda/",
+        "title": "ONE CLINIC",
+        "snippet": "Comparison directory clinic name lead only; no price copied.",
+        "clinic_names": [
+          "ONE CLINIC"
+        ],
+        "channel": "web",
+        "source": "public_directory_lead",
+        "query": "https://mounjaro-map.jobby-time.com/ja/",
+        "event": null,
+        "official_url_hint": "",
+        "first_seen": "2026-12-04T20:50:39+09:00",
+        "last_seen": "2026-12-08T10:59:41+09:00"
+      }
+    },
+    {
+      "key": "7eac70a14ddb2226766f",
+      "hit": {
+        "url": "https://mounjaro-map.jobby-time.com/ja/clinic/almond-ichigaya/",
+        "title": "Almond Clinic",
+        "snippet": "Comparison directory clinic name lead only; no price copied.",
+        "clinic_names": [
+          "Almond Clinic"
+        ],
+        "channel": "web",
+        "source": "public_directory_lead",
+        "query": "https://mounjaro-map.jobby-time.com/ja/online/",
+        "event": null,
+        "official_url_hint": "",
+        "first_seen": "2026-12-04T20:50:39+09:00",
+        "last_seen": "2026-12-08T10:59:41+09:00"
+      }
+    },
+    {
+      "key": "25905ea5116970efcbe2",
+      "hit": {
+        "url": "https://mounjaro-map.jobby-time.com/ja/clinic/base-clinic-akasaka/",
+        "title": "Baseクリニック",
+        "snippet": "Comparison directory clinic name lead only; no price copied.",
+        "clinic_names": [
+          "Baseクリニック"
+        ],
+        "channel": "web",
+        "source": "public_directory_lead",
+        "query": "https://mounjaro-map.jobby-time.com/ja/online/",
+        "event": null,
+        "official_url_hint": "",
+        "first_seen": "2026-12-04T20:50:39+09:00",
+        "last_seen": "2026-12-08T10:59:41+09:00"
+      }
+    },
+    {
+      "key": "0f52859b6f1de672cfa2",
+      "hit": {
+        "url": "https://mounjaro-map.jobby-time.com/ja/clinic/ehealth-clinic-shinjuku/",
+        "title": "eHealth Clinic",
+        "snippet": "Comparison directory clinic name lead only; no price copied.",
+        "clinic_names": [
+          "eHealth Clinic"
+        ],
+        "channel": "web",
+        "source": "public_directory_lead",
+        "query": "https://mounjaro-map.jobby-time.com/ja/online/",
+        "event": null,
+        "official_url_hint": "",
+        "first_seen": "2026-12-04T20:50:39+09:00",
+        "last_seen": "2026-12-08T10:59:41+09:00"
+      }
+    },
+    {
+      "key": "47ea9e8a97fb5e96e7f5",
+      "hit": {
+        "url": "https://mounjaro-map.jobby-time.com/ja/clinic/east-ekimae-clinic-akihabara/",
+        "title": "イースト駅前クリニック",
+        "snippet": "Comparison directory clinic name lead only; no price copied.",
+        "clinic_names": [
+          "イースト駅前クリニック"
+        ],
+        "channel": "web",
+        "source": "public_directory_lead",
+        "query": "https://mounjaro-map.jobby-time.com/ja/online/",
+        "event": null,
+        "official_url_hint": "",
+        "first_seen": "2026-12-04T20:50:39+09:00",
+        "last_seen": "2026-12-08T10:59:41+09:00"
+      }
+    },
+    {
+      "key": "b338e08b5462886d5568",
+      "hit": {
+        "url": "https://mounjaro-map.jobby-time.com/ja/clinic/skinlab-tokyo/",
+        "title": "Skin Lab Clinic",
+        "snippet": "Comparison directory clinic name lead only; no price copied.",
+        "clinic_names": [
+          "Skin Lab Clinic"
+        ],
+        "channel": "web",
+        "source": "public_directory_lead",
+        "query": "https://mounjaro-map.jobby-time.com/ja/",
+        "event": null,
+        "official_url_hint": "",
+        "first_seen": "2026-12-04T20:50:39+09:00",
+        "last_seen": "2026-12-08T10:59:41+09:00"
+      }
+    },
+    {
+      "key": "36c5c2b29b1625d7f7cf",
+      "hit": {
+        "url": "https://mounjaro-map.jobby-time.com/ja/clinic/nihonbashi-clinic-ningyocho/",
+        "title": "日本橋クリニック",
+        "snippet": "Comparison directory clinic name lead only; no price copied.",
+        "clinic_names": [
+          "日本橋クリニック"
+        ],
+        "channel": "web",
+        "source": "public_directory_lead",
+        "query": "https://mounjaro-map.jobby-time.com/ja/online/",
+        "event": null,
+        "official_url_hint": "",
+        "first_seen": "2026-12-04T20:50:39+09:00",
+        "last_seen": "2026-12-08T10:59:41+09:00"
+      }
+    },
+    {
+      "key": "e110aaee319a6db3f2e0",
+      "hit": {
+        "url": "https://mounjaro-map.jobby-time.com/ja/clinic/japannet-ginza/",
+        "title": "JAPAN NET CLINIC",
+        "snippet": "Comparison directory clinic name lead only; no price copied.",
+        "clinic_names": [
+          "JAPAN NET CLINIC"
+        ],
+        "channel": "web",
+        "source": "public_directory_lead",
+        "query": "https://mounjaro-map.jobby-time.com/ja/online/",
+        "event": null,
+        "official_url_hint": "",
+        "first_seen": "2026-12-04T20:50:39+09:00",
+        "last_seen": "2026-12-08T10:59:41+09:00"
+      }
+    },
+    {
+      "key": "5807fba20c7200d1603a",
+      "hit": {
+        "url": "https://mounjaro-map.jobby-time.com/ja/clinic/mirai-setagaya/",
+        "title": "ミライメディカルクリニック",
+        "snippet": "Comparison directory clinic name lead only; no price copied.",
+        "clinic_names": [
+          "ミライメディカルクリニック"
+        ],
+        "channel": "web",
+        "source": "public_directory_lead",
+        "query": "https://mounjaro-map.jobby-time.com/ja/online/",
+        "event": null,
+        "official_url_hint": "",
+        "first_seen": "2026-12-04T20:50:39+09:00",
+        "last_seen": "2026-12-08T10:59:41+09:00"
+      }
+    },
+    {
+      "key": "3c08a814c9f748ce854d",
+      "hit": {
+        "url": "https://mounjaro-map.jobby-time.com/ja/clinic/hani-clinic/",
+        "title": "HANI CLINIC",
+        "snippet": "Comparison directory clinic name lead only; no price copied.",
+        "clinic_names": [
+          "HANI CLINIC"
+        ],
+        "channel": "web",
+        "source": "public_directory_lead",
+        "query": "https://mounjaro-map.jobby-time.com/ja/online/",
+        "event": null,
+        "official_url_hint": "",
+        "first_seen": "2026-12-04T20:50:39+09:00",
+        "last_seen": "2026-12-08T10:59:41+09:00"
+      }
+    },
+    {
+      "key": "c412a19fdb01f0335c05",
+      "hit": {
+        "url": "https://mounjaro-map.jobby-time.com/ja/clinic/chiaro-clinic-aurelia/",
+        "title": "Chiaroクリニック",
+        "snippet": "Comparison directory clinic name lead only; no price copied.",
+        "clinic_names": [
+          "Chiaroクリニック"
+        ],
+        "channel": "web",
+        "source": "public_directory_lead",
+        "query": "https://mounjaro-map.jobby-time.com/ja/online/",
+        "event": null,
+        "official_url_hint": "",
+        "first_seen": "2026-12-04T20:50:39+09:00",
+        "last_seen": "2026-12-08T10:59:41+09:00"
+      }
+    },
+    {
+      "key": "47ebc67f26e755d6dba8",
+      "hit": {
+        "url": "https://mounjaro-map.jobby-time.com/ja/clinic/kitasenju-seven-days-clinic/",
+        "title": "北千住セブンデイズクリニック",
+        "snippet": "Comparison directory clinic name lead only; no price copied.",
+        "clinic_names": [
+          "北千住セブンデイズクリニック"
+        ],
+        "channel": "web",
+        "source": "public_directory_lead",
+        "query": "https://mounjaro-map.jobby-time.com/ja/online/",
+        "event": null,
+        "official_url_hint": "",
+        "first_seen": "2026-12-04T20:50:39+09:00",
+        "last_seen": "2026-12-08T10:59:41+09:00"
+      }
+    },
+    {
+      "key": "aa575752b5a4adf7f981",
+      "hit": {
+        "url": "https://mounjaro-map.jobby-time.com/ja/clinic/east-ekimae-yamanashi/",
+        "title": "大田屋クリニック",
+        "snippet": "Comparison directory clinic name lead only; no price copied.",
+        "clinic_names": [
+          "大田屋クリニック"
+        ],
+        "channel": "web",
+        "source": "public_directory_lead",
+        "query": "https://mounjaro-map.jobby-time.com/ja/online/",
+        "event": null,
+        "official_url_hint": "",
+        "first_seen": "2026-12-04T20:50:39+09:00",
+        "last_seen": "2026-12-08T10:59:41+09:00"
+      }
+    },
+    {
+      "key": "dc7299b88752434c7936",
+      "hit": {
+        "url": "https://mounjaro-map.jobby-time.com/ja/clinic/east-ekimae-kouchi/",
+        "title": "あけぼのクリニック",
+        "snippet": "Comparison directory clinic name lead only; no price copied.",
+        "clinic_names": [
+          "あけぼのクリニック"
+        ],
+        "channel": "web",
+        "source": "public_directory_lead",
+        "query": "https://mounjaro-map.jobby-time.com/ja/online/",
+        "event": null,
+        "official_url_hint": "",
+        "first_seen": "2026-12-04T20:50:39+09:00",
+        "last_seen": "2026-12-08T10:59:41+09:00"
+      }
+    },
+    {
+      "key": "ea33901ecf26230d45a2",
+      "hit": {
+        "url": "https://mounjaro-map.jobby-time.com/ja/clinic/takenotsuka-ekimae-clinic/",
+        "title": "竹ノ塚駅前クリニック",
+        "snippet": "Comparison directory clinic name lead only; no price copied.",
+        "clinic_names": [
+          "竹ノ塚駅前クリニック"
+        ],
+        "channel": "web",
+        "source": "public_directory_lead",
+        "query": "https://mounjaro-map.jobby-time.com/ja/city/tokyo/",
+        "event": null,
+        "official_url_hint": "",
+        "first_seen": "2026-12-04T20:50:39+09:00",
+        "last_seen": "2026-12-08T10:59:41+09:00"
+      }
+    },
+    {
+      "key": "0799f8e878af3a989315",
+      "hit": {
+        "url": "https://mounjaro-map.jobby-time.com/ja/clinic/matsuzaki-naika-shimbashi/",
+        "title": "松崎内科クリニック",
+        "snippet": "Comparison directory clinic name lead only; no price copied.",
+        "clinic_names": [
+          "松崎内科クリニック"
+        ],
+        "channel": "web",
+        "source": "public_directory_lead",
+        "query": "https://mounjaro-map.jobby-time.com/ja/city/tokyo/",
+        "event": null,
+        "official_url_hint": "",
+        "first_seen": "2026-12-04T20:50:39+09:00",
+        "last_seen": "2026-12-08T10:59:41+09:00"
+      }
+    },
+    {
+      "key": "a65938fe49ebd92939e2",
+      "hit": {
+        "url": "https://mounjaro-map.jobby-time.com/ja/clinic/ikebukuro-online-clinic/",
+        "title": "池袋オンラインクリニック",
+        "snippet": "Comparison directory clinic name lead only; no price copied.",
+        "clinic_names": [
+          "池袋オンラインクリニック"
+        ],
+        "channel": "web",
+        "source": "public_directory_lead",
+        "query": "https://mounjaro-map.jobby-time.com/ja/city/tokyo/",
+        "event": null,
+        "official_url_hint": "",
+        "first_seen": "2026-12-04T20:50:39+09:00",
+        "last_seen": "2026-12-08T10:59:41+09:00"
+      }
+    },
+    {
+      "key": "bc063d9508397b6caecd",
+      "hit": {
+        "url": "https://mounjaro-map.jobby-time.com/ja/clinic/akihabara-sincere-clinic/",
+        "title": "秋葉原内科シンシアクリニック",
+        "snippet": "Comparison directory clinic name lead only; no price copied.",
+        "clinic_names": [
+          "秋葉原内科シンシアクリニック"
+        ],
+        "channel": "web",
+        "source": "public_directory_lead",
+        "query": "https://mounjaro-map.jobby-time.com/ja/city/tokyo/",
+        "event": null,
+        "official_url_hint": "",
+        "first_seen": "2026-12-04T20:50:39+09:00",
+        "last_seen": "2026-12-08T10:59:41+09:00"
+      }
+    },
+    {
+      "key": "fb34e31855f6ad81a76f",
+      "hit": {
+        "url": "https://mounjaro-map.jobby-time.com/ja/clinic/sumida-brainheart-clinic/",
+        "title": "すみだブレインハートクリニック",
+        "snippet": "Comparison directory clinic name lead only; no price copied.",
+        "clinic_names": [
+          "すみだブレインハートクリニック"
+        ],
+        "channel": "web",
+        "source": "public_directory_lead",
+        "query": "https://mounjaro-map.jobby-time.com/ja/city/tokyo/",
+        "event": null,
+        "official_url_hint": "",
+        "first_seen": "2026-12-04T20:50:39+09:00",
+        "last_seen": "2026-12-08T10:59:41+09:00"
+      }
+    },
+    {
+      "key": "93fc8edd5cc28b97211c",
+      "hit": {
+        "url": "https://mounjaro-map.jobby-time.com/ja/clinic/kawaguchi-clinic-asakusa/",
+        "title": "かわぐち内科・内視鏡クリニック",
+        "snippet": "Comparison directory clinic name lead only; no price copied.",
+        "clinic_names": [
+          "かわぐち内科・内視鏡クリニック"
+        ],
+        "channel": "web",
+        "source": "public_directory_lead",
+        "query": "https://mounjaro-map.jobby-time.com/ja/city/tokyo/",
+        "event": null,
+        "official_url_hint": "",
+        "first_seen": "2026-12-04T20:50:39+09:00",
+        "last_seen": "2026-12-08T10:59:41+09:00"
+      }
+    },
+    {
+      "key": "12ea8eab266da888fb6c",
+      "hit": {
+        "url": "https://mounjaro-map.jobby-time.com/ja/clinic/tokyo-ginza-medical-clinic/",
+        "title": "東京銀座メディカルクリニック",
+        "snippet": "Comparison directory clinic name lead only; no price copied.",
+        "clinic_names": [
+          "東京銀座メディカルクリニック"
+        ],
+        "channel": "web",
+        "source": "public_directory_lead",
+        "query": "https://mounjaro-map.jobby-time.com/ja/city/tokyo/",
+        "event": null,
+        "official_url_hint": "",
+        "first_seen": "2026-12-04T20:50:39+09:00",
+        "last_seen": "2026-12-08T10:59:41+09:00"
+      }
+    },
+    {
+      "key": "09e889d12777ae44517e",
+      "hit": {
+        "url": "https://mounjaro-map.jobby-time.com/ja/clinic/liber-clinic-shinjuku/",
+        "title": "LIBER CLINIC",
+        "snippet": "Comparison directory clinic name lead only; no price copied.",
+        "clinic_names": [
+          "LIBER CLINIC"
+        ],
+        "channel": "web",
+        "source": "public_directory_lead",
+        "query": "https://mounjaro-map.jobby-time.com/ja/city/tokyo/",
+        "event": null,
+        "official_url_hint": "",
+        "first_seen": "2026-12-04T20:50:39+09:00",
+        "last_seen": "2026-12-08T10:59:41+09:00"
+      }
+    },
+    {
+      "key": "5c1c6e4eae47b8c144c1",
+      "hit": {
+        "url": "https://mounjaro-map.jobby-time.com/ja/clinic/befine-clinic-nihonbashi/",
+        "title": "ビー・ファインクリニック",
+        "snippet": "Comparison directory clinic name lead only; no price copied.",
+        "clinic_names": [
+          "ビー・ファインクリニック"
+        ],
+        "channel": "web",
+        "source": "public_directory_lead",
+        "query": "https://mounjaro-map.jobby-time.com/ja/city/tokyo/",
+        "event": null,
+        "official_url_hint": "",
+        "first_seen": "2026-12-04T20:50:39+09:00",
+        "last_seen": "2026-12-08T10:59:41+09:00"
+      }
+    },
+    {
+      "key": "1d1d1bbad474ab80ceab",
+      "hit": {
+        "url": "https://mounjaro-map.jobby-time.com/ja/clinic/shinjuku-southern-clinic/",
+        "title": "新宿サザンクリニック",
+        "snippet": "Comparison directory clinic name lead only; no price copied.",
+        "clinic_names": [
+          "新宿サザンクリニック"
+        ],
+        "channel": "web",
+        "source": "public_directory_lead",
+        "query": "https://mounjaro-map.jobby-time.com/ja/city/tokyo/",
+        "event": null,
+        "official_url_hint": "",
+        "first_seen": "2026-12-04T20:50:39+09:00",
+        "last_seen": "2026-12-08T10:59:41+09:00"
+      }
+    },
+    {
+      "key": "35db881182e68bc8b98f",
+      "hit": {
+        "url": "https://mounjaro-map.jobby-time.com/ja/clinic/korea-m-ginza/",
+        "title": "韓国みにょんクリニック",
+        "snippet": "Comparison directory clinic name lead only; no price copied.",
+        "clinic_names": [
+          "韓国みにょんクリニック"
+        ],
+        "channel": "web",
+        "source": "public_directory_lead",
+        "query": "https://mounjaro-map.jobby-time.com/ja/city/tokyo/",
+        "event": null,
+        "official_url_hint": "",
+        "first_seen": "2026-12-04T20:50:39+09:00",
+        "last_seen": "2026-12-08T10:59:41+09:00"
+      }
+    },
+    {
+      "key": "8e3e22ff17084d930b12",
+      "hit": {
+        "url": "https://ubikebukuro.com/price",
+        "title": "UBCLINIC",
+        "snippet": "Comparison directory clinic name lead only; no price copied.",
+        "clinic_names": [
+          "UBCLINIC"
+        ],
+        "channel": "web",
+        "source": "public_directory_lead",
+        "query": "https://kusurigo.vercel.app/mounjaro-ja.html",
+        "event": null,
+        "official_url_hint": "https://ubikebukuro.com/price",
+        "first_seen": "2026-12-04T20:50:39+09:00",
+        "last_seen": "2026-12-08T10:59:41+09:00"
+      }
+    },
+    {
+      "key": "e886da74d25ace5cb11f",
+      "hit": {
+        "url": "https://aurelia-online.jp/",
+        "title": "Chiaroクリニック",
+        "snippet": "Comparison directory clinic name lead only; no price copied.",
+        "clinic_names": [
+          "Chiaroクリニック"
+        ],
+        "channel": "web",
+        "source": "public_directory_lead",
+        "query": "https://kusurigo.vercel.app/mounjaro-ja.html",
+        "event": null,
+        "official_url_hint": "https://aurelia-online.jp/",
+        "first_seen": "2026-12-04T20:50:39+09:00",
+        "last_seen": "2026-12-08T10:59:41+09:00"
+      }
+    },
+    {
+      "key": "fbff28d836b24a9948fa",
+      "hit": {
+        "url": "https://kichijojiclinic.com/price/",
+        "title": "吉祥寺まいにちクリニック",
+        "snippet": "Comparison directory clinic name lead only; no price copied.",
+        "clinic_names": [
+          "吉祥寺まいにちクリニック"
+        ],
+        "channel": "web",
+        "source": "public_directory_lead",
+        "query": "https://kusurigo.vercel.app/mounjaro-ja.html",
+        "event": null,
+        "official_url_hint": "https://kichijojiclinic.com/price/",
+        "first_seen": "2026-12-04T20:50:39+09:00",
+        "last_seen": "2026-12-08T10:59:41+09:00"
+      }
+    },
+    {
+      "key": "67037efa3ea90d10b153",
+      "hit": {
+        "url": "https://www.glp1online.jp/index.html",
+        "title": "GLP-1オンラインクリニック",
+        "snippet": "Comparison directory clinic name lead only; no price copied.",
+        "clinic_names": [
+          "GLP-1オンラインクリニック"
+        ],
+        "channel": "web",
+        "source": "public_directory_lead",
+        "query": "https://kusurigo.vercel.app/mounjaro-ja.html",
+        "event": null,
+        "official_url_hint": "https://www.glp1online.jp/index.html",
+        "first_seen": "2026-12-04T20:50:39+09:00",
+        "last_seen": "2026-12-08T10:59:41+09:00"
+      }
+    },
+    {
+      "key": "df7a3837175cee44852d",
+      "hit": {
+        "url": "https://mounjaro-map.jobby-time.com/ja/clinic/terrasse-nayabashi-family-clinic/",
+        "title": "テラッセ納屋橋ファミリークリニック",
+        "snippet": "Comparison directory clinic name lead only; no price copied.",
+        "clinic_names": [
+          "テラッセ納屋橋ファミリークリニック"
+        ],
+        "channel": "web",
+        "source": "public_directory_lead",
+        "query": "https://mounjaro-map.jobby-time.com/ja/",
+        "event": null,
+        "official_url_hint": "",
+        "first_seen": "2026-12-05T09:52:36+09:00",
+        "last_seen": "2026-12-08T10:59:41+09:00"
+      }
+    },
+    {
+      "key": "8935a88e0159b65c3bf4",
+      "hit": {
+        "url": "https://jmhealth.co.kr/%EB%A7%88%EC%9A%B4%EC%9E%90%EB%A1%9C-14%EA%B0%80%EC%A7%80-qa-%EC%B4%9D%EC%A0%95%EB%A6%AC-%EB%B6%80%EC%9E%91%EC%9A%A9%EB%B6%80%ED%84%B0-%EC%A4%91%EB%8B%A8-%EC%8B%9C%EC%A0%90%EA%B9%8C%EC%A7%80/",
+        "title": "마운자로 14가지 Q&A 총정리 | 부작용부터 중단 시점까지 - 제이엠가정의학과의원 | 숨쉬듯 가벼운 비만치료 ...",
+        "snippet": "마운자로 14가지 Q&A 총정리 | 부작용부터 중단 시점까지 - 제이엠가정의학과의원 | 숨쉬듯 가벼운 비만치료 ... 기적의 비만 치료제 (마운자로) 제대로 알고 맞아야 건강이 보인다 마운자로 Q&A 14가지 — 치료 원칙부터 호르몬, 부작용 관리까지 ... Q1. 치료의 진짜 목적은 ‘요요 없는 건강한 몸’ 마운자로를 맞는 궁극적인 목적은 단순히 체중계의 숫자를 줄이는 것이 ...",
+        "clinic_names": [
+          "제이엠가정의학과의원"
+        ],
+        "channel": "web",
+        "source": "bing_rss",
+        "query": "마운자로 일본 병원 예약 할인 3개월",
+        "event": null,
+        "first_seen": "2026-12-05T14:00:13+09:00",
+        "last_seen": "2026-12-08T10:59:41+09:00"
       }
     }
   ],
