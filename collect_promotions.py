@@ -26,7 +26,7 @@ PUB_DATE=re.compile(r'(?<!\d)(20\d{2})[-/.年]\s*(0?[1-9]|1[0-2])[-/.月]\s*(3[0
 SOCIAL_PHRASE=re.compile(r'キャンペーン|価格|料金|割引|特価|12本|4本|원|円|엔|할인|행사|価格表',re.I)
 
 def norm(s):
-    return re.sub(r'[^a-z0-9ぁ-んァ-ヴ一-龥]', '',unicodedata.normalize('NFKC',str(s)).lower())
+    return re.sub(r'[^a-z0-9가-힣ぁ-んァ-ヴ一-龥]', '',unicodedata.normalize('NFKC',str(s)).lower())
 
 def valid_sns(url):
     try:
@@ -98,9 +98,11 @@ def detect_offers(text):
 def clinic_index(cat):
     index={}
     for c in cat['clinics']:
-        key=norm(c.get('name',''))
-        if key:
-            index.setdefault(key,[]).append(c)
+        for alias in [c.get('name',''),*c.get('search_aliases',[])]:
+            key=norm(alias)
+            if len(key)>=5:
+                rows=index.setdefault(key,[])
+                if not any(x['id']==c['id'] for x in rows):rows.append(c)
     return index
 
 def run():
@@ -114,6 +116,8 @@ def run():
         assert not detect_offers('10mg 4本 12本 30,000円') # ambiguous packaging
         assert posted_date({'posted_date':'2026-11-21T12:00:00+09:00'})=='2026-11-21'
         assert posted_date({'snippet':'2026/11/30まで'})==''
+        assert norm('도쿄 스시자로 클리닉')=='도쿄스시자로클리닉'
+        assert clinic_index({'clinics':[{'id':'a','name':'TEST CLINIC','search_aliases':['테스트 클리닉']}]})['테스트클리닉'][0]['id']=='a'
         synthetic=(1700000000000-1288834974657)<<22
         assert x_status_date('https://x.com/test/status/'+str(synthetic))=='2023-11-15'
         print('advertised-price extraction self-test passed')
@@ -127,7 +131,15 @@ def run():
         url=str(h.get('url',''))
         if not valid_sns(url):
             continue
-        offers=detect_offers(' '.join((h.get('title',''),h.get('snippet',''))))
+        # X price evidence must point to a particular public post, not a profile/search page.
+        host=(urlsplit(url).hostname or '').lower()
+        is_x=host in ('x.com','www.x.com','twitter.com','www.twitter.com','mobile.twitter.com')
+        if is_x:
+            m=re.search(r'/status/(\d+)(?:[/?#]|$)',url)
+            if not m:continue
+            url=url.split('?')[0].split('#')[0]
+        # Discovery snippet already includes the title; avoid doubling a price.
+        offers=detect_offers(h.get('snippet','')) or detect_offers(h.get('title',''))
         if not offers:
             continue
         names=h.get('clinic_names',[])
@@ -147,7 +159,7 @@ def run():
         if any(p.get('url')==url for p in promotions):
             continue
         promotions.append({
-            'url':url, 'source':'공개 SNS 홍보물', 'posted_date':posted_date(h),
+            'url':url, 'source':'X 공개 게시물' if is_x else '공개 SNS 홍보물', 'posted_date':posted_date(h),
             'first_seen':h.get('first_seen') or disc.get('ran_at','')[:10],
             'date_basis':'explicit' if h.get('published_at') or h.get('posted_date') else ('x_status_id' if x_status_date(url) else 'unknown'),
             'offers':offers, 'snippet':str(h.get('snippet',''))[:350],
