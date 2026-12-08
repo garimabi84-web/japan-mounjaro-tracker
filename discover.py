@@ -611,7 +611,7 @@ def discover(session, limit=210, full=False):
     # before deduplication against the existing catalog.
     # Give public X posts their own budget; other web/SNS hits must not crowd them out.
     x_hits = [h for h in public_hits if hostname(h["url"]) in ("x.com","twitter.com","mobile.twitter.com")]
-    other_hits = [h for h in public_hits if h not in x_hits]
+    other_hits = [h for h in public_hits if hostname(h["url"]) not in ("x.com","twitter.com","mobile.twitter.com")]
     return (official_hits[:70] + x_hits[:(300 if full else 160)] + other_hits[:60] + directory_hits), status
 
 def merge_into_catalog(cat, rawhits, archive):
