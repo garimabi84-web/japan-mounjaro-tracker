@@ -148,6 +148,19 @@ jobs:
           open('/tmp/mounjaro_tracker_check.js','w',encoding='utf-8').write('\n'.join(scripts))
           PY
           node --check /tmp/mounjaro_tracker_check.js
+          node - <<'JS'
+          const fs=require('fs'),vm=require('vm');
+          const script=fs.readFileSync('/tmp/mounjaro_tracker_check.js','utf8');
+          function declaration(name,next){const i=script.indexOf('function '+name+'('),j=script.indexOf('function '+next+'(',i+1);if(i<0||j<0)throw Error(name);return script.slice(i,j)}
+          const context={DS:['2.5','5','7.5','10','12.5','15'],priceInfo:(x,d)=>({amount:x.prices?.[d]??null}),isTrustedPrice:(x,d)=>typeof x.prices?.[d]==='number',console};
+          vm.createContext(context);
+          vm.runInContext(declaration('promotionalPrices','promotionDate')+declaration('websiteClaimPrice','websiteClaimInline')+declaration('xComparisonBase','xPriceDifferences')+declaration('xPriceDifferences','hasXPriceDifference')+declaration('hasXPriceDifference','xDifferenceInline')+declaration('regionMatches','filtered'),context);
+          const sample={prices:{'10':90000},promotions:[{url:'https://x.com/example/status/123',offers:[{dose:'10',pens:4,price_yen:28000,equivalent_12:84000}]}]};
+          if(context.xPriceDifferences(sample,'10').length!==1||!context.hasXPriceDifference(sample))throw Error('missing X conflict');
+          if(context.xPriceDifferences({...sample,prices:{'10':84000}},'10').length)throw Error('same price flagged');
+          const candidate={region:'미확인',prices:{},website_claims:{region:'간토',prices:{'10':90000}},promotions:sample.promotions};
+          if(!context.regionMatches(candidate,'간토')||!context.hasXPriceDifference(candidate)||context.priceInfo(candidate,'10').amount!==null)throw Error('unverified source isolation');
+          JS
       - name: Commit three-channel discoveries, evidence and changed-page flags
         shell: bash
         run: |
