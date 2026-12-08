@@ -49,6 +49,41 @@ PREF_REGIONS={
 def normalize_name(value):
     return re.sub(r'[^a-z0-9가-힣ぁ-んァ-ヴ一-龥]','',unicodedata.normalize('NFKC',value).lower())
 
+def capture_website_claims(item,url,html,text):
+    """Keep page assertions separate from verified institution and price fields."""
+    if not item.get('website_name_matched'):
+        return
+    text=unicodedata.normalize('NFKC',text)
+    prior=item.get('website_claims',{})
+    claim={'source_url':url,'checked_at':now(),'verified':False}
+    # Require an address-like context rather than incidental city mentions.
+    aliases={'東京都':'도쿄','大阪府':'오사카','福岡県':'후쿠오카','京都府':'교토',
+             '神奈川県':'가나가와','北海道':'홋카이도','沖縄県':'오키나와'}
+    found=set()
+    for region,group in PREF_REGIONS.items():
+        for pref in group.split():
+            names=[pref]+([aliases[pref]] if pref in aliases else [])
+            for n in names:
+                if re.search(r'(?:住所|所在地|アクセス|所在地住所|주소|소재지|위치)\s*[:：]?\s*[^\n。]{0,30}'+re.escape(n),text) or re.search(r'(?:〒\s*)?\d{3}[-‐−]\d{4}\s*'+re.escape(n),text):
+                    found.add((region,pref))
+    if len(found)==1:
+        claim['region'],claim['city']=next(iter(found))
+    elif prior.get('region'):
+        claim['region']=prior['region'];claim['city']=prior.get('city','')
+        claim['location_source']=prior.get('location_source',prior.get('source_url',url))
+    # Parser only accepts explicit product/dose/quantity evidence; no promotion to prices.
+    try:
+        diagnostics={}
+        prices,evidence=extract_with_evidence(html,url,diagnostics)
+        if prices:
+            claim['prices']=prices
+            claim['price_evidence']=evidence
+        if diagnostics.get('conflicts'):
+            claim['price_conflicts']=diagnostics['conflicts']
+    except Exception as exc:
+        claim['parse_error']=str(exc)[:250]
+    item['website_claims']=claim
+
 def set_identity(item,url,text):
     key=normalize_name(item['name'])
     if not item.get('mhlw_identity_matched') and (len(key)<6 or key not in normalize_name(text)):
@@ -95,6 +130,9 @@ def apply_confirmed_identity(cat):
                 item['identity_verified']=False
                 item['candidate_review_reason']='웹사이트 명칭 확인 · 의료기관 등록명 및 운영 주체 별도 확인 필요'
                 item['notes']='한국어 안내 페이지에 도쿄 시나가와 소재로 표시됨. 의료기관 등록명·운영 주체 미확인으로 확정 가격 비교 제외.'
+                claim=item.setdefault('website_claims',{})
+                claim.update(region='간토',city='도쿄 시나가와',source_url=item['official_url_hint'],location_source=item['official_url_hint'],verified=False)
+                claim.setdefault('checked_at',item.get('identity_checked_at',''))
     # Keep independently confirmed facts even when a price conflict remains.
     for item in cat['clinics']:
         if item['id']=='found-92e31deb5f1d' and item['name']=='こやま内科クリニック':
@@ -119,6 +157,8 @@ def run():
         korean={'name':'도쿄 스시자로 클리닉','region':'미확인','city':'미확인','status':'candidate','prices':{}}
         assert not set_identity(korean,'https://example-clinic.pages.dev/','도쿄 스시자로 클리닉 마운자로 안내')
         assert korean.get('website_name_matched') and not korean.get('identity_verified')
+        capture_website_claims(korean,'https://example-clinic.pages.dev/',b'<html></html>','주소: 도쿄 시나가와')
+        assert korean['website_claims']['region']=='간토' and not korean['website_claims']['verified'] and not korean['prices']
         assert set_identity(korean,'https://example-clinic.jp/','도쿄 스시자로 클리닉 마운자로 안내')
         assert not set_identity({'name':'다른 한국어 클리닉'},'https://example-clinic.pages.dev/','도쿄 스시자로 클리닉')
         print('self-test OK: official prices, source hints and distinct same-name domains')
@@ -149,7 +189,11 @@ def run():
     # Reserve one quarter of the linked slots for new official-site leads; rotate the rest by oldest attempt.
     recent=sorted((x for x in linked if x.get('channel')=='공식 홈페이지 검색 후보' and int(x.get('official_attempts',0))<2),key=lambda x:x.get('first_seen',''),reverse=True)[:linked_limit//4]
     recent_ids={x['id'] for x in recent}
-    batch = recent + [x for x in linked if x['id'] not in recent_ids][:linked_limit-len(recent)] + name_only[:(24 if os.environ.get('FULL_SCAN')=='true' else 12)]
+    # Give website-confirmed but registration-pending leads a regular separate slot.
+    website_pending=sorted((x for x in linked if x.get('website_name_matched') and not x.get('identity_verified') and x['id'] not in recent_ids),key=lambda x:x.get('official_checked_at',''))[:8]
+    preferred=recent+website_pending
+    preferred_ids={x['id'] for x in preferred}
+    batch = preferred + [x for x in linked if x['id'] not in preferred_ids][:linked_limit-len(preferred)] + name_only[:(24 if os.environ.get('FULL_SCAN')=='true' else 12)]
     done=0
     for item in batch:
         done+=1
@@ -170,7 +214,10 @@ def run():
             soup=BeautifulSoup(resp.content,'html.parser');text=soup.get_text(' ',strip=True)
             if official_host(resp.url)!=official_host(official):continue
             if not set_identity(item,resp.url,text):
-                item['notes']='공식 사이트 후보 발견, 병원명 교차 검증 실패: '+official
+                if item.get('website_name_matched') and not item.get('identity_verified'):
+                    capture_website_claims(item,resp.url,resp.content,text)
+                else:
+                    item['notes']='공식 사이트 후보 발견, 병원명 교차 검증 실패: '+official
                 continue
             # Strict medicine-scoped parsing only: do not use the permissive
             # legacy extractor, which can mix Mounjaro with other medicines.
