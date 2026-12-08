@@ -46,6 +46,7 @@ def snapshot(cat, watch):
             'name': x.get('name',''), 'status': x.get('status',''),
             'prices': x.get('prices',{}), 'promotions': x.get('promotions',[]),
             'events': x.get('events',[]),
+            'website_claims': {k:v for k,v in x.get('website_claims',{}).items() if k in ('region','city','prices','source_url')},
             'proof': {d: {k: e.get(k) for k in ('pens','raw_yen','source_url','tax')}
                       for d,e in x.get('price_evidence',{}).items() if isinstance(e,dict)},
             **{k: x.get(k,'') for k in META}
@@ -112,6 +113,17 @@ def changes(before, after):
                             'dose':dose,'before':former.get('proof',{}).get(dose),
                             'after':row.get('proof',{}).get(dose),
                             'label':f'{dose}mg 공식 가격 근거 변경'})
+        old_claim=former.get('website_claims',{})
+        new_claim=row.get('website_claims',{})
+        if old_claim!=new_claim:
+            for key in ('region','city','source_url'):
+                if old_claim.get(key)!=new_claim.get(key):
+                    out.append({'type':'info','clinic_id':ident,'clinic':name,'label':'미검증 사이트 '+{'region':'지역','city':'도시','source_url':'출처'}[key]+' 변경','before':old_claim.get(key),'after':new_claim.get(key)})
+            for dose in DOSES:
+                p=old_claim.get('prices',{}).get(dose)
+                n=new_claim.get('prices',{}).get(dose)
+                if p!=n:
+                    out.append({'type':'info','clinic_id':ident,'clinic':name,'dose':dose,'label':f'{dose}mg 미검증 사이트 게시가 변경','before':p,'after':n,'source_url':new_claim.get('source_url','')})
         first = promotions_index(former)
         second = promotions_index(row)
         for key, val in second.items():
