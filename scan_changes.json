@@ -1,281 +1,458 @@
 {
   "schema": 2,
   "latest": {
-    "at": "2026-12-09T19:20:28.864618+09:00",
-    "total": 15,
+    "at": "2026-12-09T19:30:13+09:00",
+    "total": 12,
     "counts": {
-      "new": 0,
-      "verified": 1,
-      "price": 3,
+      "new": 1,
+      "verified": 0,
+      "price": 0,
       "evidence": 0,
       "promotion": 0,
-      "info": 11,
+      "info": 6,
       "status": 0,
-      "source": 0
+      "source": 5
     },
     "clinic_ids": [
-      "ckk",
-      "national-4072f67f751b97",
-      "national-d57d8ae18a058d"
+      "national-d57d8ae18a058d",
+      "national-79bfa3585cb27e",
+      "national-b0ec332f85090f",
+      "ehealth",
+      "national-9610402af16835",
+      "national-d67968cdb67f93",
+      "national-bf5d703eefa05b",
+      "national-14d89a77299a56"
     ],
     "by_clinic": {
-      "ckk": [
-        {
-          "type": "info",
-          "clinic_id": "ckk",
-          "clinic": "CKK 온라인 클리닉",
-          "label": "공급 상태 변경",
-          "before": "공급 중단 (11/30 공지·간접 확인)",
-          "after": "공급 중단 (2026-11-30 · 간접 확인 · 원문 접속 미검증)"
-        }
-      ],
-      "national-4072f67f751b97": [
-        {
-          "type": "verified",
-          "clinic_id": "national-4072f67f751b97",
-          "clinic": "ロジック　ビューティークリニック",
-          "label": "병원 등록/검증 상태 변경",
-          "before": "candidate",
-          "after": "active"
-        },
-        {
-          "type": "price",
-          "clinic_id": "national-4072f67f751b97",
-          "clinic": "ロジック　ビューティークリニック",
-          "dose": "2.5",
-          "before": null,
-          "after": 47400,
-          "label": "2.5mg 12펜 비교가 변경"
-        },
-        {
-          "type": "price",
-          "clinic_id": "national-4072f67f751b97",
-          "clinic": "ロジック　ビューティークリニック",
-          "dose": "5",
-          "before": null,
-          "after": 83400,
-          "label": "5mg 12펜 비교가 변경"
-        },
-        {
-          "type": "price",
-          "clinic_id": "national-4072f67f751b97",
-          "clinic": "ロジック　ビューティークリニック",
-          "dose": "7.5",
-          "before": null,
-          "after": 119400,
-          "label": "7.5mg 12펜 비교가 변경"
-        },
-        {
-          "type": "info",
-          "clinic_id": "national-4072f67f751b97",
-          "clinic": "ロジック　ビューティークリニック",
-          "label": "공식/등록 원문 주소 변경",
-          "before": "https://sayaka-biyou-clinic.com/mounjaro/osaka/",
-          "after": "https://logicbeauty.jp/price/"
-        },
-        {
-          "type": "info",
-          "clinic_id": "national-4072f67f751b97",
-          "clinic": "ロジック　ビューティークリニック",
-          "label": "가격 검증 상태 변경",
-          "before": false,
-          "after": true
-        },
-        {
-          "type": "info",
-          "clinic_id": "national-4072f67f751b97",
-          "clinic": "ロジック　ビューティークリニック",
-          "label": "가격 검증 방식 변경",
-          "before": "",
-          "after": "strict_v2"
-        },
-        {
-          "type": "info",
-          "clinic_id": "national-4072f67f751b97",
-          "clinic": "ロジック　ビューティークリニック",
-          "label": "공식 가격 감사 상태 변경",
-          "before": "",
-          "after": "passed"
-        },
-        {
-          "type": "info",
-          "clinic_id": "national-4072f67f751b97",
-          "clinic": "ロジック　ビューティークリニック",
-          "label": "가격 산정 근거 변경",
-          "before": "공식 의료기관 DB·비교 사이트에서 발견한 후보, 가격 원문 검증 전",
-          "after": "독립 증거검증: 원문 단위·용량·금액 확인; 12펜 환산 근거는 price_evidence에 용량별 저장"
-        },
-        {
-          "type": "info",
-          "clinic_id": "national-4072f67f751b97",
-          "clinic": "ロジック　ビューティークリニック",
-          "label": "병원 추가 정보 변경",
-          "before": "후생노동성 등록 기관/공개 비교 사이트 공식 URL 단서. 마운자로 취급과 가격·방문 조건은 검증 전.",
-          "after": "공식 페이지의 용량·단위가 명확한 금액만 등록. 외국인 처방·배송·12펜 일괄 구매 여부 별도 확인."
-        },
-        {
-          "type": "info",
-          "clinic_id": "national-4072f67f751b97",
-          "clinic": "ロジック　ビューティークリニック",
-          "label": "가격 재검증 보류 상태 변경",
-          "before": "",
-          "after": false
-        }
-      ],
       "national-d57d8ae18a058d": [
         {
           "type": "info",
           "clinic_id": "national-d57d8ae18a058d",
           "clinic": "品川ストリングスクリニック",
           "label": "공식 가격 감사 상태 변경",
-          "before": "passed",
-          "after": "page_unavailable"
+          "before": "page_unavailable",
+          "after": "passed"
         },
         {
           "type": "info",
           "clinic_id": "national-d57d8ae18a058d",
           "clinic": "品川ストリングスクリニック",
           "label": "가격 재검증 보류 상태 변경",
-          "before": false,
-          "after": true
+          "before": true,
+          "after": false
         },
         {
           "type": "info",
           "clinic_id": "national-d57d8ae18a058d",
           "clinic": "品川ストリングスクリニック",
           "label": "가격 검증 사유 변경",
-          "before": "",
-          "after": "access_failed"
+          "before": "access_failed",
+          "after": ""
+        }
+      ],
+      "national-79bfa3585cb27e": [
+        {
+          "type": "info",
+          "clinic_id": "national-79bfa3585cb27e",
+          "clinic": "東戸塚メディカルクリニック",
+          "label": "공식 가격 감사 상태 변경",
+          "before": "page_unavailable",
+          "after": "passed"
+        },
+        {
+          "type": "info",
+          "clinic_id": "national-79bfa3585cb27e",
+          "clinic": "東戸塚メディカルクリニック",
+          "label": "가격 재검증 보류 상태 변경",
+          "before": true,
+          "after": false
+        },
+        {
+          "type": "info",
+          "clinic_id": "national-79bfa3585cb27e",
+          "clinic": "東戸塚メディカルクリニック",
+          "label": "가격 검증 사유 변경",
+          "before": "access_failed",
+          "after": ""
+        }
+      ],
+      "national-b0ec332f85090f": [
+        {
+          "type": "new",
+          "clinic_id": "national-b0ec332f85090f",
+          "clinic": "医療法人　たねだ内科クリニック",
+          "label": "신규 병원 후보",
+          "before": "미등록",
+          "after": "candidate"
+        }
+      ],
+      "ehealth": [
+        {
+          "type": "source",
+          "clinic_id": "ehealth",
+          "clinic": "이헬스 클리닉 신주쿠",
+          "source_url": "https://ehealthclinic.jp/news/2026/08/13/50503",
+          "label": "공식 출처 변경 · 가격 재검증 완료"
+        }
+      ],
+      "national-9610402af16835": [
+        {
+          "type": "source",
+          "clinic_id": "national-9610402af16835",
+          "clinic": "社会医療法人東和会　東和会クリニック",
+          "source_url": "https://www.towakaiclinic.jp/medical_diet",
+          "label": "공식 출처 내용 변경 감지 · 가격 재확인 필요"
+        }
+      ],
+      "national-d67968cdb67f93": [
+        {
+          "type": "source",
+          "clinic_id": "national-d67968cdb67f93",
+          "clinic": "とだ小林医院",
+          "source_url": "https://todakoba-clinic.com/diet",
+          "label": "공식 출처 내용 변경 감지 · 가격 재확인 필요"
+        }
+      ],
+      "national-bf5d703eefa05b": [
+        {
+          "type": "source",
+          "clinic_id": "national-bf5d703eefa05b",
+          "clinic": "神戸北野クリニック",
+          "source_url": "https://k-k-c.com/pricelist",
+          "label": "공식 출처 내용 변경 감지 · 가격 재확인 필요"
+        }
+      ],
+      "national-14d89a77299a56": [
+        {
+          "type": "source",
+          "clinic_id": "national-14d89a77299a56",
+          "clinic": "日本橋クリニック人形町院内科皮膚科心療内科",
+          "source_url": "https://nihonbashi.clinic/",
+          "label": "공식 출처 내용 변경 감지 · 가격 재확인 필요"
         }
       ]
     },
     "items": [
       {
         "type": "info",
-        "clinic_id": "ckk",
-        "clinic": "CKK 온라인 클리닉",
-        "label": "공급 상태 변경",
-        "before": "공급 중단 (11/30 공지·간접 확인)",
-        "after": "공급 중단 (2026-11-30 · 간접 확인 · 원문 접속 미검증)"
-      },
-      {
-        "type": "verified",
-        "clinic_id": "national-4072f67f751b97",
-        "clinic": "ロジック　ビューティークリニック",
-        "label": "병원 등록/검증 상태 변경",
-        "before": "candidate",
-        "after": "active"
-      },
-      {
-        "type": "price",
-        "clinic_id": "national-4072f67f751b97",
-        "clinic": "ロジック　ビューティークリニック",
-        "dose": "2.5",
-        "before": null,
-        "after": 47400,
-        "label": "2.5mg 12펜 비교가 변경"
-      },
-      {
-        "type": "price",
-        "clinic_id": "national-4072f67f751b97",
-        "clinic": "ロジック　ビューティークリニック",
-        "dose": "5",
-        "before": null,
-        "after": 83400,
-        "label": "5mg 12펜 비교가 변경"
-      },
-      {
-        "type": "price",
-        "clinic_id": "national-4072f67f751b97",
-        "clinic": "ロジック　ビューティークリニック",
-        "dose": "7.5",
-        "before": null,
-        "after": 119400,
-        "label": "7.5mg 12펜 비교가 변경"
-      },
-      {
-        "type": "info",
-        "clinic_id": "national-4072f67f751b97",
-        "clinic": "ロジック　ビューティークリニック",
-        "label": "공식/등록 원문 주소 변경",
-        "before": "https://sayaka-biyou-clinic.com/mounjaro/osaka/",
-        "after": "https://logicbeauty.jp/price/"
-      },
-      {
-        "type": "info",
-        "clinic_id": "national-4072f67f751b97",
-        "clinic": "ロジック　ビューティークリニック",
-        "label": "가격 검증 상태 변경",
-        "before": false,
-        "after": true
-      },
-      {
-        "type": "info",
-        "clinic_id": "national-4072f67f751b97",
-        "clinic": "ロジック　ビューティークリニック",
-        "label": "가격 검증 방식 변경",
-        "before": "",
-        "after": "strict_v2"
-      },
-      {
-        "type": "info",
-        "clinic_id": "national-4072f67f751b97",
-        "clinic": "ロジック　ビューティークリニック",
+        "clinic_id": "national-d57d8ae18a058d",
+        "clinic": "品川ストリングスクリニック",
         "label": "공식 가격 감사 상태 변경",
-        "before": "",
+        "before": "page_unavailable",
         "after": "passed"
       },
       {
         "type": "info",
-        "clinic_id": "national-4072f67f751b97",
-        "clinic": "ロジック　ビューティークリニック",
-        "label": "가격 산정 근거 변경",
-        "before": "공식 의료기관 DB·비교 사이트에서 발견한 후보, 가격 원문 검증 전",
-        "after": "독립 증거검증: 원문 단위·용량·금액 확인; 12펜 환산 근거는 price_evidence에 용량별 저장"
-      },
-      {
-        "type": "info",
-        "clinic_id": "national-4072f67f751b97",
-        "clinic": "ロジック　ビューティークリニック",
-        "label": "병원 추가 정보 변경",
-        "before": "후생노동성 등록 기관/공개 비교 사이트 공식 URL 단서. 마운자로 취급과 가격·방문 조건은 검증 전.",
-        "after": "공식 페이지의 용량·단위가 명확한 금액만 등록. 외국인 처방·배송·12펜 일괄 구매 여부 별도 확인."
-      },
-      {
-        "type": "info",
-        "clinic_id": "national-4072f67f751b97",
-        "clinic": "ロジック　ビューティークリニック",
+        "clinic_id": "national-d57d8ae18a058d",
+        "clinic": "品川ストリングスクリニック",
         "label": "가격 재검증 보류 상태 변경",
-        "before": "",
+        "before": true,
         "after": false
       },
       {
         "type": "info",
         "clinic_id": "national-d57d8ae18a058d",
         "clinic": "品川ストリングスクリニック",
-        "label": "공식 가격 감사 상태 변경",
-        "before": "passed",
-        "after": "page_unavailable"
-      },
-      {
-        "type": "info",
-        "clinic_id": "national-d57d8ae18a058d",
-        "clinic": "品川ストリングスクリニック",
-        "label": "가격 재검증 보류 상태 변경",
-        "before": false,
-        "after": true
-      },
-      {
-        "type": "info",
-        "clinic_id": "national-d57d8ae18a058d",
-        "clinic": "品川ストリングスクリニック",
         "label": "가격 검증 사유 변경",
-        "before": "",
-        "after": "access_failed"
+        "before": "access_failed",
+        "after": ""
+      },
+      {
+        "type": "info",
+        "clinic_id": "national-79bfa3585cb27e",
+        "clinic": "東戸塚メディカルクリニック",
+        "label": "공식 가격 감사 상태 변경",
+        "before": "page_unavailable",
+        "after": "passed"
+      },
+      {
+        "type": "info",
+        "clinic_id": "national-79bfa3585cb27e",
+        "clinic": "東戸塚メディカルクリニック",
+        "label": "가격 재검증 보류 상태 변경",
+        "before": true,
+        "after": false
+      },
+      {
+        "type": "info",
+        "clinic_id": "national-79bfa3585cb27e",
+        "clinic": "東戸塚メディカルクリニック",
+        "label": "가격 검증 사유 변경",
+        "before": "access_failed",
+        "after": ""
+      },
+      {
+        "type": "new",
+        "clinic_id": "national-b0ec332f85090f",
+        "clinic": "医療法人　たねだ内科クリニック",
+        "label": "신규 병원 후보",
+        "before": "미등록",
+        "after": "candidate"
+      },
+      {
+        "type": "source",
+        "clinic_id": "ehealth",
+        "clinic": "이헬스 클리닉 신주쿠",
+        "source_url": "https://ehealthclinic.jp/news/2026/08/13/50503",
+        "label": "공식 출처 변경 · 가격 재검증 완료"
+      },
+      {
+        "type": "source",
+        "clinic_id": "national-9610402af16835",
+        "clinic": "社会医療法人東和会　東和会クリニック",
+        "source_url": "https://www.towakaiclinic.jp/medical_diet",
+        "label": "공식 출처 내용 변경 감지 · 가격 재확인 필요"
+      },
+      {
+        "type": "source",
+        "clinic_id": "national-d67968cdb67f93",
+        "clinic": "とだ小林医院",
+        "source_url": "https://todakoba-clinic.com/diet",
+        "label": "공식 출처 내용 변경 감지 · 가격 재확인 필요"
+      },
+      {
+        "type": "source",
+        "clinic_id": "national-bf5d703eefa05b",
+        "clinic": "神戸北野クリニック",
+        "source_url": "https://k-k-c.com/pricelist",
+        "label": "공식 출처 내용 변경 감지 · 가격 재확인 필요"
+      },
+      {
+        "type": "source",
+        "clinic_id": "national-14d89a77299a56",
+        "clinic": "日本橋クリニック人形町院内科皮膚科心療内科",
+        "source_url": "https://nihonbashi.clinic/",
+        "label": "공식 출처 내용 변경 감지 · 가격 재확인 필요"
       }
     ]
   },
   "runs": [
+    {
+      "at": "2026-12-09T19:30:13+09:00",
+      "total": 12,
+      "counts": {
+        "new": 1,
+        "verified": 0,
+        "price": 0,
+        "evidence": 0,
+        "promotion": 0,
+        "info": 6,
+        "status": 0,
+        "source": 5
+      },
+      "clinic_ids": [
+        "national-d57d8ae18a058d",
+        "national-79bfa3585cb27e",
+        "national-b0ec332f85090f",
+        "ehealth",
+        "national-9610402af16835",
+        "national-d67968cdb67f93",
+        "national-bf5d703eefa05b",
+        "national-14d89a77299a56"
+      ],
+      "by_clinic": {
+        "national-d57d8ae18a058d": [
+          {
+            "type": "info",
+            "clinic_id": "national-d57d8ae18a058d",
+            "clinic": "品川ストリングスクリニック",
+            "label": "공식 가격 감사 상태 변경",
+            "before": "page_unavailable",
+            "after": "passed"
+          },
+          {
+            "type": "info",
+            "clinic_id": "national-d57d8ae18a058d",
+            "clinic": "品川ストリングスクリニック",
+            "label": "가격 재검증 보류 상태 변경",
+            "before": true,
+            "after": false
+          },
+          {
+            "type": "info",
+            "clinic_id": "national-d57d8ae18a058d",
+            "clinic": "品川ストリングスクリニック",
+            "label": "가격 검증 사유 변경",
+            "before": "access_failed",
+            "after": ""
+          }
+        ],
+        "national-79bfa3585cb27e": [
+          {
+            "type": "info",
+            "clinic_id": "national-79bfa3585cb27e",
+            "clinic": "東戸塚メディカルクリニック",
+            "label": "공식 가격 감사 상태 변경",
+            "before": "page_unavailable",
+            "after": "passed"
+          },
+          {
+            "type": "info",
+            "clinic_id": "national-79bfa3585cb27e",
+            "clinic": "東戸塚メディカルクリニック",
+            "label": "가격 재검증 보류 상태 변경",
+            "before": true,
+            "after": false
+          },
+          {
+            "type": "info",
+            "clinic_id": "national-79bfa3585cb27e",
+            "clinic": "東戸塚メディカルクリニック",
+            "label": "가격 검증 사유 변경",
+            "before": "access_failed",
+            "after": ""
+          }
+        ],
+        "national-b0ec332f85090f": [
+          {
+            "type": "new",
+            "clinic_id": "national-b0ec332f85090f",
+            "clinic": "医療法人　たねだ内科クリニック",
+            "label": "신규 병원 후보",
+            "before": "미등록",
+            "after": "candidate"
+          }
+        ],
+        "ehealth": [
+          {
+            "type": "source",
+            "clinic_id": "ehealth",
+            "clinic": "이헬스 클리닉 신주쿠",
+            "source_url": "https://ehealthclinic.jp/news/2026/08/13/50503",
+            "label": "공식 출처 변경 · 가격 재검증 완료"
+          }
+        ],
+        "national-9610402af16835": [
+          {
+            "type": "source",
+            "clinic_id": "national-9610402af16835",
+            "clinic": "社会医療法人東和会　東和会クリニック",
+            "source_url": "https://www.towakaiclinic.jp/medical_diet",
+            "label": "공식 출처 내용 변경 감지 · 가격 재확인 필요"
+          }
+        ],
+        "national-d67968cdb67f93": [
+          {
+            "type": "source",
+            "clinic_id": "national-d67968cdb67f93",
+            "clinic": "とだ小林医院",
+            "source_url": "https://todakoba-clinic.com/diet",
+            "label": "공식 출처 내용 변경 감지 · 가격 재확인 필요"
+          }
+        ],
+        "national-bf5d703eefa05b": [
+          {
+            "type": "source",
+            "clinic_id": "national-bf5d703eefa05b",
+            "clinic": "神戸北野クリニック",
+            "source_url": "https://k-k-c.com/pricelist",
+            "label": "공식 출처 내용 변경 감지 · 가격 재확인 필요"
+          }
+        ],
+        "national-14d89a77299a56": [
+          {
+            "type": "source",
+            "clinic_id": "national-14d89a77299a56",
+            "clinic": "日本橋クリニック人形町院内科皮膚科心療内科",
+            "source_url": "https://nihonbashi.clinic/",
+            "label": "공식 출처 내용 변경 감지 · 가격 재확인 필요"
+          }
+        ]
+      },
+      "items": [
+        {
+          "type": "info",
+          "clinic_id": "national-d57d8ae18a058d",
+          "clinic": "品川ストリングスクリニック",
+          "label": "공식 가격 감사 상태 변경",
+          "before": "page_unavailable",
+          "after": "passed"
+        },
+        {
+          "type": "info",
+          "clinic_id": "national-d57d8ae18a058d",
+          "clinic": "品川ストリングスクリニック",
+          "label": "가격 재검증 보류 상태 변경",
+          "before": true,
+          "after": false
+        },
+        {
+          "type": "info",
+          "clinic_id": "national-d57d8ae18a058d",
+          "clinic": "品川ストリングスクリニック",
+          "label": "가격 검증 사유 변경",
+          "before": "access_failed",
+          "after": ""
+        },
+        {
+          "type": "info",
+          "clinic_id": "national-79bfa3585cb27e",
+          "clinic": "東戸塚メディカルクリニック",
+          "label": "공식 가격 감사 상태 변경",
+          "before": "page_unavailable",
+          "after": "passed"
+        },
+        {
+          "type": "info",
+          "clinic_id": "national-79bfa3585cb27e",
+          "clinic": "東戸塚メディカルクリニック",
+          "label": "가격 재검증 보류 상태 변경",
+          "before": true,
+          "after": false
+        },
+        {
+          "type": "info",
+          "clinic_id": "national-79bfa3585cb27e",
+          "clinic": "東戸塚メディカルクリニック",
+          "label": "가격 검증 사유 변경",
+          "before": "access_failed",
+          "after": ""
+        },
+        {
+          "type": "new",
+          "clinic_id": "national-b0ec332f85090f",
+          "clinic": "医療法人　たねだ内科クリニック",
+          "label": "신규 병원 후보",
+          "before": "미등록",
+          "after": "candidate"
+        },
+        {
+          "type": "source",
+          "clinic_id": "ehealth",
+          "clinic": "이헬스 클리닉 신주쿠",
+          "source_url": "https://ehealthclinic.jp/news/2026/08/13/50503",
+          "label": "공식 출처 변경 · 가격 재검증 완료"
+        },
+        {
+          "type": "source",
+          "clinic_id": "national-9610402af16835",
+          "clinic": "社会医療法人東和会　東和会クリニック",
+          "source_url": "https://www.towakaiclinic.jp/medical_diet",
+          "label": "공식 출처 내용 변경 감지 · 가격 재확인 필요"
+        },
+        {
+          "type": "source",
+          "clinic_id": "national-d67968cdb67f93",
+          "clinic": "とだ小林医院",
+          "source_url": "https://todakoba-clinic.com/diet",
+          "label": "공식 출처 내용 변경 감지 · 가격 재확인 필요"
+        },
+        {
+          "type": "source",
+          "clinic_id": "national-bf5d703eefa05b",
+          "clinic": "神戸北野クリニック",
+          "source_url": "https://k-k-c.com/pricelist",
+          "label": "공식 출처 내용 변경 감지 · 가격 재확인 필요"
+        },
+        {
+          "type": "source",
+          "clinic_id": "national-14d89a77299a56",
+          "clinic": "日本橋クリニック人形町院内科皮膚科心療内科",
+          "source_url": "https://nihonbashi.clinic/",
+          "label": "공식 출처 내용 변경 감지 · 가격 재확인 필요"
+        }
+      ]
+    },
     {
       "at": "2026-12-09T19:20:28.864618+09:00",
       "total": 15,
@@ -25283,288 +25460,6 @@
           "label": "가격 재검증 보류 상태 변경",
           "before": true,
           "after": false
-        },
-        {
-          "type": "source",
-          "clinic_id": "national-14d89a77299a56",
-          "clinic": "日本橋クリニック人形町院内科皮膚科心療内科",
-          "source_url": "https://nihonbashi.clinic/",
-          "label": "공식 출처 내용 변경 감지 · 가격 재확인 필요"
-        }
-      ]
-    },
-    {
-      "at": "2026-12-02T15:29:03+09:00",
-      "total": 14,
-      "counts": {
-        "new": 0,
-        "verified": 0,
-        "price": 0,
-        "evidence": 0,
-        "promotion": 0,
-        "info": 12,
-        "status": 0,
-        "source": 2
-      },
-      "clinic_ids": [
-        "national-31b84f9054e7a1",
-        "national-d138e8c03b3dc7",
-        "national-537a8c8c5104bc",
-        "national-508eb0dd96f1de",
-        "national-4427c5b8f52ccf",
-        "national-d367a218843276",
-        "national-45baf0b6fdf982",
-        "national-bd9d5ed9a65819",
-        "national-7dda00b07f3036",
-        "national-c0c0493ffbcb1b",
-        "national-6dbb503973fc14",
-        "national-1565c8579c9bca",
-        "national-36809e9ee9093d",
-        "national-14d89a77299a56"
-      ],
-      "by_clinic": {
-        "national-31b84f9054e7a1": [
-          {
-            "type": "info",
-            "clinic_id": "national-31b84f9054e7a1",
-            "clinic": "モアクリニック",
-            "label": "공식 홈페이지 후보 변경",
-            "before": "https://www.mmc-web.jp/",
-            "after": "https://mmc-web.jp/"
-          }
-        ],
-        "national-d138e8c03b3dc7": [
-          {
-            "type": "info",
-            "clinic_id": "national-d138e8c03b3dc7",
-            "clinic": "五藤医院",
-            "label": "공식 홈페이지 후보 변경",
-            "before": "https://www.gotoiin138.com/",
-            "after": "https://gotoiin138.com/"
-          }
-        ],
-        "national-537a8c8c5104bc": [
-          {
-            "type": "info",
-            "clinic_id": "national-537a8c8c5104bc",
-            "clinic": "内科・糖尿病内科　天王寺めぐみクリニック",
-            "label": "공식 홈페이지 후보 변경",
-            "before": "https://www.meg-diabetes.com/",
-            "after": "https://meg-diabetes.com/"
-          }
-        ],
-        "national-508eb0dd96f1de": [
-          {
-            "type": "info",
-            "clinic_id": "national-508eb0dd96f1de",
-            "clinic": "医療法人　くすの木会　かたやまクリニック",
-            "label": "공식 홈페이지 후보 변경",
-            "before": "https://www.katayamaclinic.com/",
-            "after": "https://katayamaclinic.com/"
-          }
-        ],
-        "national-4427c5b8f52ccf": [
-          {
-            "type": "info",
-            "clinic_id": "national-4427c5b8f52ccf",
-            "clinic": "医療法人　吉川医院",
-            "label": "공식 홈페이지 후보 변경",
-            "before": "https://www.yoshikawa-clinic.or.jp/",
-            "after": "https://yoshikawa-clinic.or.jp/"
-          }
-        ],
-        "national-d367a218843276": [
-          {
-            "type": "info",
-            "clinic_id": "national-d367a218843276",
-            "clinic": "医療法人　惠愛会　クリニック畑森",
-            "label": "공식 홈페이지 후보 변경",
-            "before": "https://clinic-hatamori.com/",
-            "after": "https://www.clinic-hatamori.com/"
-          }
-        ],
-        "national-45baf0b6fdf982": [
-          {
-            "type": "info",
-            "clinic_id": "national-45baf0b6fdf982",
-            "clinic": "医療法人とくいクリニック",
-            "label": "공식 홈페이지 후보 변경",
-            "before": "https://www.tokui-clinic.jp/",
-            "after": "https://tokui-clinic.jp/"
-          }
-        ],
-        "national-bd9d5ed9a65819": [
-          {
-            "type": "info",
-            "clinic_id": "national-bd9d5ed9a65819",
-            "clinic": "医療法人メディカルフロンティア　東京脊椎クリニック",
-            "label": "공식 홈페이지 후보 변경",
-            "before": "https://mdf.or.jp/tokyo-spine-clinic",
-            "after": "https://mdf.or.jp/tokyo-spine-clinic/"
-          }
-        ],
-        "national-7dda00b07f3036": [
-          {
-            "type": "info",
-            "clinic_id": "national-7dda00b07f3036",
-            "clinic": "医療法人一門会　蕨中央医院",
-            "label": "공식 홈페이지 후보 변경",
-            "before": "https://www.warabichuo.jp/",
-            "after": "https://warabichuo.jp/"
-          }
-        ],
-        "national-c0c0493ffbcb1b": [
-          {
-            "type": "info",
-            "clinic_id": "national-c0c0493ffbcb1b",
-            "clinic": "医療法人優和会　角田医院分院",
-            "label": "공식 홈페이지 후보 변경",
-            "before": "https://www.yuwakai-tsunodaiin.com/",
-            "after": "https://yuwakai-tsunodaiin.com/"
-          }
-        ],
-        "national-6dbb503973fc14": [
-          {
-            "type": "info",
-            "clinic_id": "national-6dbb503973fc14",
-            "clinic": "医療法人優和会　関根医院",
-            "label": "공식 홈페이지 후보 변경",
-            "before": "https://www.yuwakai.or.jp/",
-            "after": "https://yuwakai.or.jp/"
-          }
-        ],
-        "national-1565c8579c9bca": [
-          {
-            "type": "info",
-            "clinic_id": "national-1565c8579c9bca",
-            "clinic": "医療法人成和会　粟井内科診療所",
-            "label": "공식 홈페이지 후보 변경",
-            "before": "https://www.naika-okayama.com/",
-            "after": "https://naika-okayama.com/"
-          }
-        ],
-        "national-36809e9ee9093d": [
-          {
-            "type": "source",
-            "clinic_id": "national-36809e9ee9093d",
-            "clinic": "医療法人涼葵会　Ｗ　ＣＬＩＮＩＣ　梅田院",
-            "source_url": "https://wclinic-osaka.jp/medicine/mounjaro",
-            "label": "공식 출처 내용 변경 감지 · 가격 재확인 필요"
-          }
-        ],
-        "national-14d89a77299a56": [
-          {
-            "type": "source",
-            "clinic_id": "national-14d89a77299a56",
-            "clinic": "日本橋クリニック人形町院内科皮膚科心療内科",
-            "source_url": "https://nihonbashi.clinic/",
-            "label": "공식 출처 내용 변경 감지 · 가격 재확인 필요"
-          }
-        ]
-      },
-      "items": [
-        {
-          "type": "info",
-          "clinic_id": "national-31b84f9054e7a1",
-          "clinic": "モアクリニック",
-          "label": "공식 홈페이지 후보 변경",
-          "before": "https://www.mmc-web.jp/",
-          "after": "https://mmc-web.jp/"
-        },
-        {
-          "type": "info",
-          "clinic_id": "national-d138e8c03b3dc7",
-          "clinic": "五藤医院",
-          "label": "공식 홈페이지 후보 변경",
-          "before": "https://www.gotoiin138.com/",
-          "after": "https://gotoiin138.com/"
-        },
-        {
-          "type": "info",
-          "clinic_id": "national-537a8c8c5104bc",
-          "clinic": "内科・糖尿病内科　天王寺めぐみクリニック",
-          "label": "공식 홈페이지 후보 변경",
-          "before": "https://www.meg-diabetes.com/",
-          "after": "https://meg-diabetes.com/"
-        },
-        {
-          "type": "info",
-          "clinic_id": "national-508eb0dd96f1de",
-          "clinic": "医療法人　くすの木会　かたやまクリニック",
-          "label": "공식 홈페이지 후보 변경",
-          "before": "https://www.katayamaclinic.com/",
-          "after": "https://katayamaclinic.com/"
-        },
-        {
-          "type": "info",
-          "clinic_id": "national-4427c5b8f52ccf",
-          "clinic": "医療法人　吉川医院",
-          "label": "공식 홈페이지 후보 변경",
-          "before": "https://www.yoshikawa-clinic.or.jp/",
-          "after": "https://yoshikawa-clinic.or.jp/"
-        },
-        {
-          "type": "info",
-          "clinic_id": "national-d367a218843276",
-          "clinic": "医療法人　惠愛会　クリニック畑森",
-          "label": "공식 홈페이지 후보 변경",
-          "before": "https://clinic-hatamori.com/",
-          "after": "https://www.clinic-hatamori.com/"
-        },
-        {
-          "type": "info",
-          "clinic_id": "national-45baf0b6fdf982",
-          "clinic": "医療法人とくいクリニック",
-          "label": "공식 홈페이지 후보 변경",
-          "before": "https://www.tokui-clinic.jp/",
-          "after": "https://tokui-clinic.jp/"
-        },
-        {
-          "type": "info",
-          "clinic_id": "national-bd9d5ed9a65819",
-          "clinic": "医療法人メディカルフロンティア　東京脊椎クリニック",
-          "label": "공식 홈페이지 후보 변경",
-          "before": "https://mdf.or.jp/tokyo-spine-clinic",
-          "after": "https://mdf.or.jp/tokyo-spine-clinic/"
-        },
-        {
-          "type": "info",
-          "clinic_id": "national-7dda00b07f3036",
-          "clinic": "医療法人一門会　蕨中央医院",
-          "label": "공식 홈페이지 후보 변경",
-          "before": "https://www.warabichuo.jp/",
-          "after": "https://warabichuo.jp/"
-        },
-        {
-          "type": "info",
-          "clinic_id": "national-c0c0493ffbcb1b",
-          "clinic": "医療法人優和会　角田医院分院",
-          "label": "공식 홈페이지 후보 변경",
-          "before": "https://www.yuwakai-tsunodaiin.com/",
-          "after": "https://yuwakai-tsunodaiin.com/"
-        },
-        {
-          "type": "info",
-          "clinic_id": "national-6dbb503973fc14",
-          "clinic": "医療法人優和会　関根医院",
-          "label": "공식 홈페이지 후보 변경",
-          "before": "https://www.yuwakai.or.jp/",
-          "after": "https://yuwakai.or.jp/"
-        },
-        {
-          "type": "info",
-          "clinic_id": "national-1565c8579c9bca",
-          "clinic": "医療法人成和会　粟井内科診療所",
-          "label": "공식 홈페이지 후보 변경",
-          "before": "https://www.naika-okayama.com/",
-          "after": "https://naika-okayama.com/"
-        },
-        {
-          "type": "source",
-          "clinic_id": "national-36809e9ee9093d",
-          "clinic": "医療法人涼葵会　Ｗ　ＣＬＩＮＩＣ　梅田院",
-          "source_url": "https://wclinic-osaka.jp/medicine/mounjaro",
-          "label": "공식 출처 내용 변경 감지 · 가격 재확인 필요"
         },
         {
           "type": "source",
