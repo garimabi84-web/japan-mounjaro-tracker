@@ -79,4 +79,6 @@ def now():
 def run():
     print('Historical correction only; no catalog writes. Run live price-check workflow for current values.')
 
-if __name__=='__main__':main()
+if __name__=='__main__':
+    import sys
+    verify_cases() if '--self-test' in sys.argv else run()
