@@ -370,7 +370,7 @@ def fetch_yahoo_web(session, query):
         if len(seen)>=20:
             return
 
-def fetch_yahoo(session, query):
+def fetch_yahoo(session, query, require_term=True):
     url = "https://search.yahoo.co.jp/realtime/search?" + urllib.parse.urlencode({"p": query, "ei": "UTF-8"})
     resp = session.get(url, timeout=(6, 16))
     resp.raise_for_status()
@@ -383,7 +383,7 @@ def fetch_yahoo(session, query):
         label = link.get_text(" ", strip=True)
         block = link.find_parent("article") or link.find_parent("li") or link.parent
         text = block.get_text(" ", strip=True)[:650] if block else label
-        if not TERM.search(text) or href in seen:
+        if (require_term and not TERM.search(text)) or href in seen:
             continue
         seen.add(href)
         yield label or "X public post", href, text

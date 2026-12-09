@@ -16,6 +16,7 @@ on:
       - 'price_recovery.py'
       - 'remaining_price_sources.py'
       - 'clinic_notices.py'
+      - 'notice_corrections.py'
       - 'dynamic_price.py'
       - 'enrich_official.py'
       - 'source_price_parser.py'
@@ -160,6 +161,12 @@ jobs:
           if(context.xPriceDifferences({...sample,prices:{'10':84000}},'10').length)throw Error('same price flagged');
           const candidate={region:'미확인',prices:{},website_claims:{region:'간토',prices:{'10':90000}},promotions:sample.promotions};
           if(!context.regionMatches(candidate,'간토')||!context.hasXPriceDifference(candidate)||context.priceInfo(candidate,'10').amount!==null)throw Error('unverified source isolation');
+          vm.runInContext(declaration('xRankPrice','rankingPrice')+declaration('rankingPrice','xRankLabel'),context);
+          const day=new Date().toISOString().slice(0,10);
+          const xOnly={status:'active',prices:{},promotions:[{attributed_account:true,url:'https://x.com/example/status/123',posted_date:day,offers:[{dose:'10',pens:4,price_yen:28000,equivalent_12:84000}]}]};
+          if(context.rankingPrice(xOnly,'10')!==84000||context.priceInfo(xOnly,'10').amount!==null)throw Error('X-only rank missing or official price polluted');
+          if(context.rankingPrice({...xOnly,prices:{'10':90000}},'10')!==90000)throw Error('official price priority lost');
+          if(context.rankingPrice({...xOnly,status:'paused'},'10')!==null)throw Error('paused X price ranked');
           JS
       - name: Commit three-channel discoveries, evidence and changed-page flags
         shell: bash

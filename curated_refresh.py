@@ -352,8 +352,6 @@ def refresh(c,html,url,at,shared=False):
         prices,proof=treatment_prices(c['id'])
         if not prices:return hold('공식 개별 진료 플랜 가격·수량 확인 실패 또는 접근 제한')
         effective=''
-    elif c.get('id')=='koyomi' and c.get('status')=='paused':
-        return hold('기존 처방 중단 기록; 재개 여부 미확인. 현재 비교 제외')
     elif c.get('id')=='kakuyasu':
         return hold('제휴 의료기관 진료 티켓 플랫폼; 실제 처방 의료기관·가격 단위 별도 검증 필요')
     elif c.get('id')=='geunal-osaka':
@@ -484,7 +482,6 @@ def refresh(c,html,url,at,shared=False):
         c['fees']='방일·해외 거주 초진 4,000엔, 국내 초진 2,000엔, 재진 무료, 증명서 3,000엔'
     elif c.get('id') in PLAN_LIST:
         c['basis']='공식 개별 치료 플랜 명시 수량·세금 포함 가격; 4펜 가격은 12펜 단순 환산이며 일괄 처방 보장 아님'
-        if c['id']=='origami':c['reservation_status']='공식 안내: 정기 신규 접수 일시 중단; 일반 진료 여부 별도 확인'
     elif c.get('id')=='nagoya-joy':
         c['basis']='공식 12펜 총액 (약값·진료·냉장배송·세금 포함; 약값만 분리 불가). 초진·재진 동일; 처방 여부 의사 판단'
         c['fees']='진료비·냉장배송·세금 포함, 한국어 FAQ의 영문 증명서 무료'

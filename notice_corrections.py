@@ -31,10 +31,6 @@ def apply_notice_corrections(cat):
         def old(n):
             return (n.get('date')=='2026-11-30' and (n.get('kind')=='공급 중단' or '입고 중단' in n.get('text',''))) or 'xitter.cf/sarasiru' in n.get('url','') or n.get('url')==CKK_NOTICE['url']
         c['notices']=[dict(CKK_NOTICE)]+[n for n in rows if not old(n)]
-        if not c.get('supply_status') or c.get('supply_status')=='공급 중단 (11/30 공지)':
-            c['supply_status']='공급 중단 (11/30 공지·간접 확인)'
-        if not c.get('reservation_status') or c.get('reservation_status')=='기존 주문 취소·환불 공지':
-            c['reservation_status']='기존 주문 취소·환불 공지 (간접 확인)'
     return cat
 
 def verify_notice_corrections(cat):

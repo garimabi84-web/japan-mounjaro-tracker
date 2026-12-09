@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """Collect separately from price evidence; never infer availability from missing notices."""
-import json,re,datetime as dt
+import json,re,datetime as dt,concurrent.futures
 from urllib.parse import urlsplit,urljoin
 from bs4 import BeautifulSoup
 import requests
 from pathlib import Path
 from discover import fetch_yahoo,UA
-from collect_promotions import x_status_date
+from collect_promotions import x_status_date, detect_offers
 from notice_corrections import apply_notice_corrections, CKK_NOTICE
 
 ROOT=Path(__file__).resolve().parent
@@ -69,6 +69,78 @@ def inspect_page(c,html,url,at):
             add(c,{'date':'','seen':at[:10],'channel':'공식 페이지','link_type':'inline','anchor_text':title[:180],'url':url,'text':frag,'kind':'공지 후보','review':'원문 확인 필요'})
     c['notice_channels']=sorted(channels)[:30]
     c['notice_checked_at']=at
+
+def x_handle(u):
+    if host(u) not in ('x.com','twitter.com','mobile.twitter.com'):return ''
+    m=re.fullmatch(r'/([A-Za-z0-9_]{1,15})/?',urlsplit(u).path)
+    if not m or m[1].lower() in ('home','search','intent','share','explore','i','settings','login'):return ''
+    return m[1].lower()
+
+# Recognize explicit drug-specific transitions only; vague stock or
+# reservation notices remain review candidates. Never infer from absence.
+RESUME=re.compile(r'(?:取[り扱い]{1,4}|処方|供給|販売|受付|入荷)\s*(?:を|の)?\s*再開|再開\s*(?:いたします|します|しました)|취급\s*재개|처방\s*재개|공급\s*(?:정상화|재개)|판매\s*재개',re.I)
+STOP=re.compile(r'(?:処方|供給|販売|取[り扱い]{1,4}|入荷)\s*(?:を|の)?\s*(?:一時)?(?:中止|停止|休止|中断)|(?:처방|공급|판매|입고|취급)\s*(?:일시\s*)?중단',re.I)
+AMBIG=re.compile(r'再開\s*(?:未定|予定|次第|でき|まで)|再開を待|再開するまで|재개\s*(?:미정|예정|시까지|되면)|一部|特定|일부|限定|한정|可能性|見込み|予定',re.I)
+def supply_transition(txt):
+    if not TERM.search(txt) or re.search(r'ゼップバウンド|젭바운드',txt,re.I):return ''
+    if AMBIG.search(txt):return ''
+    resume,stop=bool(RESUME.search(txt)),bool(STOP.search(txt))
+    return 'resume' if resume and not stop else 'stop' if stop and not resume else ''
+
+def record_x(c,handle,url,txt,at):
+    if host(url) not in ('x.com','twitter.com','mobile.twitter.com'):return
+    if not re.fullmatch('/'+re.escape(handle)+r'/status/\d+',urlsplit(url).path,re.I):return
+    url='https://x.com/'+handle+'/status/'+urlsplit(url).path.split('/')[-1]
+    day=x_status_date(url)
+    if not day:return
+    txt=clean(txt)
+    transition=supply_transition(txt)
+    if NOTICE.search(txt) or (TERM.search(txt) and re.search(r'価格|料金|円|価格表|가격|요금|엔',txt)):
+        add(c,{'date':day,'seen':at[:10],'channel':'공식 계정 X 공개 색인','link_type':'post','url':url,'text':txt[:650],'kind':'공급 재개 후보' if transition=='resume' else '공급 중단 후보' if transition=='stop' else '공지 후보','review':'공홈 미확인 · X 공개 색인 (원문·적용 조건 확인 필요)','attributed_account':True,'supply_transition':transition})
+    if not TERM.search(txt):return
+    offers=detect_offers(txt)
+    if not offers:return
+    promos=c.setdefault('promotions',[])
+    entry={'url':url,'source':'X 공식 계정 공개 색인','posted_date':day,'first_seen':at[:10],'date_basis':'x_status_id','offers':offers,'snippet':txt[:650],'verified':False,'attributed_account':True,'note':'X 공식 계정 공개 색인 · 공홈 가격 미확인 · 현재 유효성·조건 별도 확인'}
+    for i,p in enumerate(promos):
+        if str(p.get('url','')).split('?')[0].split('#')[0]==url:
+            promos[i]={**p,**entry,'first_seen':p.get('first_seen') or at[:10]}
+            break
+    else:promos.append(entry)
+
+def apply_latest_notice(c):
+    # Reviewed dated historical observations remain evidence, not overrides.
+    records=c.get('notices',[])
+    events=[]
+    for n in records:
+        day=n.get('date','')
+        try:dt.date.fromisoformat(day)
+        except (ValueError,TypeError):continue
+        kind=n.get('kind','')
+        if n.get('attributed_account') and n.get('supply_transition') in ('stop','resume'):
+            events.append((day,n['supply_transition'],n,'X 공개 색인·공홈 미확인'))
+        elif kind in ('공급 중단','공급 재개') and n.get('review') in ('확인','간접 확인 · 원문 접속 미검증'):
+            events.append((day,'stop' if kind=='공급 중단' else 'resume',n,n.get('review','')))
+    if events:
+        day=max(e[0] for e in events)
+        latest=[e for e in events if e[0]==day]
+        if len({e[1] for e in latest})>1:
+            c['supply_status']='공급 공지 충돌 ('+day+' · 확인 필요)'
+            return
+        day,action,n,source=latest[0]
+        if c.get('supply_notice_date','')>day:return
+        c['supply_notice_date']=day
+        c['supply_notice_url']=n['url']
+        c['supply_status']=('공급 중단' if action=='stop' else '공급 재개 안내')+' ('+day+' · '+source+')'
+        if action=='stop':
+            c['status']='paused'
+        elif c.get('status')=='paused':
+            # Identity still must not be promoted merely from an X index.
+            c['status']='candidate' if c.get('identity_conflict') else 'active'
+            if '취소' in c.get('reservation_status','') or '중단' in c.get('reservation_status',''):
+                c['reservation_status']='예약 재개 조건 별도 확인'
+    # Historical foreign/booking flags are annotated, not permanently applied.
+
 def scan():
     cat=apply_notice_corrections(json.loads(CAT.read_text(encoding='utf-8')))
     at=dt.datetime.now(dt.timezone(dt.timedelta(hours=9))).isoformat(timespec='seconds')
@@ -76,37 +148,41 @@ def scan():
         if c['id'] in SEED:
             for n in SEED[c['id']]:add(c,n)
         c['notice_channels']=sorted(set(c.get('notice_channels',[]))|set(CHANNELS.get(c['id'],[])))
-        if c['id']=='ckk':
-            c['supply_status']='공급 중단 (11/30 공지·간접 확인)'
-            c['reservation_status']='기존 주문 취소·환불 공지 (간접 확인)'
-            c['status']='paused'
-        elif c['id']=='aurelia':
-            c['reservation_status']='12/1 외국인 신규 진료 중단'
-            c['foreign']='no'
-        elif c['id']=='ub-online':
-            c['reservation_status']='예약 수 제한·일부 배송 제한'
-    # Check public X search using verified clinic accounts. Results are review
-    # candidates, never automatically asserted as clinic-wide shutdowns.
-    with requests.Session() as s:
-        s.headers['User-Agent']=UA
-        for c in cat['clinics']:
-            if c['id'] not in CHANNELS:continue
-            for u in CHANNELS[c['id']]:
-                if host(u) in ('x.com','twitter.com'):
-                    handle=urlsplit(u).path.strip('/')
+    # Only accounts linked from the clinic's official site or manually sourced
+    # CHANNELS are treated as attributable. Do not assume search-name matches.
+    # Concurrent, bounded requests, and persist failures for visibility.
+    def work(c):
+        with requests.Session() as s:
+            s.headers['User-Agent']=UA
+            sources=sorted(set(c.get('notice_channels',[]))|set(CHANNELS.get(c['id'],[])))
+            handles={x_handle(u) for u in sources}-{''}
+            if not handles and c.get('status')!='candidate':
+                u=c.get('price_source_verified_url') or c.get('url','')
+                if safe(u) and not social(u):
                     try:
-                        for title,link,txt in fetch_yahoo(s,'from:'+handle+' マンジャロ'):
-                            if host(link) not in ('x.com','twitter.com') or not re.match('/'+re.escape(handle)+r'/status/\d+',urlsplit(link).path,re.I):continue
-                            if TERM.search(txt) and NOTICE.search(txt):
-                                add(c,{'date':x_status_date(link) or '', 'seen':at[:10],'channel':'X 공개 검색','link_type':'post','url':link,'text':clean(txt)[:500],'kind':'공지 후보','review':'원문 확인 필요'})
-                        c['sns_notice_checked_at']=at
-                    except Exception as exc:
-                        c['sns_notice_error']=str(exc)[:120]
-                elif host(u)==host(c.get('url','')):
-                    try:
-                        r=s.get(u,timeout=(5,12));r.raise_for_status()
+                        r=s.get(u,timeout=(4,8));r.raise_for_status()
                         if host(r.url)==host(u):inspect_page(c,r.content,r.url,at)
                     except Exception as exc:c['notice_error']=str(exc)[:120]
+                handles={x_handle(u) for u in c.get('notice_channels',[])}-{''}
+            for u in CHANNELS.get(c['id'],[]):
+                if safe(u) and not social(u) and host(u)==host(c.get('url','')):
+                    try:
+                        r=s.get(u,timeout=(4,8));r.raise_for_status()
+                        if host(r.url)==host(u):inspect_page(c,r.content,r.url,at)
+                    except Exception as exc:c['notice_error']=str(exc)[:120]
+            failures=[]
+            for handle in sorted(handles):
+                for query in ('from:'+handle, 'from:'+handle+' マンジャロ'):
+                    try:
+                        for title,link,txt in fetch_yahoo(s,query,require_term=False):
+                            record_x(c,handle,link,txt,at)
+                    except Exception as exc:failures.append(str(exc)[:120])
+            if handles:
+                c['sns_notice_checked_at']=at
+                c['sns_notice_error']='; '.join(failures)[:300] if failures else ''
+            apply_latest_notice(c)
+    with concurrent.futures.ThreadPoolExecutor(max_workers=8) as pool:
+        list(pool.map(work,cat['clinics']))
     CAT.write_text(json.dumps(cat,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
     print('Notice records:',sum(len(c.get('notices',[])) for c in cat['clinics']))
 def self_test():
@@ -118,6 +194,17 @@ def self_test():
     assert c['notices'][0]['link_type']=='article'
     add(c,{'date':'2026-11-30','text':c['notices'][0]['text'],'url':'https://clinic.example/news/2','link_type':'article'})
     assert len(c['notices'])==1 and c['notices'][0]['url'].endswith('/2')
+    assert supply_transition('マンジャロの処方を再開いたします')=='resume'
+    assert supply_transition('マンジャロの供給を停止')=='stop'
+    assert not supply_transition('マンジャロの再開未定')
+    assert not supply_transition('処方を再開いたします')
+    n={'id':'fixture','status':'paused','notices':[{'date':'2026-11-30','kind':'공급 중단','review':'확인','url':'https://clinic.example/notice'}, {'date':'2026-12-09','attributed_account':True,'supply_transition':'resume','url':'https://x.com/fixture/status/123'}]}
+    apply_latest_notice(n)
+    assert n['status']=='active' and n['supply_notice_date']=='2026-12-09'
+    apply_latest_notice(n)
+    assert n['status']=='active'
+    assert x_handle('https://x.com/fixture')=='fixture'
+    assert not x_handle('https://x.com/fixture/status/123')
 if __name__=='__main__':
     import sys
     self_test() if '--self-test' in sys.argv else scan()
