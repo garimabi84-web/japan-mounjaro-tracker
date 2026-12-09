@@ -16,6 +16,7 @@ on:
       - 'price_recovery.py'
       - 'remaining_price_sources.py'
       - 'clinic_notices.py'
+      - 'x_image_ocr.py'
       - 'notice_corrections.py'
       - 'dynamic_price.py'
       - 'enrich_official.py'
@@ -49,6 +50,8 @@ jobs:
           python-version: '3.12'
       - run: pip install -r requirements.txt playwright
       - run: python -m playwright install chromium
+      - name: Install Japanese and Korean OCR
+        run: sudo apt-get update && sudo apt-get install -y tesseract-ocr tesseract-ocr-jpn tesseract-ocr-kor
       - name: Validate discovery and official-price parsers
         run: |
           python -m py_compile discover.py national_sources.py enrich_official.py source_price_parser.py strict_price_parser.py price_engine_v2.py price_integrity.py bulk_verify.py price_audit.py collect_promotions.py scan_changes.py build.py
@@ -62,6 +65,7 @@ jobs:
           python curated_refresh.py
           python price_recovery.py
           python remaining_price_sources.py
+          python x_image_ocr.py
           python clinic_notices.py --self-test
           python dynamic_price.py
           python collect_promotions.py --self-test
@@ -167,6 +171,8 @@ jobs:
           if(context.rankingPrice(xOnly,'10')!==84000||context.priceInfo(xOnly,'10').amount!==null)throw Error('X-only rank missing or official price polluted');
           if(context.rankingPrice({...xOnly,prices:{'10':90000}},'10')!==90000)throw Error('official price priority lost');
           if(context.rankingPrice({...xOnly,status:'paused'},'10')!==null)throw Error('paused X price ranked');
+          xOnly.promotions[0].posted_date='2025-01-01';
+          if(context.rankingPrice(xOnly,'10')!==84000)throw Error('undated expiry policy incorrectly hides old posted price');
           JS
       - name: Commit three-channel discoveries, evidence and changed-page flags
         shell: bash

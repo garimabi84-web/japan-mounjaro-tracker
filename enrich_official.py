@@ -133,13 +133,8 @@ def apply_confirmed_identity(cat):
                 claim=item.setdefault('website_claims',{})
                 claim.update(region='간토',city='도쿄 시나가와',source_url=item['official_url_hint'],location_source=item['official_url_hint'],verified=False)
                 claim.setdefault('checked_at',item.get('identity_checked_at',''))
-    # Keep independently confirmed facts even when a price conflict remains.
-    for item in cat['clinics']:
-        if item['id']=='found-92e31deb5f1d' and item['name']=='こやま内科クリニック':
-            facts={"mode":"대면·온라인 진료","online":"yes","fees":"초진 3,000엔 / 재진 1,000엔 (검사비 별도 가능)","booking_method":"전화 또는 홈페이지 예약 안내","booking_type":"official","booking_url":"https://koyama-naika.com/medical/medical13.html","booking_notes":"공식 페이지에 웹 예약 가능 명시. 구체적 예약 폼·외국인 단기 체류 진료·배송·재고는 별도 확인.","notes":"일반내과·위장내과, 당뇨병 진료. 약품 전용 공식 페이지에서 전 용량 취급 및 대면/온라인 진료 명시. 비급여 진료 페이지 수집값과 가격이 충돌하여 순위 제외. 사용자 제공 화면과 약품 전용 페이지에는 아래 참고가가 일치함. 현재 적용가·재고·12펜 일괄 처방 여부는 미확인.","url":"https://koyama-naika.com/medical/medical13.html","channel":"공식 홈페이지 및 후생노동성 기관 정보","basis":"기관·진료 정보 확인 / 공식 가격 참고값은 별도 표시, 가격 충돌 해소 전 순위 제외","official_price_references":[{"label":"약품 전용 공식 페이지 게시가 (사용자 제공 화면과 일치, 적용가 재검증 중)","source_url":"https://koyama-naika.com/medical/medical13.html","checked_at":"2026-12-02","unit":"1펜·세금 포함","per_pen":{"5":4300,"10":7400,"15":9900,"2.5":3120,"7.5":5800,"12.5":8900}},{"label":"비급여 페이지 수집값 (실제 노출 여부 미확인)","source_url":"https://koyama-naika.com/medical/medical07.html","checked_at":"2026-12-02","unit":"1펜·세금 포함","per_pen":{"5":5250,"10":9000,"15":13500,"2.5":3600,"7.5":7250,"12.5":11570}}]}
-            for key,value in facts.items():
-                if key not in ('basis','url','notes','channel') or item.get('status')=='candidate':
-                    item[key]=value
+    # Historical price references are retained in the catalog, never re-injected
+    # as fresh facts. The live parser is responsible for changes.
 
 def run():
     ap=argparse.ArgumentParser();ap.add_argument('--self-test',action='store_true');arg=ap.parse_args()

@@ -370,7 +370,7 @@ def fetch_yahoo_web(session, query):
         if len(seen)>=20:
             return
 
-def fetch_yahoo(session, query, require_term=True):
+def fetch_yahoo(session, query, require_term=True, include_media=False):
     url = "https://search.yahoo.co.jp/realtime/search?" + urllib.parse.urlencode({"p": query, "ei": "UTF-8"})
     resp = session.get(url, timeout=(6, 16))
     resp.raise_for_status()
@@ -386,7 +386,11 @@ def fetch_yahoo(session, query, require_term=True):
         if (require_term and not TERM.search(text)) or href in seen:
             continue
         seen.add(href)
-        yield label or "X public post", href, text
+        if include_media:
+            from x_image_ocr import media_from_block
+            yield label or "X public post", href, text, media_from_block(block,href)
+        else:
+            yield label or "X public post", href, text
         if len(seen) >= 60:
             return
 

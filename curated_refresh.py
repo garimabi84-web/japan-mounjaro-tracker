@@ -311,8 +311,7 @@ def refresh(c,html,url,at,shared=False):
         c['partial_price_verification']=not set(old)<=set(prices)
         if c['id']=='now':
             c['price_total_inclusive']=True
-            c['foreign']='no'
-            c['fees']='공식 총액에 진찰·시스템·기본 배송·세금 포함; 일본 거주자만 진료'
+            c['fees']='공식 총액에 진찰·시스템·기본 배송·세금 포함; 거주·진료 조건 원문 확인 필요'
     elif c.get('id')=='monline':
         limited,limited_proof=monline_four_pen_prices(html,url)
         if limited:
@@ -354,8 +353,6 @@ def refresh(c,html,url,at,shared=False):
         effective=''
     elif c.get('id')=='kakuyasu':
         return hold('제휴 의료기관 진료 티켓 플랫폼; 실제 처방 의료기관·가격 단위 별도 검증 필요')
-    elif c.get('id')=='geunal-osaka':
-        return hold('공개 진료 안내 페이지에는 용량별 금액 미기재; 현재 가격표 별도 확인 필요')
     elif c.get('id')=='pique':
         return hold('제3자 예약 플랫폼 행사; 공식 일반가 미확인')
     elif c.get('id')=='nagoya-joy':
@@ -367,7 +364,6 @@ def refresh(c,html,url,at,shared=False):
         c['price_total_inclusive']=True
         c['url']=source
         url=source
-        c['foreign']='yes'
         c['partial_price_verification']=False
         effective=''
     elif c.get('id')=='mirai-medical':

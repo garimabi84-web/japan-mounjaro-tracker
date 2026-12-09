@@ -7,6 +7,7 @@ import requests
 from pathlib import Path
 from discover import fetch_yahoo,UA
 from collect_promotions import x_status_date, detect_offers
+from x_image_ocr import embedded_photos, ocr_image, consensus_offers
 from notice_corrections import apply_notice_corrections, CKK_NOTICE
 
 ROOT=Path(__file__).resolve().parent
@@ -87,21 +88,27 @@ def supply_transition(txt):
     resume,stop=bool(RESUME.search(txt)),bool(STOP.search(txt))
     return 'resume' if resume and not stop else 'stop' if stop and not resume else ''
 
-def record_x(c,handle,url,txt,at):
+def record_x(c,handle,url,txt,at,ocr_text='',ocr_offers=None,media=None):
     if host(url) not in ('x.com','twitter.com','mobile.twitter.com'):return
     if not re.fullmatch('/'+re.escape(handle)+r'/status/\d+',urlsplit(url).path,re.I):return
     url='https://x.com/'+handle+'/status/'+urlsplit(url).path.split('/')[-1]
     day=x_status_date(url)
     if not day:return
     txt=clean(txt)
-    transition=supply_transition(txt)
+    original=txt
+    if ocr_text:txt=clean(txt+' '+ocr_text)
+    transition=supply_transition(original)
+    # OCR-only state changes require corroboration; keep them as candidates.
+    image_transition=supply_transition(ocr_text) if ocr_text else ''
     if NOTICE.search(txt) or (TERM.search(txt) and re.search(r'価格|料金|円|価格表|가격|요금|엔',txt)):
-        add(c,{'date':day,'seen':at[:10],'channel':'공식 계정 X 공개 색인','link_type':'post','url':url,'text':txt[:650],'kind':'공급 재개 후보' if transition=='resume' else '공급 중단 후보' if transition=='stop' else '공지 후보','review':'공홈 미확인 · X 공개 색인 (원문·적용 조건 확인 필요)','attributed_account':True,'supply_transition':transition})
+        add(c,{'date':day,'seen':at[:10],'channel':'공식 계정 X 공개 색인','link_type':'post','url':url,'text':txt[:650],'kind':'공급 재개 후보' if transition=='resume' else '공급 중단 후보' if transition=='stop' else '공지 후보','review':'공홈 미확인 · X 공개 색인 (원문·적용 조건 확인 필요)','attributed_account':True,'supply_transition':transition,'ocr_transition_candidate':image_transition,'image_urls':media or [],'ocr_text':ocr_text[:1800]})
     if not TERM.search(txt):return
-    offers=detect_offers(txt)
+    offers=detect_offers(original)
+    for v in ocr_offers or []:
+        if not any(o['dose']==v['dose'] for o in offers):offers.append(v)
     if not offers:return
     promos=c.setdefault('promotions',[])
-    entry={'url':url,'source':'X 공식 계정 공개 색인','posted_date':day,'first_seen':at[:10],'date_basis':'x_status_id','offers':offers,'snippet':txt[:650],'verified':False,'attributed_account':True,'note':'X 공식 계정 공개 색인 · 공홈 가격 미확인 · 현재 유효성·조건 별도 확인'}
+    entry={'url':url,'source':'X 공식 계정 공개 색인','posted_date':day,'first_seen':at[:10],'date_basis':'x_status_id','offers':offers,'snippet':txt[:1800],'image_urls':media or [],'ocr_text':ocr_text[:1800],'verified':False,'attributed_account':True,'note':'X 공식 계정 공개 색인 · 공홈 가격 미확인 · 현재 유효성·조건 별도 확인'}
     for i,p in enumerate(promos):
         if str(p.get('url','')).split('?')[0].split('#')[0]==url:
             promos[i]={**p,**entry,'first_seen':p.get('first_seen') or at[:10]}
@@ -171,15 +178,46 @@ def scan():
                         if host(r.url)==host(u):inspect_page(c,r.content,r.url,at)
                     except Exception as exc:c['notice_error']=str(exc)[:120]
             failures=[]
+            scanned=set()
+            embedded_budget=[8]
             for handle in sorted(handles):
                 for query in ('from:'+handle, 'from:'+handle+' マンジャロ'):
                     try:
-                        for title,link,txt in fetch_yahoo(s,query,require_term=False):
+                        for title,link,txt,media in fetch_yahoo(s,query,require_term=False,include_media=True):
+                            if not re.fullmatch('/'+re.escape(handle)+r'/status/\d+',urlsplit(link).path,re.I):continue
+                            if link.split('?')[0] in scanned:continue
+                            scanned.add(link.split('?')[0])
                             record_x(c,handle,link,txt,at)
+                            # Public result attachments first; fallback to a verified public embed.
+                            key=urlsplit(link).path.split('/')[-1]
+                            cache=c.setdefault('x_image_checks',{})
+                            old=cache.get(key,{})
+                            if old.get('status')=='success':
+                                record_x(c,handle,link,txt,at,old.get('text',''),old.get('offers',[]),old.get('media',[]))
+                                continue
+                            if old.get('checked')==at[:10]:continue
+                            if not media and embedded_budget[0]>0:
+                                embedded_budget[0]-=1
+                                try:media=embedded_photos(s,link)
+                                except Exception as exc:failures.append('X 이미지 임베드: '+str(exc)[:80])
+                            if not media:continue
+                            texts=[];offers=[];errors=[]
+                            for u in media:
+                                try:
+                                    results=ocr_image(s,u)
+                                    texts.append(results[0][:1800])
+                                    offers.extend(consensus_offers(results))
+                                except Exception as exc:errors.append(str(exc)[:100])
+                            image_text='\n'.join(texts)
+                            cache[key]={'status':'success' if texts and not errors else 'error','checked':at[:10],'text':image_text[:2400],'offers':offers,'media':media,'error':'; '.join(errors)}
+                            if texts:record_x(c,handle,link,txt,at,image_text,offers,media)
+                            if errors:failures.extend(errors)
                     except Exception as exc:failures.append(str(exc)[:120])
             if handles:
                 c['sns_notice_checked_at']=at
                 c['sns_notice_error']='; '.join(failures)[:300] if failures else ''
+            if c.get('x_image_checks'):
+                c['x_image_checks']=dict(list(c['x_image_checks'].items())[-100:])
             apply_latest_notice(c)
     with concurrent.futures.ThreadPoolExecutor(max_workers=8) as pool:
         list(pool.map(work,cat['clinics']))
