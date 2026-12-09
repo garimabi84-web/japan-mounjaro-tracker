@@ -63,44 +63,6 @@ def live_check():
         return None
 
 def run():
-    live=live_check()
-    if live is not None and live!=RAW_4:
-        # A source change is not an instruction to overwrite the known
-        # reviewed prices with unverified or incompletely parsed numbers.
-        if live and all(k in live for k in RAW_4):
-            raise SystemExit(f'Official website four-pen prices changed: {live}; manual review required')
-        print('Live HTML structure omitted some rows; using individually reviewed official table evidence:',live,flush=True)
-    doc=json.loads(CAT.read_text(encoding='utf-8'))
-    rows=[x for x in doc['clinics'] if x.get('id')==CLINIC_ID]
-    if len(rows)!=1:raise SystemExit('Target clinic ID missing or duplicated')
-    c=rows[0]
-    if not ('さかい胃腸' in c.get('name','') and '内視鏡' in c.get('name','')):
-        raise SystemExit('Clinic name mismatch; refusing correction')
-    url=c.get('url','') or c.get('official_url_hint','')
-    if urlsplit(url).hostname not in ('www.kiyama-naishikyou.jp','kiyama-naishikyou.jp'):
-        raise SystemExit('Official clinic URL mismatch; refusing correction')
-    prev=dict(c.get('prices') or {})
-    c['prices']={d:CORRECT_12.get(d) for d in ('2.5','5','7.5','10','12.5','15')}
-    c['status']='active'
-    c['price_verified']=True
-    c['official_price_audit_status']='passed'
-    c['official_price_audited_at']=current()
-    c['source_pack_pens']=4
-    c['source_pack_prices']=RAW_4
-    c['url']=OFFICIAL
-    c['basis']='병원 공식 홈페이지: 1개월(4펜) 가격 × 3 = 12주(12펜) 단순 환산. 12펜 일괄 처방·추가비용은 별도 확인.'
-    c['notes']='공식 4펜 가격: 2.5mg ¥19,800 / 5mg ¥40,000 / 7.5mg ¥55,000 / 10mg ¥66,000. 현재 12펜 표기는 각 3배 환산액.'
-    c['updated']=current()[:10]
-    CAT.write_text(json.dumps(doc,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
-    from scan_changes import update_history
-    history=json.loads(CHANGES.read_text(encoding='utf-8')) if CHANGES.exists() else {}
-    entries=[{'type':'price','clinic_id':CLINIC_ID,'clinic':c['name'],'dose':d,
-              'before':prev.get(d),'after':n,
-              'label':f'{d}mg 4펜→12펜 환산 오류 정정','source_url':OFFICIAL}
-             for d,n in CORRECT_12.items() if prev.get(d)!=n]
-    if entries:
-        updated=update_history(history,current(),entries)
-        CHANGES.write_text(json.dumps(updated,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
-    print('Sakai 12-pen pricing',CORRECT_12,'corrected_amounts',len(entries),flush=True)
-    assert c['prices']['10']==198000
+    print('Historical correction only; no catalog writes. Run live price-check workflow for current values.')
+
 if __name__=='__main__':run()

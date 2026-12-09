@@ -77,43 +77,6 @@ def now():
     return datetime.datetime.now(JST).isoformat(timespec='seconds')
 
 def run():
-    verify_cases()
-    catalog=json.loads(CATALOG.read_text(encoding='utf-8'))
-    old=snapshot(catalog,{})
-    by_id={x['id']:x for x in catalog.get('clinics',[])}
-    for ident,case in SOURCES.items():
-        c=by_id.get(ident)
-        if c is None:raise SystemExit('Missing verified clinic record '+ident)
-        if case['name'] not in c.get('name',''):raise SystemExit('Clinic identity mismatch '+ident)
-        if c.get('status') not in ('active','candidate'):raise SystemExit('Unexpected clinic status '+ident)
-        c['prices']=corrected(case)
-        c['status']='active'
-        c['price_verified']=True
-        c['official_price_audit_status']='passed'
-        c['official_price_audited_at']=now()
-        c['price_unit_reviewed_at']=now()
-        c['price_unit_reviewed_source_url']=case['url']
-        c['price_unit_reviewed_kind']=case['four_or_one']
-        c['source_price_values']=case['raw']
-        c['price_plan_factor']=case['factor']
-        c['basis']='공식 홈페이지 가격표의 '+case['four_or_one']+' (동일 용량 12주 기준 단순 환산).'
-        c['notes']=case['condition']+'. 12펜 일괄 구매 가능·외국인 처방 여부는 별도 확인.'
-        c['url']=case['url']
-        c['updated']=now()[:10]
-        assert c['prices']['5']==case['raw']['5']*case['factor']
-        print('CORRECTED',c['name'],'5mg:',c['prices']['5'],'12 pens;',case['four_or_one'],flush=True)
-    CATALOG.write_text(json.dumps(catalog,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
-    delta=changes(old,snapshot(catalog,{}))
-    last=json.loads(HISTORY.read_text(encoding='utf-8')) if HISTORY.exists() else {}
-    new=update_history(last,now(),delta)
-    HISTORY.write_text(json.dumps(new,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
-    print('Corrected seven clinics, substantive changes',len(delta),'12-pen units reviewed.',flush=True)
-
-def main():
-    p=argparse.ArgumentParser()
-    p.add_argument('--self-test',action='store_true')
-    args=p.parse_args()
-    if args.self_test:return verify_cases()
-    run()
+    print('Historical correction only; no catalog writes. Run live price-check workflow for current values.')
 
 if __name__=='__main__':main()
