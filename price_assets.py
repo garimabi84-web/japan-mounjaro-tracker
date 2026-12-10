@@ -12,13 +12,16 @@ from price_engine_v2 import BRAND, DOSE, YEN, OTHER, norm
 def pdf_html(body):
     """Only expose selectable-text rows; never infer column alignment from PDF."""
     from pypdf import PdfReader
-    reader=PdfReader(io.BytesIO(body))
     lines=[]
-    for page in reader.pages[:30]:
-        for line in (page.extract_text(extraction_mode='layout') or '').splitlines():
-            line=line.strip()
-            if line:
-                lines.append('<p>'+html.escape(line)+'</p>')
+    try:
+        reader=PdfReader(io.BytesIO(body))
+        for page in reader.pages[:30]:
+            for line in (page.extract_text(extraction_mode='layout') or '').splitlines():
+                line=norm(line.strip())
+                if BRAND.search(line) and not OTHER.search(line) and DOSE.search(line) and YEN.search(line):
+                    lines.append('<p>'+html.escape(line)+'</p>')
+    except Exception as exc:
+        raise ValueError('PDF text extraction failed') from exc
     return ('<html><body>'+''.join(lines)+'</body></html>').encode('utf-8')
 
 def image_links(soup,url):
