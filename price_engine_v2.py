@@ -40,7 +40,7 @@ def price_value(cell):
     hits=list(YEN.finditer(norm(cell)))
     if len(hits)!=1:return None
     value=int((hits[0][1] or hits[0][2]).replace(',',''))
-    return value if 1500<=value<=900000 else None
+    return value if value>0 else None
 
 def dose_key(text):
     hit=DOSE.search(norm(text))
@@ -89,7 +89,7 @@ def collect(candidates,dose,raw,unit,fragment,origin,context,source_url=''):
     pens,kind=unit
     if pens not in (1,2,4,8,12):return
     if INTRO.search(fragment) or OLD.search(fragment) or INTRO.search(context) or OLD.search(context):return
-    if OTHER.search(fragment):return
+    if OTHER.search(fragment) or re.search(r'診察料\s*[0-9,]+円込|送料\s*[0-9,]+円込',context):return
     # Monthly subscription for 6/12 month contract is NOT a 12-pen price.
     lower=norm(context+' '+fragment)
     if PER_MONTH.search(lower) and any(int(m[1])>3 for m in MONTH.finditer(lower)):return
@@ -102,7 +102,7 @@ def collect(candidates,dose,raw,unit,fragment,origin,context,source_url=''):
     else:
         comparable=round(amount*12/pens)
         rank={12:6,8:4,4:3,2:2,1:1}[pens]
-    if not 12000<=comparable<=1200000:return
+    if comparable<=0:return
     candidates[dose].append({
         'amount':comparable,'source_amount':raw,'source_pens':pens,
         'source_type':kind,'method':('3개월 계약 월액 × 3' if kind=='3개월 계약 월액' else '12펜 직접금액' if pens==12 else f'{pens}펜 기준 12펜 환산'),

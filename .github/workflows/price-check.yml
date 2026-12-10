@@ -3,226 +3,58 @@ on:
   workflow_dispatch:
     inputs:
       full_scan:
-        description: 'Full official clinic, SNS, and regional discovery queries (slower)'
+        description: 'Search all regions in this run'
         type: boolean
-        default: true # Manual runs use all search regions; scheduled runs still use rotating queries
+        default: true
+  schedule:
+    - cron: '0 0 * * *'
   push:
     branches: [main]
-    paths:
-      - 'discover.py'
-      - 'national_sources.py'
-      - 'watch_sources.py'
-      - 'curated_refresh.py'
-      - 'price_recovery.py'
-      - 'remaining_price_sources.py'
-      - 'clinic_notices.py'
-      - 'x_image_ocr.py'
-      - 'notice_corrections.py'
-      - 'dynamic_price.py'
-      - 'enrich_official.py'
-      - 'source_price_parser.py'
-      - 'strict_price_parser.py'
-      - 'price_engine_v2.py'
-      - 'price_integrity.py'
-      - 'price_audit.py'
-      - 'bulk_verify.py'
-      - 'collect_promotions.py'
-      - 'scan_changes.py'
-      - 'index.template.html'
-      - 'build.py'
-      - '.github/workflows/price-check.yml'
-  schedule:
-    # 09:00 KST/JST daily = 00:00 UTC (GitHub may start later under load)
-    - cron: '0 0 * * *'
+    paths: ['*.py', 'data/**', 'local_edits.js', 'index.template.html', '.github/workflows/price-check.yml']
 permissions:
   contents: write
 concurrency:
-  group: price-check-${{ github.ref }}
+  group: tracker-catalog-main
   cancel-in-progress: false
 jobs:
   discover-and-check:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 35
+    timeout-minutes: 110
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
       - run: pip install -r requirements.txt playwright
-      - run: python -m playwright install chromium
-      - name: Install Japanese and Korean OCR
-        run: sudo apt-get update && sudo apt-get install -y tesseract-ocr tesseract-ocr-jpn tesseract-ocr-kor
-      - name: Validate discovery and official-price parsers
-        run: |
-          python -m py_compile discover.py national_sources.py enrich_official.py source_price_parser.py strict_price_parser.py price_engine_v2.py price_integrity.py bulk_verify.py price_audit.py collect_promotions.py scan_changes.py build.py
-          python price_integrity.py
-          python discover.py --self-test
-          python national_sources.py --self-test
-          python strict_price_parser.py --browser-self-test
-          python enrich_official.py --self-test
-          python bulk_verify.py --self-test
-          python price_audit.py --self-test
-          python curated_refresh.py
-          python price_recovery.py
-          python remaining_price_sources.py
-          python x_image_ocr.py
-          python clinic_notices.py --self-test
-          python dynamic_price.py
-          python collect_promotions.py --self-test
-          python scan_changes.py --self-test
-      - name: Snapshot before scan for diff tracking
-        run: python scan_changes.py --before
-      - name: Discover institutions from MHLW public registry and comparison-site official links
-        if: ${{ github.event_name != 'push' || !startsWith(github.event.head_commit.message, 'Fix curated price refresh') }}
-        env:
-          # A source-code push backfills every prefecture once; ordinary daily
-          # scans rotate 18 prefectures per comparison source.
-          FULL_SCAN: ${{ github.event_name == 'push' || inputs.full_scan }}
-        run: |
-          if [ "$FULL_SCAN" = "true" ]; then
-            python national_sources.py --full-scan
-          else
-            python national_sources.py
-          fi
-      - name: Discover official clinic sites, public SNS posts and price-directory name leads
-        if: ${{ github.event_name != 'push' || !startsWith(github.event.head_commit.message, 'Fix curated price refresh') }}
+      - run: python -m playwright install --with-deps chromium
+      - run: sudo apt-get update && sudo apt-get install -y tesseract-ocr-jpn tesseract-ocr-kor
+      - run: python tools/check_hardcoding.py && python -m unittest discover -s tests
+      - name: Collect, verify and commit one consistent snapshot
         env:
           FULL_SCAN: ${{ inputs.full_scan }}
+          X_BEARER_TOKEN: ${{ secrets.X_BEARER_TOKEN }}
         run: |
-          if [ "$FULL_SCAN" = "true" ]; then
-            python discover.py --full-scan
-          else
-            python discover.py
-          fi
-      - name: Parallel price verification on candidate clinic official websites
-        if: ${{ github.event_name != 'push' || !startsWith(github.event.head_commit.message, 'Fix curated price refresh') }}
-        env:
-          FULL_SCAN: ${{ github.event_name == 'push' || inputs.full_scan }}
-        run: |
-          if [ "$FULL_SCAN" = "true" ]; then
-            python bulk_verify.py --limit 130
-          else
-            python bulk_verify.py --limit 80
-          fi
-      - name: Verify clinic identity and prices against official source pages
-        if: ${{ github.event_name != 'push' || !startsWith(github.event.head_commit.message, 'Fix curated price refresh') }}
-        env:
-          FULL_SCAN: ${{ github.event_name == 'push' || inputs.full_scan }}
-        run: python enrich_official.py
-      - name: Reaudit already verified official prices and revoke cross-medication matches
-        if: ${{ github.event_name != 'push' || !startsWith(github.event.head_commit.message, 'Fix curated price refresh') }}
-        run: python price_audit.py --limit 450
-      - name: Collect dated promotional prices separately from official prices
-        if: ${{ github.event_name != 'push' || !startsWith(github.event.head_commit.message, 'Fix curated price refresh') }}
-        run: python collect_promotions.py
-      - name: Monitor the expanded official-source list
-        env:
-          FAST_REFRESH: ${{ github.event_name == 'push' && startsWith(github.event.head_commit.message, 'Fix curated price refresh') }}
-        run: |
-          if [ "$FAST_REFRESH" = "true" ]; then
-            python watch_sources.py --pending --shared
-            python bulk_verify.py --limit 160
-            python enrich_official.py
-            python price_audit.py --limit 500
-          else
-            python watch_sources.py
-          fi
-      - name: Collect clinic notice channels and dated public alerts
-        run: python clinic_notices.py
-      - name: Save material changes from this scan
-        run: python scan_changes.py --after
-      - name: Rebuild offline HTML and comparison CSV
-        run: python build.py
-      - name: Validate built JavaScript syntax and embedded change history
-        shell: bash
-        run: |
-          python - <<'PY'
-          from bs4 import BeautifulSoup
-          s=BeautifulSoup(open('index.html',encoding='utf-8').read(),'html.parser')
-          scripts=[x.get_text() for x in s.select('script') if x.get('type')!='application/json' and not x.get('src')]
-          assert any('const CURRENT_IDS' in x for x in scripts), 'missing per-scan changed clinic IDs'
-          css='\n'.join(tag.get_text() for tag in s.select('style'))
-          assert '.tbl tbody tr.record.changed' in css, 'missing yellow modified-row style'
-          assert 'background:#fff0ae' in css, 'missing yellow highlight'
-          assert 'function noticeSourceHtml' in '\n'.join(scripts), 'missing direct notice links'
-          assert 'function changeDescription' in '\n'.join(scripts), 'missing before-after change text'
-          assert 'rowChangeNote(x.id)' in '\n'.join(scripts), 'missing inline change labels'
-          assert 'detailsChangeNote(x.id)' in '\n'.join(scripts), 'missing detailed change panel'
-          assert not s.select('#scan-changes'), 'obsolete separate changes list returned'
-          assert '__CHANGES_JSON__' not in str(s), 'unbuilt change data marker'
-          open('/tmp/mounjaro_tracker_check.js','w',encoding='utf-8').write('\n'.join(scripts))
-          PY
-          node --check /tmp/mounjaro_tracker_check.js
-          node - <<'JS'
-          const fs=require('fs'),vm=require('vm');
-          const script=fs.readFileSync('/tmp/mounjaro_tracker_check.js','utf8');
-          function declaration(name,next){const i=script.indexOf('function '+name+'('),j=script.indexOf('function '+next+'(',i+1);if(i<0||j<0)throw Error(name);return script.slice(i,j)}
-          const context={DS:['2.5','5','7.5','10','12.5','15'],priceInfo:(x,d)=>({amount:x.prices?.[d]??null}),isTrustedPrice:(x,d)=>typeof x.prices?.[d]==='number',console};
-          vm.createContext(context);
-          vm.runInContext(declaration('promotionalPrices','promotionDate')+declaration('websiteClaimPrice','websiteClaimInline')+declaration('xComparisonBase','xPriceDifferences')+declaration('xPriceDifferences','hasXPriceDifference')+declaration('hasXPriceDifference','xDifferenceInline')+declaration('regionMatches','filtered'),context);
-          const sample={prices:{'10':90000},promotions:[{url:'https://x.com/example/status/123',offers:[{dose:'10',pens:4,price_yen:28000,equivalent_12:84000}]}]};
-          if(context.xPriceDifferences(sample,'10').length!==1||!context.hasXPriceDifference(sample))throw Error('missing X conflict');
-          if(context.xPriceDifferences({...sample,prices:{'10':84000}},'10').length)throw Error('same price flagged');
-          const candidate={region:'미확인',prices:{},website_claims:{region:'간토',prices:{'10':90000}},promotions:sample.promotions};
-          if(!context.regionMatches(candidate,'간토')||!context.hasXPriceDifference(candidate)||context.priceInfo(candidate,'10').amount!==null)throw Error('unverified source isolation');
-          vm.runInContext(declaration('xOfferExpiry','xRankPrice')+declaration('xRankPrice','rankingPrice')+declaration('rankingPrice','xRankLabel'),context);
-          const day=new Date().toISOString().slice(0,10);
-          const xOnly={status:'active',prices:{},promotions:[{attributed_account:true,url:'https://x.com/example/status/123',posted_date:day,offers:[{dose:'10',pens:4,price_yen:28000,equivalent_12:84000}]}]};
-          if(context.rankingPrice(xOnly,'10')!==84000||context.priceInfo(xOnly,'10').amount!==null)throw Error('X-only rank missing or official price polluted');
-          if(context.rankingPrice({...xOnly,prices:{'10':90000}},'10')!==90000)throw Error('official price priority lost');
-          if(context.rankingPrice({...xOnly,status:'paused'},'10')!==null)throw Error('paused X price ranked');
-          xOnly.promotions[0].posted_date='2025-01-01';
-          if(context.rankingPrice(xOnly,'10')!==84000)throw Error('undated expiry policy incorrectly hides old posted price');
-          xOnly.promotions[0].snippet='期間限定 2025年1月31日まで';
-          if(context.rankingPrice(xOnly,'10')!==null)throw Error('expired campaign ranked');
-          JS
-      - name: Commit three-channel discoveries, evidence and changed-page flags
-        shell: bash
-        run: |
-          set -euo pipefail
+          set -eu
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-
-          # Read the newest main BEFORE saving. A long SNS crawl can overlap
-          # with a user editing a clinic or adding another workflow file.
-          # Never replay stale catalog.json over newer manually verified data.
-          refresh_from_main() {
+          for attempt in 1 2 3; do
             git fetch origin main
-            git reset --hard origin/main
+            git checkout --detach origin/main
             python scan_changes.py --before
-            python national_sources.py
-            python discover.py
-            python bulk_verify.py --limit 45
-            python enrich_official.py
-            python price_audit.py --limit 450
+            options=()
+            if [[ "$FULL_SCAN" == true ]]; then options+=(--full-scan); fi
+            python national_sources.py "${options[@]}"
+            python discover.py "${options[@]}"
+            python tracker_scan.py
             python collect_promotions.py
-            python watch_sources.py
             python clinic_notices.py
             python scan_changes.py --after
             python build.py
-          }
-
-          git fetch origin main
-          if [ "$(git rev-parse HEAD)" != "$(git rev-parse origin/main)" ]; then
-            echo "Main changed during discovery; rebuilding on latest committed data"
-            refresh_from_main
-          fi
-
-          for attempt in 1 2 3; do
-            git add catalog.json catalog.csv price-review.csv discoveries.json watch_state.json monitor.js index.html scan_changes.json national_registry.json.gz national_source_state.json national_discovery.json price_audit.json
-            if git diff --staged --quiet; then
-              echo "No updated data to commit"
-              exit 0
-            fi
-            git commit -m 'Update clinic prices, ad evidence and per-scan change history'
-            if git push origin HEAD:main; then
-              echo "Updated tracker data saved"
-              exit 0
-            fi
-            if [ "$attempt" -eq 3 ]; then
-              echo "GitHub changed too frequently; leaving newer remote data untouched"
-              exit 1
-            fi
-            echo "Push was rejected due to concurrent update; rerunning on current main"
-            refresh_from_main
+            python tools/validate_site.py
+            git add -- catalog.json catalog.csv price-review.csv discoveries.json watch_state.json monitor.js index.html scan_changes.json national_registry.json.gz national_source_state.json national_discovery.json price_audit.json
+            if git diff --cached --quiet; then exit 0; fi
+            git commit -m 'Update dated clinic observations and public tracker'
+            if git push origin HEAD:main; then exit 0; fi
           done
+          exit 1

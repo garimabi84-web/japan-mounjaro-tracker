@@ -1,11 +1,10 @@
 #!/usr/bin/env python3
 """Build offline-friendly HTML & CSV from evolving catalog and SNS finds."""
 from pathlib import Path
-import csv, io, json
+import csv, hashlib, json
 from price_integrity import public_catalog, published_price, DOSES
-from notice_corrections import apply_notice_corrections
 ROOT=Path(__file__).resolve().parent
-cat=apply_notice_corrections(json.loads((ROOT/'catalog.json').read_text(encoding='utf-8')))
+cat=json.loads((ROOT/'catalog.json').read_text(encoding='utf-8'))
 finds=json.loads((ROOT/'discoveries.json').read_text(encoding='utf-8')) if (ROOT/'discoveries.json').exists() else {}
 changes=json.loads((ROOT/'scan_changes.json').read_text(encoding='utf-8')) if (ROOT/'scan_changes.json').exists() else {}
 national=json.loads((ROOT/'national_discovery.json').read_text(encoding='utf-8')) if (ROOT/'national_discovery.json').exists() else {}
@@ -15,19 +14,11 @@ from collections import Counter
 for c in cat.get('clinics',[]):
     valid=[d for d in DOSES if published_price(c,d) is not None]
     code=c.get('price_review_code','')
-    if c.get('status')=='paused':
-        state='처방 중단 기록';reason=c.get('price_review_reason') or '처방 재개 여부 확인 필요'
-    elif code in ('quantity_limit','quantity_limit_unconfirmed') or c.get('purchase_limit_pens'):
-        state='판매 수량 제한';reason=c.get('price_review_reason') or '일괄 처방 제한 확인 필요'
-    elif code=='service_notice':
-        state='신규 접수 변경 공지';reason=c.get('price_review_reason','')
-    elif valid and c.get('partial_price_verification'):
+    if valid and c.get('partial_price_verification'):
         state='일부 용량 확인';reason=c.get('price_review_reason') or '일부 용량 재확인 필요'
     elif valid:
-        state='가격 확인' if c.get('status')!='paused' else '가격 확인·처방 중단 기록'
+        state='가격 확인'
         reason='확인된 용량 '+', '.join(valid)+'mg; 나머지 용량의 가격/취급 여부 별도'
-    elif c.get('status')=='paused':
-        state='처방 중단 기록';reason=c.get('price_review_reason') or '처방 재개 여부 확인 필요'
     elif c.get('price_conflicts'):
         state='가격 충돌 · 실제 확인 필요';reason='복수 공식 후보가 중 최저값 표시, 확정가 순위 제외'
     elif c.get('identity_conflict'):
@@ -51,9 +42,17 @@ for c in cat.get('clinics',[]):
     c['review_valid_doses']=valid
 print('PRICE REVIEW COVERAGE',dict(Counter(c['review_state'] for c in cat['clinics'])))
 def jsjson(d):return json.dumps(d,ensure_ascii=False,separators=(',',':')).replace('<','\\u003c').replace('>','\\u003e').replace('&','\\u0026')
-html=read('index.template.html').replace('__CATALOG_JSON__',jsjson(public_catalog(cat))).replace('__DISCOVERIES_JSON__',jsjson(finds)).replace('__CHANGES_JSON__',jsjson(changes)).replace('__NATIONAL_JSON__',jsjson(national))
+public=public_catalog(cat)
+aliases={}
+for alias,clinic_id in json.loads(read('data/discovery_names.json'))['aliases'].items():
+    aliases.setdefault(clinic_id,[]).append(alias)
+for row in public['clinics']:
+    row['search_aliases']=list(dict.fromkeys(row.get('search_aliases',[])+aliases.get(row['id'],[])))
+    row['server_revision']=hashlib.sha256(jsjson(row).encode()).hexdigest()
+html=read('index.template.html').replace('__CATALOG_JSON__',jsjson(public)).replace('__DISCOVERIES_JSON__',jsjson(finds)).replace('__CHANGES_JSON__',jsjson(changes)).replace('__NATIONAL_JSON__',jsjson(national))
 # Avoid file:// import errors from standalone HTML, inline monitor snapshot (no web request)
 monitor=read('monitor.js') if (ROOT/'monitor.js').exists() else ''
+html=html.replace('/* __LOCAL_EDITS__ */',read('local_edits.js'))
 html=html.replace('<script src="monitor.js"></script>','<script>'+monitor+'</script>')
 (ROOT/'index.html').write_text(html,encoding='utf-8')
 DS=cat['doses']

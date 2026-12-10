@@ -65,7 +65,7 @@ def same_host(a,b):
 def rendered_views(url):
     from playwright.sync_api import sync_playwright
     with sync_playwright() as p:
-        browser=p.chromium.launch(headless=True,args=['--no-sandbox'])
+        browser=p.chromium.launch(executable_path=os.environ.get("CHROMIUM_EXECUTABLE"),headless=True,args=['--no-sandbox'])
         try:
             out=[]
             for viewport in ({'width':1366,'height':900},{'width':390,'height':844}):
@@ -170,7 +170,7 @@ def store_price_conflicts(item,diagnostics,url,checked):
     # medicine/dose/quantity candidates with different comparable totals qualify.
     out={}
     for dose,values in diagnostics.get('conflict_prices',{}).items():
-        vals=sorted({v for v in values if type(v) is int and 12000<=v<=1200000})
+        vals=sorted({v for v in values if type(v) is int and v>0})
         if len(vals)>1:
             out[dose]={'amounts':vals,'minimum':vals[0],'source_url':url,'checked_at':checked}
     if out:item['price_conflicts']=out
@@ -212,7 +212,7 @@ def browser_self_test():
     a='<h2>マンジャロ料金</h2><table><tr><td>マンジャロ5mg（1本）</td><td>4,300円</td></tr></table>'
     b=a.replace('4,300','5,250')
     with sync_playwright() as p:
-        browser=p.chromium.launch(headless=True,args=['--no-sandbox'])
+        browser=p.chromium.launch(executable_path=os.environ.get("CHROMIUM_EXECUTABLE"),headless=True,args=['--no-sandbox'])
         try:
             page=browser.new_page()
             for attr,expect in [('style="display:none"',{'5':51600}),('style="visibility:hidden"',{'5':51600}),('style="opacity:0"',{'5':51600}),('',{}),('id="other" role="tabpanel" style="display:none"',{})]:

@@ -6,7 +6,6 @@ on:
   workflow_run:
     workflows:
       - "Find new clinics from public SNS/web and monitor price sources"
-      - "Full all-dose official price integrity audit V2"
     types: [completed]
     branches: [main]
   workflow_dispatch:
@@ -20,7 +19,8 @@ on:
       - "scan_changes.json"
       - "price_integrity.py"
       - "catalog.json"
-      - "notice_corrections.py"
+      - "local_edits.js"
+      - "tools/validate_site.py"
       - "build.py"
 
 permissions:
@@ -45,31 +45,11 @@ jobs:
         uses: actions/checkout@v4
         with:
           ref: main
-      - name: Rebuild latest site from verified catalog and current template
-        run: |
-          python price_integrity.py
-          python scan_changes.py --self-test
-          python notice_corrections.py
-          python build.py
-          python notice_corrections.py --verify-html
-      - name: Verify tracker HTML and JavaScript
-        run: |
-          python -m py_compile build.py
-          python - <<'PY'
-          from pathlib import Path
-          s = Path('index.html').read_text(encoding='utf-8')
-          assert '외국인 처방 미확인' in s
-          assert '예약 방법·링크' in s
-          assert 'select-type.com/rsv/?id=kMqp7M4u8eM' in s
-          inline = s.rsplit('<script>', 1)[-1].split('</script>', 1)[0]
-          assert 'function bookingLink(x)' in inline
-          assert 'function changeDescription(item)' in inline
-          assert 'rowChangeNote(x.id)' in inline
-          assert 'detailsChangeNote(x.id)' in inline
-          Path('/tmp/mounjaro-frontend.js').write_text(inline, encoding='utf-8')
-          print('HTML content checks passed')
-          PY
-          node --check /tmp/mounjaro-frontend.js
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - run: python build.py && python tools/validate_site.py
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Prepare website
@@ -88,6 +68,7 @@ jobs:
           p.write_text(s,encoding='utf-8')
           Path('_site/release-${{ github.run_id }}/index.html').write_text(s,encoding='utf-8')
           PY
+          cp catalog.csv _site/release-${{ github.run_id }}/catalog.csv
           cp catalog.csv _site/catalog.csv
           cp price-review.csv _site/price-review.csv
           cp price-review.csv _site/release-${{ github.run_id }}/price-review.csv
@@ -132,18 +113,15 @@ jobs:
         run: |
           set -eu
           root="${PAGE_URL%/}"
-          for attempt in $(seq 1 18); do
-            for url in "$root/release-${RUN_ID}/index.html" "$root/index.html?release=${RUN_ID}"; do
-              if curl -fsSL --max-time 15 -H 'Cache-Control: no-cache' "$url" -o /tmp/live-tracker.html; then
-                cp /tmp/live-tracker.html index.html
-                if grep -Fq "배포 버전: $RUN_ID" index.html && python notice_corrections.py --verify-html; then
-                  echo "Public response verified: $url"
-                  echo "### Public response verified: $url" >> "$GITHUB_STEP_SUMMARY"
-                  exit 0
-                fi
+          for url in "$root/release-${RUN_ID}/index.html" "$root/index.html?release=${RUN_ID}"; do
+            verified=false
+            for attempt in $(seq 1 18); do
+              if curl -fsSL --max-time 25 -H 'Cache-Control: no-cache' "$url" -o /tmp/live-tracker.html && cmp -s _site/index.html /tmp/live-tracker.html; then
+                verified=true
+                break
               fi
+              sleep 5
             done
-            sleep 5
+            if [ "$verified" != true ]; then exit 1; fi
+            echo "Verified public HTML: $url" >> "$GITHUB_STEP_SUMMARY"
           done
-          echo "Public response not verified; deployment cannot be considered complete."
-          exit 1
