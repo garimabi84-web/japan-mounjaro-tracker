@@ -6,6 +6,7 @@ import sys
 from pathlib import Path
 
 ROOT=Path(__file__).resolve().parents[1]
+SOURCE_HOSTS={__import__('urllib.parse',fromlist=['urlsplit']).urlsplit(x['website']).hostname for x in json.loads((ROOT/'data/source_registry.json').read_text()).values()}
 ROW_IDS={row['id'] for row in json.loads((ROOT/'catalog.json').read_text())['clinics']}
 COMMERCIAL={'prices','fees','source_pack_prices','purchase_limit_pens','limited_supply_prices',
             'reservation_status','price_variants','supply_status','price_effective_from'}
@@ -20,7 +21,7 @@ class Runtime(ast.NodeVisitor):
             self.generic_visit(node)
     def visit_Constant(self,node):
         v=node.value
-        if isinstance(v,str) and (v in ROW_IDS or ID.fullmatch(v) or AMOUNT.search(v)):
+        if isinstance(v,str) and (v in ROW_IDS or ID.fullmatch(v) or AMOUNT.search(v) or v in SOURCE_HOSTS or any(v.startswith('https://'+h+'/') for h in SOURCE_HOSTS)):
             self.errors.append((node.lineno,'clinic ID or literal fee/price',str(v)[:64]))
     def visit_Assign(self,node):
         for t in node.targets:
@@ -42,7 +43,7 @@ def check(path):
     return errors
 
 def main():
-    files=[*ROOT.glob('*.py'),*ROOT.glob('*.js'),ROOT/'index.template.html',
+    files=[*(p for p in ROOT.rglob('*.py') if 'tests' not in p.relative_to(ROOT).parts and p.resolve()!=Path(__file__).resolve()),*ROOT.glob('*.js'),ROOT/'index.template.html',
            *(ROOT/'.github/workflows').glob('*.yml')]
     failures=[]
     for path in files:

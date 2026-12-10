@@ -14,7 +14,7 @@ from x_image_ocr import consensus_offers, ocr_image
 def main():
     with sync_playwright() as p:
         browser=p.chromium.launch(executable_path=os.getenv('CHROMIUM_EXECUTABLE'),args=['--no-sandbox'])
-        page=browser.new_page(viewport={'width':412,'height':915})
+        page=browser.new_page(viewport={'width':412,'height':915},device_scale_factor=2)
         errors=[]
         page.on('pageerror',lambda error:errors.append(str(error)))
         page.goto((ROOT/'index.html').as_uri())
@@ -52,8 +52,8 @@ def main():
             text=page.locator('#tbody').inner_text()
             assert '84,000' in text and '공홈 미확인' in text,text
             # Exercise the image bytes -> two Tesseract runs -> consensus path.
-            page.set_viewport_size({'width':850,'height':130})
-            page.set_content('<body style="margin:10px;font:38px DejaVu Sans;color:black;background:white">Mounjaro 10mg 4 pens 30,000 JPY</body>')
+            page.set_viewport_size({'width':1400,'height':180})
+            page.set_content('<body style="margin:10px;font:48px DejaVu Sans Mono;color:black;background:white">Mounjaro   10 mg   4 pens   30,000 JPY</body>')
             data=page.screenshot()
             class Response:
                 status_code=200

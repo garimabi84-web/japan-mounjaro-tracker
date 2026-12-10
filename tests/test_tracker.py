@@ -1,6 +1,6 @@
 import json
 import unittest
-from copy import deepcopy
+from pathlib import Path
 from unittest.mock import patch
 
 import requests
@@ -61,6 +61,15 @@ class ClinicTests(unittest.TestCase):
         self.assertEqual(self.row['booking_url'],'')
         self.assertTrue(any(f.get('superseded_at') for f in self.row['condition_observations']))
         self.assertFalse(facts_in_text('マンジャロ 新規患者のみ処方停止',URL,DAY,'website'))
+
+    def test_previous_layouts_on_an_unrelated_domain(self):
+        from website_prices import read_prices
+        cases=json.loads(Path(__file__).with_name('layout_cases.json').read_text())
+        for index,fixture in enumerate(cases):
+            with self.subTest(case=index):
+                prices,proof,_=read_prices(fixture['html'],URL,fixture['date'])
+                row=dict(prices=prices,price_evidence=proof,price_integrity='strict_v2')
+                self.assertEqual({d:v for d,v in prices.items() if published_price(row,d)},fixture['expected'])
 
     def test_quantity_limit(self):
         self.check('<p>マンジャロの処方は最大4本</p>')

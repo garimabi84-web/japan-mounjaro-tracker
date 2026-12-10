@@ -111,27 +111,30 @@ def set_identity(item,url,text):
     item['candidate_review_reason']='공식 기관 확인 완료; 가격 원문 및 판매 단위 별도 검증 대기'
     return True
 
+def self_test():
+    official_price_self_test()
+    assert official_host('https://www.miraimedical.com/price')=='miraimedical.com'
+    assert official_host('https://mirai-medical.clinic/ko/mounjaro/')=='mirai-medical.clinic'
+    assert official_host('https://miraimedical.com/')!=official_host('https://mirai-medical.clinic/')
+    assert official_link(None,"サンプルクリニック","https://sample-clinic.jp/mounjaro/")=="https://sample-clinic.jp/mounjaro/"
+    assert not potential_official_site("https://sushijaro.app/ja/clinic/example")
+    sample={'name':'こやま内科クリニック','region':'미확인','city':'미확인','status':'candidate','prices':{}}
+    assert set_identity(sample,'https://koyama-naika.com/','こやま内科クリニック 〒811-2123 福岡県糟屋郡宇美町光正寺2-6-2')
+    assert sample['region']=='규슈' and sample['city']=='福岡県' and sample['status']=='candidate' and not sample['prices']
+    assert not set_identity({'name':'別の内科クリニック'},'https://koyama-naika.com/','こやま内科クリニック')
+    korean={'name':'도쿄 스시자로 클리닉','region':'미확인','city':'미확인','status':'candidate','prices':{}}
+    assert not set_identity(korean,'https://example-clinic.pages.dev/','도쿄 스시자로 클리닉 마운자로 안내')
+    assert korean.get('website_name_matched') and not korean.get('identity_verified')
+    capture_website_claims(korean,'https://example-clinic.pages.dev/',b'<html></html>','주소: 도쿄 시나가와')
+    assert korean['website_claims']['region']=='간토' and not korean['website_claims']['verified'] and not korean['prices']
+    assert set_identity(korean,'https://example-clinic.jp/','도쿄 스시자로 클리닉 마운자로 안내')
+    assert not set_identity({'name':'다른 한국어 클리닉'},'https://example-clinic.pages.dev/','도쿄 스시자로 클리닉')
+    print('self-test OK: official prices, source hints and distinct same-name domains')
+
 def run():
     ap=argparse.ArgumentParser();ap.add_argument('--self-test',action='store_true');arg=ap.parse_args()
     if arg.self_test:
-        official_price_self_test()
-        assert official_host('https://www.miraimedical.com/price')=='miraimedical.com'
-        assert official_host('https://mirai-medical.clinic/ko/mounjaro/')=='mirai-medical.clinic'
-        assert official_host('https://miraimedical.com/')!=official_host('https://mirai-medical.clinic/')
-        assert official_link(None,"サンプルクリニック","https://sample-clinic.jp/mounjaro/")=="https://sample-clinic.jp/mounjaro/"
-        assert not potential_official_site("https://sushijaro.app/ja/clinic/example")
-        sample={'name':'こやま内科クリニック','region':'미확인','city':'미확인','status':'candidate','prices':{}}
-        assert set_identity(sample,'https://koyama-naika.com/','こやま内科クリニック 〒811-2123 福岡県糟屋郡宇美町光正寺2-6-2')
-        assert sample['region']=='규슈' and sample['city']=='福岡県' and sample['status']=='candidate' and not sample['prices']
-        assert not set_identity({'name':'別の内科クリニック'},'https://koyama-naika.com/','こやま内科クリニック')
-        korean={'name':'도쿄 스시자로 클리닉','region':'미확인','city':'미확인','status':'candidate','prices':{}}
-        assert not set_identity(korean,'https://example-clinic.pages.dev/','도쿄 스시자로 클리닉 마운자로 안내')
-        assert korean.get('website_name_matched') and not korean.get('identity_verified')
-        capture_website_claims(korean,'https://example-clinic.pages.dev/',b'<html></html>','주소: 도쿄 시나가와')
-        assert korean['website_claims']['region']=='간토' and not korean['website_claims']['verified'] and not korean['prices']
-        assert set_identity(korean,'https://example-clinic.jp/','도쿄 스시자로 클리닉 마운자로 안내')
-        assert not set_identity({'name':'다른 한국어 클리닉'},'https://example-clinic.pages.dev/','도쿄 스시자로 클리닉')
-        print('self-test OK: official prices, source hints and distinct same-name domains')
+        self_test()
         return
     from tracker_scan import main
     main()

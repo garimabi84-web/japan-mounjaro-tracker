@@ -2,7 +2,7 @@
 import re
 import unicodedata
 from bs4 import BeautifulSoup
-from price_engine_v2 import norm, BRAND, OTHER
+from price_engine_v2 import norm, BRAND, OTHER, DOSE
 from price_integrity import DOSES
 
 def clean(s):return re.sub(r'\s+',' ',re.sub(r'[\u200b\u200c\u200d\ufeff]','',norm(s))).strip()
@@ -123,8 +123,7 @@ def shipping_breakdown(html,url):
     text=unicodedata.normalize('NFKC',' '.join(BeautifulSoup(html,'html.parser').stripped_strings))
     text=re.sub(r'\s+',' ',text)
     date=re.search(r'(20\d{2})년\s*(\d{1,2})월\s*(\d{1,2})일\s*신규\s*예약분부터',text)
-    if not date:return None
-    effective=f'{int(date[1]):04d}-{int(date[2]):02d}-{int(date[3]):02d}'
+    effective=f'{int(date[1]):04d}-{int(date[2]):02d}-{int(date[3]):02d}' if date else ''
     prices={};proof={}
     for d in DOSES:
         pat=(r'4\s*개\s*/\s*'+re.escape(d)+r'\s*mg\s*[×x]\s*4\s*¥\s*([\d,]+)'
@@ -166,4 +165,139 @@ def branded_pack_rows(html,url):
     if len(candidates)!=1:return None
     prices,proof=candidates[0]
     return prices,proof
+
+
+def column_price_tables(html,url):
+    """Verify explicit product-specific columns or dosage-specific package totals."""
+    from price_engine_v2 import norm
+    soup=BeautifulSoup(html,'html.parser')
+    clean=lambda x:re.sub(r'\s+','',norm(x))
+    out={};bad=set()
+    def add(d,p,q):
+        if d in out and out[d]['raw_yen']!=p:bad.add(d)
+        out[d]={'dose':d,'raw_yen':p,'pens':12,'equivalent_12':p,'quote':q,'source_url':url,'tax':'세금 포함','source_type':'12펜 직접가','unit_label':'12펜 직접가','method':'공식 표 제품·용량·총액 열 교차검증'}
+    for table in soup.select('table'):
+        rows=[[clean(c.get_text(' ',strip=True)) for c in tr.find_all(['th','td'],recursive=False)] for tr in table.select('tr')]
+        rows=[r for r in rows if r]
+        if not rows:continue
+        if rows[0]==['プラン','本数','総額(税込)','1ヶ月あたり(税込)']:
+            section=table.find_previous('h2')
+            heading=table.find_previous('h3')
+            if not section or not heading:continue
+            container=section.parent
+            if not BRAND.search(clean(container.get_text(' ',strip=True))) and not any(re.search(r'mounjaro|manjaro',img.get('src','')+' '+img.get('alt',''),re.I) for img in (table.parent.parent or table.parent).select('img')):continue
+            d=re.fullmatch(r'(2\.5|5|7\.5|10|12\.5|15)mg',clean(heading.get_text()))
+            if not d:continue
+            h=rows[0]
+            if h!=['プラン','本数','総額(税込)','1ヶ月あたり(税込)']:continue
+            for r in rows[1:]:
+                if len(r)!=4 or r[:2]!=['3ヶ月分','12本']:continue
+                m=re.fullmatch(r'([\d,]+)円',r[2]);month=re.fullmatch(r'([\d,]+)円/月',r[3])
+                if m and month:
+                    p=int(m[1].replace(',',''));v=int(month[1].replace(',',''))
+                    if abs(p/3-v)<=1:add(d[1],p,f'{d[1]}mg | 12本 | 3ヶ月分 | {p:,}円(税込)')
+        else:
+            for i,r in enumerate(rows):
+                if not r or r[0]!='薬剤':continue
+                for j,label in enumerate(r[1:],1):
+                    d=re.fullmatch(r'マンジャロ皮下注(2\.5|5|7\.5|10|12\.5|15)mgアテオス',label)
+                    if not d:continue
+                    totals=[];months=[]
+                    for row in rows[i+1:]:
+                        if len(row)<=j:continue
+                        m=re.fullmatch(r'([\d,]+)円\(税込\)(?:※送料無料)?',row[j])
+                        if not m:continue
+                        v=int(m[1].replace(',',''))
+                        if row[0]=='3ヶ月分処方価格':totals.append(v)
+                        if row[0]=='1ヶ月分処方価格':months.append(v)
+                    if len(totals)==len(months)==1 and totals[0]==3*months[0]:
+                        add(d[1],totals[0],f'{label} | 3ヶ月分 | {totals[0]:,}円(税込)')
+    ev={d:e for d,e in out.items() if d not in bad}
+    return {d:e['equivalent_12'] for d,e in ev.items()},ev
+
+
+def scoped_structured_prices(html,url,mode,at):
+    """Read labelled package totals, per-pen cross-checks and route-specific charges."""
+    from urllib.parse import urlsplit
+    from datetime import date
+    soup=BeautifulSoup(html,'html.parser')
+    text=norm(soup.get_text(' ',strip=True))
+    if not BRAND.search(text):return {},{}
+    dm=re.search(r'(20\d{2})年(\d{1,2})月(\d{1,2})日より料金を改定',text)
+    if dm and date(*map(int,dm.groups()))>date.fromisoformat(at[:10]):return {},{}
+    found={}
+    def add(d,n,p,quote,tax='세금 포함'):
+        if p<=0:return
+        v=round(12*p/n)
+        ev={'dose':d,'raw_yen':p,'pens':n,'equivalent_12':v,'quote':quote,'source_url':url,'source_type':f'{n}펜 약값','unit_label':f'{n}펜 약값','method':'명시된 약값 열·수량 확인','tax':tax}
+        # Prefer directly available 12-pen plan to smaller-package extrapolation.
+        if d not in found or n>found[d][1]['pens']:found[d]=(v,ev)
+        elif n==found[d][1]['pens'] and v!=found[d][0]:found[d]=(None,ev)
+    def yen(s):
+        m=re.fullmatch(r'\s*(?:¥\s*)?([\d,]+)\s*(?:円|엔)?\s*(?:\(税込\))?\s*',s)
+        return int(m[1].replace(',','')) if m and re.search(r'¥|円|엔',s) else None
+    # Explicitly branded single-line entries in the current fee section.
+    for m in re.finditer(r'マンジャロ\s*(2\.5|5(?:\.0)?|7\.5|10|12\.5|15)\s*mg\s*\(\s*4本\s*[=＝]\s*4週間分\s*\)\s*([\d,]+)\s*円',text):
+        add(m[1].removesuffix('.0'),4,int(m[2].replace(',','')),m[0],'세금 포함 여부는 병원 안내 확인')
+    # Two price lines are in the same dosage block, with explicit 1/4-pen labels.
+    for m in re.finditer(r'マンジャロ\s*(2\.5|5|7\.5|10|12\.5|15)\s*mg\s*1本\s*4本\s*\(1月分\)\s*([\d,]+)円\s*\(税込\)\s*([\d,]+)円\s*\(税込\)',text):
+        add(m[1],4,int(m[3].replace(',','')),f'マンジャロ {m[1]}mg | 4本(1月分) | {m[3]}円(税込)')
+    for table in soup.select('table'):
+        rows=[[norm(c.get_text(' ',strip=True)) for c in tr.find_all(['th','td'],recursive=False)] for tr in table.select('tr')]
+        rows=[r for r in rows if r]
+        if not rows:continue
+        header=rows[0]
+        before=table.find_previous(['h1','h2','h3','h4','h5'])
+        heading=norm(before.get_text(' ',strip=True)) if before else ''
+        for row in rows[1:]:
+            matches=list(DOSE.finditer(row[0]))
+            if len(matches)!=1:continue
+            d=str(float(matches[0][1])).removesuffix('.0')
+            if OTHER.search(row[0]) or not (BRAND.search(row[0]+' '+heading) or
+                (mode in ('방문','온라인') and BRAND.search(clean(soup.title.get_text()) if soup.title else '')) or
+                (dm and BRAND.search(clean(soup.h1.get_text()) if soup.h1 else ''))):
+                continue
+            for j,cell in enumerate(row[1:],1):
+                if j>=len(header):continue
+                lab=header[j]; n=0; raw=None
+                if re.fullmatch(r'お薬代\s*\(12本\)',lab):
+                    m=re.fullmatch(r'(?:お薬代\s*\(12本\)\s*)?([\d,]+)円',cell)
+                    unit=re.search(r'1本\s*([\d,]+)円',row[0])
+                    if m and unit and int(m[1].replace(',',''))==12*int(unit[1].replace(',','')):
+                        n=12;raw=int(m[1].replace(',',''))
+                        # Verify route-specific payment columns against the same drug-only amount.
+                        def route_amount(label):
+                            if header.count(label)!=1:return None
+                            k=header.index(label)
+                            if k>=len(row):return None
+                            v=re.fullmatch(re.escape(label)+r'\s*([\d,]+)円|([\d,]+)円',row[k])
+                            return int((v[1] or v[2]).replace(',','')) if v else None
+                        visit,online=route_amount('来院'),route_amount('オンライン')
+                        if visit is None or online is None or not raw<=visit<=online:
+                            continue
+                        add(d,n,raw,' | '.join([d+'mg',lab,cell]))
+                        found[d][1]['full_quote']=' | '.join(row)
+                        found[d][1].update({'visit_total_yen':visit,'online_total_yen':online,'route_total_yen':online if mode=='온라인' else visit})
+                        continue
+                elif lab=='改定後':
+                    pack=re.fullmatch(r'(?:1ヶ月\s*\(4本\)|3ヶ月\s*\(12本\))',heading)
+                    if pack:
+                        n=4 if heading.startswith('1') else 12
+                        raw=yen(cell)
+                        if not raw and n==12:
+                            m=re.fullmatch(r'([\d,]+)円\s*\(1ヶ月あたり\s*([\d,]+)円\)',cell)
+                            if m and int(m[1].replace(',',''))==3*int(m[2].replace(',','')):raw=int(m[1].replace(',',''))
+                elif re.search(r'6箱セット\s*\(12本\)',lab):
+                    m=re.fullmatch(r'¥\s*([\d,]+)\s*¥\s*([\d,]+)\s*/\s*本',cell)
+                    if m:
+                        total=int(m[1].replace(',','')); unit=int(m[2].replace(',',''))
+                        if abs(total/12-unit)<1.01:n=12;raw=total
+                elif lab=='3개월 약값' and len(header)>=4 and '배송 포함 총액' in header:
+                    raw=yen(cell)
+                    if raw and BRAND.search(row[0]) and not OTHER.search(row[0]) and all(yen(v) and yen(v)>=raw for v in row[2:4]):n=12
+                    else:raw=None
+                if raw and n:
+                    quote=f'{d}mg | {n}本 | {raw:,}円 (약값; {lab})'
+                    add(d,n,raw,quote)
+    return ({d:v for d,(v,e) in found.items() if v},{d:e for d,(v,e) in found.items() if v})
 

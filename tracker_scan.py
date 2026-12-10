@@ -107,6 +107,10 @@ def collect(row, at, shared, owners):
         # Discover product and notice pages from the actual clinic's navigation.
         # Always revisit the previously used source, even if its navigation moved.
         links=candidate_links(soup,url)
+        remembered=[e['url'] for e in REGISTRY.get(row['id'],{}).get('price_pages',[])]
+        remembered+=sorted({e['source_url'] for e in row.get('price_evidence',{}).values()
+                            if e.get('source_url') and official_host(e['source_url'])==root})
+        links=list(dict.fromkeys(u for u in remembered+links if u!=url))
         prior=row.get('price_source_verified_url','')
         if prior and prior!=url and official_host(prior)==root:
             links=[prior]+[u for u in links if u!=prior]
@@ -117,10 +121,10 @@ def collect(row, at, shared, owners):
             replace_web_facts(row,page_url,website_facts(doc,page_url,at),at)
             return read_prices(body,page_url,at,row.get('mode',''),shared)
         parsed=[parse_page(pages[0])]
-        if not parsed[0][0] or prior in links or '/products' in urlsplit(url).path or '/collections/' in urlsplit(url).path:
+        if not parsed[0][0] or any(u in links for u in remembered) or prior in links or '/products' in urlsplit(url).path or '/collections/' in urlsplit(url).path:
             for link in links[:8]:
                 try:
-                    page=fetch_page(session,link,root)
+                    page=fetch_page(session,link,official_host(link) if link in remembered else root)
                     parsed.append(parse_page(page))
                     pages.append(page)
                 except (requests.RequestException,ValueError) as exc:
@@ -142,6 +146,8 @@ def collect(row, at, shared, owners):
             if all(e.get('source_date') for e in observations):
                 latest=max(e['source_date'] for e in observations)
                 observations=[e for e in observations if e['source_date']==latest]
+            largest=max(e['pens'] for e in observations)
+            observations=[e for e in observations if e['pens']==largest]
             values={e['equivalent_12'] for e in observations}
             if len(values)==1 and d not in blocked:
                 prices[d]=observations[0]['equivalent_12']

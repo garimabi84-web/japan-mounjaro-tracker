@@ -89,7 +89,7 @@ def collect(candidates,dose,raw,unit,fragment,origin,context,source_url=''):
     pens,kind=unit
     if pens not in (1,2,4,8,12):return
     if INTRO.search(fragment) or OLD.search(fragment) or INTRO.search(context) or OLD.search(context):return
-    if OTHER.search(fragment):return
+    if OTHER.search(fragment) or re.search(r'診察料\s*[0-9,]+円込|送料\s*[0-9,]+円込',context):return
     # Monthly subscription for 6/12 month contract is NOT a 12-pen price.
     lower=norm(context+' '+fragment)
     if PER_MONTH.search(lower) and any(int(m[1])>3 for m in MONTH.finditer(lower)):return

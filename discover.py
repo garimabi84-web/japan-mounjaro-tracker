@@ -85,6 +85,7 @@ REGIONS = [
     "福岡", "大阪", "東京", "対馬", "名古屋", "鳥取", "広島", "札幌",
     "京都", "神戸", "那覇", "長崎", "横浜", "金沢", "米子", "高松",
 ]
+REGIONS = list(dict.fromkeys(json.loads((ROOT/'data/prefectures.json').read_text()) + REGIONS))
 # Explicit official-website discovery: source results are *leads* until a
 # clinic's own page is fetched and its identity/price are independently checked.
 # Unrelated comparison sites/news articles cannot become "official" leads.
@@ -813,20 +814,9 @@ def run():
     cat = json.loads(CATALOG.read_text(encoding="utf-8"))
     prior = json.loads(OUTPUT.read_text(encoding="utf-8")) if OUTPUT.exists() else {}
     archive = {x["key"]: x["hit"] for x in prior.get("archive", []) if "key" in x}
-    # Reclassify legacy titles before keeping them; older parser captured sentences.
-    archive = {k: v for k, v in archive.items() if v.get("source") in ("public_directory_lead", "official_site_search") or entry(v.get("url", ""), v.get("title", ""),
-               v.get("snippet", ""), v.get("source", "legacy"), v.get("query", ""))}
     session = requests.Session()
     session.headers.update({"User-Agent": UA, "Accept-Language": "ja,ko;q=0.9,en;q=0.7"})
     hits, sources = discover(session, full=args.full_scan)
-    # Backfill a reported missing public source. Still require the fetched
-    # site's own branding, and never seed prices or prescription eligibility.
-    recovery_url = "https://tokyo-sushi-clinic.pages.dev/"
-    recovered = probe_official_site(session, recovery_url, "reported missing official site")
-    sources.append({"source": "reported_source_backfill", "query": recovery_url,
-                    "ok": bool(recovered), "items": int(bool(recovered))})
-    if recovered:
-        hits.insert(0, recovered)
     fresh, archive = merge_into_catalog(cat, hits, archive)
     if args.dry_run:
         print(json.dumps({"hits": len(hits), "new_candidates": fresh,
@@ -838,10 +828,8 @@ def run():
     channels = {"official": sum(h["channel"]=="official" for h in hits),
                 "sns": sum(h["channel"]=="sns" for h in hits),
                 "web": sum(h["channel"]=="web" for h in hits)}
-    # Preserve recently observed X posts independently of directory volume.
-    is_x = lambda v: hostname(v.get("url","")) in ("x.com","twitter.com","mobile.twitter.com")
     archive_items = sorted(archive.items(), key=lambda kv: kv[1].get("last_seen",""))
-    kept = [kv for kv in archive_items if is_x(kv[1])][-1200:] + [kv for kv in archive_items if not is_x(kv[1])][-600:]
+    kept = archive_items
     outcome = {"ran_at": now(), "source_status": sources, "hits_this_run": len(hits),
                "channel_counts": channels,
                "new_candidates": fresh,

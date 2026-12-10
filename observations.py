@@ -14,7 +14,7 @@ FIELDS = {
     'foreign': r'外国人旅行者|訪日外国人|海外在住|短期滞在|외국인\s*(?:관광객|환자)|단기\s*체류',
     'ship': r'全国配送|全国発送|日本全国.{0,7}配送|전국\s*배송',
     'online': r'オンライン診療|비대면\s*진료',
-    'purchase_limit_pens': r'(?:最大|上限|まで|のみ|최대|한도)',
+    'purchase_limit_pens': r'(?:最大|上限|まで|のみ|최대|한도|制限なし|제한\s*없)',
     'supply': r'供給|入荷|在庫|処方|販売|공급|처방|입고|판매',
 }
 NO = re.compile(r'不可|対象外|できません|行っておりません|休止|停止|中止|中断|終了|不가|불가|중단|종료')
@@ -37,7 +37,7 @@ def value_for(field, quote):
             return None
         return quote
     if field == 'purchase_limit_pens':
-        limit = re.search(r'(?:最大|上限|최대)\s*(\d{1,2})\s*(?:本|펜)|(\d{1,2})\s*(?:本|펜)\s*(?:まで|のみ|한도)', quote)
+        limit = re.search(r'(?:最大|上限|최대)\s*(\d{1,2})\s*(?:本|펜)|(\d{1,2})\s*(?:本|펜)\s*\)?\s*(?:まで|のみ|한도)', quote)
         if limit:
             return int(limit[1] or limit[2])
         if re.search(r'本数制限なし|수량\s*제한\s*없', quote):

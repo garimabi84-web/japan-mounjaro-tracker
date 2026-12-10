@@ -39,7 +39,7 @@ def trusted(c,d):
         computed=round(round(raw*tax_factor)*12/n)
     if computed!=p:return False
     fragment=unicodedata.normalize('NFKC',quote)
-    if not re.search(r'(?<![\d.])'+re.escape(d)+r'(?:\.0)?\s*mg\b',fragment,re.I):
+    if not re.search(r'(?<![\d.])'+re.escape(d)+r'(?:\.0)?\s*mg(?![a-zA-Z0-9])',fragment,re.I):
         return False
     source_amounts={int(value.replace(',','')) for match in re.findall(
         r'(?:[¥￥]\s*([\d,]+)|([\d,]+)\s*(?:円|엔|[¥￥]))',fragment)

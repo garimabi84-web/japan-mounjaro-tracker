@@ -172,9 +172,9 @@ def update_history(history, at, items):
         if item.get('clinic_id'):
             by_clinic.setdefault(item['clinic_id'],[]).append(item)
     entry={'at':at,'total':len(items),'counts':counts,
-           'clinic_ids':clinic_ids,'by_clinic':by_clinic,'items':items[:250]}
+           'clinic_ids':clinic_ids,'by_clinic':by_clinic,'items':items}
     runs=[entry]+[r for r in history.get('runs',[]) if r.get('at')!=at]
-    return {'schema':2,'latest':entry,'runs':runs[:30]}
+    return {'schema':2,'latest':entry,'runs':runs}
 
 def self_test():
     a={'clinics':{'a':{'name':'테스트','status':'candidate','prices':{'10':None},'promotions':[],'events':[],'foreign':'unknown','online':'unknown','ship':'unknown','booking_url':''}},'hashes':{}}
@@ -195,7 +195,7 @@ def self_test():
     assert len(meta_changes)==2 and all(x['type']=='info' for x in meta_changes),meta_changes
     many=[{'type':'new','clinic_id':f'id-{n}','clinic':f'병원 {n}'} for n in range(275)]
     overflow=update_history({},'2026-11-21T13:00:00+09:00',many)
-    assert len(overflow['latest']['items'])==250
+    assert len(overflow['latest']['items'])==len(many)
     assert len(overflow['latest']['clinic_ids'])==275
     assert len(overflow['latest']['by_clinic'])==275
     assert overflow['latest']['by_clinic']['id-274'][0]['clinic']=='병원 274'
