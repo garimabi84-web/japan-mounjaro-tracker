@@ -49,7 +49,7 @@ KNOWN_DIRECTORY_SLUGS = _names['directory_slugs']
 # Focus on inbound/Korean promotional material, not all Japanese primary-care facilities.
 CORE = [
     "韓国人 観光客 マンジャロ クリニック 予約",
-    "訪日韓国人 マンジャロ 処方 価格 LINE",
+    "訪日韓国人 マンジャロ 処方 価格",
     "マウンジャロ 韓国人 旅行者 ホテル 配送 クリニック",
     "マンジャロ 12本 3ヶ月 外国人 処方",
     "マンジャロ 韓国語 予約 クリニック",
@@ -164,7 +164,7 @@ YAHOO = [
     "マンジャロ 外国人 予約",
     "マンジャロ 期間限定 クリニック",
     "マンジャロ 10mg 3ヶ月 価格",
-    "マンジャロ 福岡 LINE 予約",
+    "マンジャロ 福岡 予約",
     "マンジャロ 価格改定 クリニック",
     "マウンジャロ 料金表",
     "마운자로 일본 가격",
@@ -621,6 +621,17 @@ def discover(session, limit=210, full=False):
     other_hits = [h for h in public_hits if hostname(h["url"]) not in ("x.com","twitter.com","mobile.twitter.com")]
     return (official_hits[:70] + x_hits[:(300 if full else 160)] + other_hits[:60] + directory_hits), status
 
+def mention_publisher(url):
+    parsed = urllib.parse.urlsplit(url)
+    host = hostname(url)
+    if host in ('x.com','twitter.com','mobile.twitter.com'):
+        match = re.fullmatch(r'/([A-Za-z0-9_]+)/status/\d+/?', parsed.path)
+        return 'x:'+match[1].lower() if match else ''
+    if host in ('instagram.com','facebook.com','threads.net'):
+        # A network or shared post route alone cannot identify independent authors.
+        return ''
+    return host
+
 def merge_into_catalog(cat, rawhits, archive):
     ids = {x["id"] for x in cat["clinics"]}
     seen = {norm_name(x["name"]) for x in cat["clinics"]}
@@ -652,6 +663,24 @@ def merge_into_catalog(cat, rawhits, archive):
             seen_official_pairs.add((hostname(u),norm_name(row['name'])))
     fresh = []
     stamp = now()
+    # Keep every mention even when it cannot establish that an institution exists.
+    for hit in rawhits:
+        key = hashlib.sha1(hit["url"].encode()).hexdigest()[:20]
+        prior = archive.get(key, {})
+        archive[key] = {**hit, "first_seen": prior.get("first_seen", stamp), "last_seen": stamp,
+                        "clinic_names": list(dict.fromkeys(prior.get("clinic_names", [])+hit["clinic_names"]))}
+    publishers = {}
+    for hit in archive.values():
+        publisher = mention_publisher(hit["url"])
+        if publisher:
+            for name in hit.get("clinic_names", []):
+                publishers.setdefault(norm_name(name), set()).add(publisher)
+    for row in cat['clinics']:
+        if (row.get('discovery')=='auto' and row.get('status')=='candidate' and
+                hostname(row.get('url','')) in SOCIAL_HOSTS and not row.get('official_url_hint')
+                and not row.get('identity_verified') and not row.get('mhlw_identity_matched')):
+            row['candidate_quality']=('name_unverified' if len(publishers.get(norm_name(row['name']),()))>=2
+                                      else 'uncorroborated_social_name')
     for hit in rawhits:
         official = hit.get("channel") == "official" and hit.get("source") == "official_site_search"
         official_domain = hostname(hit.get("official_url_hint") or hit.get("url", "")) if official else ""
@@ -677,6 +706,8 @@ def merge_into_catalog(cat, rawhits, archive):
             # stable clinic slug may represent a different provider and is
             # retained as a *candidate* until official URL/address validation.
             # SNS hits without a stable entity URL remain conservative.
+            if hit.get('channel')=='sns' and len(publishers.get(norm,()))<2:
+                continue
             name_collision = norm in seen
             if official:
                 # Do not clone an existing institution merely because an
@@ -716,10 +747,6 @@ def merge_into_catalog(cat, rawhits, archive):
                 seen_official_pairs.add((official_domain, norm))
             fresh.append({"id": ident, "name": name, "source_url": hit["url"],
                           "source": hit["source"], "channel": hit["channel"]})
-        key = hashlib.sha1(hit["url"].encode()).hexdigest()[:20]
-        older = archive.get(key, {})
-        archive[key] = {**hit, "first_seen": older.get("first_seen", stamp),
-                        "last_seen": stamp}
     return fresh, archive
 
 def self_test():
@@ -738,7 +765,12 @@ def self_test():
     assert len(compare_items)==1 and compare_items[0]["clinic_names"]==["新星クリニック"],compare_items
     assert compare_items[0]["official_url_hint"] == "https://sample-clinic.jp/mounjaro/"
     cat = {"clinics": []}
-    found, _ = merge_into_catalog(cat, [positive], {})
+    found, archive = merge_into_catalog(cat, [positive], {})
+    assert not found and len(archive)==1
+    repeated=dict(positive,url="https://x.com/example/status/124")
+    assert not merge_into_catalog(cat,[repeated],archive)[0]
+    corroborated=dict(positive,url="https://x.com/second_source/status/125")
+    found, _ = merge_into_catalog(cat, [corroborated], archive)
     assert len(found) == 1 and cat["clinics"][0]["status"] == "candidate"
     unnamed = entry("https://x.com/example/status/price", "マンジャロ 10mg 12本 90,000円", "", "test", "test")
     assert unnamed and unnamed["channel"] == "sns" and unnamed["clinic_names"] == []

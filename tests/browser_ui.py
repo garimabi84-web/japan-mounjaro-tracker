@@ -43,7 +43,14 @@ def main():
         second=dict(post,url='https://x.com/example/status/456',
                         offers=[dict(dose='10',pens=4,price_yen=31000,equivalent_12=93000)])
         base['promotions'].append(second)
-        current['clinics']=[base]
+        official=dict(dose='10',raw_yen=24000,pens=4,equivalent_12=72000,quote='マンジャロ 10mg 4本 24,000円',
+                      source_url='https://clinic.example/prices',source_date='2025-12-01')
+        dated=dict(base,id='dated-fixture',name='날짜비교',prices={'10':72000},price_review_pending=False,
+                   price_integrity='strict_v2',official_price_audit_status='checked',price_evidence={'10':official},
+                   promotions=[post],price_conflicts={})
+        web_newer=dict(dated,id='updated-website',name='홈페이지갱신',
+                       price_evidence={'10':dict(official,source_date='2026-06-01')})
+        current['clinics']=[base,dated,web_newer]
         html=(ROOT/'index.html').read_text()
         import re
         html=re.sub(r'(<script[^>]*\bid="seed"[^>]*>).*?(</script>)',
@@ -52,9 +59,15 @@ def main():
             fixture=Path(temp)/'fixture.html';fixture.write_text(html)
             page.goto(fixture.as_uri())
             page.locator('#dose').select_option('10')
+            page.locator('#q').fill(base['name'])
             text=page.locator('#tbody').inner_text()
             assert '84,000' in text and '공홈 미확인' in text,text
             assert '가격 충돌' in text and '93,000' in text,text
+            page.locator('#q').fill(dated['name'])
+            assert '84,000' in page.locator('#tbody .yen').inner_text()
+            assert '최신 X 게시가' in page.locator('#tbody').inner_text()
+            page.locator('#q').fill(web_newer['name'])
+            assert '72,000' in page.locator('#tbody .yen').inner_text()
             # Exercise the image bytes -> two Tesseract runs -> consensus path.
             page.set_viewport_size({'width':1400,'height':180})
             page.set_content('<body style="margin:10px;font:48px DejaVu Sans Mono;color:black;background:white">Mounjaro   10 mg   4 pens   30,000 JPY</body>')

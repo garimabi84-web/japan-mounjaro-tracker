@@ -43,10 +43,13 @@ for c in cat.get('clinics',[]):
 print('PRICE REVIEW COVERAGE',dict(Counter(c['review_state'] for c in cat['clinics'])))
 def jsjson(d):return json.dumps(d,ensure_ascii=False,separators=(',',':')).replace('<','\\u003c').replace('>','\\u003e').replace('&','\\u0026')
 public=public_catalog(cat)
+historical_terms=json.loads(read('data/historical_terms.json'))
 aliases={}
 for alias,clinic_id in json.loads(read('data/discovery_names.json'))['aliases'].items():
     aliases.setdefault(clinic_id,[]).append(alias)
 for row in public['clinics']:
+    if row['id'] in historical_terms:
+        row['historical_terms']=historical_terms[row['id']]
     row['search_aliases']=list(dict.fromkeys(row.get('search_aliases',[])+aliases.get(row['id'],[])))
     row['server_revision']=hashlib.sha256(jsjson(row).encode()).hexdigest()
 html=read('index.template.html').replace('__CATALOG_JSON__',jsjson(public)).replace('__DISCOVERIES_JSON__',jsjson(finds)).replace('__CHANGES_JSON__',jsjson(changes)).replace('__NATIONAL_JSON__',jsjson(national))
