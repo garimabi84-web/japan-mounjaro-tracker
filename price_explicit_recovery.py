@@ -45,7 +45,7 @@ def recover_explicit(soup,url):
                 if u:
                     n=int(u[1]);raw=amount(u.groups()[2:4])
                     # Do not include the minimum-order qualifier as a pack unit.
-                    yield make(d,n,raw,label+' | '+u[1]+'本 '+u[2],url)
+                    yield dict(make(d,n,raw,label+' | '+u[1]+'本 '+u[2],url),full_quote=label+' | '+value)
                 continue
             if not n:continue
             p=TAX_PAIR.fullmatch(value)
@@ -68,5 +68,5 @@ def recover_explicit(soup,url):
         for m in CARD.finditer(txt):
             end=txt[m.end():]
             if re.match(r'\s*(?:から|[~〜～])',end):continue
-            yield make(m[1],4,amount(m.groups()[1:3]),m[0],url,
-                       '세금 포함' if '税込' in m[0] else '원문 확인')
+            yield dict(make(m[1],4,amount(m.groups()[1:3]),m[0],url,
+                       '세금 포함' if '税込' in m[0] else '원문 확인'),full_quote=txt)
