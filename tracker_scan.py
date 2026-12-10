@@ -7,7 +7,7 @@ from collections import Counter, defaultdict
 from concurrent.futures import ThreadPoolExecutor
 from copy import deepcopy
 from pathlib import Path
-from urllib.parse import urljoin, urlsplit
+from urllib.parse import urljoin, urlsplit, urlunsplit
 
 import requests
 from bs4 import BeautifulSoup
@@ -19,7 +19,10 @@ from price_integrity import DOSES, trusted
 from website_prices import read_prices
 
 REGISTRY=json.loads((ROOT/'data/source_registry.json').read_text(encoding='utf-8'))
-FOLLOW=re.compile(r'mounjaro|マンジャロ|마운자로|medical.?diet|料金|price|가격표|診療案内|重要なお知らせ',re.I)
+PRODUCT_LINK=re.compile(r'mounjaro|マンジャロ|마운자로|チルゼパチド|GLP.?1|medical.?diet|メディカルダイエット|医療ダイエット|肥満治療',re.I)
+PRICE_LINK=re.compile(r'料金|価格|費用|price|fee|가격표|自費診療|自由診療',re.I)
+FOLLOW=re.compile(PRODUCT_LINK.pattern+'|'+PRICE_LINK.pattern+r'|診療案内|重要なお知らせ|診療内容|treatment|menu',re.I)
+MAX_NAV_PAGES=24
 SNAPSHOT_FIELDS=('prices','price_evidence','price_conflicts','basis','price_variants','limited_supply_prices',
                  'purchase_limit_pens','price_effective_from','price_total_inclusive','price_source_verified_url')
 
@@ -67,13 +70,40 @@ def fetch_page(session,url,root):
     return r.url,r.content,soup
 
 def candidate_links(soup,url):
-    links=[]
+    links={}
     for a in soup.select('a[href]'):
         u=urljoin(url,a['href']).split('#')[0]
-        if (u!=url and u.startswith('https://') and official_host(u)==official_host(url)
-            and FOLLOW.search(a.get_text(' ',strip=True)+' '+u) and u not in links):
-            links.append(u)
-    return sorted(links,key=lambda u:(not bool(re.search('mounjaro|マンジャロ',u,re.I)),len(u)))
+        bits=urlsplit(u)
+        label=a.get_text(' ',strip=True)+' '+u
+        if u==url or bits.scheme!='https' or official_host(u)!=official_host(url) or not FOLLOW.search(label):
+            continue
+        # Rank actual drug links first, then fee schedules, then broad menus.
+        rank=0 if PRODUCT_LINK.search(label) else 1 if PRICE_LINK.search(label) else 2
+        links[u]=min(rank,links.get(u,rank))
+    return sorted(links,key=lambda u:(links[u],len(u),u))
+
+def homepage(url):
+    p=urlsplit(url)
+    return urlunsplit(('https',p.netloc,'/','',''))
+
+def fetch_entry(session,source,root):
+    try:
+        return fetch_page(session,source,root)
+    except (requests.RequestException,ValueError):
+        # A moved price page is not the same as an unavailable clinic.
+        home=homepage(source)
+        if home==source:raise
+        return fetch_page(session,home,root)
+
+def price_diagnosis(parsed, pages, truncated=False):
+    reasons=[d.get('reason','') for _,_,d in parsed]
+    if any(d.get('conflicts') for _,_,d in parsed):return 'conflict','복수의 공식 가격 후보'
+    if any(r=='price_evidence_unresolved' for r in reasons):return 'table_format_unconfirmed','약명·용량·금액 단서는 있으나 가격/판매 단위 연결 미확인'
+    if any(r and r not in ('product_not_found','price_not_found') for r in reasons):
+        return 'table_format_unconfirmed','공식 페이지의 적용 조건 또는 진료 경로 재확인 필요'
+    if truncated:return 'navigation_incomplete','공식 관련 페이지 탐색 한도 도달; 가격표 추가 확인 필요'
+    if any(r=='price_not_found' for r in reasons):return 'price_not_found','확인한 공식 페이지에서 가격·용량 표기를 찾지 못함'
+    return 'product_not_found','확인한 공식 페이지에서 마운자로 원문을 찾지 못함'
 
 def collect(row, at, shared, owners):
     from clinic_notices import inspect_page
@@ -93,7 +123,7 @@ def collect(row, at, shared, owners):
         root=official_host(source)
         result['url']=source
         try:
-            url,html,soup=fetch_page(session,source,root)
+            url,html,soup=fetch_entry(session,source,root)
         except (requests.RequestException,ValueError) as exc:
             result['error']=str(exc)[:240]
             return result
@@ -124,15 +154,40 @@ def collect(row, at, shared, owners):
             replace_web_facts(row,page_url,website_facts(doc,page_url,at),at)
             return read_prices(body,page_url,at,row.get('mode',''),shared)
         parsed=[parse_page(pages[0])]
-        if not parsed[0][0] or any(u in links for u in remembered) or prior in links or '/products' in urlsplit(url).path or '/collections/' in urlsplit(url).path:
-            for link in links[:8]:
-                try:
-                    page=fetch_page(session,link,official_host(link) if link in remembered else root)
-                    parsed.append(parse_page(page))
-                    pages.append(page)
-                except (requests.RequestException,ValueError) as exc:
-                    errors.append({'url':link,'error':str(exc)[:140]})
+        # Revisit all remembered URLs, and follow relevant navigation two levels.
+        # The navigation safety cap is per clinic, never a clinic-count cap.
+        frontier=[(u,1) for u in links]
+        home=homepage(url)
+        if home!=url and home not in links:
+            frontier.append((home,1))
+        visited={source,url}
+        navigated=0
+        truncated=False
+        remembered_set=set(remembered)
+        if prior:remembered_set.add(prior)
+        while frontier:
+            link,depth=frontier.pop(0)
+            if link in visited:continue
+            if link not in remembered_set and navigated>=MAX_NAV_PAGES:
+                truncated=True
+                continue
+            visited.add(link)
+            if link not in remembered_set:navigated+=1
+            try:
+                page=fetch_page(session,link,official_host(link) if link in remembered_set else root)
+                if page[0] in visited and page[0]!=link:continue
+                visited.add(page[0])
+                parsed.append(parse_page(page))
+                pages.append(page)
+                if depth<2:
+                    frontier.extend((u,depth+1) for u in candidate_links(page[2],page[0]) if u not in visited)
+            except (requests.RequestException,ValueError) as exc:
+                errors.append({'url':link,'error':str(exc)[:140]})
         result['page_errors']=errors
+        result['pages_checked']=len(pages)
+        result['navigation_truncated']=truncated
+        result['page_diagnostics']=[dict(url=page[0],reason=diag.get('reason',''),doses=sorted(p),
+                                        conflicts=diag.get('conflicts',[])) for (p,_,diag),page in zip(parsed,pages)]
         project_conditions(row)
         by_dose=defaultdict(dict)
         blocked=set()
@@ -161,6 +216,10 @@ def collect(row, at, shared, owners):
             result['error']='공식 하위 페이지 접근 실패'
             return result
         store_prices(row,prices,proof,conflicts,by_dose,url,at)
+        if not row['price_verified'] and not row.get('price_conflicts'):
+            code,reason=price_diagnosis(parsed,pages,truncated)
+            row.update(price_review_code=code,price_review_reason=reason)
+        result['price_review_code']=row.get('price_review_code','')
         result['status']='checked'
         result['price_refresh']='verified' if row['price_verified'] else 'pending'
         result['hash']=hashlib.sha256('\n'.join(doc.get_text(' ',strip=True) for _,_,doc in pages).encode()).hexdigest()
@@ -224,7 +283,7 @@ def run(rows,batch,at):
             trial['website_attempted_at']=at
             report=dict(clinic_ids=[row['id']],name=row['name'],url=website(row),checked_at=at,
                         status='error',error=f'{type(exc).__name__}: {exc}'[:240])
-        trial['website_collection']={k:v for k,v in report.items() if k in ('status','error','url','checked_at','page_errors')}
+        trial['website_collection']={k:v for k,v in report.items() if k in ('status','error','url','checked_at','page_errors','pages_checked','navigation_truncated','page_diagnostics','price_review_code')}
         row.clear()
         row.update(trial)
         return report
@@ -253,7 +312,8 @@ def main():
         raise RuntimeError('Website price audit result coverage mismatch')
     coverage=dict(full_scan=full_scan,registered=len(rows),attempted=len(results),
                   unattempted=len(rows)-len(results),statuses=dict(Counter(r['status'] for r in results)),
-                  verified=sum(r.get('price_refresh')=='verified' for r in results))
+                  verified=sum(r.get('price_refresh')=='verified' for r in results),
+                  price_review_codes=dict(Counter(r.get('price_review_code') or r.get('status') for r in results)))
     print(json.dumps(coverage,ensure_ascii=False),flush=True)
     if args.dry_run:
         for c,r in zip(batch,results):
