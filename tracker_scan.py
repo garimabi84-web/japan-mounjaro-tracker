@@ -17,6 +17,7 @@ from enrich_official import capture_website_claims, official_host, official_link
 from observations import project_conditions, replace_web_facts, website_facts
 from price_integrity import DOSES, trusted
 from website_prices import read_prices
+from price_assets import pdf_html, image_links, read_image
 
 REGISTRY=json.loads((ROOT/'data/source_registry.json').read_text(encoding='utf-8'))
 PRODUCT_LINK=re.compile(r'mounjaro|マンジャロ|마운자로|チルゼパチド|GLP.?1|medical.?diet|メディカルダイエット|医療ダイエット|肥満治療',re.I)
@@ -64,10 +65,11 @@ def fetch_page(session,url,root):
         raise ValueError('official domain mismatch')
     if len(r.content)>5_000_000 or not r.content.strip():
         raise ValueError('empty or oversized response')
-    soup=BeautifulSoup(r.content,'html.parser')
+    body=pdf_html(r.content) if r.content.startswith(b'%PDF-') else r.content
+    soup=BeautifulSoup(body,'html.parser')
     if re.search(r'just a moment|access denied|verify you are human',soup.title.get_text() if soup.title else '',re.I):
         raise ValueError('access challenge')
-    return r.url,r.content,soup
+    return r.url,body,soup
 
 def candidate_links(soup,url):
     links={}
@@ -212,12 +214,23 @@ def collect(row, at, shared, owners):
                 proof[d]=observations[0]
             else:
                 conflicts[d].update(values)
+        if not prices and not conflicts:
+            assets=list(dict.fromkeys(u for page_url,_,doc in pages for u in image_links(doc,page_url)))
+            result['image_candidates']=[]
+            for asset in assets[:4]:
+                try:
+                    result['image_candidates'].append(read_image(session,asset))
+                except Exception as exc:
+                    result['image_candidates'].append(dict(url=asset,status='error',error=str(exc)[:120]))
+            result['image_candidates_truncated']=len(assets)>4
         if errors and not prices and not conflicts:
             result['error']='공식 하위 페이지 접근 실패'
             return result
         store_prices(row,prices,proof,conflicts,by_dose,url,at)
         if not row['price_verified'] and not row.get('price_conflicts'):
             code,reason=price_diagnosis(parsed,pages,truncated)
+            if any(a['status']=='price_text_candidate' for a in result.get('image_candidates',[])):
+                code,reason='image_price_candidate','공식 이미지 OCR에서 가격표 단서 발견; 원문과 단위 추가 검증 필요'
             row.update(price_review_code=code,price_review_reason=reason)
         result['price_review_code']=row.get('price_review_code','')
         result['status']='checked'
@@ -283,7 +296,7 @@ def run(rows,batch,at):
             trial['website_attempted_at']=at
             report=dict(clinic_ids=[row['id']],name=row['name'],url=website(row),checked_at=at,
                         status='error',error=f'{type(exc).__name__}: {exc}'[:240])
-        trial['website_collection']={k:v for k,v in report.items() if k in ('status','error','url','checked_at','page_errors','pages_checked','navigation_truncated','page_diagnostics','price_review_code')}
+        trial['website_collection']={k:v for k,v in report.items() if k in ('status','error','url','checked_at','page_errors','pages_checked','navigation_truncated','page_diagnostics','price_review_code','image_candidates','image_candidates_truncated')}
         row.clear()
         row.update(trial)
         return report
