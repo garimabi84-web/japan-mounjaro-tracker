@@ -8,8 +8,9 @@ from price_engine_v2 import parse_official_v2, self_test as engine_self_test, BR
 import os, re, threading, urllib.parse
 from bs4 import BeautifulSoup
 
-# Bounded browser fallback, shared across worker threads in this process.
+# Bound simultaneous browsers, not the number of clinics rendered.
 _RENDER_LOCK=threading.Lock()
+_RENDER_SLOTS=threading.BoundedSemaphore(3)
 _RENDER_USED=0
 _RENDER_CACHE={}
 _VISIBILITY_JS=r"""
@@ -136,12 +137,16 @@ def extract_with_evidence(source,source_url='',diagnostics=None):
     if eligible and (blocked or not prices):
         try:
             with _RENDER_LOCK:
-                if source_url in _RENDER_CACHE:views=_RENDER_CACHE[source_url]
-                elif _RENDER_USED<int(os.environ.get('PRICE_RENDER_LIMIT','8')):
-                    _RENDER_USED+=1
+                cached=source_url in _RENDER_CACHE
+                views=_RENDER_CACHE.get(source_url)
+                cap=os.environ.get('PRICE_RENDER_LIMIT')
+                allowed=not cached and (cap is None or _RENDER_USED<int(cap))
+                if allowed:_RENDER_USED+=1
+            if allowed:
+                with _RENDER_SLOTS:
                     views=rendered_views(source_url)
+                with _RENDER_LOCK:
                     _RENDER_CACHE[source_url]=views
-                else:views=None
             if views and len(views)==2:
                 prices,items,blocked=combine_views(prices,items,raw_diag,views,source_url,observed)
         except Exception as exc:
