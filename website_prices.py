@@ -4,12 +4,13 @@ from collections import defaultdict
 
 from bs4 import BeautifulSoup
 from observations import source_day
-from price_engine_v2 import BRAND, DOSE, OTHER, OLD, INTRO
+from price_engine_v2 import BRAND, DOSE, OTHER, OLD, INTRO, YEN
 from price_layouts import (branded_pack_rows, clean, dose, evidence, grid, plan_page,
                            route_prices, shipping_breakdown, yen, column_price_tables, scoped_structured_prices)
 from price_recovery import paired_prices
 from strict_price_parser import extract_with_evidence
 from pack_layouts import explicit_rows, prepare
+from price_explicit_recovery import recover_explicit
 
 def table_offers(soup, url, at):
     page = clean(soup.get_text(' ', strip=True))
@@ -75,7 +76,9 @@ def read_prices(html, url, at, mode='', shared=False):
     text=clean(soup.get_text(' ',strip=True))
     diag={}
     if not BRAND.search(text):
-        return {},{},diag
+        return {},{},dict(reason='product_not_found')
+    has_dose=bool(DOSE.search(text))
+    has_yen=bool(YEN.search(text))
     revision=re.search(r'(?:新料金適用(?:開始)?日|料金改定日)\s*[:：]?\s*(20\d\d年\s*\d+月\s*\d+日)',text)
     if revision and source_day(revision[1])>at[:10]:
         return {},{},dict(reason='향후 적용 가격표')
@@ -96,6 +99,7 @@ def read_prices(html, url, at, mode='', shared=False):
     if not soup.select_one('[style*="display:none"] table,[style*="display: none"] table'):
         extra.extend(table_offers(soup,url,at))
         extra.extend(explicit_rows(soup,url))
+        extra.extend(recover_explicit(soup,url))
         plan=plan_page(str(soup),url)
         if plan:
             extra.append(plan)
@@ -126,4 +130,6 @@ def read_prices(html, url, at, mode='', shared=False):
         else:
             diag.setdefault('conflicts',[]).append(d)
             diag.setdefault('conflict_prices',{})[d]=sorted(vals)
+    if not prices and not diag.get('conflicts'):
+        diag.setdefault('reason','price_evidence_unresolved' if has_dose and has_yen else 'price_not_found')
     return prices,proof,diag
