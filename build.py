@@ -14,6 +14,7 @@ from collections import Counter
 for c in cat.get('clinics',[]):
     valid=[d for d in DOSES if published_price(c,d) is not None]
     code=c.get('price_review_code','')
+    collection=c.get('website_collection',{})
     if valid and c.get('partial_price_verification'):
         state='일부 용량 확인';reason=c.get('price_review_reason') or '일부 용량 재확인 필요'
     elif valid:
@@ -23,10 +24,21 @@ for c in cat.get('clinics',[]):
         state='가격 충돌 · 실제 확인 필요';reason='복수 공식 후보가 중 최저값 표시, 확정가 순위 제외'
     elif c.get('identity_conflict'):
         state='기관 동일성 미확인';reason='동명 기관·주소·공식 사이트 대조 필요'
+    elif collection.get('status')=='unresolved':
+        state='공식 URL 미확인' if collection.get('error')=='공식 URL 미확인' else '기관 동일성 미확인'
+        reason=collection.get('error','공식 기관 확인 필요')
+    elif collection.get('status')=='error':
+        state='접근·수집 실패';reason=collection.get('error','공식 원문 수집 실패')
     elif c.get('official_price_audit_status')=='page_unavailable' or '접근 실패' in c.get('price_review_reason',''):
         state='접근 실패';reason=c.get('price_review_reason') or '공식 원문 접근 실패'
     elif code=='table_format_unconfirmed':
         state='가격표 구조 재확인';reason=c.get('price_review_reason','')
+    elif code=='price_not_found':
+        state='확인 페이지 가격 없음';reason=c.get('price_review_reason','')
+    elif code=='product_not_found':
+        state='확인 페이지 약명 없음';reason=c.get('price_review_reason','')
+    elif code=='navigation_incomplete':
+        state='하위 페이지 추가 확인';reason=c.get('price_review_reason','')
     elif code=='parser_error':
         state='가격 파서 오류';reason=c.get('price_review_reason','')
     elif c.get('price_review_reason'):
@@ -38,7 +50,7 @@ for c in cat.get('clinics',[]):
         state='공식 가격 미확인';reason='공개 가격 단위 또는 현재 가격 미확인'
     c['review_state']=state
     c['review_reason']=reason
-    c['review_checked_at']=c.get('price_review_attempted_at') or c.get('official_price_audited_at') or c.get('official_checked_at') or ''
+    c['review_checked_at']=collection.get('checked_at') or c.get('price_review_attempted_at') or c.get('official_price_audited_at') or c.get('official_checked_at') or ''
     c['review_valid_doses']=valid
 print('PRICE REVIEW COVERAGE',dict(Counter(c['review_state'] for c in cat['clinics'])))
 def jsjson(d):return json.dumps(d,ensure_ascii=False,separators=(',',':')).replace('<','\\u003c').replace('>','\\u003e').replace('&','\\u0026')
