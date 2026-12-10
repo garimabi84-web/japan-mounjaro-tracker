@@ -17,3 +17,4 @@ python -m unittest discover -s tests -v
 python build.py
 python tools/validate_site.py
 python tests/browser_ui.py
+python tests/web_preview.py

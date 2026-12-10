@@ -22,6 +22,7 @@ on:
       - "local_edits.js"
       - "tools/validate_site.py"
       - "build.py"
+      - "tools/build_web.py"
 
 permissions:
   contents: read
@@ -55,7 +56,7 @@ jobs:
       - name: Prepare website
         run: |
           mkdir -p _site
-          cp index.html _site/index.html
+          python tools/build_web.py _site
           # Unique path bypasses previously cached root documents.
           mkdir -p _site/release-${{ github.run_id }}
           python - <<'PY'
@@ -144,3 +145,17 @@ jobs:
             if [ "$verified" != true ]; then exit 1; fi
             echo "Verified public HTML: $url" >> "$GITHUB_STEP_SUMMARY"
           done
+          python - <<'PY' > /tmp/tracker-assets
+          import json,re
+          from pathlib import Path
+          s=Path('_site/index.html').read_text()
+          remote=json.loads(re.search(r'<script id="seed" type="application/json">(.*?)</script>',s,re.S)[1])['remote']
+          print(remote['summary'])
+          print(remote['notices'])
+          rows=json.loads((Path('_site')/remote['summary']).read_text())['clinics']
+          if rows: print(rows[0]['detail_asset'])
+          PY
+          while IFS= read -r asset; do
+            curl -fsSL --retry 5 --max-time 60 "$root/$asset" -o /tmp/live-tracker-asset
+            cmp "_site/$asset" /tmp/live-tracker-asset
+          done < /tmp/tracker-assets

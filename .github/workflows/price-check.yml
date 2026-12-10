@@ -8,9 +8,6 @@ on:
         default: true
   schedule:
     - cron: '0 0 * * *'
-  push:
-    branches: [main]
-    paths: ['*.py', 'data/**', 'local_edits.js', 'index.template.html', '.github/workflows/price-check.yml']
 permissions:
   contents: write
 concurrency:
