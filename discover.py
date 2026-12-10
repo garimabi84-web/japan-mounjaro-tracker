@@ -397,6 +397,29 @@ def fetch_yahoo(session, query, require_term=True, include_media=False):
         if len(seen) >= 60:
             return
 
+def x_post_url(url):
+    """Canonical public status permalink, not a profile or search page."""
+    try:
+        p=urllib.parse.urlsplit(url)
+        if p.scheme!='https' or p.hostname not in ('x.com','www.x.com','twitter.com','www.twitter.com','mobile.twitter.com'):
+            return ''
+        m=re.fullmatch(r'/([A-Za-z0-9_]+)/status/(\d+)(?:/photo/\d+)?/?',p.path)
+        return 'https://x.com/'+m[1].lower()+'/status/'+m[2] if m else ''
+    except (ValueError,TypeError):
+        return ''
+
+def x_discovery_queries(full=False):
+    # General product/price/notice searches as well as rotating prefectures.
+    day=dt.date.today().toordinal()
+    regions=REGIONS if full else [REGIONS[(day*4+i)%len(REGIONS)] for i in range(4)]
+    return list(dict.fromkeys(YAHOO+[
+        'マンジャロ 価格','マンジャロ 料金','マンジャロ 在庫','マンジャロ 処方',
+        'マンジャロ 価格表','マンジャロ 予約','マンジャロ 韓国人',
+        'マウンジャロ 価格','Mounjaro Japan clinic','마운자로 일본',
+        '마운자로 일본 예약','마운자로 일본 가격표',
+        *[f'マンジャロ {dose}mg 価格' for dose in DOSES],
+        *[f'マンジャロ {region} クリニック' for region in regions]]))
+
 def planned_queries(full=False):
     # Daily: the highest-yield Korean/traveler searches plus rotating SNS and cities.
     day = dt.date.today().toordinal()
@@ -599,9 +622,30 @@ def discover(session, limit=210, full=False):
         except Exception as exc:
             status.append({"source": "official_site_search_yahoo", "query": query,
                            "ok": False, "reason": str(exc)[:100]})
-    for query in YAHOO:
+    for query in x_discovery_queries(full):
         try:
-            ingest("yahoo_x", query, fetch_yahoo(session, query))
+            # Preserve same-post images and the display name for later price OCR.
+            items=list(fetch_yahoo(session,query,include_media=True))
+            qualified=0
+            for title,url,body,media in items:
+                canonical=x_post_url(url)
+                if not canonical:continue
+                item=entry(canonical,title,body,'yahoo_x',query)
+                if not item:continue
+                item['image_urls']=media
+                item['post_text']=body[:3000]
+                item['publisher_name']=title[:160]
+                # Upgrade earlier search-engine evidence for this same URL.
+                existing=next((i for i,v in enumerate(public_hits) if x_post_url(v['url'])==canonical),None)
+                if existing is not None:
+                    previous=public_hits[existing]
+                    item['clinic_names']=list(dict.fromkeys(previous.get('clinic_names',[])+item['clinic_names']))
+                    public_hits[existing]=item
+                else:
+                    public_hits.append(item)
+                seen.add(canonical)
+                qualified+=bool(item['clinic_names'])
+            status.append({'source':'yahoo_x','query':query,'ok':True,'items':len(items),'qualified':qualified})
         except Exception as exc:
             status.append({"source": "yahoo_x", "query": query, "ok": False, "reason": str(exc)[:100]})
     for query in NEWS:
@@ -619,7 +663,7 @@ def discover(session, limit=210, full=False):
     # Give public X posts their own budget; other web/SNS hits must not crowd them out.
     x_hits = [h for h in public_hits if hostname(h["url"]) in ("x.com","twitter.com","mobile.twitter.com")]
     other_hits = [h for h in public_hits if hostname(h["url"]) not in ("x.com","twitter.com","mobile.twitter.com")]
-    return (official_hits[:70] + x_hits[:(300 if full else 160)] + other_hits[:60] + directory_hits), status
+    return (official_hits[:70] + x_hits + other_hits[:60] + directory_hits), status
 
 def mention_publisher(url):
     parsed = urllib.parse.urlsplit(url)
@@ -667,7 +711,7 @@ def merge_into_catalog(cat, rawhits, archive):
     for hit in rawhits:
         key = hashlib.sha1(hit["url"].encode()).hexdigest()[:20]
         prior = archive.get(key, {})
-        archive[key] = {**hit, "first_seen": prior.get("first_seen", stamp), "last_seen": stamp,
+        archive[key] = {**prior, **hit, "first_seen": prior.get("first_seen", stamp), "last_seen": stamp,
                         "clinic_names": list(dict.fromkeys(prior.get("clinic_names", [])+hit["clinic_names"]))}
     publishers = {}
     for hit in archive.values():
@@ -681,7 +725,11 @@ def merge_into_catalog(cat, rawhits, archive):
                 and not row.get('identity_verified') and not row.get('mhlw_identity_matched')):
             row['candidate_quality']=('name_unverified' if len(publishers.get(norm_name(row['name']),()))>=2
                                       else 'uncorroborated_social_name')
-    for hit in rawhits:
+    # Replay existing X evidence once or on every run (idempotent) so formerly
+    # suppressed single-source candidates are recovered even without new posts.
+    candidates=rawhits+[h for h in archive.values() if x_post_url(h.get('url',''))]
+    for hit in candidates:
+        x_source=x_post_url(hit.get('url',''))
         official = hit.get("channel") == "official" and hit.get("source") == "official_site_search"
         official_domain = hostname(hit.get("official_url_hint") or hit.get("url", "")) if official else ""
         if official and (not official_domain or all((official_domain,norm_name(n)) in seen_official_pairs for n in hit['clinic_names'])):
@@ -706,7 +754,7 @@ def merge_into_catalog(cat, rawhits, archive):
             # stable clinic slug may represent a different provider and is
             # retained as a *candidate* until official URL/address validation.
             # SNS hits without a stable entity URL remain conservative.
-            if hit.get('channel')=='sns' and len(publishers.get(norm,()))<2:
+            if hit.get('channel')=='sns' and not x_source and len(publishers.get(norm,()))<2:
                 continue
             name_collision = norm in seen
             if official:
@@ -738,6 +786,11 @@ def merge_into_catalog(cat, rawhits, archive):
                    "booking_method": "예약 방법 미확인", "booking_url": "",
                    "booking_type": "none", "booking_notes": "공식 예약 경로 확인 전",
                    "booking_checked": "", "first_seen": stamp[:10]}
+            if x_source:
+                row['x_discovered']=True
+                row['x_discovery_sources']=[x_source]
+                row['url']=x_source
+                row['candidate_quality']='uncorroborated_social_name' if len(publishers.get(norm,()))<2 else 'name_unverified'
             cat["clinics"].append(row)
             ids.add(ident)
             seen.add(norm)
@@ -766,12 +819,16 @@ def self_test():
     assert compare_items[0]["official_url_hint"] == "https://sample-clinic.jp/mounjaro/"
     cat = {"clinics": []}
     found, archive = merge_into_catalog(cat, [positive], {})
-    assert not found and len(archive)==1
+    assert len(found)==1 and len(archive)==1
+    assert cat['clinics'][0]['x_discovered'] and cat['clinics'][0]['status']=='candidate'
+    assert cat['clinics'][0]['candidate_quality']=='uncorroborated_social_name'
     repeated=dict(positive,url="https://x.com/example/status/124")
     assert not merge_into_catalog(cat,[repeated],archive)[0]
     corroborated=dict(positive,url="https://x.com/second_source/status/125")
     found, _ = merge_into_catalog(cat, [corroborated], archive)
-    assert len(found) == 1 and cat["clinics"][0]["status"] == "candidate"
+    assert not found and len(cat['clinics'])==1
+    recovered,_=merge_into_catalog({'clinics':[]},[],archive)
+    assert len(recovered)==1
     unnamed = entry("https://x.com/example/status/price", "マンジャロ 10mg 12本 90,000円", "", "test", "test")
     assert unnamed and unnamed["channel"] == "sns" and unnamed["clinic_names"] == []
     assert all(v is None for v in cat["clinics"][0]["prices"].values())
@@ -855,7 +912,7 @@ def run():
                           "sources": sources}, ensure_ascii=False, indent=2))
         return
     cat["updated"] = now()[:10]
-    cat["auto_candidate_quality_version"] = 2
+    cat["auto_candidate_quality_version"] = 3
     CATALOG.write_text(json.dumps(cat, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     channels = {"official": sum(h["channel"]=="official" for h in hits),
                 "sns": sum(h["channel"]=="sns" for h in hits),

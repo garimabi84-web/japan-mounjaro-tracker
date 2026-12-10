@@ -125,6 +125,26 @@ class ClinicTests(unittest.TestCase):
         self.assertEqual(len(rows),1)
         self.assertEqual(rows[0][3],[post['media'][0]['item']['mediaUrl']])
 
+    def test_single_x_candidate_and_price(self):
+        from collect_promotions import collect_archive
+        from discover import entry
+        u='https://x.com/example/status/2127222346239152323'
+        h=entry(u,'新星クリニック','マンジャロ 10mg 4本 30,000円','yahoo_x','test')
+        cat={'clinics':[]}
+        found,archive=merge_into_catalog(cat,[h],{})
+        self.assertEqual(len(found),1)
+        row=cat['clinics'][0]
+        self.assertTrue(row['x_discovered'])
+        self.assertEqual(row['status'],'candidate')
+        disc={'archive':[{'hit':v} for v in archive.values()]}
+        self.assertEqual(collect_archive(cat,disc),1)
+        self.assertEqual(row['promotions'][0]['offers'][0]['equivalent_12'],90000)
+        self.assertFalse(row['promotions'][0]['attributed_account'])
+        self.assertIsNone(published_price(row,'10'))
+        self.assertEqual(collect_archive(cat,disc),0)
+        self.assertEqual(len(row['promotions']),1)
+        self.assertEqual(merge_into_catalog(cat,[],archive)[0],[])
+
     def test_ocr_disagreement(self):
         a='Mounjaro 10mg 4 pens ¥30,000'
         self.assertEqual(consensus_offers([a,a])[0]['equivalent_12'],90000)

@@ -50,7 +50,11 @@ def main():
                    promotions=[post],price_conflicts={})
         web_newer=dict(dated,id='updated-website',name='홈페이지갱신',
                        price_evidence={'10':dict(official,source_date='2026-06-01')})
-        current['clinics']=[base,dated,web_newer]
+        unverified=dict(base,id='unverified-x',name='미확인 신규병원',status='candidate',identity_verified=False,
+                        mhlw_identity_matched=False,x_discovered=True,price_verified=False,
+                        candidate_quality='uncorroborated_social_name',promotions=[dict(post,attributed_account=False)],
+                        x_discovery_sources=[post['url']])
+        current['clinics']=[base,dated,web_newer,unverified]
         html=(ROOT/'index.html').read_text()
         import re
         html=re.sub(r'(<script[^>]*\bid="seed"[^>]*>).*?(</script>)',
@@ -77,6 +81,12 @@ def main():
             page.locator('#allmg').check()
             assert page.locator('#tbody tr.record td').count()==5
             page.locator('#allmg').uncheck()
+            page.locator('#q').fill('')
+            assert '미확인 신규병원' in page.locator('#tbody').inner_text()
+            page.locator('#q').fill(unverified['name'])
+            assert '미인증' in page.locator('#tbody').inner_text()
+            assert '84,000' in page.locator('#tbody tr.record td:nth-child(3)').inner_text()
+            assert '미확인' in page.locator('#tbody tr.record td:nth-child(4)').inner_text()
             # Exercise the image bytes -> two Tesseract runs -> consensus path.
             page.set_viewport_size({'width':1400,'height':180})
             page.set_content('<body style="margin:10px;font:48px DejaVu Sans Mono;color:black;background:white">Mounjaro   10 mg   4 pens   30,000 JPY</body>')

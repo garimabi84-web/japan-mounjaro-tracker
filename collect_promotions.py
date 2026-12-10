@@ -2,7 +2,7 @@
 """Collect clearly stated public SNS advertised prices as separate evidence.
 
 An advertised price is NEVER copied into official prices or verified events.
-Require an unambiguous clinic identity, dosage, yen amount, and 4/12-pen
+Require an unambiguous clinic-name association (identity may be unverified), dosage, yen amount, and 4/12-pen
 package before displaying it as an estimated 12-week comparison.
 """
 import argparse
@@ -130,52 +130,82 @@ def run():
         return
     cat=json.loads(CAT.read_text(encoding='utf-8'))
     disc=json.loads(DISC.read_text(encoding='utf-8'))
+    added=collect_archive(cat,disc)
+    if added:
+        CAT.write_text(json.dumps(cat,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+    print('New or updated public SNS price leads:',added)
+
+
+def collect_archive(cat,disc,session=None):
+    from discover import x_post_url, candidate_names, TERM
+    from x_image_ocr import ocr_image, consensus_offers, valid_media
     by_name=clinic_index(cat)
     added=0
     for entry in disc.get('archive',[]):
         h=entry.get('hit',entry)
-        url=str(h.get('url',''))
-        if not valid_sns(url):
-            continue
-        # X price evidence must point to a particular public post, not a profile/search page.
-        host=(urlsplit(url).hostname or '').lower()
-        is_x=host in ('x.com','www.x.com','twitter.com','www.twitter.com','mobile.twitter.com')
-        if is_x:
-            m=re.search(r'/status/(\d+)(?:[/?#]|$)',url)
-            if not m:continue
-            url=url.split('?')[0].split('#')[0]
-        # Discovery snippet already includes the title; avoid doubling a price.
-        offers=detect_offers(h.get('snippet','')) or detect_offers(h.get('title',''))
-        if not offers:
-            continue
-        names=h.get('clinic_names',[])
+        raw=str(h.get('url',''))
+        if not valid_sns(raw):continue
+        is_x=bool(x_post_url(raw))
+        if (urlsplit(raw).hostname or '').removeprefix('www.') in ('x.com','twitter.com','mobile.twitter.com') and not is_x:continue
+        url=x_post_url(raw) if is_x else raw
+        names=list(dict.fromkeys(h.get('clinic_names',[])))
         matches={c['id']:c for n in names for c in by_name.get(norm(n),[])}
-        # Public search captions sometimes contain an existing brand without a
-        # clean name token (e.g., Korean transliteration). Require a UNIQUE
-        # complete existing clinic name in the same ad, never a fuzzy match.
-        if not matches:
+        if not matches and not names:
             searchable=norm(' '.join((h.get('title',''),h.get('snippet',''))))
-            matches={c['id']:c for key,clinics in by_name.items()
-                     if len(key)>=7 and key in searchable for c in clinics}
-        # Matching just a generic phrase, or a shared brand, is not enough.
-        if len(matches)!=1:
-            continue
+            matches={c['id']:c for key,clinics in by_name.items() if len(key)>=7 and key in searchable for c in clinics}
+        if len(matches)!=1:continue
         clinic=next(iter(matches.values()))
-        promotions=clinic.setdefault('promotions',[])
-        if any(p.get('url')==url for p in promotions):
-            continue
-        promotions.append({
-            'url':url, 'source':'X 공개 게시물' if is_x else '공개 SNS 홍보물', 'posted_date':posted_date(h),
-            'first_seen':h.get('first_seen') or disc.get('ran_at','')[:10],
-            'date_basis':'explicit' if h.get('published_at') or h.get('posted_date') else ('x_status_id' if x_status_date(url) else 'unknown'),
-            'offers':offers, 'snippet':str(h.get('snippet',''))[:350],
-            'verified':False,
-            'note':'공식 가격표와 별개의 공개 홍보물 단서. 현재 유효성·조건·일괄 처방 미확인'
-        })
-        added+=1
-    if added:
-        CAT.write_text(json.dumps(cat,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
-    print('New public SNS advertisement price leads:',added)
+        # A multi-clinic comparison cannot safely assign a price to one clinic.
+        if len({norm(n) for n in names})>1 and any(clinic['id'] not in {c['id'] for c in by_name.get(norm(n),[])} for n in names):continue
+        changed=False
+        if is_x:
+            sources=clinic.setdefault('x_discovery_sources',[])
+            if url not in sources:
+                sources.append(url);changed=True
+            if clinic.get('status')=='candidate' and not clinic.get('x_discovered'):
+                clinic['x_discovered']=True;changed=True
+        promos=clinic.setdefault('promotions',[])
+        old=next((v for v in promos if (x_post_url(v.get('url','')) or v.get('url'))==url),None)
+        if old and old.get('attributed_account'):
+            added+=changed;continue
+        text=h.get('post_text') or h.get('snippet','') or h.get('title','')
+        offers=detect_offers(text) or detect_offers(h.get('title',''))
+        # Search-result images are attached to the actual post, not an arbitrary
+        # image URL from a clinic's page. Keep independent double-OCR evidence.
+        media=[u for u in h.get('image_urls',[]) if valid_media(u)] if is_x else []
+        cache=clinic.get('x_discovery_image_checks',{}).get(url,{})
+        today=dt.datetime.now(dt.timezone(dt.timedelta(hours=9))).date().isoformat()
+        if media and (not cache or (cache.get('media')!=media) or (cache.get('status')=='error' and cache.get('checked')!=today)):
+            import requests
+            ocr_offers=[];errors=[];texts=[]
+            with requests.Session() as own:
+                for image in media:
+                    try:
+                        result=ocr_image(session or own,image)
+                        texts.append(result[0][:1800]);ocr_offers.extend(consensus_offers(result))
+                    except Exception as exc:errors.append(str(exc)[:100])
+            cache={'media':media,'status':'error' if errors else 'checked','checked':today,'offers':ocr_offers,'text':' '.join(texts)[:2400],'errors':errors}
+            clinic.setdefault('x_discovery_image_checks',{})[url]=cache
+            changed=True
+        if is_x and media and cache.get('offers') and TERM.search(text+' '+cache.get('text','')):
+            offers+=cache['offers']
+        offers=list({(v['dose'],v['pens'],v['price_yen']):v for v in offers}.values())
+        if not offers:
+            added+=changed;continue
+        record={'url':url,'source':'X 공개 검색 · 기관/게시 계정 검증 별도' if is_x else '공개 SNS 홍보물',
+                'posted_date':posted_date(h),'first_seen':h.get('first_seen') or disc.get('ran_at','')[:10],
+                'date_basis':'explicit' if h.get('published_at') or h.get('posted_date') else ('x_status_id' if x_status_date(url) else 'unknown'),
+                'offers':offers,'snippet':str(text)[:1800],'verified':False,
+                'attributed_account':False,'image_urls':media,'ocr_text':cache.get('text',''),
+                'note':'공개 게시물 참고가. 의료기관/계정·현재 유효성·조건·일괄 처방 별도 확인'}
+        if old:
+            record['first_seen']=old.get('first_seen') or record['first_seen']
+            record['offers']=list({(v['dose'],v['pens'],v['price_yen']):v for v in old.get('offers',[])+offers}.values())
+            merged={**old,**record}
+            if merged!=old:old.update(merged);changed=True
+        else:promos.append(record);changed=True
+        added+=changed
+    return added
 
 if __name__=='__main__':
     run()
