@@ -137,6 +137,57 @@ class ClinicTests(unittest.TestCase):
         self.assertEqual(self.row['website_collection']['checked_at'],DAY)
         self.assertFalse(self.row['prices'])
 
+    def test_explicit_recovery_new_layouts(self):
+        from price_explicit_recovery import recover_explicit
+        from price_integrity import trusted
+        examples=[
+            ('<table><tr><td>マンジャロ5.0mg 1ヶ月分</td><td>20,000円</td></tr></table>','5',4,20000),
+            ('<table><tr><td>マンジャロ 5.0㎎</td><td>1本￥5,500(2本～購入可)</td></tr></table>','5',1,5500),
+            ('<table><tr><td>マンジャロ5mg 1か月 30日分：4本</td><td>￥20,000<br>（税込￥22,000）</td></tr></table>','5',4,22000),
+            ('<div><h3>マンジャロ 5.0mg （維持用量）</h3><p>1ヶ月分（4本）</p><p>20,000円（税込） (1本あたり 5,000円)</p></div>','5',4,20000),
+        ]
+        for html,d,pens,raw in examples:
+            with self.subTest(html=html):
+                ev=list(recover_explicit(BeautifulSoup(html,'html.parser'),URL))
+                self.assertTrue(ev)
+                self.assertEqual((ev[0]['dose'],ev[0]['pens'],ev[0]['raw_yen']),(d,pens,raw))
+                row=dict(prices={d:ev[0]['equivalent_12']},price_evidence={d:ev[0]},price_integrity='strict_v2')
+                self.assertTrue(trusted(row,d))
+        for html in [
+            '<table><tr><td>ゼップバウンド5mg 1ヶ月分</td><td>20,000円</td></tr></table>',
+            '<table><tr><td>マンジャロ5mg 3ヶ月分</td><td>20,000円/月</td></tr></table>',
+            '<table><tr><td>マンジャロ5mg</td><td>20,000円</td></tr></table>',
+            '<table><tr><td>マンジャロ5mg 1ヶ月分</td><td>20,000円〜</td></tr></table>',
+        ]:
+            self.assertFalse(list(recover_explicit(BeautifulSoup(html,'html.parser'),URL)))
+
+    def test_official_navigation_reaches_second_level_and_partial_doses(self):
+        first=URL
+        menu='https://clinic.example/treatment'
+        target='https://clinic.example/mounjaro'
+        home='https://clinic.example/'
+        pages={
+            first:'<p>マンジャロ 5mg 4本 20,000円</p><a href="/treatment">診療案内</a>',
+            menu:'<a href="/mounjaro">マンジャロ</a>',
+            target:'<p>マンジャロ 10mg 4本 40,000円</p>',
+            home:'<p>Example Clinic</p>',
+        }
+        def fetch(session,url,root):
+            html=pages[url].encode()
+            return url,html,BeautifulSoup(html,'html.parser',from_encoding='utf-8')
+        with patch('tracker_scan.fetch_page',side_effect=fetch):
+            result=run([self.row],[self.row],DAY)[0]
+        self.assertEqual(result['status'],'checked')
+        self.assertEqual(result['pages_checked'],4)
+        self.assertEqual(published_price(self.row,'5'),60000)
+        self.assertEqual(published_price(self.row,'10'),120000)
+
+    def test_missing_product_and_price_are_distinct(self):
+        from website_prices import read_prices
+        for html,reason in [('<p>診療案内</p>','product_not_found'),
+                            ('<h2>マンジャロ</h2><p>お問い合わせください</p>','price_not_found')]:
+            self.assertEqual(read_prices(html,URL,DAY)[2]['reason'],reason)
+
     def test_yahoo_structured_media(self):
         from unittest.mock import Mock
         post={'id':'123','screenName':'clinic','url':'https://x.com/clinic/status/123','displayText':'マンジャロ',
