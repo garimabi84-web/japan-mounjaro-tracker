@@ -117,8 +117,12 @@ def collect(row, at, shared, owners):
         return result
     with requests.Session() as session:
         session.headers.update({'User-Agent':UA,'Accept-Language':'ja,ko;q=0.8'})
+        foreign_owners={h for h,ids in owners.items() if row['id'] not in ids}
+        if source and official_host(source) in foreign_owners and row['id'] not in REGISTRY and not row.get('identity_verified') and not row.get('mhlw_identity_matched'):
+            replacement=official_link(session,row['name'],exclude_hosts=foreign_owners)
+            if replacement:source=replacement
         if not source:
-            source=official_link(session,row['name'])
+            source=official_link(session,row['name'],exclude_hosts=foreign_owners)
             if not source:
                 result.update(status='unresolved',error='공식 URL 미확인')
                 return result
