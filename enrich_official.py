@@ -13,21 +13,28 @@ from discover import ROOT,CATALOG,UA,fetch_rss,fetch_bing_html,now,DOSES,potenti
 from strict_price_parser import extract_with_evidence, self_test as official_price_self_test, store_price_conflicts
 
 EXCLUDE=['sushijaro','mounjarojp','kireireport','yahoo','instagram','facebook','x.com','twitter','note.com','reddit','beauty.hotpepper','kuchikomi','a-clinic-column','seikeitimes','jihi-shohou','google.com','news.google','blogspot']
-def official_link(session,name,hint=None):
+def official_link(session,name,hint=None,exclude_hosts=()):
     # When the official-site search found a probable clinic page, try that
     # exact URL before another name lookup, but never treat its pricing as
     # verified until we actually fetch and validate the page below.
-    if hint and potential_official_site(hint):
+    if hint and potential_official_site(hint) and official_host(hint) not in exclude_hosts:
         return hint
     for q in (f'"{name}" マンジャロ 料金',f'{name} マンジャロ 3ヶ月 価格',f'"{name}" 마운자로 가격'):
         try:
             candidates=list(fetch_rss(session,q,'bing'))
             if not candidates:
                 candidates=list(fetch_bing_html(session,q))
+            usable=[]
             for title,url,desc in candidates:
-                if not potential_official_site(url):continue
+                if not potential_official_site(url) or official_host(url) in exclude_hosts:continue
                 if not re.search(r'マンジャロ|マウンジャロ|mounjaro|마운자로',title+' '+desc,re.I):continue
-                return url
+                usable.append((title,url,desc))
+            key=normalize_name(name)
+            # Prefer a result containing the actual clinic name, not merely
+            # another clinic's Mounjaro price page. Page identity is checked later.
+            exact=[u for t,u,d in usable if len(key)>=6 and key in normalize_name(t+' '+d)]
+            if exact:return exact[0]
+            if usable:return usable[0][1]
         except Exception:pass
     return None
 
