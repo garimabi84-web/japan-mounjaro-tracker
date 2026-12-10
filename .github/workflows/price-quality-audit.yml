@@ -6,7 +6,7 @@ permissions:
 jobs:
   audit:
     runs-on: ubuntu-latest
-    timeout-minutes: 65
+    timeout-minutes: 360
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -14,7 +14,7 @@ jobs:
           python-version: '3.12'
       - run: pip install -r requirements.txt playwright
       - run: python -m playwright install chromium
-      - run: python tracker_scan.py --candidates 0 --verified 100000 && python build.py && python tools/validate_site.py
+      - run: python tracker_scan.py && python build.py && python tools/validate_site.py
       - uses: actions/upload-artifact@v4
         with:
           name: website-audit
