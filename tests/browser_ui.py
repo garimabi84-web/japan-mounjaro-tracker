@@ -64,10 +64,19 @@ def main():
             assert '84,000' in text and '공홈 미확인' in text,text
             assert '가격 충돌' in text and '93,000' in text,text
             page.locator('#q').fill(dated['name'])
-            assert '84,000' in page.locator('#tbody .yen').inner_text()
+            assert '84,000' in page.locator('#tbody tr.record td:nth-child(3)').inner_text()
+            assert '72,000' in page.locator('#tbody tr.record td:nth-child(4)').inner_text()
             assert '최신 X 게시가' in page.locator('#tbody').inner_text()
             page.locator('#q').fill(web_newer['name'])
-            assert '72,000' in page.locator('#tbody .yen').inner_text()
+            assert '72,000' in page.locator('#tbody tr.record td:nth-child(4)').inner_text()
+            assert '84,000' in page.locator('#tbody tr.record td:nth-child(3)').inner_text()
+            assert '이전 X 게시가' in page.locator('#tbody').inner_text()
+            assert page.locator('#thead th').all_text_contents()==['병원명','위치','SNS 가격','공홈 가격','원문 링크']
+            assert page.locator('#tbody tr.record td').count()==5
+            assert page.locator('#tbody tr.record td:nth-child(5) a').count()==2
+            page.locator('#allmg').check()
+            assert page.locator('#tbody tr.record td').count()==5
+            page.locator('#allmg').uncheck()
             # Exercise the image bytes -> two Tesseract runs -> consensus path.
             page.set_viewport_size({'width':1400,'height':180})
             page.set_content('<body style="margin:10px;font:48px DejaVu Sans Mono;color:black;background:white">Mounjaro   10 mg   4 pens   30,000 JPY</body>')
