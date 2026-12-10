@@ -100,6 +100,25 @@ jobs:
           done
           echo "Pages artifact could not be discovered through GitHub API" >&2
           exit 1
+      - name: Wait for the commit's branch Pages build
+        # A repository configured to publish from a branch also deploys via a
+        # dynamic workflow. Publish the custom artifact after that writer finishes.
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          commit=$(git rev-parse HEAD)
+          for attempt in $(seq 1 90); do
+            status=$(gh api "repos/${GITHUB_REPOSITORY}/actions/runs?head_sha=${commit}&per_page=100" \
+              --jq '[.workflow_runs[] | select(.event=="dynamic" and .name=="pages build and deployment")] | sort_by(.id) | last | .status // "absent"')
+            case "$status" in
+              completed) echo 'Branch deployment finished'; break ;;
+              absent) if (( attempt >= 12 )); then echo 'No branch build registered'; break; fi ;;
+            esac
+            if (( attempt == 90 )); then echo 'Branch deployment still running' >&2; exit 1; fi
+            sleep 5
+          done
       - name: Deploy Pages
         id: deployment
         uses: actions/deploy-pages@v4
