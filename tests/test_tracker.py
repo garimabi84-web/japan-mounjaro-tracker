@@ -167,7 +167,7 @@ class ClinicTests(unittest.TestCase):
         target='https://clinic.example/mounjaro'
         home='https://clinic.example/'
         pages={
-            first:'<p>マンジャロ 5mg 4本 20,000円</p><a href="/treatment">診療案内</a>',
+            first:'<h1>Example Clinic</h1><p>マンジャロ 5mg 4本 20,000円</p><a href="/treatment">診療案内</a>',
             menu:'<a href="/mounjaro">マンジャロ</a>',
             target:'<p>マンジャロ 10mg 4本 40,000円</p>',
             home:'<p>Example Clinic</p>',
