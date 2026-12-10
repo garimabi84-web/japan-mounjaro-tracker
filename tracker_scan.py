@@ -100,7 +100,7 @@ def fetch_entry(session,source,root):
 def price_diagnosis(parsed, pages, truncated=False):
     reasons=[d.get('reason','') for _,_,d in parsed]
     if any(d.get('conflicts') for _,_,d in parsed):return 'conflict','복수의 공식 가격 후보'
-    if any(r=='price_evidence_unresolved' for r in reasons):return 'table_format_unconfirmed','약명·용량·금액 단서는 있으나 가격/판매 단위 연결 미확인'
+    if any(p or ev for p,ev,_ in parsed) or any(r=='price_evidence_unresolved' for r in reasons):return 'table_format_unconfirmed','약명·용량·금액 단서는 있으나 가격/판매 단위 연결 미확인'
     if any(r and r not in ('product_not_found','price_not_found') for r in reasons):
         return 'table_format_unconfirmed','공식 페이지의 적용 조건 또는 진료 경로 재확인 필요'
     if truncated:return 'navigation_incomplete','공식 관련 페이지 탐색 한도 도달; 가격표 추가 확인 필요'
