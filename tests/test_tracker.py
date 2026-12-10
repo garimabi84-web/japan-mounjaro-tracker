@@ -71,6 +71,16 @@ class ClinicTests(unittest.TestCase):
                 row=dict(prices=prices,price_evidence=proof,price_integrity='strict_v2')
                 self.assertEqual({d:v for d,v in prices.items() if published_price(row,d)},fixture['expected'])
 
+    def test_replaced_fields_and_parser_failure(self):
+        self.row['price_variants']=[{'label':'prior contract'}]
+        self.check('<p>マンジャロ 5mg 4本 20,000円</p>')
+        self.assertNotIn('price_variants',self.row)
+        self.assertTrue(self.row['price_history'][-1]['fields']['price_variants'])
+        with patch('tracker_scan.read_prices',side_effect=RuntimeError('broken page')):
+            report=self.check('<p>マンジャロ 5mg 4本 21,000円</p>',NEXT)
+        self.assertEqual(report['status'],'error')
+        self.assertEqual(published_price(self.row,'5'),60000)
+
     def test_quantity_limit(self):
         self.check('<p>マンジャロの処方は最大4本</p>')
         self.assertEqual(self.row['purchase_limit_pens'],4)

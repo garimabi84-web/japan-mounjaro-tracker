@@ -51,6 +51,10 @@ def main():
             page.locator('#dose').select_option('10')
             text=page.locator('#tbody').inner_text()
             assert '84,000' in text and '공홈 미확인' in text,text
+            second=dict(post,url='https://x.com/example/status/456',
+                        offers=[dict(dose='10',pens=4,price_yen=31000,equivalent_12=93000)])
+            conflict=page.evaluate("x=>conflictInfo(x,'10')",dict(base,promotions=[post,second]))
+            assert conflict['amounts']==[84000,93000],conflict
             # Exercise the image bytes -> two Tesseract runs -> consensus path.
             page.set_viewport_size({'width':1400,'height':180})
             page.set_content('<body style="margin:10px;font:48px DejaVu Sans Mono;color:black;background:white">Mounjaro   10 mg   4 pens   30,000 JPY</body>')

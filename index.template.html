@@ -211,21 +211,30 @@ function publicPriceBasis(x,d){
 function reviewLabel(x){return x.review_state||'가격 재검증 보류'}
 function pendingPriceAudit(x){return !!x.price_review_pending||((x.discovery==='national'||x.discovery==='auto')&&DS.some(d=>typeof x.prices?.[d]==='number'&&!isTrustedPrice(x,d)))}
 function priceInfo(x,d){let base=isTrustedPrice(x,d)?x.prices[d]:null;return {amount:base,event:null,expired:false}}
-function conflictInfo(x,d){if(typeof priceInfo(x,d).amount==='number')return null;let c=x.price_conflicts?.[d],vals=[...new Set((c?.amounts||[]).filter(v=>Number.isInteger(v)&&v>0))].sort((a,b)=>a-b);return vals.length>1?{...c,amounts:vals,minimum:vals[0]}:null}
+function conflictInfo(x,d){
+ const web=x.price_conflicts?.[d],offers=currentXOffers(x,d);
+ const amounts=new Set((web?.amounts||[]).filter(v=>Number.isInteger(v)&&v>0));
+ const xAmounts=new Set(offers.map(p=>p.amount));
+ if(xAmounts.size>1)for(const value of xAmounts)amounts.add(value);
+ const values=[...amounts].sort((a,b)=>a-b);
+ return values.length>1?{...web,amounts:values,minimum:values[0],checked_at:web?.checked_at||offers[0]?.posted,source_url:web?.source_url||offers[0]?.url}:null;
+}
+const japanDateFormat=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Tokyo'});
+function japanDay(){return japanDateFormat.format(new Date())}
 function xOfferExpiry(p){
  const s=String(p.snippet||'').normalize('NFKC');
  const limited=/期間限定|本日限定|まで|クーポン|期間限|한정|쿠폰|종료|선착순|할인\s*기간/i.test(s);
  if(!limited)return {eligible:true,end:''};
  const dates=[...s.matchAll(/(20\d{2})[年\/.\-]\s*(\d{1,2})[月\/.\-]\s*(\d{1,2})日?\s*(?:まで|迄|까지|종료)/g)].map(m=>m[1]+'-'+m[2].padStart(2,'0')+'-'+m[3].padStart(2,'0'));
  const end=dates.length===1?dates[0]:'';
- return {eligible:!!end&&end>=new Date().toISOString().slice(0,10)&&!/クーポン|쿠폰|선착순|本日限定/.test(s),end};
+ return {eligible:!!end&&end>=japanDay()&&!/クーポン|쿠폰|선착순|本日限定/.test(s),end};
 }
 function currentXOffers(x,d){
- if(x.identity_conflict)return [];
- const today=new Date();
+ if(x.identity_conflict||!x.promotions?.length)return [];
+ const today=japanDay();
  const valid=[];
  for(const p of (x.promotions||[])){
-  if(!p.attributed_account||!/^https:\/\/x\.com\/[A-Za-z0-9_]+\/status\/\d+$/.test(p.url||'')||!/^\d{4}-\d{2}-\d{2}$/.test(p.posted_date||'')||p.posted_date>today.toISOString().slice(0,10))continue;
+  if(!p.attributed_account||!/^https:\/\/x\.com\/[A-Za-z0-9_]+\/status\/\d+$/.test(p.url||'')||!/^\d{4}-\d{2}-\d{2}$/.test(p.posted_date||'')||p.posted_date>today)continue;
   // Exclude expired or ambiguous time-limited offers from current ranking.
   const expiry=xOfferExpiry(p);
   for(const v of p.offers||[]){
@@ -235,6 +244,8 @@ function currentXOffers(x,d){
  }
  if(!valid.length)return [];
  const latest=valid.reduce((day,p)=>p.posted>day?p.posted:day,'');
+ const webDate=x.price_evidence?.[d]?.source_date||x.price_effective_from;
+ if(isTrustedPrice(x,d)&&/^\d{4}-\d{2}-\d{2}$/.test(webDate||'')&&webDate<=today&&webDate>latest)return [];
  return valid.filter(p=>p.posted===latest&&p.eligible).sort((a,b)=>a.amount-b.amount);
 }
 function xRankPrice(x,d){return currentXOffers(x,d)[0]??null}
@@ -300,7 +311,7 @@ function noticeHtml(x){const ns=x.notices||[],ch=x.notice_channels||[];return '<
 function renderNotices(){const q=$('noticeq').value.toLowerCase(), only=$('noticeonly').checked;const rows=dataset().filter(x=>(!only||(x.notices||[]).length||noticeSummary(x))&&(!q||x.name.toLowerCase().includes(q)||x.id.toLowerCase().includes(q)));$('noticelist').innerHTML=rows.slice(0,100).map(x=>'<details style="margin:8px 0"><summary><b>'+escape(x.name)+'</b> · '+(x.notices||[]).length+'건 '+escape(noticeSummary(x))+'</summary>'+noticeHtml(x)+'</details>').join('')||'<p>조건에 맞는 공지 없음</p>';if(rows.length>100)$('noticelist').innerHTML+='<p>최대 100개 표시. 병원명을 검색하세요.</p>'}
 function doseAvailabilityInline(x,d){if(typeof displayPrice(x,d)==='number'||x.limited_supply_prices?.[d]?.amount>0||promotionalPrices(x,d).length)return '';const valid=DS.filter(k=>isTrustedPrice(x,k));if(!valid.length||pendingPriceAudit(x))return '';return '<div class="smalltext">'+escape(x.partial_price_verification?'해당 용량 재확인 필요':'해당 용량 가격 미공개')+'<br>확인 용량: '+valid.join(' / ')+'mg</div>'}
 function historicalPriceInline(x,d){if(typeof displayPrice(x,d)==='number')return '';let p=x.last_checked_prices?.[d];return typeof p==='number'?'<div class="smalltext">이전 확인가 '+fmt(p)+' · 현재 미검증</div>':''}
-function limitedPriceInline(x,d){let v=x.limited_supply_prices?.[d];if(!v||v.pens!==4||!Number.isInteger(v.amount)||v.amount<=0)return '';return '<div class="smalltext"><b>4펜 '+fmt(v.amount)+'</b> · '+(x.price_review_pending?'이전 확인가·재확인 필요':'단회만 접수')+'<br>12펜 일괄가 없음</div>'}
+function limitedPriceInline(x,d){let v=x.limited_supply_prices?.[d];if(!v||!Number.isInteger(v.pens)||v.pens<=0||v.pens>=12||!Number.isInteger(v.amount)||v.amount<=0)return '';return '<div class="smalltext"><b>'+v.pens+'펜 '+fmt(v.amount)+'</b> · '+(x.price_review_pending?'이전 확인가·재확인 필요':'단회만 접수')+'<br>12펜 일괄가 없음</div>'}
 function lastPriceHtml(x){const p=x.last_checked_prices||{};return (pendingPriceAudit(x)||x.partial_price_verification||x.purchase_limit_pens)&&Object.values(p).some(v=>typeof v==='number')?'<p class="smalltext"><b>이전 확인가 (현재 미검증·순위 제외)</b> '+DS.filter(d=>typeof p[d]==='number'&&(pendingPriceAudit(x)||!isTrustedPrice(x,d))).map(d=>d+'mg '+fmt(p[d])).join(' · ')+' · '+escape(x.price_review_reason||'일부 용량 재확인 필요')+'</p>':''}
 function officialPriceRefs(x){const refs=x.official_price_references||[];if(!refs.length)return '';return '<div class="smalltext"><b>공식 참고 가격 · 순위 제외</b>'+refs.map(r=>'<p>'+escape(r.label)+' · '+escape(r.unit)+' · '+escape(r.checked_at)+'<br>'+DS.filter(d=>typeof r.per_pen?.[d]==='number').map(d=>d+'mg '+fmt(r.per_pen[d])+' / 12펜 환산 '+fmt(r.per_pen[d]*12)).join(' · ')+'<br><a href="'+escape(r.source_url)+'" target="_blank" rel="noopener">공식 원문</a></p>').join('')+'</div>'}
 function officialRefInline(x,d){if(typeof displayPrice(x,d)==='number')return '';const r=(x.official_price_references||[])[0];return r&&typeof r.per_pen?.[d]==='number'?'<div class="smalltext">공식 참고가 '+fmt(r.per_pen[d]*12)+' (순위 제외)</div>':''}

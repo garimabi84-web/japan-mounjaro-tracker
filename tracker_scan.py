@@ -187,12 +187,17 @@ def store_prices(row,prices,proof,conflicts,by_dose,url,at):
     # Legacy commercial terms are preserved with their original observation only.
     for k in ('price_variants','price_total_inclusive','price_effective_from','limited_supply_prices'):
         row.pop(k,None)
+    limit=row.get('purchase_limit_pens')
+    if limit and 0<limit<12:
+        row['limited_supply_prices']={d:dict(pens=e['pens'],amount=e['raw_yen'],source_url=e['source_url'])
+                                      for d,e in proof.items() if e['pens']==limit}
     row['basis']='공식 원문 용량별 판매 단위의 12펜 환산' if proof else '공식 가격 재확인 필요'
     changed=(old!={d:row['prices'][d] for d in proof} or
              before.get('price_conflicts',{}).keys()!=row['price_conflicts'].keys() or
              {d:v.get('amounts') for d,v in before.get('price_conflicts',{}).items()}
              !={d:v['amounts'] for d,v in row['price_conflicts'].items()} or
-             any(before.get(k) for k in ('price_variants','limited_supply_prices','price_total_inclusive','price_effective_from')) or
+             any(before.get(k) for k in ('price_variants','price_total_inclusive','price_effective_from')) or
+             before.get('limited_supply_prices',{})!=row.get('limited_supply_prices',{}) or
              any(before.get('price_evidence',{}).get(d,{}).get('quote')!=e.get('quote') for d,e in proof.items()))
     if changed:
         row.setdefault('price_history',[]).append(dict(observed_at=prev_date,archived_at=at,
@@ -208,8 +213,16 @@ def run(rows,batch,at):
             owners[official_host(website(c))].add(c['id'])
     def work(row):
         trial=deepcopy(row)
-        report=collect(trial,at,shared[website(row)]>1,owners)
+        try:
+            report=collect(trial,at,shared[website(row)]>1,owners)
+        except Exception as exc:
+            # Keep other clinics in the batch runnable and discard partial parser writes.
+            trial=deepcopy(row)
+            trial['website_attempted_at']=at
+            report=dict(clinic_ids=[row['id']],name=row['name'],url=website(row),checked_at=at,
+                        status='error',error=f'{type(exc).__name__}: {exc}'[:240])
         trial['website_collection']={k:v for k,v in report.items() if k in ('status','error','url','checked_at','page_errors')}
+        row.clear()
         row.update(trial)
         return report
     with ThreadPoolExecutor(max_workers=10) as pool:
