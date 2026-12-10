@@ -40,19 +40,19 @@ def website(row):
         return hint
     return ''
 
-def queue(rows, candidate_limit, verified_limit):
-    verified, linked, names=[],[],[]
-    for row in rows:
-        if row.get('identity_conflict'):
-            continue
-        if website(row):
-            (verified if row['id'] in REGISTRY or row.get('identity_verified') or row['status']!='candidate' else linked).append(row)
-        elif row.get('discovery') in ('auto','national'):
-            names.append(row)
+def queue(rows, candidate_limit=None, verified_limit=None):
+    """Default to every catalog row; explicit limits are diagnostic only."""
     key=lambda r:(r.get('website_attempted_at',''), r.get('official_checked_at',''),r['id'])
-    # Independent budgets ensure name-only candidates and paused clinics are retried.
-    return (sorted(verified,key=key)[:verified_limit]+sorted(linked,key=key)[:candidate_limit]
-            +sorted(names,key=key)[:(max(1,candidate_limit//5) if candidate_limit else 0)])
+    if candidate_limit is None and verified_limit is None:
+        return sorted(rows,key=key)
+    verified, candidates=[],[]
+    for row in rows:
+        if not row.get('identity_conflict') and website(row) and (
+                row['id'] in REGISTRY or row.get('identity_verified') or row['status']!='candidate'):
+            verified.append(row)
+        else:
+            candidates.append(row)
+    return sorted(verified,key=key)[:verified_limit]+sorted(candidates,key=key)[:candidate_limit]
 
 def fetch_page(session,url,root):
     r=session.get(url,timeout=(8,15))
@@ -80,6 +80,9 @@ def collect(row, at, shared, owners):
     source=website(row)
     row['website_attempted_at']=at
     result={'clinic_ids':[row['id']],'name':row['name'],'url':source,'checked_at':at,'status':'error'}
+    if row.get('identity_conflict'):
+        result.update(status='unresolved',error='기관 동일성 충돌: 공식 가격 귀속 불가')
+        return result
     with requests.Session() as session:
         session.headers.update({'User-Agent':UA,'Accept-Language':'ja,ko;q=0.8'})
         if not source:
@@ -231,14 +234,27 @@ def run(rows,batch,at):
 def main():
     ap=argparse.ArgumentParser()
     ap.add_argument('--only',nargs='+')
-    ap.add_argument('--candidates',type=int,default=90)
-    ap.add_argument('--verified',type=int,default=240)
+    ap.add_argument('--candidates',type=int,default=None,help='Optional diagnostic cap; default: all candidates')
+    ap.add_argument('--verified',type=int,default=None,help='Optional diagnostic cap; default: all verified clinics')
     ap.add_argument('--dry-run',action='store_true')
     args=ap.parse_args()
     cat=json.loads(CATALOG.read_text()); rows=cat['clinics']; at=now()
     batch=([r for r in rows if r['id'] in args.only] if args.only else queue(rows,args.candidates,args.verified))
+    if any(v is not None and v<0 for v in (args.candidates,args.verified)):
+        ap.error('diagnostic caps must be nonnegative')
+    full_scan=not args.only and args.candidates is None and args.verified is None
+    if full_scan and (len(batch)!=len(rows) or Counter(c['id'] for c in batch)!=Counter(c['id'] for c in rows)):
+        raise RuntimeError('Full catalog queue coverage mismatch')
+    print(f'Website price audit: {len(batch)}/{len(rows)} catalog rows',flush=True)
     results=run(rows,batch,at)
-    print(json.dumps(Counter(r['status'] for r in results)),flush=True)
+    expected=Counter(c['id'] for c in batch)
+    completed=Counter(i for r in results for i in r['clinic_ids'])
+    if expected!=completed:
+        raise RuntimeError('Website price audit result coverage mismatch')
+    coverage=dict(full_scan=full_scan,registered=len(rows),attempted=len(results),
+                  unattempted=len(rows)-len(results),statuses=dict(Counter(r['status'] for r in results)),
+                  verified=sum(r.get('price_refresh')=='verified' for r in results))
+    print(json.dumps(coverage,ensure_ascii=False),flush=True)
     if args.dry_run:
         for c,r in zip(batch,results):
             print(c['id'],r['status'],r.get('error',''),list(c.get('price_evidence',{})))
@@ -256,7 +272,7 @@ def main():
                 pending.setdefault(url,dict(since=at,name=r['name']))
     state['ran_at']=at
     save(CATALOG,cat); save(state_path,state)
-    save(ROOT/'price_audit.json',dict(ran_at=at,results=results))
+    save(ROOT/'price_audit.json',dict(ran_at=at,coverage=coverage,results=results))
     display=ROOT/'monitor.js'
     prev=json.loads(display.read_text().strip().removeprefix('window.__PRICE_WATCH__ = ').removesuffix(';'))
     done={c['id'] for c in batch}
