@@ -1,5 +1,5 @@
 {
-  "ran_at": "2026-12-10T23:08:22+09:00",
+  "ran_at": "2026-12-11T00:12:50+09:00",
   "source_status": [
     {
       "source": "bing_html",
@@ -29,7 +29,7 @@
       "source": "bing_html",
       "query": "マンジャロ 12本 3ヶ月 外国人 処方",
       "ok": true,
-      "items": 10,
+      "items": 0,
       "qualified": 0,
       "fallback": true
     },
@@ -42,18 +42,18 @@
       "fallback": true
     },
     {
-      "source": "bing_html",
+      "source": "bing_rss",
       "query": "마운자로 일본 병원 예약 할인 3개월",
       "ok": true,
-      "items": 0,
-      "qualified": 0,
-      "fallback": true
+      "items": 7,
+      "qualified": 1,
+      "fallback": false
     },
     {
       "source": "bing_rss",
       "query": "일본 마운자로 한국인 처방 클리닉 호텔 배송",
       "ok": true,
-      "items": 10,
+      "items": 7,
       "qualified": 0,
       "fallback": false
     },
@@ -61,7 +61,7 @@
       "source": "bing_html",
       "query": "일본 마운자로 한국인 처방 클리닉 호텔 배송",
       "ok": true,
-      "items": 10,
+      "items": 7,
       "qualified": 0,
       "fallback": true
     },
@@ -69,7 +69,7 @@
       "source": "bing_rss",
       "query": "일본 마운자로 병원 SNS 이벤트 10mg",
       "ok": true,
-      "items": 10,
+      "items": 7,
       "qualified": 0,
       "fallback": false
     },
@@ -77,7 +77,7 @@
       "source": "bing_html",
       "query": "일본 마운자로 병원 SNS 이벤트 10mg",
       "ok": true,
-      "items": 10,
+      "items": 7,
       "qualified": 0,
       "fallback": true
     },
@@ -109,7 +109,7 @@
       "source": "bing_rss",
       "query": "일본 마운자로 신규 클리닉 개원",
       "ok": true,
-      "items": 10,
+      "items": 7,
       "qualified": 0,
       "fallback": false
     },
@@ -117,7 +117,7 @@
       "source": "bing_html",
       "query": "일본 마운자로 신규 클리닉 개원",
       "ok": true,
-      "items": 10,
+      "items": 7,
       "qualified": 0,
       "fallback": true
     },
@@ -133,7 +133,7 @@
       "source": "bing_rss",
       "query": "일본 마운자로 병원 신규 예약",
       "ok": true,
-      "items": 10,
+      "items": 7,
       "qualified": 0,
       "fallback": false
     },
@@ -141,7 +141,7 @@
       "source": "bing_html",
       "query": "일본 마운자로 병원 신규 예약",
       "ok": true,
-      "items": 10,
+      "items": 7,
       "qualified": 0,
       "fallback": true
     },
@@ -162,18 +162,26 @@
       "fallback": true
     },
     {
-      "source": "bing_html",
+      "source": "bing_rss",
       "query": "site:x.com 마운자로 일본 가격",
       "ok": true,
-      "items": 0,
+      "items": 7,
+      "qualified": 5,
+      "fallback": false
+    },
+    {
+      "source": "bing_rss",
+      "query": "site:x.com 마운자로 가격 인상 클리닉",
+      "ok": true,
+      "items": 7,
       "qualified": 0,
-      "fallback": true
+      "fallback": false
     },
     {
       "source": "bing_html",
       "query": "site:x.com 마운자로 가격 인상 클리닉",
       "ok": true,
-      "items": 0,
+      "items": 7,
       "qualified": 0,
       "fallback": true
     },
@@ -181,7 +189,7 @@
       "source": "bing_html",
       "query": "site:x.com マンジャロ 10mg 12本 料金",
       "ok": true,
-      "items": 10,
+      "items": 0,
       "qualified": 0,
       "fallback": true
     },
@@ -197,7 +205,7 @@
       "source": "bing_html",
       "query": "site:x.com マンジャロ 期間限定 クリニック 価格",
       "ok": true,
-      "items": 0,
+      "items": 10,
       "qualified": 0,
       "fallback": true
     },
@@ -216,14 +224,6 @@
       "items": 0,
       "qualified": 0,
       "fallback": true
-    },
-    {
-      "source": "bing_rss",
-      "query": "site:instagram.com マンジャロ 3ヶ月 予約",
-      "ok": true,
-      "items": 1,
-      "qualified": 0,
-      "fallback": false
     },
     {
       "source": "bing_html",
@@ -258,28 +258,12 @@
       "fallback": true
     },
     {
-      "source": "bing_rss",
-      "query": "マンジャロ 韓国人 旅行者 クリニック 長野 予約",
-      "ok": true,
-      "items": 10,
-      "qualified": 0,
-      "fallback": false
-    },
-    {
       "source": "bing_html",
       "query": "マンジャロ 韓国人 旅行者 クリニック 長野 予約",
       "ok": true,
       "items": 0,
       "qualified": 0,
       "fallback": true
-    },
-    {
-      "source": "official_site_search",
-      "query": "マンジャロ 10mg 料金 4本 クリニック",
-      "ok": true,
-      "items": 10,
-      "qualified": 0,
-      "fallback": false
     },
     {
       "source": "official_site_search",
@@ -293,17 +277,17 @@
       "source": "official_site_search",
       "query": "マンジャロ 12本 3ヶ月 料金 クリニック",
       "ok": true,
-      "items": 0,
-      "qualified": 0,
-      "fallback": true
-    },
-    {
-      "source": "official_site_search",
-      "query": "マンジャロ 自由診療 料金表 クリニック",
-      "ok": true,
       "items": 10,
       "qualified": 0,
       "fallback": false
+    },
+    {
+      "source": "official_site_search",
+      "query": "マンジャロ 12本 3ヶ月 料金 クリニック",
+      "ok": true,
+      "items": 0,
+      "qualified": 0,
+      "fallback": true
     },
     {
       "source": "official_site_search",
@@ -317,7 +301,7 @@
       "source": "official_site_search",
       "query": "マンジャロ 2.5mg 5mg 7.5mg 10mg 料金表",
       "ok": true,
-      "items": 0,
+      "items": 10,
       "qualified": 0,
       "fallback": true
     },
@@ -349,7 +333,7 @@
       "source": "official_site_search",
       "query": "일본 마운자로 클리닉 가격 공식 홈페이지",
       "ok": true,
-      "items": 10,
+      "items": 7,
       "qualified": 0,
       "fallback": false
     },
@@ -357,7 +341,7 @@
       "source": "official_site_search",
       "query": "일본 마운자로 클리닉 가격 공식 홈페이지",
       "ok": true,
-      "items": 10,
+      "items": 7,
       "qualified": 0,
       "fallback": true
     },
@@ -381,7 +365,7 @@
       "source": "official_site_search",
       "query": "マンジャロ 10mg 価格 長崎 医院",
       "ok": true,
-      "items": 10,
+      "items": 1,
       "qualified": 0,
       "fallback": true
     },
@@ -530,7 +514,7 @@
       "source": "yahoo_x",
       "query": "マンジャロ 価格",
       "ok": true,
-      "items": 29,
+      "items": 30,
       "qualified": 5
     },
     {
@@ -551,8 +535,8 @@
       "source": "yahoo_x",
       "query": "マンジャロ 処方",
       "ok": true,
-      "items": 32,
-      "qualified": 6
+      "items": 31,
+      "qualified": 5
     },
     {
       "source": "yahoo_x",
@@ -572,7 +556,7 @@
       "source": "yahoo_x",
       "query": "マンジャロ 韓国人",
       "ok": true,
-      "items": 34,
+      "items": 33,
       "qualified": 4
     },
     {
@@ -628,7 +612,7 @@
       "source": "yahoo_x",
       "query": "マンジャロ 7.5mg 価格",
       "ok": true,
-      "items": 25,
+      "items": 26,
       "qualified": 9
     },
     {
@@ -683,24 +667,20 @@
     {
       "source": "google_news",
       "query": "マンジャロ 韓国人 クリニック 値段 予約",
-      "ok": true,
-      "items": 25,
-      "qualified": 1,
-      "fallback": false
+      "ok": false,
+      "reason": "429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=%E3%83%9E%E3%83%B3"
     },
     {
       "source": "google_news",
       "query": "マンジャロ 訪日外国人 クリニック 新規 価格",
-      "ok": true,
-      "items": 9,
-      "qualified": 0,
-      "fallback": false
+      "ok": false,
+      "reason": "429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=%E3%83%9E%E3%83%B3"
     },
     {
       "source": "google_news",
       "query": "マンジャロ クリニック 韓国語 ホテル 配送",
       "ok": true,
-      "items": 11,
+      "items": 12,
       "qualified": 0,
       "fallback": false
     },
@@ -789,21 +769,13 @@
       "items": 5
     }
   ],
-  "hits_this_run": 309,
+  "hits_this_run": 313,
   "channel_counts": {
     "official": 4,
-    "sns": 108,
-    "web": 197
+    "sns": 107,
+    "web": 202
   },
-  "new_candidates": [
-    {
-      "id": "found-ddb8916a83eb",
-      "name": "現在最安値のクリニック",
-      "source_url": "https://x.com/online_care_jp/status/2131018633497460965",
-      "source": "yahoo_x",
-      "channel": "sns"
-    }
-  ],
+  "new_candidates": [],
   "archive": [
     {
       "key": "aa5890a7b9fcbdfd349f",
@@ -3418,92 +3390,6 @@
       }
     },
     {
-      "key": "805b50e590bf34217932",
-      "hit": {
-        "url": "https://almond.clinic/column/ko/18145/",
-        "title": "일본 마운자로 가격: 세금·진료비 포함 총액, 용량별 1개월·3개월 (2026년) | 아몬드클리닉 도쿄",
-        "snippet": "일본 마운자로 가격: 세금·진료비 포함 총액, 용량별 1개월·3개월 (2026년) | 아몬드클리닉 도쿄 일본 마운자로 (스시자로) 가격을 세금·진료비까지 포함한 총액으로 정리했습니다. 아몬드클리닉 (도쿄) 2.5mg 1개월분 16,500엔·진료비 0엔, 3개월 플랜 46,500엔부터, 스타터 3개월 69,500엔. 금액을 볼 때 확인할 5가지와 실제 총액 예시도 함께 안내합니다.",
-        "clinic_names": [
-          "아몬드클리닉"
-        ],
-        "channel": "web",
-        "source": "bing_rss",
-        "query": "site:x.com 마운자로 일본 가격",
-        "event": null,
-        "first_seen": "2026-12-10T16:08:09+09:00",
-        "last_seen": "2026-12-10T22:08:39+09:00"
-      }
-    },
-    {
-      "key": "bcf9fa32be5db65c6f12",
-      "hit": {
-        "url": "https://m.blog.naver.com/lifeistoy/224357151528",
-        "title": "일본 마운자로 구매 총정리: 가격, 처방 방법, 장소 및 세관규제 : 네이버 블로그",
-        "snippet": "일본 마운자로 구매 총정리: 가격, 처방 방법, 장소 및 세관규제 : 네이버 블로그 일본에서 마운자로 (Mounjaro)를 처방받는 가장 큰 이유는 가격 차이 때문입니다. 한국에서는 비급여 처방 시 1개월 (4주) 기준 약 30~40만 원대에 형성되어 있는 반면, 일본 현지 비만 클리닉이나 자유 진료 병원에서는 훨씬 저렴하게 형성되어 있습니다.",
-        "clinic_names": [
-          "일본 현지 비만 클리닉",
-          "자유 진료 병원"
-        ],
-        "channel": "web",
-        "source": "bing_rss",
-        "query": "site:x.com 마운자로 일본 가격",
-        "event": null,
-        "first_seen": "2026-12-10T16:08:09+09:00",
-        "last_seen": "2026-12-10T22:08:39+09:00"
-      }
-    },
-    {
-      "key": "ae98f2451312cac240f9",
-      "hit": {
-        "url": "https://medisise.co.kr/mounjaro/japan",
-        "title": "스시자로 지도 — 일본 마운자로 가격·클리닉 71곳 (도쿄·오사카·후쿠오카)",
-        "snippet": "스시자로 지도 — 일본 마운자로 가격·클리닉 71곳 (도쿄·오사카·후쿠오카) 일본 마운자로 (스시자로) 가격을 지도로 비교해요. 도쿄·오사카·교토·후쿠오카·나고야·삿포로·센다이·오키나와 클리닉 71곳의 공식 공개 가격 (2.5mg 4주 최저 ¥9,000)과 원화 환산, 한국 가격 비교, 한국 반입 규정까지 정리했어요.",
-        "clinic_names": [
-          "오키나와 클리닉"
-        ],
-        "channel": "web",
-        "source": "bing_rss",
-        "query": "site:x.com 마운자로 일본 가격",
-        "event": null,
-        "first_seen": "2026-12-10T16:08:09+09:00",
-        "last_seen": "2026-12-10T22:08:39+09:00"
-      }
-    },
-    {
-      "key": "cb0027f313fafeac1df0",
-      "hit": {
-        "url": "https://blog.naver.com/ourfive/224387715988",
-        "title": "2026 일본 마운자로 구매 총정리 가이드 엔저에 3개월치 사오면 이득일까? 가격 비교·여행비·반입 절차 총정리",
-        "snippet": "2026 일본 마운자로 구매 총정리 가이드 엔저에 3개월치 사오면 이득일까? 가격 비교·여행비·반입 절차 총정리 일본 마운자로 가격이 한국보다 저렴하다는 이야기를 듣고 엔저일 때 일본에서 처방받아 오는 것이 이득인지 궁금해하는 분들이 많습니다. 실제로 2026년 현재 일본 일부 자유진료 클리닉의 마운자로 가격은 국내 비급여 가격보다 낮습니다.",
-        "clinic_names": [
-          "현재 일본 일부 자유진료 클리닉"
-        ],
-        "channel": "web",
-        "source": "bing_rss",
-        "query": "site:x.com 마운자로 일본 가격",
-        "event": null,
-        "first_seen": "2026-12-10T16:08:09+09:00",
-        "last_seen": "2026-12-10T22:08:39+09:00"
-      }
-    },
-    {
-      "key": "37b15ee464f97de894fe",
-      "hit": {
-        "url": "https://mounjarojp.com/",
-        "title": "일본 마운자로 가격비교 | 마운자로인덱스",
-        "snippet": "일본 마운자로 가격비교 | 마운자로인덱스 일본 클리닉의 마운자로 공개 가격을 같은 용량·수량·진료방식으로 비교하세요. 예약 가능 확인 상태, 공식 출처와 확인일, 병원 주소와 지도를 함께 제공합니다.",
-        "clinic_names": [
-          "일본 클리닉"
-        ],
-        "channel": "web",
-        "source": "bing_rss",
-        "query": "site:x.com 마운자로 일본 가격",
-        "event": null,
-        "first_seen": "2026-12-10T16:08:09+09:00",
-        "last_seen": "2026-12-10T22:08:39+09:00"
-      }
-    },
-    {
       "key": "a6471a7bfdae888f451a",
       "hit": {
         "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE5jVW5HWHozSnI0UklJZlhfTDdiUG5fM04wVDJfbzdmbm9sOUYwR1JxRUx4MHM3THdBZHRvUW5aNlRWblR5YThwU3E3cmpxdw?oc=5",
@@ -3602,6 +3488,151 @@
       }
     },
     {
+      "key": "7dd991163697eb8ba2a6",
+      "hit": {
+        "url": "https://x.com/stella_beauty_c/status/2130931219479376243",
+        "title": "Stella",
+        "snippet": "Stella 【東京・新宿　マンジャロ診療案内】 マンジャロ2.5mg・5mg・7.5mgの診療相談を受け付けております。 処方の可否・用量・処方期間は医師の診察後に決定いたします。 📍新宿駅南口徒歩8分 📍新宿ワシントンホテル徒歩1分 Stella Beauty Clinic #マンジャロ #東京 #新宿 https://t.co/liCGnVVgLd",
+        "clinic_names": [
+          "Stella Beauty Clinic"
+        ],
+        "channel": "sns",
+        "source": "yahoo_x",
+        "query": "マンジャロ 処方",
+        "event": null,
+        "image_urls": [
+          "https://rts-pctr.c.yimg.jp/BgIFgYJGVIVv8u0nVJvw8B2FauAYMF4jOP5zFJAV4i6hjVpND1OjWZ7RVcmujne-Eua4UAEsmm-2Lz3CsVnsVgSXDbkRnkbbZnie_36qrSdLHF2aotEGlEbSemDli_fSPpbVSK9obxSynzg0KA8u694W-InM9dtAtK6BZ5OMX0DpDhFU2rWilNXkmSQDJ6IE7N7crXKffoAui10KoxLm9A==",
+          "https://rts-pctr.c.yimg.jp/BgIFgYJGVIVv8u0nVJvw8B2FauAYMF4jOP5zFJAV4i6hjVpND1OjWZ7RVcmujne-pTA90GcxOsANJGhNPdOwlrbO-fH0dKvT1SbuXvAuNuw5hw5hIWvgK9kirWmMRKvgKPwZZSys1MxHUwCHFjCV_UhxfT-lMCBcq6Ctu1MOhc5_HoFmmOYKSqegM4bHYfqiazbkNwlS-pXuIRFoNO1RCA=="
+        ],
+        "post_text": "【東京・新宿　マンジャロ診療案内】 マンジャロ2.5mg・5mg・7.5mgの診療相談を受け付けております。 処方の可否・用量・処方期間は医師の診察後に決定いたします。 📍新宿駅南口徒歩8分 📍新宿ワシントンホテル徒歩1分 Stella Beauty Clinic #マンジャロ #東京 #新宿 https://t.co/liCGnVVgLd",
+        "publisher_name": "Stella",
+        "first_seen": "2026-12-10T22:08:39+09:00",
+        "last_seen": "2026-12-10T23:08:21+09:00"
+      }
+    },
+    {
+      "key": "0f00afbb4be4fda31e74",
+      "hit": {
+        "url": "https://x.com/_10040305_/status/2130821429356810263",
+        "title": "🫧",
+        "snippet": "🫧 結局マンジャロいつものところで再診で予約なし、オンライン診察なし、LINEの問診票送信で、5mg1ヶ月全て込みで15950円で買った！(まとめ買いだともうちょっと安い)いつまでも頼ってられないからこれでもうマンジャロ人生終わりにする！これで買うの最後！",
+        "clinic_names": [],
+        "channel": "sns",
+        "source": "yahoo_x",
+        "query": "マンジャロ 予約",
+        "event": null,
+        "image_urls": [],
+        "post_text": "結局マンジャロいつものところで再診で予約なし、オンライン診察なし、LINEの問診票送信で、5mg1ヶ月全て込みで15950円で買った！(まとめ買いだともうちょっと安い)いつまでも頼ってられないからこれでもうマンジャロ人生終わりにする！これで買うの最後！",
+        "publisher_name": "🫧",
+        "first_seen": "2026-12-10T22:08:39+09:00",
+        "last_seen": "2026-12-10T23:08:21+09:00"
+      }
+    },
+    {
+      "key": "f5869a028b6c729ceb56",
+      "hit": {
+        "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE1Cdzh2MU44Zzl1cmZUbkY3MWVLYnFlTUFPMGllUHc4cnBzdlM4M09kdTgwX1lUdHFRTWlRdlFDM3dzQ24wZ0pTMkt5a25HOUwwQU9xZ0x0QzVKckNhTXQ4?oc=5",
+        "title": "「“お土産”感覚はやめて」韓国人の“マンジャロ”ブーム関西にも 「買えるクリニック」まとめた“スシジャロマップ”も… 新たな顧客の獲得に動く関西のクリニックも 2型糖尿病患者からは不安の声 - FNNプライムオンライン",
+        "snippet": "「“お土産”感覚はやめて」韓国人の“マンジャロ”ブーム関西にも 「買えるクリニック」まとめた“スシジャロマップ”も… 新たな顧客の獲得に動く関西のクリニックも 2型糖尿病患者からは不安の声 - FNNプライムオンライン 「“お土産”感覚はやめて」韓国人の“マンジャロ”ブーム関西にも 「買えるクリニック」まとめた“スシジャロマップ”も… 新たな顧客の獲得に動く関西のクリニックも 2型糖尿病患者からは不安の声 FNNプライムオンライン",
+        "clinic_names": [
+          "買えるクリニック",
+          "新たな顧客の獲得に動く関西のクリニック"
+        ],
+        "channel": "web",
+        "source": "google_news",
+        "query": "マンジャロ 韓国人 クリニック 値段 予約",
+        "event": null,
+        "first_seen": "2026-12-10T23:08:21+09:00",
+        "last_seen": "2026-12-10T23:08:21+09:00"
+      }
+    },
+    {
+      "key": "805b50e590bf34217932",
+      "hit": {
+        "url": "https://almond.clinic/column/ko/18145/",
+        "title": "일본 마운자로 가격: 세금·진료비 포함 총액, 용량별 1개월·3개월 (2026년) | 아몬드클리닉 도쿄",
+        "snippet": "일본 마운자로 가격: 세금·진료비 포함 총액, 용량별 1개월·3개월 (2026년) | 아몬드클리닉 도쿄 일본 마운자로 (스시자로) 가격을 세금·진료비까지 포함한 총액으로 정리했습니다. 아몬드클리닉 (도쿄) 2.5mg 1개월분 16,500엔·진료비 0엔, 3개월 플랜 46,500엔부터, 스타터 3개월 69,500엔. 금액을 볼 때 확인할 5가지와 실제 총액 예시도 함께 안내합니다.",
+        "clinic_names": [
+          "아몬드클리닉"
+        ],
+        "channel": "web",
+        "source": "bing_rss",
+        "query": "site:x.com 마운자로 일본 가격",
+        "event": null,
+        "first_seen": "2026-12-10T16:08:09+09:00",
+        "last_seen": "2026-12-11T00:12:50+09:00"
+      }
+    },
+    {
+      "key": "bcf9fa32be5db65c6f12",
+      "hit": {
+        "url": "https://m.blog.naver.com/lifeistoy/224357151528",
+        "title": "일본 마운자로 구매 총정리: 가격, 처방 방법, 장소 및 세관규제 : 네이버 블로그",
+        "snippet": "일본 마운자로 구매 총정리: 가격, 처방 방법, 장소 및 세관규제 : 네이버 블로그 일본에서 마운자로 (Mounjaro)를 처방받는 가장 큰 이유는 가격 차이 때문입니다. 한국에서는 비급여 처방 시 1개월 (4주) 기준 약 30~40만 원대에 형성되어 있는 반면, 일본 현지 비만 클리닉이나 자유 진료 병원에서는 훨씬 저렴하게 형성되어 있습니다.",
+        "clinic_names": [
+          "일본 현지 비만 클리닉",
+          "자유 진료 병원"
+        ],
+        "channel": "web",
+        "source": "bing_rss",
+        "query": "site:x.com 마운자로 일본 가격",
+        "event": null,
+        "first_seen": "2026-12-10T16:08:09+09:00",
+        "last_seen": "2026-12-11T00:12:50+09:00"
+      }
+    },
+    {
+      "key": "ae98f2451312cac240f9",
+      "hit": {
+        "url": "https://medisise.co.kr/mounjaro/japan",
+        "title": "스시자로 지도 — 일본 마운자로 가격·클리닉 71곳 (도쿄·오사카·후쿠오카)",
+        "snippet": "스시자로 지도 — 일본 마운자로 가격·클리닉 71곳 (도쿄·오사카·후쿠오카) 일본 마운자로 (스시자로) 가격을 지도로 비교해요. 도쿄·오사카·교토·후쿠오카·나고야·삿포로·센다이·오키나와 클리닉 71곳의 공식 공개 가격 (2.5mg 4주 최저 ¥9,000)과 원화 환산, 한국 가격 비교, 한국 반입 규정까지 정리했어요.",
+        "clinic_names": [
+          "오키나와 클리닉"
+        ],
+        "channel": "web",
+        "source": "bing_rss",
+        "query": "site:x.com 마운자로 일본 가격",
+        "event": null,
+        "first_seen": "2026-12-10T16:08:09+09:00",
+        "last_seen": "2026-12-11T00:12:50+09:00"
+      }
+    },
+    {
+      "key": "cb0027f313fafeac1df0",
+      "hit": {
+        "url": "https://blog.naver.com/ourfive/224387715988",
+        "title": "2026 일본 마운자로 구매 총정리 가이드 엔저에 3개월치 사오면 이득일까? 가격 비교·여행비·반입 절차 총정리",
+        "snippet": "2026 일본 마운자로 구매 총정리 가이드 엔저에 3개월치 사오면 이득일까? 가격 비교·여행비·반입 절차 총정리 일본 마운자로 가격이 한국보다 저렴하다는 이야기를 듣고 엔저일 때 일본에서 처방받아 오는 것이 이득인지 궁금해하는 분들이 많습니다. 실제로 2026년 현재 일본 일부 자유진료 클리닉의 마운자로 가격은 국내 비급여 가격보다 낮습니다.",
+        "clinic_names": [
+          "현재 일본 일부 자유진료 클리닉"
+        ],
+        "channel": "web",
+        "source": "bing_rss",
+        "query": "site:x.com 마운자로 일본 가격",
+        "event": null,
+        "first_seen": "2026-12-10T16:08:09+09:00",
+        "last_seen": "2026-12-11T00:12:50+09:00"
+      }
+    },
+    {
+      "key": "37b15ee464f97de894fe",
+      "hit": {
+        "url": "https://mounjarojp.com/",
+        "title": "일본 마운자로 가격비교 | 마운자로인덱스",
+        "snippet": "일본 마운자로 가격비교 | 마운자로인덱스 일본 클리닉의 마운자로 공개 가격을 같은 용량·수량·진료방식으로 비교하세요. 예약 가능 확인 상태, 공식 출처와 확인일, 병원 주소와 지도를 함께 제공합니다.",
+        "clinic_names": [
+          "일본 클리닉"
+        ],
+        "channel": "web",
+        "source": "bing_rss",
+        "query": "site:x.com 마운자로 일본 가격",
+        "event": null,
+        "first_seen": "2026-12-10T16:08:09+09:00",
+        "last_seen": "2026-12-11T00:12:50+09:00"
+      }
+    },
+    {
       "key": "f79138e6318ad613afe3",
       "hit": {
         "url": "https://jmhealth.co.kr/%EB%A7%88%EC%9A%B4%EC%9E%90%EB%A1%9C-6%EA%B0%9C%EC%9B%94-%ED%9B%84%EA%B8%B0-%EC%9D%98%EC%82%AC%EA%B0%80-%EC%A7%81%EC%A0%91-%EB%A7%9E%EA%B3%A0-%EA%B2%AA%EC%9D%80-%ED%9A%A8%EA%B3%BC%C2%B7/",
@@ -3615,7 +3646,7 @@
         "query": "마운자로 일본 병원 예약 할인 3개월",
         "event": null,
         "first_seen": "2026-12-10T22:08:39+09:00",
-        "last_seen": "2026-12-10T22:08:39+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -3630,10 +3661,10 @@
         "channel": "official",
         "source": "official_site_search",
         "official_url_hint": "https://osaka-bc.com/menu/mounjaro/",
-        "query": "マンジャロ 自由診療 料金表 クリニック",
+        "query": "マンジャロ 外国人 処方 料金 クリニック",
         "event": null,
         "first_seen": "2026-11-30T18:15:34+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -3648,10 +3679,10 @@
         "channel": "official",
         "source": "official_site_search",
         "official_url_hint": "https://mulbell.online/medical-diet/mounjaro/",
-        "query": "マンジャロ 外国人 処方 料金 クリニック",
+        "query": "マンジャロ 自由診療 料金表 クリニック",
         "event": null,
         "first_seen": "2026-11-21T11:52:14+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -3669,7 +3700,7 @@
         "query": "マンジャロ 10mg 価格 月額 医療ダイエット",
         "event": null,
         "first_seen": "2026-12-09T15:55:44+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -3686,7 +3717,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-11-21T11:14:01+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -3703,7 +3734,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-11-21T11:14:01+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -3721,7 +3752,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-11-21T11:14:01+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -3739,7 +3770,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-11-21T11:14:01+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -3757,7 +3788,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-11-21T11:14:01+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -3775,7 +3806,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-11-21T11:14:01+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -3793,7 +3824,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-11-21T11:14:01+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -3811,7 +3842,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-11-21T11:14:01+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -3828,7 +3859,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-11-21T11:14:01+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -3846,7 +3877,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-11-21T11:14:01+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -3864,7 +3895,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-11-21T11:14:01+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -3882,7 +3913,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-11-21T11:14:01+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -3900,7 +3931,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-11-21T11:14:01+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -3918,7 +3949,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-11-21T11:14:01+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -3936,7 +3967,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-11-21T11:14:01+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -3953,7 +3984,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-11-30T17:19:02+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -3970,7 +4001,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -3987,7 +4018,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -4004,7 +4035,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -4021,7 +4052,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -4038,7 +4069,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -4055,7 +4086,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -4072,7 +4103,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -4089,7 +4120,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -4106,7 +4137,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -4123,7 +4154,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -4140,7 +4171,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -4158,7 +4189,7 @@
         "query": "マンジャロ 10mg 料金 4本 クリニック",
         "event": null,
         "first_seen": "2026-11-30T12:59:39+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -4175,7 +4206,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -4192,7 +4223,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -4211,7 +4242,7 @@
         "event": null,
         "official_url_hint": "",
         "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -4229,7 +4260,7 @@
         "event": null,
         "official_url_hint": "",
         "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -4247,7 +4278,7 @@
         "event": null,
         "official_url_hint": "",
         "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -4265,7 +4296,7 @@
         "event": null,
         "official_url_hint": "",
         "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -4283,7 +4314,7 @@
         "event": null,
         "official_url_hint": "",
         "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -4301,7 +4332,7 @@
         "event": null,
         "official_url_hint": "",
         "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -4319,7 +4350,7 @@
         "event": null,
         "official_url_hint": "",
         "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -4337,7 +4368,7 @@
         "event": null,
         "official_url_hint": "",
         "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -4355,7 +4386,7 @@
         "event": null,
         "official_url_hint": "",
         "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -4373,7 +4404,7 @@
         "event": null,
         "official_url_hint": "",
         "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -4391,7 +4422,7 @@
         "event": null,
         "official_url_hint": "",
         "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -4409,7 +4440,7 @@
         "event": null,
         "official_url_hint": "",
         "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -4427,7 +4458,7 @@
         "event": null,
         "official_url_hint": "",
         "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -4445,7 +4476,7 @@
         "event": null,
         "official_url_hint": "",
         "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -4463,7 +4494,7 @@
         "event": null,
         "official_url_hint": "",
         "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -4481,7 +4512,7 @@
         "event": null,
         "official_url_hint": "",
         "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -4499,7 +4530,7 @@
         "event": null,
         "official_url_hint": "",
         "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -4517,7 +4548,7 @@
         "event": null,
         "official_url_hint": "",
         "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -4535,7 +4566,7 @@
         "event": null,
         "official_url_hint": "",
         "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -4553,7 +4584,7 @@
         "event": null,
         "official_url_hint": "",
         "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -4571,7 +4602,7 @@
         "event": null,
         "official_url_hint": "",
         "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -4589,7 +4620,7 @@
         "event": null,
         "official_url_hint": "",
         "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -4607,7 +4638,7 @@
         "event": null,
         "official_url_hint": "",
         "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -4625,7 +4656,7 @@
         "event": null,
         "official_url_hint": "",
         "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -4643,7 +4674,7 @@
         "event": null,
         "official_url_hint": "",
         "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -4661,7 +4692,7 @@
         "event": null,
         "official_url_hint": "",
         "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -4679,7 +4710,7 @@
         "event": null,
         "official_url_hint": "",
         "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -4697,7 +4728,7 @@
         "event": null,
         "official_url_hint": "",
         "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -4715,7 +4746,7 @@
         "event": null,
         "official_url_hint": "",
         "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -4733,7 +4764,7 @@
         "event": null,
         "official_url_hint": "",
         "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -4751,7 +4782,7 @@
         "event": null,
         "official_url_hint": "",
         "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -4769,7 +4800,7 @@
         "event": null,
         "official_url_hint": "",
         "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -4787,7 +4818,7 @@
         "event": null,
         "official_url_hint": "",
         "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -4805,7 +4836,7 @@
         "event": null,
         "official_url_hint": "",
         "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -4823,7 +4854,7 @@
         "event": null,
         "official_url_hint": "",
         "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -4841,7 +4872,7 @@
         "event": null,
         "official_url_hint": "",
         "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -4859,7 +4890,7 @@
         "event": null,
         "official_url_hint": "",
         "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -4877,7 +4908,7 @@
         "event": null,
         "official_url_hint": "",
         "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -4895,7 +4926,7 @@
         "event": null,
         "official_url_hint": "",
         "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -4913,7 +4944,7 @@
         "event": null,
         "official_url_hint": "",
         "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -4931,7 +4962,7 @@
         "event": null,
         "official_url_hint": "",
         "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -4949,7 +4980,7 @@
         "event": null,
         "official_url_hint": "",
         "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -4967,7 +4998,7 @@
         "event": null,
         "official_url_hint": "",
         "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -4985,7 +5016,7 @@
         "event": null,
         "official_url_hint": "",
         "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -5003,7 +5034,7 @@
         "event": null,
         "official_url_hint": "",
         "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -5021,7 +5052,7 @@
         "event": null,
         "official_url_hint": "",
         "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -5039,7 +5070,7 @@
         "event": null,
         "official_url_hint": "",
         "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -5057,7 +5088,7 @@
         "event": null,
         "official_url_hint": "",
         "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -5075,7 +5106,7 @@
         "event": null,
         "official_url_hint": "",
         "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -5093,7 +5124,7 @@
         "event": null,
         "official_url_hint": "",
         "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -5111,7 +5142,7 @@
         "event": null,
         "official_url_hint": "",
         "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -5129,7 +5160,7 @@
         "event": null,
         "official_url_hint": "https://ubikebukuro.com/price",
         "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -5147,7 +5178,7 @@
         "event": null,
         "official_url_hint": "https://aurelia-online.jp/",
         "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -5165,7 +5196,7 @@
         "event": null,
         "official_url_hint": "https://kichijojiclinic.com/price/",
         "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -5183,7 +5214,7 @@
         "event": null,
         "official_url_hint": "https://www.glp1online.jp/index.html",
         "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -5201,7 +5232,7 @@
         "event": null,
         "official_url_hint": "",
         "first_seen": "2026-12-05T09:52:36+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -5219,7 +5250,7 @@
         "event": null,
         "official_url_hint": "",
         "first_seen": "2026-12-10T10:03:48+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -5236,7 +5267,7 @@
         "query": "マンジャロ 韓国人",
         "event": null,
         "first_seen": "2026-12-10T16:08:09+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00",
+        "last_seen": "2026-12-11T00:12:50+09:00",
         "image_urls": [],
         "post_text": "今回のマンジャロの件、韓国人向けにSNS発信してやらかしたのシルククリニックじゃね？？最安値もだんだん安くなくなって😢",
         "publisher_name": "ヵ″ルル"
@@ -5256,7 +5287,7 @@
         "query": "マンジャロ 韓国人 クリニック",
         "event": null,
         "first_seen": "2026-12-10T16:08:09+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00",
+        "last_seen": "2026-12-11T00:12:50+09:00",
         "image_urls": [],
         "post_text": "やばいよ日本🇯🇵 有名でもキラキラでもない地味めの美容クリニックに マンジャロ求めてスーツケースやデカいリュック背負った韓国人がほんとにたくさん来てるww 普段は日本人が数人いるくらいの混雑なのに今日は韓国人で待合の椅子埋まってる😦 無名🏥だからこそ余計になのかな…",
         "publisher_name": "おすし"
@@ -5276,7 +5307,7 @@
         "query": "マンジャロ 韓国人 クリニック",
         "event": null,
         "first_seen": "2026-12-10T16:08:09+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00",
+        "last_seen": "2026-12-11T00:12:50+09:00",
         "image_urls": [],
         "post_text": "カンテレ「newsランナー」 「1日に3、4件は問い合わせがある」マンジャロ買えるクリニックまとめた「スシジャロマップ」も登場　韓国人が「日本のマンジャロ」大量購入　新規顧客の獲得に動くクリニックも  #TVer #newsランナー https://t.co/H9JCfehFTi",
         "publisher_name": "TVer新着"
@@ -5296,7 +5327,7 @@
         "query": "マンジャロ 韓国人 クリニック",
         "event": null,
         "first_seen": "2026-12-10T16:08:09+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00",
+        "last_seen": "2026-12-11T00:12:50+09:00",
         "image_urls": [],
         "post_text": "シルククリニックやたら韓国人多かったけどなんかあったのかな笑 みんなマンジャロ買ってたな",
         "publisher_name": "Ruhua🦋"
@@ -5318,7 +5349,7 @@
         "query": "マンジャロ 韓国人 クリニック",
         "event": null,
         "first_seen": "2026-12-10T16:08:09+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00",
+        "last_seen": "2026-12-11T00:12:50+09:00",
         "image_urls": [],
         "post_text": "【マンジャロソンチ(聖地) in福岡】 福岡が韓国人のマンジャロ聖地になっているらしい…  韓国では1カ月分3～4万円ほどのマンジャロが、福岡の美容クリニックでは1万～1.6万円程度。  福岡市中央区今泉の美容クリニックでは、韓国語で「마운자로의",
         "publisher_name": "Beauty Park Clinic"
@@ -5338,7 +5369,7 @@
         "query": "マンジャロ 韓国人 クリニック",
         "event": null,
         "first_seen": "2026-12-10T16:08:09+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00",
+        "last_seen": "2026-12-11T00:12:50+09:00",
         "image_urls": [
           "https://rts-pctr.c.yimg.jp/BgIFgYJGVIVv8u0nVJvw8B2FauAYMF4jOP5zFJAV4i6hjVpND1OjWZ7RVcmujne-nTJOD75Io15FyOexus2flQxubEUc-q_iC8RkeELWNlBOhjE_enydwBbC36xWgUqGf1BkgUNYhqSZ5s3iViK2L7obQOdz2f7GLR7zjBbcmDHCM_Vnbrk4QUMIRrZjYZqsEHrJrpWln5HVmNpMkTjh7w=="
         ],
@@ -5360,7 +5391,7 @@
         "query": "マンジャロ 料金",
         "event": null,
         "first_seen": "2026-12-10T16:08:09+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00",
+        "last_seen": "2026-12-11T00:12:50+09:00",
         "image_urls": [],
         "post_text": "【滋賀・南草津｜マンジャロ料金のご案内💉】  銀座美容クリニック南草津院 🇯🇵日本人も🇰🇷韓国人も同一料金！ ✨マンジャロ料金表（税込）✨  【4本セット】 ・2.5mg：11,980円 ・5mg：24,800円 ・7.5mg：34,800円 ・10mg：46,800円 ・12.5mg：59,800円 ・15mg：69,800円",
         "publisher_name": "銀座美容クリニック南草津院"
@@ -5380,7 +5411,7 @@
         "query": "マンジャロ 料金",
         "event": null,
         "first_seen": "2026-12-10T16:08:09+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00",
+        "last_seen": "2026-12-11T00:12:50+09:00",
         "image_urls": [],
         "post_text": "【滋賀・南草津｜マンジャロ料金のご案内💉】  銀座美容クリニック南草津院 🇯🇵日本人も🇰🇷韓国人も同一料金！ ✨マンジャロ料金表（税込）✨  【12本セット】 ・2.5mg：34,800円 ・5mg：69,800円 ・7.5mg：99,800円 ・10mg：134,800円 ・12.5mg：168,800円 ・15mg：203,800円",
         "publisher_name": "銀座美容クリニック南草津院"
@@ -5400,7 +5431,7 @@
         "query": "マンジャロ 料金",
         "event": null,
         "first_seen": "2026-12-10T16:08:09+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00",
+        "last_seen": "2026-12-11T00:12:50+09:00",
         "image_urls": [],
         "post_text": "【滋賀・南草津｜マンジャロ料金のご案内💉】 銀座美容クリニック南草津院  🇯🇵日本人も🇰🇷韓国人も同一料金！ ✨マンジャロ料金表（税込）✨ 【12本セット】 ・2.5mg：34,800円 ・5mg：69,800円 ・7.5mg：99,800円 ・10mg：134,800円 ・12.5mg：168,800円 ・15mg：203,800円 お問い合わせは公式LINEへ",
         "publisher_name": "しょうご先生 滋賀の美容王子🤴"
@@ -5420,7 +5451,7 @@
         "query": "マンジャロ 韓国人 クリニック",
         "event": null,
         "first_seen": "2026-12-10T16:08:09+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00",
+        "last_seen": "2026-12-11T00:12:50+09:00",
         "image_urls": [],
         "post_text": "なんかさ、私の知る限りの韓国人達でもマンジャロ買いに福岡行くーて聞くんだが…全力で止めてあげたい気持ちを抑えつつ、一体寄ってたかってどこのクリニックなんだ？マンジャロブームに火種つけたのは。病院そんな多くないはずやからふっと疑問。聞いてみよ",
         "publisher_name": "Suuu"
@@ -5440,7 +5471,7 @@
         "query": "マンジャロ 外国人 予約",
         "event": null,
         "first_seen": "2026-12-10T16:08:09+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00",
+        "last_seen": "2026-12-11T00:12:50+09:00",
         "image_urls": [],
         "post_text": "シルククリニックのマンジャロのオンライン診察、予約取れないと思ったら外国人がマンジャロ買いまくってるから？",
         "publisher_name": "miu"
@@ -5460,7 +5491,7 @@
         "query": "マンジャロ 外国人 予約",
         "event": null,
         "first_seen": "2026-12-10T16:08:09+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00",
+        "last_seen": "2026-12-11T00:12:50+09:00",
         "image_urls": [],
         "post_text": "安いから買ってたシルククリニック。マンジャロ外国人に売りまくって在庫切れ起こしてる？そして発送も対応も遅れまくってるみたいでとりあえずやめておいた。ただイソトレチノイン1番安くてよかったのにそれも予約できない😿困ったねえ",
         "publisher_name": "雪"
@@ -5486,7 +5517,7 @@
           "note": "행사 언급만 감지. 적용 기간과 12펜 가격은 공식 검증 전"
         },
         "first_seen": "2026-12-10T16:08:09+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00",
+        "last_seen": "2026-12-11T00:12:50+09:00",
         "image_urls": [],
         "post_text": "【マンジャロ価格情報💉】 🏥ビー・ファインクリニックの価格を更新しました。5mg・7.5mgがお安くなっています。 詳しくはこちら☺️ https://t.co/rgFxj5hnq0 💉 5mg（4本） 24,900円 → 22,900円 💉 7.5mg（4本） 45,100円 → 41,100円 ※送料込み ※11月30日までの期間限定価格です。",
         "publisher_name": "みさき先生｜20kg痩せた女医"
@@ -5506,7 +5537,7 @@
         "query": "マンジャロ 価格改定 クリニック",
         "event": null,
         "first_seen": "2026-12-10T16:08:09+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00",
+        "last_seen": "2026-12-11T00:12:50+09:00",
         "image_urls": [],
         "post_text": "グナルクリニック、オンライン診療のマンジャロドタキャンで荒れてるけど11/30に予約して12/4に対面診療行ったら価格改定前の値段で予約通りの本数売ってくれて神だった。おそらく、後1日遅かったら改定後の価格になってただろうからかなり危なかった。",
         "publisher_name": "たーくん"
@@ -5526,7 +5557,7 @@
         "query": "마운자로 일본",
         "event": null,
         "first_seen": "2026-12-10T16:08:09+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00",
+        "last_seen": "2026-12-11T00:12:50+09:00",
         "image_urls": [
           "https://rts-pctr.c.yimg.jp/BgIFgYJGVIVv8u0nVJvw8B2FauAYMF4jOP5zFJAV4i6hjVpND1OjWZ7RVcmujne-Pk42aHoDN42qNN20o834r67NQ1JZEphi_Uw9QxGkCNFg24lo5CQHQKzgc7qPLWHChLdiXbNYaghp243s4FJ8FBIxiMFxTIZEqCwFeNJmBzzFG9VA5MQAhVkVN_VcW2-Ifdk8axU_76xCJA85HTa1gw==",
           "https://rts-pctr.c.yimg.jp/BgIFgYJGVIVv8u0nVJvw8B2FauAYMF4jOP5zFJAV4i6hjVpND1OjWZ7RVcmujne-1v0eEXGhuojKvyTabN75qfPkiI20hGa-hIB4q8f9Xb0LRVlxphooyGPs21raEwVrCYUqLYmwRTAucoPL13u6Q1mKomlZhSBISNVqd4fnWH4xswbW1BvUhtLY7LnCbikvdLgO6NhPjivAYV0GPZtrDQ==",
@@ -5551,7 +5582,7 @@
         "query": "마운자로 일본 예약",
         "event": null,
         "first_seen": "2026-12-10T16:08:09+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00",
+        "last_seen": "2026-12-11T00:12:50+09:00",
         "image_urls": [
           "https://rts-pctr.c.yimg.jp/BgIFgYJGVIVv8u0nVJvw8B2FauAYMF4jOP5zFJAV4i6hjVpND1OjWZ7RVcmujne-ppI1fwakQHDK3wBJEYJhp3iaARXWAADRL3e6NlvjA4OrBkeMoBq6lsgEaHiqomJ051q0bMquwj1XDYEdlzhb1_rWxUvQbc-Ybt3hs9w1GswGBIg-efNziggwnSUKfhE9C9vTK2GblC8EBrw0qqCVXw=="
         ],
@@ -5573,7 +5604,7 @@
         "query": "마운자로 클리닉 가격 인상",
         "event": null,
         "first_seen": "2026-12-10T16:08:09+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00",
+        "last_seen": "2026-12-11T00:12:50+09:00",
         "image_urls": [],
         "post_text": "대마도 쪽은 많이 막혔다고 하더라고요. 후쿠오카는 아직 정상이고, 저희 텐진 라이트클리닉은 가격 인상 없이 운영 중입니다. 대면 진찰 후 마운자로(マンジャロ / Mounjaro) 처방이 적합하면 당일 받아 가실 수 있어요. 예약은 프로필 링크의 LINE입니다. https://t.co/RcjFEmFo6n",
         "publisher_name": "마운자로 처방公式｜マンジャロ処方"
@@ -5593,7 +5624,7 @@
         "query": "마운자로 클리닉 가격 인상",
         "event": null,
         "first_seen": "2026-12-10T16:08:09+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00",
+        "last_seen": "2026-12-11T00:12:50+09:00",
         "image_urls": [],
         "post_text": "다녀오셨군요. 다음에 후쿠오카 오실 일 있으시면 참고만 하시라고요 — 저희 텐진 라이트클리닉은 가격 인상 없이 일괄 가격이고, 의사 대면 진찰 후 마운자로(マンジャロ / Mounjaro) 처방이 적합하면 당일 수령 가능합니다. 예약은 프로필 링크의 LINE이에요. https://t.co/1Wo8CXE6p9",
         "publisher_name": "마운자로 처방公式｜マンジャロ処方"
@@ -5613,7 +5644,7 @@
         "query": "마운자로 클리닉 가격 인상",
         "event": null,
         "first_seen": "2026-12-10T16:08:09+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00",
+        "last_seen": "2026-12-11T00:12:50+09:00",
         "image_urls": [],
         "post_text": "요즘 문의가 많긴 해요. 혹시 후쿠오카 일정 잡으시면, 저희 텐진 라이트클리닉은 가격 인상 없이 일괄 가격이고 의사가 대면으로 진찰합니다. 마운자로(マンジャロ / Mounjaro) 처방이 적합하면 당일 수령 가능해요. 예약은 프로필 링크의 LINE입니다. https://t.co/uZPiCryapP",
         "publisher_name": "마운자로 처방公式｜マンジャロ処方"
@@ -5633,7 +5664,7 @@
         "query": "마운자로 클리닉 가격 인상",
         "event": null,
         "first_seen": "2026-12-10T16:08:09+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00",
+        "last_seen": "2026-12-11T00:12:50+09:00",
         "image_urls": [],
         "post_text": "일정 정리 잘 보고 갑니다. 저희 텐진 라이트클리닉은 지금도 가격 인상 없이 운영 중이고, 의사가 대면으로 진찰해 마운자로(マンジャロ / Mounjaro) 처방이 적합하다고 판단되면 당일 받으실 수 있어요. 예약은 프로필 링크의 LINE입니다. https://t.co/QCytwABrjS",
         "publisher_name": "마운자로 처방公式｜マンジャロ処方"
@@ -5653,7 +5684,7 @@
         "query": "마운자로 클리닉 가격 인상",
         "event": null,
         "first_seen": "2026-12-10T16:08:09+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00",
+        "last_seen": "2026-12-11T00:12:50+09:00",
         "image_urls": [],
         "post_text": "후쿠오카 텐진 라이트클리닉입니다. · 마운자로(マンジャロ / Mounjaro) 가격 인상 없음, 모두 같은 금액 · 온라인·배송 없음. 의사가 대면으로 문진·진찰합니다 · 진찰 후 처방이 적합하다고 판단되면 당일 수령 오늘·내일 예약 가능 https://t.co/lYMVkCbgED #마운자로 #스시자로 #후쿠오카",
         "publisher_name": "마운자로 처방公式｜マンジャロ処方"
@@ -5673,7 +5704,7 @@
         "query": "마운자로 클리닉 가격 인상",
         "event": null,
         "first_seen": "2026-12-10T16:08:09+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00",
+        "last_seen": "2026-12-11T00:12:50+09:00",
         "image_urls": [],
         "post_text": "일정 잡으시면 텐진의 라이트클리닉도 봐주세요. 가격 인상 없이 모든 분께 같은 금액이에요. 온라인 아닌 의사의 대면 진찰로 적정 용량의 마운자로(マンジャロ / Mounjaro)를 처방하고, 적합하면 당일 받아 가실 수 있습니다. 예약은 프로필 링크의 LINE에서. https://t.co/hNfQrwNtW9",
         "publisher_name": "마운자로 처방公式｜マンジャロ処方"
@@ -5693,7 +5724,7 @@
         "query": "마운자로 클리닉 가격 인상",
         "event": null,
         "first_seen": "2026-12-10T16:08:09+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00",
+        "last_seen": "2026-12-11T00:12:50+09:00",
         "image_urls": [],
         "post_text": "저희는 외국인 가격을 따로 두지 않아요. 텐진의 라이트클리닉이고 모든 분께 같은 금액, 인상도 없었습니다. 온라인 아닌 의사의 대면 진찰로 적정 용량의 마운자로(マンジャロ / Mounjaro)를 처방하고, 적합하면 당일 받아 가실 수 있어요. 예약은 프로필 링크의 LINE에서. https://t.co/TxoGbXmT3G",
         "publisher_name": "마운자로 처방公式｜マンジャロ処方"
@@ -5713,7 +5744,7 @@
         "query": "마운자로 클리닉 가격 인상",
         "event": null,
         "first_seen": "2026-12-10T16:08:09+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00",
+        "last_seen": "2026-12-11T00:12:50+09:00",
         "image_urls": [],
         "post_text": "저희는 지금도 진료하고 있어요. 텐진의 라이트클리닉입니다. 가격 인상 없이 그대로예요. 온라인 아닌 의사의 대면 진찰로 적정 용량의 마운자로(マンジャロ / Mounjaro)를 처방하고, 적합하다고 판단되면 당일 받아 가실 수 있어요. 예약은 프로필 링크의 LINE에서. https://t.co/QFeNpev2uF",
         "publisher_name": "마운자로 처방公式｜マンジャロ処方"
@@ -5733,7 +5764,7 @@
         "query": "마운자로 클리닉 가격 인상",
         "event": null,
         "first_seen": "2026-12-10T16:08:09+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00",
+        "last_seen": "2026-12-11T00:12:50+09:00",
         "image_urls": [],
         "post_text": "후쿠오카에서 품절이셨군요. 텐진의 라이트클리닉입니다. 저희는 가격 인상 없이 모든 분께 같은 금액이에요. 온라인 아닌 의사의 대면 진찰로 적정 용량의 마운자로(マンジャロ / Mounjaro)를 처방하고, 적합하다고 판단되면 당일 받아 가실 수 있어요. 예약은 프로필 링크의 LINE에서. https://t.co/zbDkVG1IKz",
         "publisher_name": "마운자로 처방公式｜マンジャロ処方"
@@ -5753,7 +5784,7 @@
         "query": "마운자로 클리닉 가격 인상",
         "event": null,
         "first_seen": "2026-12-10T16:08:09+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00",
+        "last_seen": "2026-12-11T00:12:50+09:00",
         "image_urls": [],
         "post_text": "후쿠오카 텐진 라이트클리닉입니다. · 마운자로(マンジャロ / Mounjaro) 가격 인상 없음, 추가요금 없음 · 온라인 아닌 의사의 대면 문진·진찰, 용량도 의사가 결정 · 진찰 후 처방이 적합하다고 판단되면 당일 수령 오늘·내일 예약 가능 https://t.co/lYMVkCbgED #마운자로 #스시자로 #후쿠오카",
         "publisher_name": "마운자로 처방公式｜マンジャロ処方"
@@ -5773,7 +5804,7 @@
         "query": "마운자로 클리닉 가격 인상",
         "event": null,
         "first_seen": "2026-12-10T16:08:09+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00",
+        "last_seen": "2026-12-11T00:12:50+09:00",
         "image_urls": [],
         "post_text": "후쿠오카 텐진 라이트클리닉입니다. · 마운자로(マンジャロ / Mounjaro) 가격 그대로, 인상 없음 · 온라인·배송 없이 의사가 대면 문진·진찰 · 진찰 후 처방이 적합하다고 판단되면 그 자리에서 수령 오늘·내일도 예약 가능합니다. https://t.co/lYMVkCbgED #마운자로 #스시자로 #후쿠오카",
         "publisher_name": "마운자로 처방公式｜マンジャロ処方"
@@ -5793,7 +5824,7 @@
         "query": "マンジャロ 韓国人",
         "event": null,
         "first_seen": "2026-12-10T21:09:07+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00",
+        "last_seen": "2026-12-11T00:12:50+09:00",
         "image_urls": [],
         "post_text": "福岡マンジャロの聖地と言われてて草 韓国人が3分の1の価格で買えるからって 福岡のクリニックに行列作ってるらしい大草",
         "publisher_name": "pi❤︎"
@@ -5813,7 +5844,7 @@
         "query": "マンジャロ 韓国人",
         "event": null,
         "first_seen": "2026-12-10T21:09:07+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00",
+        "last_seen": "2026-12-11T00:12:50+09:00",
         "image_urls": [],
         "post_text": "マンジャロを福岡に買いに来る韓国人に販売禁止したらいいのに その前にマンジャロは自由診療禁止にしろよ 販売してるクリニック営業停止とかしとけ",
         "publisher_name": "スミちゃん"
@@ -5833,7 +5864,7 @@
         "query": "マンジャロ 韓国人",
         "event": null,
         "first_seen": "2026-12-10T21:09:07+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00",
+        "last_seen": "2026-12-11T00:12:50+09:00",
         "image_urls": [],
         "post_text": "ヒアル入れにクリニック行ったら、マンジャロ大量買いしてる韓国人ばっかりでムカついた 自分の国で買えよ、デブス男が大量買いしてんな",
         "publisher_name": "🌟✈️"
@@ -5853,7 +5884,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-10T21:09:07+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -5870,7 +5901,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-10T21:09:07+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -5887,7 +5918,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-10T21:09:07+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -5904,7 +5935,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-10T21:09:07+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -5921,7 +5952,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-10T21:09:07+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -5938,7 +5969,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-10T21:09:07+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -5955,7 +5986,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-10T21:09:07+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -5972,7 +6003,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-10T21:09:07+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -5989,7 +6020,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-10T21:09:07+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -6006,7 +6037,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-10T21:09:07+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -6023,7 +6054,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-10T21:09:07+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -6040,7 +6071,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-10T21:09:07+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -6057,7 +6088,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-10T21:09:07+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -6074,7 +6105,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-10T21:09:07+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -6091,7 +6122,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-10T21:09:07+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -6108,7 +6139,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-10T21:09:07+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -6125,7 +6156,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-10T21:09:07+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -6142,7 +6173,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-10T21:09:07+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -6159,7 +6190,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-10T21:09:07+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -6176,7 +6207,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-10T21:09:07+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -6193,7 +6224,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-10T21:09:07+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -6210,7 +6241,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-10T21:09:07+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -6227,7 +6258,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-10T21:09:07+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -6244,7 +6275,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-10T21:09:07+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -6261,7 +6292,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-10T21:09:07+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -6278,7 +6309,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-10T21:09:07+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -6295,7 +6326,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-10T21:09:07+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -6312,7 +6343,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-10T21:09:07+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -6329,7 +6360,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-10T21:09:07+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -6346,7 +6377,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-10T21:09:07+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -6363,7 +6394,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-10T21:09:07+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -6380,7 +6411,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-10T21:09:07+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -6397,7 +6428,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-10T21:09:07+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -6414,7 +6445,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-10T21:09:07+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -6431,7 +6462,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-10T21:09:07+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -6448,7 +6479,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-10T21:09:07+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -6465,7 +6496,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-10T21:09:07+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -6482,7 +6513,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-10T21:09:07+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -6499,7 +6530,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-10T21:09:07+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -6516,7 +6547,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-10T21:09:07+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -6533,7 +6564,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-10T21:09:07+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -6550,7 +6581,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-10T21:09:07+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -6567,7 +6598,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-10T21:09:07+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -6584,7 +6615,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-10T21:09:07+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -6601,7 +6632,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-10T21:09:07+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -6618,7 +6649,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-10T21:09:07+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -6635,7 +6666,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-10T21:09:07+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -6652,7 +6683,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-10T21:09:07+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -6669,7 +6700,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-10T21:09:07+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -6686,7 +6717,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-10T21:09:07+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -6703,7 +6734,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-10T21:09:07+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -6720,7 +6751,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-10T21:09:07+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -6737,7 +6768,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-10T21:09:07+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -6754,7 +6785,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-10T21:09:07+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -6771,7 +6802,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-10T21:09:07+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -6788,7 +6819,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-10T21:09:07+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -6805,7 +6836,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-10T21:09:07+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -6822,7 +6853,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-10T21:09:07+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -6839,7 +6870,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-10T21:09:07+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -6856,7 +6887,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-10T21:09:07+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -6873,7 +6904,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-10T21:09:07+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -6890,7 +6921,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-10T21:09:07+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -6907,7 +6938,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-10T21:09:07+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -6924,7 +6955,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-10T21:09:07+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -6941,7 +6972,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-10T21:09:07+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -6958,7 +6989,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-10T21:09:07+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -6975,7 +7006,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-10T21:09:07+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -6992,7 +7023,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-10T21:09:07+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -7009,7 +7040,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-10T21:09:07+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -7026,7 +7057,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-10T21:09:07+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -7043,7 +7074,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-10T21:09:07+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -7060,7 +7091,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-10T21:09:07+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -7077,7 +7108,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-10T21:09:07+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -7094,7 +7125,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-10T21:09:07+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -7111,7 +7142,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-10T21:09:07+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -7128,7 +7159,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-10T21:09:07+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -7145,7 +7176,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-10T21:09:07+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -7162,7 +7193,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-10T21:09:07+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -7179,7 +7210,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-10T21:09:07+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -7196,7 +7227,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-10T21:09:07+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -7213,7 +7244,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-10T21:09:07+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -7230,7 +7261,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-10T21:09:07+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -7247,7 +7278,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-10T21:09:07+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -7264,7 +7295,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-10T21:09:07+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -7281,7 +7312,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-10T21:09:07+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -7298,7 +7329,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-10T21:09:07+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -7315,7 +7346,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-10T21:09:07+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -7332,7 +7363,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-10T21:09:07+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -7349,7 +7380,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-10T21:09:07+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -7366,7 +7397,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-10T21:09:07+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -7383,7 +7414,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-10T21:09:07+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -7400,7 +7431,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-10T21:09:07+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -7417,7 +7448,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-10T21:09:07+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -7434,7 +7465,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-10T21:09:07+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -7451,7 +7482,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-10T21:09:07+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -7468,7 +7499,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-10T21:09:07+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -7485,7 +7516,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-10T21:09:07+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -7502,7 +7533,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-10T21:09:07+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -7519,7 +7550,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-10T21:09:07+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -7536,7 +7567,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-10T21:09:07+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -7553,7 +7584,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-10T21:09:07+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -7570,7 +7601,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-10T21:09:07+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -7587,7 +7618,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-10T21:09:07+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -7604,7 +7635,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-10T21:09:07+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -7621,7 +7652,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-10T21:09:07+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -7638,7 +7669,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-10T21:09:07+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -7655,7 +7686,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-10T21:09:07+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -7672,7 +7703,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-10T21:09:07+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -7689,7 +7720,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-10T21:09:07+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -7709,7 +7740,7 @@
         "post_text": "DMMクリニック値上げしたと思ったら数日で元の価格に戻るの？ 客離れさせるだけだったじゃん  #マンジャロ",
         "publisher_name": "痩せてる（理想の自分を思い込ませる）",
         "first_seen": "2026-12-10T22:08:39+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -7729,7 +7760,7 @@
         "post_text": "12月12日から15日まで大阪に旅行する予定です。  マンジャロ5mgを3か月分、できるだけリーズナブルな価格で処方していただきたいと考えております。  処方していただけるクリニックや、費用についてご案内いただけますでしょうか？  どうぞよろしくお願いいたします。",
         "publisher_name": "조철왕",
         "first_seen": "2026-12-10T22:08:39+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -7749,7 +7780,7 @@
         "post_text": "DMMオンラインクリニック  マンジャロが12/10(木)15:00以降の診察分から価格改定されます！ 2.5mg  12,500円 5mg   22,800円 （初診20%OFF適用でさらに安く✨）  診療予約も取りやすくスムーズでした！ これから始める方は下の紹介コードを使ってください👇🏻  初診お薬代が✨20%OFF✨になる紹介枠です💊 https://t.co/gDhf5EoeDb",
         "publisher_name": "momo",
         "first_seen": "2026-12-10T22:08:39+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -7773,7 +7804,7 @@
         "post_text": "SDHマンジャロ、結局1ヶ月分しか買えなかった（前日にLINEでお知らせあり）。2.5mgキャンペーン価格6,900円に診察料1,100円でプラス送料1,650円、合計9,650円。次はないかな。親切なフォロワーさんに教えてもらった訳あり減量堂にする✨",
         "publisher_name": "ぴしょ",
         "first_seen": "2026-12-10T22:08:39+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -7799,7 +7830,7 @@
         "post_text": "イースト駅前クリニック女性外来のメディカルダイエットは、初診の人向けのLINEクーポン「イーストはじめてチケット」で最大1,800円OFF（2回目以降は通常価格）。  オンライン診療でも相談できます。口コミ（費用・対応・配送）と、マンジャロなど薬ごとの値段はこちら。 #PR https://t.co/qD9sRxh7GE",
         "publisher_name": "カトチャ｜オンライン診療の料金メモ",
         "first_seen": "2026-12-10T22:08:39+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -7817,7 +7848,7 @@
         "post_text": "マンジャロの保険適用価格（3割負担）、まとめたよ💉  2026年8月1日の薬価改定（25%引き下げ）後の、4週間分（4本）の薬剤費目安です。  ✅お薬代 （4週間分『4本』・3割負担の目安） ・2.5mg：約1,732円 ・5.0mg：約3,463円 ・7.5mg：約5,195円 ・10.0mg：約6,926円 ・12.5mg：約8,658円",
         "publisher_name": "ゆきぴす",
         "first_seen": "2026-12-10T22:08:39+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -7837,7 +7868,7 @@
         "post_text": "偶然見つけたこのサイト、全国のマンジャロの料金載っていてすごくわかりやすい！  安いクリニックが一目瞭然  https://t.co/hCGqySyL1W",
         "publisher_name": "🐩🩵",
         "first_seen": "2026-12-10T22:08:39+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -7861,7 +7892,7 @@
         "post_text": "【お知らせ】マンジャロ3ヶ月パックは一時お休みしています お薬の入荷が少なくなっているため、3ヶ月パック（一括38,400円など）は一時お休み中です。以前の投稿と値段が異なり、ご迷惑をおかけして申し訳ありません。 今は年末年始の期間限定料金です（1ヶ月分・4本・税込）：2.5mg 19,800円／5mg",
         "publisher_name": "【東京/銀座】𝑃𝑒𝑟𝑡𝑖𝑐𝑎 𝑐𝑙𝑖𝑛𝑖𝑐𝑎 / ペルチカクリニカ",
         "first_seen": "2026-12-10T22:08:39+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -7881,7 +7912,7 @@
         "post_text": "マンジャロ 7.5mg 最安値 12/9時点  3か月処方で1ヶ月辺りの料金比較 (診察料・手数料込み／オンラインは送料込み)  対面 👑 吉祥寺まいにち¥27,500 🥈 ライトメンタル ¥30,367  オンライン 👑 まるごとビューティー ¥23,500  🥈 PHDオンライン ¥24,567  🥉 SDH ¥26,750  (1か月分のみ) https://t.co/DOX8AItm3K",
         "publisher_name": "Muu🍒マンジャロ2.5mgで-18kg",
         "first_seen": "2026-12-10T22:08:39+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -7903,7 +7934,7 @@
         "post_text": "マンジャロ 5mg 最安値 12/9時点  3か月処方で1ヶ月辺りの料金比較 (診察料・手数料込み／オンラインは送料込み)  対面 👑 CLINIC UP¥13,980 🥈 ライトメンタル¥20,367  オンライン 👑 PHDオンライン ¥14,567  🥈 CLINIC UP¥14,647  🥉 SDHクリニック ¥16,250  (1か月分のみ・毎月診察料と送料必須) https://t.co/kqOuTOGvi7",
         "publisher_name": "Muu🍒マンジャロ2.5mgで-18kg",
         "first_seen": "2026-12-10T22:08:39+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -7923,7 +7954,7 @@
         "post_text": "マンジャロ 2.5mg 最安値 12/9時点  3か月処方で1ヶ月辺りの料金比較 (診察料・手数料込み／オンラインは送料込み)  対面 👑 CLINIC UP¥7,980 🥈 ライトメンタル ¥10,367 (12本31,100円÷3)  オンライン 👑 PHDオンライン ¥8,567  🥈 CLINIC UP¥8,647  🥉 まるごとビューティー ¥9,333  마운자로 https://t.co/5zglITiEsn",
         "publisher_name": "Muu🍒マンジャロ2.5mgで-18kg",
         "first_seen": "2026-12-10T22:08:39+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -7943,7 +7974,7 @@
         "post_text": "マンジャロ オンライン診療｜UBクリニックオンライン  🗓新しい予約サイト（以前の予約サイトは使えません） https://t.co/oifPQZZTUR 🖥料金 https://t.co/MDERn8MHkO 💬公式LINE https://t.co/ALc4RRZtu5",
         "publisher_name": "UBクリニックオンライン【オンライン診療・処方】マンジャロ 国内正規品取り扱い",
         "first_seen": "2026-12-10T22:08:39+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -7963,7 +7994,7 @@
         "post_text": "【毎週の約束は、1本3,200円】 マンジャロ12本で38,400円（2.5mg・税込）。来院ならその日に受け取り、診察料0円・採血なし。 ペルは忘れまいと、手帳の月曜に全部パンダを貼りました。 顔だらけや。 送ると料金と予約ページが届きます👇 https://t.co/QY4A39m2gt （Pertica 愛され担当ペル） https://t.co/J8z6mTbOL5",
         "publisher_name": "【東京/銀座】𝑃𝑒𝑟𝑡𝑖𝑐𝑎 𝑐𝑙𝑖𝑛𝑖𝑐𝑎 / ペルチカクリニカ",
         "first_seen": "2026-12-10T22:08:39+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -7983,7 +8014,7 @@
         "post_text": "DMMオンラインクリニックの始め方をnoteにまとめました。マンジャロを処方してもらうまでの流れと、実際にかかっている料金の話です。紹介コードで初回薬代20%OFFになる話も書いてます。 https://t.co/ECQ629FK61 #マンジャロ #ダイエット記録",
         "publisher_name": "ねこくろ",
         "first_seen": "2026-12-10T22:08:39+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -8006,7 +8037,7 @@
         "post_text": "マンジャロ 5mg 最安値 12/7時点  3か月処方で1ヶ月辺りの料金比較 (診察料・手数料込み／オンラインは送料込み)  対面 👑 CLINIC UP大森 ¥13,980 🥈 ライトメンタルクリニック ¥20,367  オンライン 👑 SDHクリニック ¥13,867 @SDH_medicaldiet  🥈 PHDオンライン ¥14,567  🥉 CLINIC UP¥14,647 https://t.co/q4KAFbKo58",
         "publisher_name": "Muu🍒マンジャロ2.5mgで-18kg",
         "first_seen": "2026-12-10T22:08:39+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -8029,7 +8060,7 @@
         "post_text": "マンジャロ 2.5mg 最安値 12/7時点  3か月処方で1ヶ月辺りの料金比較 (診察料・手数料込み／オンラインは送料込み)  対面 👑 CLINIC UP¥7,980 🥈 ライトメンタルクリニック ¥10,367  オンライン 👑 SDHクリニック ¥7,267 @SDH_medicaldiet  🥈 PHDオンライン ¥8,567  🥉 CLINIC UP¥8,647  마운자로 https://t.co/WlIAmtjtNz",
         "publisher_name": "Muu🍒マンジャロ2.5mgで-18kg",
         "first_seen": "2026-12-10T22:08:39+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -8049,7 +8080,7 @@
         "post_text": "「マンジャロの聖地」って、医療はいつから観光ビジネスになったんだろう。  福岡の美容クリニックでは、マンジャロを求める旅行者が行列を作り、追加料金2,000円で優先案内される「ファストパス」まであるという。  マンジャロは本来、2型糖尿病の治療薬です。  ・本当に薬が必要な人なのか https://t.co/hEKzP0doSo",
         "publisher_name": "澪｜40代からの髪と暮らし",
         "first_seen": "2026-12-10T22:08:39+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -8072,7 +8103,7 @@
         "post_text": "【重要】マンジャロの一部料金引き下げおよび今後の処方体制について  いつも東京シルククリニックをご利用いただき、誠にありがとうございます。  12月に入り、マンジャロの供給状況が大きく変化しており、一部のクリニックでは仕入れが困難となり、処方を中止する事態が発生しております。 https://t.co/rSQS3Mso4d",
         "publisher_name": "シルクリ🏥【オンライン・来院処方どちらも🉑】",
         "first_seen": "2026-12-10T22:08:39+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -8094,7 +8125,7 @@
         "post_text": "マンジャロ 7.5mg 最安値 12/6時点  3か月処方で1ヶ月辺りの料金比較 (診察料・手数料込み／オンラインは送料込み)  対面 👑 吉祥寺まいにちクリニック ¥27,500  🥈 ライトメンタル¥30,367  オンライン 👑 まるごとビューティー ¥23,500  🥈 SDH¥24,367 @SDH_medicaldiet  🥉 PHDオンライン ¥24,567 https://t.co/l0BVJs4E9q",
         "publisher_name": "Muu🍒マンジャロ2.5mgで-18kg",
         "first_seen": "2026-12-10T22:08:39+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -8117,7 +8148,7 @@
         "post_text": "マンジャロ 5mg 最安値 12/6時点  3か月処方で1ヶ月辺りの料金比較 (診察料・手数料込み／オンラインは送料込み)  対面 👑 CLINIC UP大森 ¥13,980 🥈 ライトメンタルクリニック ¥20,367  オンライン 👑 SDHクリニック ¥13,867 @SDH_medicaldiet  🥈 PHDオンライン ¥14,567  🥉 CLINIC UP ¥14,647 https://t.co/S9pjFrQmsV",
         "publisher_name": "Muu🍒マンジャロ2.5mgで-18kg",
         "first_seen": "2026-12-10T22:08:39+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -8140,7 +8171,7 @@
         "post_text": "マンジャロ 2.5mg 最安値 12/6時点  3か月処方で1ヶ月辺りの料金比較 (診察料・手数料込み／オンラインは送料込み)  対面 👑 CLINIC UP大森 ¥7,980  🥈 ライトメンタルクリニック ¥10,367  オンライン 👑 SDHクリニック ¥7,267 @SDH_medicaldiet  🥈 PHDオンライン ¥8,567  🥉 CLINIC UP大森 ¥8,647 https://t.co/LEDm7Z2x3P",
         "publisher_name": "Muu🍒マンジャロ2.5mgで-18kg",
         "first_seen": "2026-12-10T22:08:39+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -8158,7 +8189,7 @@
         "post_text": "【マンジャロ料金4本セット】  2.5mg 11,000円 5mg  20,350円 7.5mg 30,800円 ※税込価格です  吐き気・便秘・だるさが出ることがあり、医師が経過をみて量を調整します。 ご予約はLINEからお願いいたします。 #マンジャロ #料金 #副作用",
         "publisher_name": "ポメクリ",
         "first_seen": "2026-12-10T22:08:39+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -8181,7 +8212,7 @@
         "post_text": "マンジャロ 7.5mg 最安値 12/5時点  3か月処方で1ヶ月辺りの料金比較 (診察料・手数料込み／オンラインは送料込み)  対面 👑 ライトメンタルクリニック ¥23,167  🥈 吉祥寺まいにちクリニック ¥27,500  オンライン 👑 まるごとビューティー ¥23,500  🥈 ライトメンタル ¥23,533  🥉 SDH  ¥24,367 https://t.co/HDIiSwllhv",
         "publisher_name": "Muu🍒マンジャロ2.5mgで-18kg",
         "first_seen": "2026-12-10T22:08:39+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -8204,7 +8235,7 @@
         "post_text": "マンジャロ 5mg 最安値 12/5時点  3か月処方で1ヶ月辺りの料金比較 (診察料・手数料込み／オンラインは送料込み)  対面 👑 CLINIC UP大森 ¥13,980 🥈 ライトメンタルクリニック ¥15,567  オンライン 👑 SDHクリニック ¥13,867 @SDH_medicaldiet  🥈 PHDオンライン ¥14,567  🥉 CLINIC UP ¥14,647 https://t.co/lurxcJKdVn",
         "publisher_name": "Muu🍒マンジャロ2.5mgで-18kg",
         "first_seen": "2026-12-10T22:08:39+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -8227,7 +8258,7 @@
         "post_text": "マンジャロ 2.5mg 最安値 12/5時点  3か月処方で1ヶ月辺りの料金比較 (診察料・手数料込み／オンラインは送料込み)  対面 👑 ライトメンタルクリニック ¥7,967  🥈 CLINIC UP ¥7,980  オンライン 👑 SDHクリニック ¥7,267   🥈 ライトメンタルクリニック ¥8,333  🥉 PHDオンライン ¥8,567  마운자로 https://t.co/hoRc8DZoLE",
         "publisher_name": "Muu🍒マンジャロ2.5mgで-18kg",
         "first_seen": "2026-12-10T22:08:39+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -8247,7 +8278,7 @@
         "post_text": "【川崎院マンジャロ診療予約状況】  💡12月11日　空きあり 💡12月12日　空きあり 現在、在庫不足によるキャンセルは発生しておりません。  ご希望の日時で在庫を確保できない場合は、当院よりご連絡いたします。日本滞在者のみの対応です。 ご予約はプロフィールから～ #マンジャロ診療予約最新情報",
         "publisher_name": "川崎検査クリニック",
         "first_seen": "2026-12-10T22:08:39+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -8269,7 +8300,7 @@
         "post_text": "【在庫情報📢】 📍川崎院は川崎駅より徒歩3分/羽田空港からバスで1本  12月10日（木）20時時点現在、マンジャロの在庫は問題ありません。 ※投稿時点の在庫情報です。 お薬は医師の指示に従って使用し、自己判断での使用はお控えください。 ご予約はプロフィールから👍 #マンジャロ https://t.co/wpLFUIYQev",
         "publisher_name": "川崎検査クリニック",
         "first_seen": "2026-12-10T22:08:39+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -8291,7 +8322,7 @@
         "post_text": "【在庫情報】 📍川崎院は川崎駅より徒歩3分/羽田空港からバスで1本 12月9日（水）23時時点現在、マンジャロの在庫は問題ありません。 お薬は医師の指示に従って使用し、自己判断での使用はお控えください。  ※投稿時点の在庫情報です。 ご予約はこちら→【https://t.co/27O71uenkd】  #マンジャロ https://t.co/sY3mKea09M",
         "publisher_name": "川崎検査クリニック",
         "first_seen": "2026-12-10T22:08:39+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -8311,7 +8342,7 @@
         "post_text": "前回神対応だった池上おひさまクリニックで今回も買おうと思ったけど、若干在庫あるってことはまだ買えるのかなぁ🫠 年内マンジャロ確保しときたかったけど来年にならないと在庫復活しないのかなぁ😞 https://t.co/yH942X44fk",
         "publisher_name": "らっこ",
         "first_seen": "2026-12-10T22:08:39+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -8331,7 +8362,7 @@
         "post_text": "【在庫情報】 📍川崎院は川崎駅より徒歩3分/羽田空港からバスで1本 12月9日（水）16時時点現在、マンジャロの在庫は問題ありません。 お薬は医師の指示に従って使用し、自己判断での使用はお控えください。  ※投稿時点の在庫情報です。 ご予約はこちら→【https://t.co/27O71uenkd】  #マンジャロ",
         "publisher_name": "川崎検査クリニック",
         "first_seen": "2026-12-10T22:08:39+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -8353,7 +8384,7 @@
         "post_text": "【在庫情報】 📍上野院は御徒町駅より徒歩3分/上野駅から徒歩5分 12月9日（水）16時時点現在、マンジャロの在庫は問題ありません。 お薬は医師の指示に従って使用し、自己判断での使用はお控えください。  ※投稿時点の在庫情報です。 ご予約はこちら https://t.co/gTl7Oi5ZWy #マンジャロ ＃上野駅 https://t.co/3y4F2u67K4",
         "publisher_name": "川崎検査クリニック上野院",
         "first_seen": "2026-12-10T22:08:39+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -8373,7 +8404,7 @@
         "post_text": "【マンジャロ診療予約状況】 12月10日　空きあり 12月11日　空きあり 12月12日　空きあり 現在、在庫不足によるキャンセルは発生しておりません。 ご希望の日時で在庫を確保できない場合は、当院よりご連絡いたします。日本滞在者のみの対応です。 https://t.co/zqlsWQ2x1a",
         "publisher_name": "川崎検査クリニック",
         "first_seen": "2026-12-10T22:08:39+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -8393,7 +8424,7 @@
         "post_text": "マンジャロ診療予約状況です。 12月10日　若干空きあり 12月11日　空きあり 12月12日　空きあり 現在、在庫不足によるキャンセルは発生しておりません。 ご希望の日時で在庫を確保できない場合は、当院よりご連絡いたします。日本滞在者のみの対応です。 https://t.co/gTl7Oi5ZWy",
         "publisher_name": "川崎検査クリニック上野院",
         "first_seen": "2026-12-10T22:08:39+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -8413,7 +8444,7 @@
         "post_text": "福岡のクリニック ファストパスでスシジャロ  クリニックには韓国語で対応するスタッフがいて、追加料金2000円を払えば優先的に案内される「ファストパス」のような制度があり、数分で「マンジャロ」が処方されている https://t.co/zQTAXj1ZKB",
         "publisher_name": "中南秀将",
         "first_seen": "2026-12-10T22:08:39+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -8433,7 +8464,7 @@
         "post_text": "韓国の通信社ニュース1は12/8、日本でマンジャロの処方を受けて持ち帰る動き（韓国で「スシジャロ」と呼ばれる）について、厚労省が実態調査に乗り出し、対応策を検討中と報じました。日本では2型糖尿病の治療薬です。必要な患者さんに届くよう、適正使用に努めます。#薬局 https://t.co/lSTFAyBPbR",
         "publisher_name": "【内科・皮膚科ほか処方箋受付】なつめ薬局 東川口店 - 東川口駅徒歩3分",
         "first_seen": "2026-12-10T22:08:39+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -8453,7 +8484,7 @@
         "post_text": "マンジャロの処方に対応しております。  医師による診察のもと、健康状態や適応を確認し、処方の可否を判断いたします。 リベルサス、オンダプロ等もご相談ください。  ご相談をご希望の方は、ご予約から⇨ https://t.co/5tyamLVmE2 https://t.co/Y0n0hJXS1l",
         "publisher_name": "レディアンクリニック",
         "first_seen": "2026-12-10T22:08:39+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -8473,30 +8504,7 @@
         "post_text": "マンジャロ処方、復活したクリニックちょこちょこあるけど、結局1か月分とかで規制入ってるから時間の問題な感じがする。",
         "publisher_name": "あさこ＠마운자로 최저가",
         "first_seen": "2026-12-10T22:08:39+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
-      }
-    },
-    {
-      "key": "7dd991163697eb8ba2a6",
-      "hit": {
-        "url": "https://x.com/stella_beauty_c/status/2130931219479376243",
-        "title": "Stella",
-        "snippet": "Stella 【東京・新宿　マンジャロ診療案内】 マンジャロ2.5mg・5mg・7.5mgの診療相談を受け付けております。 処方の可否・用量・処方期間は医師の診察後に決定いたします。 📍新宿駅南口徒歩8分 📍新宿ワシントンホテル徒歩1分 Stella Beauty Clinic #マンジャロ #東京 #新宿 https://t.co/liCGnVVgLd",
-        "clinic_names": [
-          "Stella Beauty Clinic"
-        ],
-        "channel": "sns",
-        "source": "yahoo_x",
-        "query": "マンジャロ 処方",
-        "event": null,
-        "image_urls": [
-          "https://rts-pctr.c.yimg.jp/BgIFgYJGVIVv8u0nVJvw8B2FauAYMF4jOP5zFJAV4i6hjVpND1OjWZ7RVcmujne-Eua4UAEsmm-2Lz3CsVnsVgSXDbkRnkbbZnie_36qrSdLHF2aotEGlEbSemDli_fSPpbVSK9obxSynzg0KA8u694W-InM9dtAtK6BZ5OMX0DpDhFU2rWilNXkmSQDJ6IE7N7crXKffoAui10KoxLm9A==",
-          "https://rts-pctr.c.yimg.jp/BgIFgYJGVIVv8u0nVJvw8B2FauAYMF4jOP5zFJAV4i6hjVpND1OjWZ7RVcmujne-pTA90GcxOsANJGhNPdOwlrbO-fH0dKvT1SbuXvAuNuw5hw5hIWvgK9kirWmMRKvgKPwZZSys1MxHUwCHFjCV_UhxfT-lMCBcq6Ctu1MOhc5_HoFmmOYKSqegM4bHYfqiazbkNwlS-pXuIRFoNO1RCA=="
-        ],
-        "post_text": "【東京・新宿　マンジャロ診療案内】 マンジャロ2.5mg・5mg・7.5mgの診療相談を受け付けております。 処方の可否・用量・処方期間は医師の診察後に決定いたします。 📍新宿駅南口徒歩8分 📍新宿ワシントンホテル徒歩1分 Stella Beauty Clinic #マンジャロ #東京 #新宿 https://t.co/liCGnVVgLd",
-        "publisher_name": "Stella",
-        "first_seen": "2026-12-10T22:08:39+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -8518,7 +8526,7 @@
         "post_text": "<ゼップバウンドの価格表(仮) マンジャロの高用量以外は12月分が予約完売となり、全く同じ成分であるゼップバウンドの価格案(緑色が価格です)を作成してみました。診察必須・診察料無料・ぷちぷち梱包・クール便発送です。定期便はしません。全て税込表記。 #ゼップバウンド  #池上おひさま https://t.co/NIbpiqOZz0",
         "publisher_name": "池上おひさまクリニック大和ゆきお",
         "first_seen": "2026-12-10T22:08:39+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -8538,7 +8546,7 @@
         "post_text": "💉マンジャロ価格表💉 お試しプラン【2.5mg×2本➡️5,000円】 お得な定期便【2.5mg×4本➡️10,000円】  診察料＆送料 0円🐧✨ ご購入後にLINEで医師に相談できる🪄︎︎ アフターサポートも万全です！ https://t.co/NdBDMoHMH9",
         "publisher_name": "【公式】痩せメディ│マンジャロ月10,000円～💉",
         "first_seen": "2026-12-10T22:08:39+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -8560,7 +8568,7 @@
         "post_text": "新マンジャロ価格表です(R8.12.2より)。 マンジャロ入荷に上限が入る以上、既存の顧客を大切にするため初回特別価格を廃止します。まだ計算できていませんが、月のマンジャロ入荷数に上限が入るので、全員の方に処方が困難になります。申し訳ございません。 #マンジャロ #新価格表 #初回特別価格廃止 https://t.co/FPlmQFJaVj",
         "publisher_name": "池上おひさまクリニック大和ゆきお",
         "first_seen": "2026-12-10T22:08:39+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -8582,7 +8590,7 @@
         "post_text": "【マンジャロ価格表💉】  オーパスワンクリニックでは、医師の診察・適応判断のもと、チルゼパチドによる医学的な体重管理をご案内しています。  料金は診察料・送料込みです🙆‍♂️  ↓価格はこちら https://t.co/4Cma24WPdd",
         "publisher_name": "Opus One Clinicメディカルダイエット|中の人が診察",
         "first_seen": "2026-12-10T22:08:39+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -8605,7 +8613,7 @@
         "post_text": "▼治療価格表(税抜)   ・マンジャロ2.5mg  10,900円   ・マンジャロ5.0mg  20,909円  ・マンジャロ7.5mg  30,909円      診察は当日または翌日診察が可能です。  予約待ちなどはなく、全て診察後1-2日以内の発送になります。   ※診察料込・送料別  ----  ▼ 진료 가격표（세금 별도） ・마운자로 https://t.co/2K746rQ7Wv",
         "publisher_name": "ORIGAMI CLINIC（公式）",
         "first_seen": "2026-12-10T22:08:39+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -8627,7 +8635,7 @@
         "post_text": "DMMオンラインクリニック 紹介された方は初診時お薬代20%OFF  リンクより新規登録し、こちらから予約で20％OFF ↓紹介コード TUBI68C https://t.co/cJV34B1Mkg  🌟ウゴービ値下げ🌟 マンジャロ  ゼップバウンド ウゴービ AGA  シアリス バイアグラ インフルエンザ  🟩マイページ右上⚙歯車から入力 https://t.co/7khBpqQnSk",
         "publisher_name": "小僧",
         "first_seen": "2026-12-10T22:08:39+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -8645,7 +8653,7 @@
         "post_text": "マンジャロ、前はdmmで買ってたけど2.5mg4本で18,000円くらいに値上げしてたし他のクリニックに変えた！ それでも14,000円弱くらいだったけど当日の予約取れたし、眠剤もらうのに使ったことあるとこだったからまあよし🥹",
         "publisher_name": "ちか",
         "first_seen": "2026-12-10T22:08:39+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -8665,7 +8673,7 @@
         "post_text": "【マンジャロ診療予約状況】 📍上野院は御徒町駅より徒歩3分/上野駅から徒歩5分 💡12月17日　12:00～ 空きあり ご希望の日時で在庫を確保できない場合は、当院よりご連絡いたします。 日本滞在者のみの対応です。 ご予約はプロフィールより ＃マンジャロ予約状況 #上野",
         "publisher_name": "川崎検査クリニック上野院",
         "first_seen": "2026-12-10T22:08:39+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -8692,7 +8700,7 @@
         "post_text": "マンジャロ2.5mg 1ヶ月分 9000円でキレイパスで予約できました。紹介コードとLINE友達追加クーポン使って3500円引。予約取れるオンライン診療では最安値？予約もまだ結構空いてました。 紹介コード: sqcd46 https://t.co/urUhSkjsEl",
         "publisher_name": "たーくん",
         "first_seen": "2026-12-10T22:08:39+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -8710,7 +8718,7 @@
         "post_text": "一応マンジャロ5mgが14000円のところ予約できたけど、12月17日が診察日😇 値上がりしませんよーにと願ってる🤣 あと、3ヶ月分出ますよーに！！🫣 難民なりたくないから確保だけしっかりして痩せないとなー😂 私が予約した時は結構予約空いてたけど埋まってきている😇",
         "publisher_name": "なーちゃん♡マンジャロstart",
         "first_seen": "2026-12-10T22:08:39+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -8730,25 +8738,7 @@
         "post_text": "CKKオンラインクリニックから、予約殺到のため…みたいな通知がくるんだけど、マンジャロ界隈は手に入りづらくなってるの？？",
         "publisher_name": "ぷくたい🎀-26kg達成",
         "first_seen": "2026-12-10T22:08:39+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
-      }
-    },
-    {
-      "key": "0f00afbb4be4fda31e74",
-      "hit": {
-        "url": "https://x.com/_10040305_/status/2130821429356810263",
-        "title": "🫧",
-        "snippet": "🫧 結局マンジャロいつものところで再診で予約なし、オンライン診察なし、LINEの問診票送信で、5mg1ヶ月全て込みで15950円で買った！(まとめ買いだともうちょっと安い)いつまでも頼ってられないからこれでもうマンジャロ人生終わりにする！これで買うの最後！",
-        "clinic_names": [],
-        "channel": "sns",
-        "source": "yahoo_x",
-        "query": "マンジャロ 予約",
-        "event": null,
-        "image_urls": [],
-        "post_text": "結局マンジャロいつものところで再診で予約なし、オンライン診察なし、LINEの問診票送信で、5mg1ヶ月全て込みで15950円で買った！(まとめ買いだともうちょっと安い)いつまでも頼ってられないからこれでもうマンジャロ人生終わりにする！これで買うの最後！",
-        "publisher_name": "🫧",
-        "first_seen": "2026-12-10T22:08:39+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -8774,7 +8764,7 @@
         "post_text": "후쿠오카 마운자로 구매 및 한국 가지고 온 후기  슬림클리닉으로 예약함 한국어 예약 가능하고 라인 응대도 개빠르심 슬림클리닉은 일본 현지 제휴 의료기관에 진료를 연결해 주는 서비스라  실제 방문한 병원은 오픈클리닉임  내가 방문했을 땐 환자들 다 한국인이었음 https://t.co/rVAgPUEtAq",
         "publisher_name": "깅이",
         "first_seen": "2026-12-10T22:08:39+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -8794,7 +8784,7 @@
         "post_text": "도쿄 실크클리닉 개빡친 한국인이 어떤지 보여줄께 3일이면 많이 참은거다 일본 보건소랑 일본 의료지원센터, 일본 소비자센터 다 신고할꺼야 마운자로 오배송 해놓고 3일째 라인 문의 읽씹 중 한국인분들 여기서 주문하지 마세요 라인 답장 해라 @tsc_online1 라인 답장 해라 @sirukuri123",
         "publisher_name": "RRRRR",
         "first_seen": "2026-12-10T22:08:39+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -8817,7 +8807,7 @@
         "post_text": "마운자로 광고들어옴 그것도 일본에서ㅋㅋㅋㅋ 신기하구만  일단 난 마운자로를 써본적이 없기때문에 거절했지만 이상한곳은 아닌것같음  일본친구들은 koyomi Clinic 한번 방문해보세요. 마운자로 최저가라고 하네요.  日本の友達は、ぜひKoyomi https://t.co/LmXr3BTVC4",
         "publisher_name": "야옹야옹",
         "first_seen": "2026-12-10T22:08:39+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -8843,7 +8833,7 @@
         "post_text": "한국에서 일본으로 여행 오시는 여러분께  레라클리닉(Re ELLA CLINIC)에서 취급하는 마운자로는 일본 국내 1차 의약품 도매업체를 통해 정식으로 공급받고 있습니다. 이미 많은 환자분들께서 저희 클리닉을 이용하고 계십니다. 안심하시고 편하게 예약해 주시기 바랍니다.  ＃レラクリニック https://t.co/6yxYJp9WZj",
         "publisher_name": "岡山レラクリニック オンライン",
         "first_seen": "2026-12-10T22:08:39+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -8861,7 +8851,7 @@
         "post_text": "12/09 04:36 マンジャロ価格比較  DMMオンライン：7日以内の診察枠を確認。 日本滞在中の韓国籍の方も対象。  4本・定期／税込・診察料・通常送料込 2.5mg：¥18,250 5mg：¥34,350 7.5mg：¥45,750 10mg：¥53,250  空き枠は変動。詳細： https://t.co/o8IiZS3iKa ※処方は医師判断。 ※AIで情報更新。",
         "publisher_name": "キレラビ",
         "first_seen": "2026-12-10T22:08:39+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -8881,7 +8871,7 @@
         "post_text": "💉 12月限定｜マンジャロ来院特別価格 ￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣  マンジャロ 2.5mg  ┏━━━━━━━━━━┓ 　 1ヶ月分　8,000円 　 2ヶ月分目以降　9,000円／月 ┗━━━━━━━━━━┛  大阪府内最安値でご案内しております。  ※ https://t.co/CjMudDsuhs",
         "publisher_name": "中井診療所｜マンジャロ取扱院",
         "first_seen": "2026-12-10T22:08:39+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -8901,7 +8891,7 @@
         "post_text": "ピケクリニックのマンジャロ！ 品薄が続いてる関係で12/11（金）の来院分から値上がりするみたいで驚き 対象は2.5mgと5mgだけとのこと  【12/11以降の価格（税込）】 ・2.5mg：1か月 9,800円 ／ 3か月 29,400円 ・5mg：1か月 19,800円 ／ 3か月 59,400円 （※7.5mg以上は今まで通りらしい） https://t.co/QPoBEBwc8n",
         "publisher_name": "だりる",
         "first_seen": "2026-12-10T22:08:39+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -8921,7 +8911,7 @@
         "post_text": "no案件です！ ピケクリニック マンジャロ新価格（税込）  【2.5mg】 1か月分（4本）8,980円 3か月分（12本）26,600円  【5mg】 1か月分（4本）18,800円 3か月分（12本）55,800円  【7.5mg】 1か月分（4本）26,800円 3か月分（12本）78,900円  6か月分・12か月分も対応 10mg、12.5mg、15mg取り扱いあり",
         "publisher_name": "だりる",
         "first_seen": "2026-12-10T22:08:39+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -8939,7 +8929,7 @@
         "post_text": "今話題も価格も沸騰中のマンジャロ❤️‍🔥 2.5mg  6500円結構安いのでは?! 無くなる前に急いで〜！！  マンジャロ価格（1ヶ月あたりの価格） ・2.5mg　6,500円〜 ・5.0mg　16,500円〜 ・7.5mg　29,500円〜   #PR https://t.co/3l4LguR8m8",
         "publisher_name": "ぽ",
         "first_seen": "2026-12-10T22:08:39+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -8959,7 +8949,7 @@
         "post_text": "マンジャロ価格改定のお知らせ 2026年12月14日（月）より新価格となります。 ■1か月処方（4本） 税抜／税込 2.5mg　9,900円／10,890円 5mg　18,800円／20,680円 7.5mg　27,800円／30,580円 10mg　36,800円／40,480円  送料　2,200(税込） 患者様にはご負担とご迷惑をおかけし、誠に申し訳ございません https://t.co/xUG9FjQrmK",
         "publisher_name": "sakuralife",
         "first_seen": "2026-12-10T22:08:39+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -8979,7 +8969,7 @@
         "post_text": "マンジャロって流行り始めた頃、2.5mg4本で約2万くらいが当たり前だったのに流行りだしてどんどん流通増えて価格競争のおかげでめちゃくちゃ値が下がったよね。シルククリニックはたしかに安さが売りだけど4本1万でめちゃくちゃ文句言われてるのはちょっと可哀想では、、😂",
         "publisher_name": "🍮",
         "first_seen": "2026-12-10T22:08:39+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -9000,7 +8990,7 @@
         "post_text": "【ダイエット｜マンジャロ2.5mg】 2型糖尿病の治療薬です。体重を減らす目的での使用は承認された効能ではありません。  ▼価格 4本／4週間分 15,000円（税込）＋クール便送料1,000円  ▼ご予約 https://t.co/9tsnjVYA6t https://t.co/HgafFhw5ng",
         "publisher_name": "ビズクリのひつじDr | 丁寧なカウンセリングが売り",
         "first_seen": "2026-12-10T22:08:39+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -9018,7 +9008,7 @@
         "post_text": "【韓国人…対馬に殺到…マンジャロ求め 12/01】  マンジャロ（2.5mg・4週間分／4本）の価格は、  日本が… 公定薬価5,772円  韓国は… 約3.3万〜4.1万円が目安…  ！約6倍？…韓国の転売ヤーか？ https://t.co/KT419synRs",
         "publisher_name": "gureo",
         "first_seen": "2026-12-10T22:08:39+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -9030,13 +9020,13 @@
         "clinic_names": [],
         "channel": "sns",
         "source": "yahoo_x",
-        "query": "マンジャロ 5mg 価格",
+        "query": "マンジャロ 2.5mg 価格",
         "event": null,
         "image_urls": [],
         "post_text": "スシジャロとは、韓国から日本に来てマンジャロの処方を受け、持ち帰ること。 11月に韓国が3か月分までの持ち込みを認めた。日本は国が薬価を決めていて安く(2.5mgは1本1,443円)、自由診療の価格も韓国より低い。そこを目当てに急増した。 https://t.co/TmcelBMVOe",
         "publisher_name": "北国の内科医｜個人開発",
         "first_seen": "2026-12-10T22:08:39+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -9054,7 +9044,7 @@
         "post_text": "マンジャロ 2.5mg　1か月分　10,500円 マンジャロ 5mg　1か月分　21,500円 医師の診察無料　って正直じゃないですね 2.5mgは本来1本1443円　 5mgは本来2886円　明らかに薬価収載より高価格なので診察代を込みにしてるじゃないですか　むしろそれ以上取ってるのでは？ https://t.co/PCsIccMkNQ",
         "publisher_name": "むー",
         "first_seen": "2026-12-10T22:08:39+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -9074,7 +9064,7 @@
         "post_text": "マンジャロの薬価 2026年8月1日改定後の公定価格（薬価）は以下の通り  各1キットの金額  2.5mg：1,443円  5mg：2,886円  7.5mg：4,329円  10mg：5,772円  12.5mg：7,215円  15mg：8,658円   自費診療などで出すクリニックでの販売価格参考 （本来は週に1キットで月に４キット必要） 2.5mg：1,443円 https://t.co/jtOIHUOLuC",
         "publisher_name": "肩身せまお｜MSW板挟み中間管理職in医療・福祉",
         "first_seen": "2026-12-10T22:08:39+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -9092,7 +9082,7 @@
         "post_text": "マンジャロ自由診療の参考価格 2.5mg（4本）：約9,000円〜20,000円前後 5mg（4本）：約22,000円〜45,000円前後 7.5mg以上（4本）：約30,000円〜54,000円前後 だそうです https://t.co/LxUglTbV0B",
         "publisher_name": "🥝伊勢🦐 鵜の森１丁目🐙",
         "first_seen": "2026-12-10T22:08:39+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -9113,7 +9103,7 @@
         "post_text": "【ダイエット｜マンジャロ5mg】 2型糖尿病の治療薬です。体重を減らす目的での使用は承認された効能ではありません。  ▼価格 4本／4週間分 22,000円（税込）／送料無料  ▼ご予約 https://t.co/arc2GrAa9e https://t.co/cFSKBMM27j",
         "publisher_name": "ビズクリのひつじDr | 丁寧なカウンセリングが売り",
         "first_seen": "2026-12-10T22:08:39+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -9134,7 +9124,7 @@
         "post_text": "【ダイエット｜マンジャロ7.5mg】 2型糖尿病の治療薬です。体重を減らす目的での使用は承認された効能ではありません。  ▼価格 4本／4週間分 29,000円（税込）／送料無料  ▼ご予約 https://t.co/ZtQSqf1wOM https://t.co/kQcgoNhXBI",
         "publisher_name": "ビズクリのひつじDr | 丁寧なカウンセリングが売り",
         "first_seen": "2026-12-10T22:08:39+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -9154,7 +9144,7 @@
         "post_text": "【マンジャロ価格情報💉】 ベールクリニックの最新料金を再確認しました🌷 💉 2.5mg（4本）：9,970円 💉 5mg（4本）：15,970円 💉 7.5mg（4本）：23,970円 いずれも1か月処方の税込価格です。 前回調査から価格変更はなく、比較DBの確認情報を更新しました☺️ 🔗 https://t.co/rgFxj5hnq0",
         "publisher_name": "みさき先生｜20kg痩せた女医",
         "first_seen": "2026-12-10T22:08:39+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -9172,7 +9162,7 @@
         "post_text": "【マンジャロ価格情報💉】 メディスグで、11/18（水）限定の「スマートプライスデー」開催中🌷 1か月分（4本）の特別価格はこちら。 💉 2.5mg：9,000円 💉 5mg：15,000円 💉 7.5mg：23,500円 💉 10mg：31,500円 気になっていた方はチェックしてみるといいかも☺️ 🔗 https://t.co/rgFxj5hnq0",
         "publisher_name": "みさき先生｜20kg痩せた女医",
         "first_seen": "2026-12-10T22:08:39+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -9192,7 +9182,7 @@
         "post_text": "【🍁マンジャロ10％OFFのご案内】  リブクリより、11月のお知らせです🍂 定期・単品それぞれの販売価格から10％OFF！  📅 11月13日（金）〜19日（木）  💉 12本／6箱の価格例（税込）  〈定期プラン〉 ・2.5mg　34,800円 → 31,320円 ・5mg　64,500円 → 58,050円 ・7.5mg　91,800円 → 82,620円 https://t.co/sjQwjhih7L",
         "publisher_name": "リブクリ💊マンジャロ特化のオンラインクリニック",
         "first_seen": "2026-12-10T22:08:39+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -9212,7 +9202,7 @@
         "post_text": "【🚨マンジャロ価格改定！最安値6,500円〜🚨】 8/14（金）よりマンジャロの価格を大幅に改定しました！  ━━━━━━━━━━━━ マンジャロ価格（1ヶ月あたりの価格） ・2.5mg　6,500円〜 ・5.0mg　16,500円〜 ・7.5mg　29,500円〜 ━━━━━━━━━━━━  ※診察料 0円 https://t.co/YvNRaouRxK",
         "publisher_name": "Dr. Beauty Lab",
         "first_seen": "2026-12-10T22:08:39+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -9241,7 +9231,7 @@
         "post_text": "🦚✨ ÉLAN CLINIC TOKYO ✨🦚 🎊 11月1日 銀座 GRAND OPEN 🎊  🔥【開院記念！特別価格】🔥  💉 マンジャロ1か月分（4本）  💎 2.5mg｜6,000円‼️ 💎 5.0mg｜13,000円‼️ 💎 7.5mg｜21,000円‼️  ✨ 診察料も無料！ 🇯🇵 国内承認の正規品を使用！  ━━━━━━━━━━━━  🎁【キャンペーン適用条件】 https://t.co/KEJmzn1MGe",
         "publisher_name": "エランクリニック銀座【公式】",
         "first_seen": "2026-12-10T22:08:39+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -9264,7 +9254,7 @@
         "post_text": "マンジャロ2.5mgと5mgの価格を値下げします。理由は私が愛してやまないファイアーエムブレムの新作が発売されるからです。7.5mg以上は値段変わりません。全て院長一人で発注、冷蔵管理、梱包、発送までします。国産一次卸です。 #マンジャロ #池上おひさまクリニック https://t.co/g9mvqDOWxJ",
         "publisher_name": "池上おひさまクリニック大和ゆきお",
         "first_seen": "2026-12-10T22:08:39+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -9287,7 +9277,7 @@
         "post_text": "【🌿マンジャロ最安値6,000円〜🌿】 8/21（金）よりオープン！！  ━━━━━━━━━━━━ マンジャロ価格（1ヶ月あたりの価格） ・2.5mg　6,000円〜 ・5.0mg　16,500円〜 ・7.5mg　29,500円〜 ━━━━━━━━━━━━  ※診察料 0円 ※送料2,000円（冷蔵便のみ） https://t.co/R8b4PxkQru",
         "publisher_name": "こよみクリニック",
         "first_seen": "2026-12-10T22:08:39+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -9308,7 +9298,7 @@
         "post_text": "【ダイエット｜マンジャロ10mg】 2型糖尿病の治療薬です。体重を減らす目的での使用は承認された効能ではありません。  ▼価格 4本／4週間分 36,000円（税込）／送料無料  ▼ご予約 https://t.co/C0A9sqSRi1 https://t.co/oToYKkeL9Y",
         "publisher_name": "ビズクリのひつじDr | 丁寧なカウンセリングが売り",
         "first_seen": "2026-12-10T22:08:39+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
@@ -9328,25 +9318,31 @@
         "post_text": "マンジャロ最安値で買う方法☝️  プロフからLINE予約  現在最安値のクリニック探す  そのホムペをLINEに貼り付ける  確認でき次第そこから5%OFFしてもらえます  #マンジャロ #マンジャロ最安値",
         "publisher_name": "美容と健康のオンライン相談室",
         "first_seen": "2026-12-10T23:08:21+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     },
     {
-      "key": "f5869a028b6c729ceb56",
+      "key": "a56f1f35a51bd436c128",
       "hit": {
-        "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE1Cdzh2MU44Zzl1cmZUbkY3MWVLYnFlTUFPMGllUHc4cnBzdlM4M09kdTgwX1lUdHFRTWlRdlFDM3dzQ24wZ0pTMkt5a25HOUwwQU9xZ0x0QzVKckNhTXQ4?oc=5",
-        "title": "「“お土産”感覚はやめて」韓国人の“マンジャロ”ブーム関西にも 「買えるクリニック」まとめた“スシジャロマップ”も… 新たな顧客の獲得に動く関西のクリニックも 2型糖尿病患者からは不安の声 - FNNプライムオンライン",
-        "snippet": "「“お土産”感覚はやめて」韓国人の“マンジャロ”ブーム関西にも 「買えるクリニック」まとめた“スシジャロマップ”も… 新たな顧客の獲得に動く関西のクリニックも 2型糖尿病患者からは不安の声 - FNNプライムオンライン 「“お土産”感覚はやめて」韓国人の“マンジャロ”ブーム関西にも 「買えるクリニック」まとめた“スシジャロマップ”も… 新たな顧客の獲得に動く関西のクリニックも 2型糖尿病患者からは不安の声 FNNプライムオンライン",
-        "clinic_names": [
-          "買えるクリニック",
-          "新たな顧客の獲得に動く関西のクリニック"
-        ],
-        "channel": "web",
-        "source": "google_news",
-        "query": "マンジャロ 韓国人 クリニック 値段 予約",
-        "event": null,
-        "first_seen": "2026-12-10T23:08:21+09:00",
-        "last_seen": "2026-12-10T23:08:21+09:00"
+        "url": "https://x.com/pinky7cat/status/2130312456425848844",
+        "title": "琴美",
+        "snippet": "琴美 Mimipoでマンジャロ購入。翌日発送してくれるけど1ヶ月分のみで高い。クーポン使用で2.5mg4本で送料込み15330円。すぐ欲しい以外はオススメしない。他に安くてまとめ買いできるクリニックで追加して在庫確保。",
+        "clinic_names": [],
+        "channel": "sns",
+        "source": "yahoo_x",
+        "query": "マンジャロ 在庫",
+        "event": {
+          "kind": "event_post",
+          "dates_mentioned": [],
+          "snippet": "琴美 Mimipoでマンジャロ購入。翌日発送してくれるけど1ヶ月分のみで高い。クーポン使用で2.5mg4本で送料込み15330円。すぐ欲しい以外はオススメしない。他に安くてまとめ買いできるクリニックで追加して在庫確保。",
+          "price_verified": false,
+          "note": "행사 언급만 감지. 적용 기간과 12펜 가격은 공식 검증 전"
+        },
+        "image_urls": [],
+        "post_text": "Mimipoでマンジャロ購入。翌日発送してくれるけど1ヶ月分のみで高い。クーポン使用で2.5mg4本で送料込み15330円。すぐ欲しい以外はオススメしない。他に安くてまとめ買いできるクリニックで追加して在庫確保。",
+        "publisher_name": "琴美",
+        "first_seen": "2026-12-11T00:12:50+09:00",
+        "last_seen": "2026-12-11T00:12:50+09:00"
       }
     }
   ],
