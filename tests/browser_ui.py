@@ -1,0 +1,73 @@
+"""Exercise the shipped page, offline edits/imports, ranking, and actual Tesseract."""
+import json
+import os
+import sys
+from pathlib import Path
+from tempfile import TemporaryDirectory
+
+from playwright.sync_api import sync_playwright
+
+ROOT=Path(__file__).resolve().parents[1]
+sys.path.insert(0,str(ROOT))
+from x_image_ocr import consensus_offers, ocr_image
+
+def main():
+    with sync_playwright() as p:
+        browser=p.chromium.launch(executable_path=os.getenv('CHROMIUM_EXECUTABLE'),args=['--no-sandbox'])
+        page=browser.new_page(viewport={'width':412,'height':915})
+        errors=[]
+        page.on('pageerror',lambda error:errors.append(str(error)))
+        page.goto((ROOT/'index.html').as_uri())
+        assert page.locator('#tbody tr.record').count()>0
+        item=page.evaluate("JSON.parse(document.querySelector('#seed').textContent).clinics[0]")
+        custom=dict(item,id='custom-fixture',name='Custom Fixture')
+        stale=dict(item,name='Stale local data')
+        payload=dict(overrides={item['id']:stale,'custom-fixture':custom},log=[])
+        page.evaluate("(data)=>localStorage.setItem('mounjaro_tracker_v3', JSON.stringify(data))",payload)
+        page.reload()
+        page.locator('#q').fill(item['name'])
+        assert item['name'] in page.locator('#tbody').inner_text()
+        page.locator('#q').fill(custom['name'])
+        assert custom['name'] in page.locator('#tbody').inner_text()
+        page.once('dialog',lambda dialog:dialog.accept())
+        page.locator('#importinput').set_input_files({'name':'backup.json','mimeType':'application/json',
+           'buffer':json.dumps({'schema':2,'clinics':[stale,custom]}).encode()})
+        page.locator('#q').fill(item['name'])
+        assert item['name'] in page.locator('#tbody').inner_text()
+        # Verify chart and table behavior at the normal UI entry point.
+        current=page.evaluate("JSON.parse(document.querySelector('#seed').textContent)")
+        post=dict(url='https://x.com/example/status/123',posted_date='2026-01-01',attributed_account=True,
+                  offers=[dict(dose='10',pens=4,price_yen=28000,equivalent_12=84000)])
+        base=dict(item,id='fixture',name='가격검증',status='active',prescribing_state='active',
+                  identity_conflict=False,purchase_limit_pens=None,discovery='national',prices={},promotions=[post])
+        current['clinics']=[base]
+        html=(ROOT/'index.html').read_text()
+        import re
+        html=re.sub(r'(<script[^>]*\bid="seed"[^>]*>).*?(</script>)',
+                    lambda m:m[1]+json.dumps(current)+m[2],html,flags=re.S)
+        with TemporaryDirectory() as temp:
+            fixture=Path(temp)/'fixture.html';fixture.write_text(html)
+            page.goto(fixture.as_uri())
+            page.locator('#dose').select_option('10')
+            text=page.locator('#tbody').inner_text()
+            assert '84,000' in text and '공홈 미확인' in text,text
+            # Exercise the image bytes -> two Tesseract runs -> consensus path.
+            page.set_viewport_size({'width':850,'height':130})
+            page.set_content('<body style="margin:10px;font:38px DejaVu Sans;color:black;background:white">Mounjaro 10mg 4 pens 30,000 JPY</body>')
+            data=page.screenshot()
+            class Response:
+                status_code=200
+                headers={'Content-Type':'image/png'}
+                def __enter__(self):return self
+                def __exit__(self,*args):pass
+                def raise_for_status(self):pass
+                def iter_content(self,size):yield data
+            class Session:
+                def get(self,*args,**kwargs):return Response()
+            texts=ocr_image(Session(),'https://pbs.twimg.com/media/fixture.png')
+            assert any(o['equivalent_12']==90000 for o in consensus_offers(texts)),texts
+        assert not errors,errors
+        browser.close()
+    print('Mobile rendering, v3 stale edit, custom row, backup import, X-only ranking and two-pass image OCR passed')
+if __name__=='__main__':
+    main()

@@ -1,0 +1,123 @@
+import json
+import unittest
+from copy import deepcopy
+from unittest.mock import patch
+
+import requests
+from bs4 import BeautifulSoup
+
+from clinic_notices import record_x
+from discover import merge_into_catalog, fetch_yahoo
+from observations import facts_in_text, project_conditions, replace_web_facts
+from price_integrity import published_price
+from tracker_scan import queue, run
+from x_image_ocr import consensus_offers
+
+URL='https://clinic.example/price'
+DAY='2026-12-01T09:00:00+09:00'
+NEXT='2026-12-02T09:00:00+09:00'
+
+class ClinicTests(unittest.TestCase):
+    def setUp(self):
+        self.row={'id':'fixture','name':'Example Clinic','status':'active','prices':{},
+                  'official_url_hint':URL,'identity_verified':True,'discovery':'national'}
+
+    def check(self,body,at=DAY):
+        content=('<h1>Example Clinic</h1><h2>マンジャロ</h2>'+body).encode()
+        page=URL,content,BeautifulSoup(content,'html.parser',from_encoding='utf-8')
+        with patch('tracker_scan.fetch_page',return_value=page):
+            return run([self.row],[self.row],at)[0]
+
+    def test_price_changes_and_outage(self):
+        body='<p>マンジャロ 5mg 4本 20,000円</p>'
+        self.check(body)
+        self.assertEqual(published_price(self.row,'5'),60000)
+        self.check(body.replace('20,000','24,000'),NEXT)
+        self.assertEqual(published_price(self.row,'5'),72000)
+        self.assertEqual(self.row['price_history'][-1]['fields']['prices']['5'],60000)
+        count=len(self.row['price_history'])
+        self.check(body.replace('20,000','24,000'),NEXT)
+        self.assertEqual(len(self.row['price_history']),count)
+        with patch('tracker_scan.fetch_page',side_effect=requests.Timeout('timeout')):
+            report=run([self.row],[self.row],NEXT)[0]
+        self.assertEqual(report['status'],'error')
+        self.assertEqual(self.row['status'],'active')
+        self.assertEqual(published_price(self.row,'5'),72000)
+        self.check('<p>お問い合わせください</p>',NEXT)
+        self.assertIsNone(published_price(self.row,'5'))
+        self.assertEqual(self.row['status'],'active')
+
+    def test_changed_conditions_and_receipt_links(self):
+        self.check('<p>マンジャロの供給を停止</p><p>マンジャロの新規予約は休止</p><p>マンジャロ 初診料 2,300円</p><a href="/book">WEB予約</a>')
+        self.assertEqual(self.row['prescribing_state'],'paused')
+        self.assertIn('2,300',self.row['fees'])
+        self.assertTrue(self.row['booking_url'].endswith('/book'))
+        self.check('<p>マンジャロの供給を再開</p><p>マンジャロの新規予約は受付中</p><p>マンジャロは全国配送可能</p><p>マンジャロ 外国人旅行者は対応不可</p>')
+        self.assertEqual(self.row['prescribing_state'],'active')
+        self.assertIn('受付中',self.row['reservation_status'])
+        self.assertEqual(self.row['ship'],'yes')
+        self.assertEqual(self.row['foreign'],'no')
+        self.assertEqual(self.row['fees'],'')
+        self.assertEqual(self.row['booking_url'],'')
+        self.assertTrue(any(f.get('superseded_at') for f in self.row['condition_observations']))
+        self.assertFalse(facts_in_text('マンジャロ 新規患者のみ処方停止',URL,DAY,'website'))
+
+    def test_quantity_limit(self):
+        self.check('<p>マンジャロの処方は最大4本</p>')
+        self.assertEqual(self.row['purchase_limit_pens'],4)
+        self.check('<p>マンジャロの処方は最大12本</p>',NEXT)
+        self.assertEqual(self.row['purchase_limit_pens'],12)
+
+    def test_price_conflict_then_resolution(self):
+        row='<p>マンジャロ 5mg 4本 20,000円</p>'
+        self.check(row+row.replace('20,000','24,000'))
+        self.assertIsNone(published_price(self.row,'5'))
+        self.assertEqual(self.row['price_conflicts']['5']['amounts'],[60000,72000])
+        self.check(row,NEXT)
+        self.assertFalse(self.row['price_conflicts'])
+        self.assertEqual(published_price(self.row,'5'),60000)
+
+    def test_latest_dated_supply_channels(self):
+        a=facts_in_text('2026年11月30日 マンジャロの供給を停止',URL,DAY,'website')
+        replace_web_facts(self.row,URL,a,DAY)
+        post='https://x.com/fixture/status/2127222346239152323'
+        record_x(self.row,'wrong',post,'マンジャロの供給を再開',NEXT)
+        self.assertFalse(self.row.get('notices'))
+        record_x(self.row,'fixture',post,'マンジャロの供給を再開',NEXT)
+        project_conditions(self.row)
+        self.assertTrue(self.row['current_conditions']['supply']['conflict'] or self.row['prescribing_state'] in ('active','paused'))
+        self.assertEqual(len(self.row['condition_observations']),2)
+
+    def test_queue_revisits_in_order(self):
+        rows=[dict(self.row,id=str(i),website_attempted_at=str(i)) for i in range(4)]
+        self.assertEqual([r['id'] for r in queue(rows,0,2)],['0','1'])
+        for r in rows[:2]:r['website_attempted_at']='9'
+        self.assertEqual([r['id'] for r in queue(rows,0,2)],['2','3'])
+
+    def test_yahoo_structured_media(self):
+        from unittest.mock import Mock
+        post={'id':'123','screenName':'clinic','url':'https://x.com/clinic/status/123','displayText':'マンジャロ',
+              'media':[{'type':'image','item':{'mediaUrl':'https://pbs.twimg.com/media/test.jpg'}}]}
+        timeline={'timeline':{'entry':[post,dict(post,id='999')]}}
+        data={'props':{'pageProps':{'pageData':timeline}}}
+        session=Mock()
+        session.get.return_value.text='<script id="__NEXT_DATA__">'+json.dumps(data)+'</script>'
+        rows=list(fetch_yahoo(session,'from:clinic',include_media=True))
+        self.assertEqual(len(rows),1)
+        self.assertEqual(rows[0][3],[post['media'][0]['item']['mediaUrl']])
+
+    def test_ocr_disagreement(self):
+        a='Mounjaro 10mg 4 pens ¥30,000'
+        self.assertEqual(consensus_offers([a,a])[0]['equivalent_12'],90000)
+        self.assertFalse(consensus_offers([a,a.replace('30,000','80,000')]))
+
+    def test_shared_route_not_attributed_to_siblings(self):
+        second=dict(self.row,id='other')
+        page='<h1>Example Clinic</h1><p>マンジャロ 5mg 4本 20,000円</p>'
+        with patch('tracker_scan.fetch_page',return_value=(URL,page.encode(),BeautifulSoup(page,'html.parser'))):
+            run([self.row,second],[self.row,second],DAY)
+        self.assertIsNone(published_price(self.row,'5'))
+        self.assertIsNone(published_price(second,'5'))
+
+if __name__=='__main__':
+    unittest.main()

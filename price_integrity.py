@@ -19,9 +19,9 @@ def reviewed(c):
 def trusted(c,d):
     p=c.get('prices',{}).get(d)
     if not isinstance(p,(int,float)) or p<=0:return False
-    if c.get('discovery') not in AUTOMATED:return not c.get('price_review_pending',False)
     # A legacy 'unit reviewed' flag is not proof for each individual dose.
-    if c.get('price_integrity')!='strict_v2':return False
+    if c.get('price_review_pending'):return False
+    if c.get('price_integrity')!='strict_v2' and not c.get('price_verified'):return False
     if c.get('official_price_audit_status') in ('page_unavailable','dose_price_anomaly','removed_unconfirmed'):
         return False
     ev=c.get('price_evidence',{}).get(d)
@@ -77,18 +77,12 @@ def published_price(c,d):
 def public_catalog(cat):
     out=copy.deepcopy(cat)
     for c in out.get('clinics',[]):
-        if c.get('discovery') not in AUTOMATED:
-            if c.get('price_review_pending'):
-                c['last_checked_prices']={**c.get('last_checked_prices',{}),**{d:v for d,v in c.get('prices',{}).items() if isinstance(v,(int,float))}}
-                c['prices']={d:None for d in DOSES}
-            continue
         previously=[d for d in DOSES if isinstance(c.get('prices',{}).get(d),(int,float))]
         c['prices']={d:published_price(c,d) for d in DOSES}
         if previously and not any(c['prices'].values()):
             original=next((x for x in cat.get('clinics',[]) if x.get('id')==c.get('id')), {})
             c['last_checked_prices']={**c.get('last_checked_prices',{}),**{d:v for d,v in original.get('prices',{}).items() if isinstance(v,(int,float))}}
             c['price_verified']=False
-            if c.get('status')=='active':c['status']='candidate'
             c['price_review_pending']=True
     return out
 
@@ -147,6 +141,6 @@ def self_test():
     femuse_correct['prices']['5']=58800
     assert published_price(femuse_correct,'5')==58800
     public=public_catalog({'clinics':[base]})['clinics'][0]
-    assert public['status']=='candidate' and public['prices']['5'] is None
+    assert public['status']=='active' and public['prices']['5'] is None
     print('All-dose public price integrity self-tests passed')
 if __name__=='__main__':self_test()

@@ -15,7 +15,7 @@ def status_id(url):
 def valid_media(url):
     try:
         u=urlsplit(url)
-        return u.scheme=='https' and u.hostname=='pbs.twimg.com' and bool(re.fullmatch(r'/media/[A-Za-z0-9_.-]+',u.path))
+        return u.scheme=='https' and ((u.hostname=='pbs.twimg.com' and bool(re.fullmatch(r'/media/[A-Za-z0-9_.-]+',u.path))) or (u.hostname=='rts-pctr.c.yimg.jp' and bool(re.fullmatch(r'/[A-Za-z0-9_=-]{32,}',u.path))))
     except ValueError:return False
 
 def media_from_block(block,post):
@@ -97,7 +97,7 @@ def table_offers(text):
             continue
         if not header:continue
         vals=[int(x.replace(',','')) for x in yen.findall(line[m.end():])]
-        if len(vals)!=len(header) or any(v<1800 or v>350000 for v in vals):continue
+        if len(vals)!=len(header) or any(v<=0 for v in vals):continue
         pens=12 if 12 in header else 4
         raw=vals[header.index(pens)]
         out.append({'dose':str(float(m[1])).removesuffix('.0'),'pens':pens,'price_yen':raw,'equivalent_12':raw*12//pens,'basis':'이미지 표 '+str(pens)+'펜 열'})

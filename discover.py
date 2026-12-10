@@ -43,28 +43,9 @@ BAD_PARTS = (
 GENERIC = {"クリニック", "オンラインクリニック", "美容クリニック", "医療ダイエットクリニック",
            "マンジャロクリニック", "安全なクリニック", "日本のクリニック"}
 # English/Korean transliterations of already verified providers.
-ALIASES = {
-    "mオンラインクリニック": "monline", "ckkオンラインクリニック": "ckk",
-    "sdhクリニック": "sdh", "こよみクリニック": "koyomi",
-    "新宿駅前クリニック": "shinjuku-eki", "東京シルククリニック": "silk-visit",
-    "ubクリニック": "ub-online", "ubclinic": "ub-online",
-    # This name refers to distinct Fukuoka and Tokyo facilities; no name-only alias.
-    "ラピスクリニック": "lapis-tenjin",
-    "スルリムクリニック": "sururim-tenjin",
-    "カクヤスクリニック": "kakuyasu",
-}
-# A directory may display translated names. Identify known clinics by the
-# directory's stable path, never by an unverified headline number.
-KNOWN_DIRECTORY_SLUGS = {
- "ubclinic-online":"ub-online","koyomi-clinic":"koyomi","aurelia-online":"aurelia",
- "mirai-medical":"mirai-medical-tokyo","miraimedical":"mirai-medical",
- "slim-clinic":"sururim-tenjin","slim-clinic-fukuoka":"sururim-tenjin",
- "modena-clinic":"modena","okachi-clinic":"okachi","ehealthclinic":"ehealth",
- "mil-clinic":"mil","bw-med":"japan-web-clinic",
- "baba-totalcareclinic":"baba","japannetclinic":"japan-net-clinic",
- "fontana-clinic":"fontana","lapis-clinic":"lapis-tenjin",
- "mbcf":"mbcf","pgc-clinic":"", "nana":"", "ys-med":"",
-}
+_names = json.loads((ROOT / 'data/discovery_names.json').read_text(encoding='utf-8'))
+ALIASES = _names['aliases']
+KNOWN_DIRECTORY_SLUGS = _names['directory_slugs']
 # Focus on inbound/Korean promotional material, not all Japanese primary-care facilities.
 CORE = [
     "韓国人 観光客 マンジャロ クリニック 予約",
@@ -79,7 +60,6 @@ CORE = [
     "マンジャロ 観光客 価格改定 クリニック",
     "일본 마운자로 신규 클리닉 개원",
     "도쿄 마운자로 클리닉 가격",
-    "스시자로 클리닉 마운자로",
     "일본 마운자로 병원 신규 예약",
 ]
 X_DAILY = [
@@ -130,7 +110,6 @@ OFFICIAL_CORE = [
     "マンジャロ 10mg 価格 月額 医療ダイエット",
     "일본 마운자로 클리닉 가격 공식 홈페이지",
     "도쿄 마운자로 클리닉 가격",
-    "스시자로 클리닉 마운자로",
 ]
 OFFICIAL_REGION_PATTERNS = [
     "マンジャロ 料金表 {region} クリニック",
@@ -376,6 +355,29 @@ def fetch_yahoo(session, query, require_term=True, include_media=False):
     resp.raise_for_status()
     soup = BeautifulSoup(resp.text, "html.parser")
     seen = set()
+    # The public results now include same-post structured attachments even
+    # when the rendered result card contains no direct image URL.
+    data=soup.select_one('script#__NEXT_DATA__')
+    if data:
+        state=json.loads(data.get_text()).get('props',{}).get('pageProps',{}).get('pageData',{})
+        err=state.get('searchError',{}).get('errorType')
+        if err and err!='zeromatch':
+            raise ValueError('Yahoo realtime search: '+str(err))
+        if 'timeline' in state:
+            from x_image_ocr import status_id, valid_media
+            for post in state['timeline'].get('entry',[]):
+                href=post.get('url','')
+                sid=status_id(href)
+                author=post.get('screenName','').lower()
+                if not sid or sid!=str(post.get('id')) or urllib.parse.urlsplit(href).path.split('/')[1].lower()!=author:continue
+                if post.get('retweetedStatus') or post.get('quotedStatus') or post.get('inReplyTo'):continue
+                body=re.sub(r'\t(?:START|END)\t','',post.get('displayTextBody') or post.get('displayText',''))
+                if require_term and not TERM.search(body):continue
+                link='https://x.com/'+author+'/status/'+sid
+                media=[m['item']['mediaUrl'] for m in post.get('media',[]) if m.get('type')=='image' and valid_media(m.get('item',{}).get('mediaUrl',''))]
+                result=(post.get('name',author),link,body)
+                yield (*result,media) if include_media else result
+            return
     for link in soup.select('a[href]'):
         href = urllib.parse.urljoin(url, link.get("href", ""))
         if "x.com/" not in href and "twitter.com/" not in href:
@@ -643,12 +645,16 @@ def merge_into_catalog(cat, rawhits, archive):
         if existing_match:
             seen_directory_slugs.add(existing_match.group(1))
     known_aliases = {norm_name(name): ident for name, ident in ALIASES.items()}
+    for row in cat['clinics']:
+        u = row.get('official_url_hint') or row.get('url','')
+        if hostname(u) in known_official_hosts:
+            seen_official_pairs.add((hostname(u),norm_name(row['name'])))
     fresh = []
     stamp = now()
     for hit in rawhits:
         official = hit.get("channel") == "official" and hit.get("source") == "official_site_search"
         official_domain = hostname(hit.get("official_url_hint") or hit.get("url", "")) if official else ""
-        if official and (not official_domain or official_domain in known_official_hosts):
+        if official and (not official_domain or all((official_domain,norm_name(n)) in seen_official_pairs for n in hit['clinic_names'])):
             # This provider's clinic website has already been verified.
             continue
         path=urllib.parse.urlsplit(hit.get("url","")).path

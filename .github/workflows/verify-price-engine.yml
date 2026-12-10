@@ -1,53 +1,31 @@
-name: Verify strict price engine
+name: Tracker regression and preview
 on:
+  pull_request:
   push:
-    branches: [main]
-    paths:
-      - 'price_engine_v2.py'
-      - '.github/workflows/verify-price-engine.yml'
+    branches: [main, 'refactor/**']
   workflow_dispatch:
 permissions:
   contents: read
 jobs:
   test:
     runs-on: ubuntu-latest
-    timeout-minutes: 6
+    timeout-minutes: 16
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: pip install beautifulsoup4 requests
-      - name: Validate package, plan and cross-drug evidence extraction
-        run: |
-          python -m py_compile price_engine_v2.py
-          python price_engine_v2.py
-      - name: Confirm actual W Clinic and Sakai official page pack units
-        run: |
-          python - <<'PY'
-          import requests
-          from price_engine_v2 import parse_official_v2
-          cases=[
-              ('https://wclinic-osaka.jp/medicine/mounjaro/','2.5',68640),
-              ('https://wclinic-osaka.jp/medicine/mounjaro/','5',99000),
-              ('https://www.kiyama-naishikyou.jp/diet/','10',198000),
-              # Official monthly-rate columns, including 3ヶ月分 ¥19,600/月.
-              ('https://femuse-clinic.jp/price/','2.5',33600),
-              ('https://femuse-clinic.jp/price/','5',58800),
-              ('https://femuse-clinic.jp/price/','7.5',84000),
-              ('https://yokoiclinic.jp/price/','5',96000),
-              ('https://yokoiclinic.jp/price/','10',192000),
-              ('https://yokoiclinic.jp/menu/メディカルダイエット/','2.5',54000),
-              ('https://yokoiclinic.jp/menu/メディカルダイエット/','5',96000),
-              ('https://yokoiclinic.jp/menu/メディカルダイエット/','7.5',144000),
-              ('https://yokoiclinic.jp/menu/メディカルダイエット/','10',192000)]
-          cache={}
-          for url,dose,expected in cases:
-              if url not in cache:
-                  rsp=requests.get(url,headers={'User-Agent':'Mozilla/5.0'},timeout=(8,20))
-                  rsp.raise_for_status()
-                  cache[url]=parse_official_v2(rsp.content,url)
-              prices,basis,ev=cache[url]
-              print('OFFICIAL REGRESSION',url,dose,'expected',expected,'got',prices.get(dose),'proof',ev.get(dose),flush=True)
-              assert prices.get(dose)==expected,(url,dose,prices,ev)
-          PY
+      - run: pip install -r requirements.txt playwright
+      - run: python -m playwright install --with-deps chromium
+      - run: sudo apt-get update && sudo apt-get install -y tesseract-ocr-jpn tesseract-ocr-kor
+      - run: bash tools/validate.sh
+      - name: Upload tested offline preview
+        uses: actions/upload-artifact@v4
+        with:
+          name: tracker-preview
+          path: |
+            index.html
+            catalog.csv
+            price-review.csv
+      - name: Probe public sources without changing the catalog
+        run: python tools/live_smoke.py

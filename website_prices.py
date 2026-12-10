@@ -1,0 +1,121 @@
+"""Parse a clinic's attributable pages without clinic IDs or expected doses."""
+import re
+from collections import defaultdict
+
+from bs4 import BeautifulSoup
+from observations import source_day
+from price_engine_v2 import BRAND, DOSE, OTHER, OLD, INTRO
+from price_layouts import (branded_pack_rows, clean, dose, evidence, grid, plan_page,
+                           route_prices, shipping_breakdown, yen)
+from price_recovery import paired_prices
+from strict_price_parser import extract_with_evidence
+
+def table_offers(soup, url, at):
+    page = clean(soup.get_text(' ', strip=True))
+    # An effective date belongs to its revision announcement.
+    revision = re.search(r'(?:新料金適用(?:開始)?日|料金改定日)\s*[:：]?\s*(20\d\d年\s*\d+月\s*\d+日)', page)
+    effective = source_day(revision[1]) if revision else ''
+    for table in soup.select('table'):
+        rows = grid(table)
+        heading = table.find_previous(['h1','h2','h3','h4','caption'])
+        title = clean(heading.get_text(' ',strip=True)) if heading else ''
+        if not rows or OTHER.search(title):
+            continue
+        for i, headers in enumerate(rows):
+            for j, label in enumerate(headers):
+                if j==0 or INTRO.search(label) or OLD.search(label):
+                    continue
+                pack = re.fullmatch(r'(1|2|4|8|12)\s*本(?:\s*\([^)]*\))?|(?:3\s*[ヶか]?月|3개월)\s*\(\s*(12)\s*(?:本|펜|개)\s*\)',label)
+                pens = int(pack[1] or pack[2]) if pack else 0
+                if label=='価格(1本あたり)':
+                    pens=1
+                if effective and effective<=at[:10] and re.search(r'4本\s*(?:/|\()\s*4週',page):
+                    month,day = map(int,effective.split('-')[1:])
+                    if label==f'{month}月{day}日以降' or ('現在の料金' in page and label=='料金(税込)'):
+                        pens=4
+                for row in rows[i+1:]:
+                    if len(row)<=j or not row[0] or INTRO.search(row[0]) or OTHER.search(' '.join(row)):
+                        continue
+                    if not BRAND.search(title+' '+row[0]) and (OTHER.search(page) or not BRAND.search(page)):
+                        continue
+                    d=dose(row[0])
+                    if not d:
+                        continue
+                    raw=yen(row[j],allow_bare='単位:円' in page)
+                    if not raw:
+                        typed=re.fullmatch(r'([\d,]+)円\s*\(?税込\s*([\d,]+)円\)?|([\d,]+)円\s+([\d,]+)円\(税込\)',row[j])
+                        if typed:
+                            pretax,taxed=[int(v.replace(',','')) for v in typed.groups() if v]
+                            if round(pretax*1.1)==taxed:
+                                raw=taxed
+                    if pens and raw:
+                        q=f'{row[0]} | {label} | {row[j]}'
+                        if not re.search(r'円|¥|엔',row[j]):
+                            q+='円'
+                        yield evidence(d,pens,raw,q,url,tax='원문 확인')
+                    if label=='3ヶ月定期':
+                        monthly=re.fullmatch(r'[\d,]+円/月\s*\(税込([\d,]+)円/月\)\s*合計([\d,]+)円',row[j])
+                        if monthly:
+                            rate,total=map(lambda v:int(v.replace(',','')),monthly.groups())
+                            if rate*3==total:
+                                yield evidence(d,12,total,f'{d}mg | 3ヶ月定期 | 合計{total:,}円',url)
+                    fee=re.search(r'マンジャロ(\d+)本と診察料\s*([\d,]+)円込',label)
+                    if fee and raw and j>0:
+                        one=re.fullmatch(r'1本\s*([\d,]+)円',row[j-1])
+                        if one:
+                            unit=int(one[1].replace(',',''))
+                            if raw==unit*int(fee[1])+int(fee[2].replace(',','')):
+                                yield evidence(d,1,unit,f'{row[0]} | {row[j-1]}',url)
+
+def read_prices(html, url, at, mode='', shared=False):
+    soup = BeautifulSoup(html,'html.parser')
+    for hidden in soup.select('script,style,template,noscript,[hidden],[aria-hidden=true],del,s'):
+        hidden.decompose()
+    text=clean(soup.get_text(' ',strip=True))
+    diag={}
+    if not BRAND.search(text):
+        return {},{},diag
+    revision=re.search(r'(?:新料金適用(?:開始)?日|料金改定日)\s*[:：]?\s*(20\d\d年\s*\d+月\s*\d+日)',text)
+    if revision and source_day(revision[1])>at[:10]:
+        return {},{},dict(reason='향후 적용 가격표')
+    if shared:
+        prices,proof=route_prices(str(soup),url,mode)
+        if not prices:
+            return {},{},dict(reason='공통 페이지에서 진료 경로별 가격을 구분할 수 없음')
+        return prices,proof,diag
+    prices,proof=extract_with_evidence(html,url,diag)
+    extra=[]
+    # Additional layout readers must not reintroduce hidden price tables
+    # or broaden a mixed-drug page's scope.
+    if not OTHER.search(text) and not soup.select_one('[style*="display:none"],[style*="display: none"]'):
+        extra.extend(table_offers(soup,url,at))
+        plan=plan_page(str(soup),url)
+        if plan:
+            extra.append(plan)
+        for result in (branded_pack_rows(str(soup),url),paired_prices(str(soup),url)):
+            if result:
+                extra.extend(result[1].values())
+        breakdown=shipping_breakdown(str(soup),url)
+        if breakdown:
+            if breakdown[2]>at[:10]:
+                return {},{},dict(reason='향후 예약에 적용되는 가격')
+            extra.extend(dict(e,source_date=breakdown[2]) for e in breakdown[1].values())
+    # Prefer a directly quoted 12-pack over extrapolating smaller packs.
+    # Equal-size disagreements are genuine alternatives, not last-write-wins.
+    grouped=defaultdict(list)
+    for ev in [*proof.values(), *extra]:
+        grouped[ev['dose']].append(ev)
+    prices,proof={},{}
+    for d, entries in grouped.items():
+        if d in diag.get('conflicts',[]):
+            continue
+        largest=max(e['pens'] for e in entries)
+        candidates=[e for e in entries if e['pens']==largest]
+        vals={e['equivalent_12'] for e in candidates}
+        if len(vals)==1:
+            proof[d]=candidates[0]
+            prices[d]=proof[d]['equivalent_12']
+        else:
+            diag.setdefault('conflicts',[]).append(d)
+            diag.setdefault('conflict_prices',{})[d]=sorted(vals)
+    return prices,proof,diag

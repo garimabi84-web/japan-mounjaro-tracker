@@ -20,7 +20,6 @@ CATALOG=ROOT/'catalog.json'
 REGISTRY=ROOT/'national_registry.json.gz'
 STATE=ROOT/'national_source_state.json'
 REPORT=ROOT/'national_discovery.json'
-MHLW='https://www.mhlw.go.jp/content/11121000/02-1_clinic_facility_info_20260601.csv.zip'
 MHLW_PAGE='https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/iryou/newpage_43373.html'
 SAYAKA='https://sayaka-biyou-clinic.com/mounjaro/'
 MIRAI='https://md.mirai-medical.clinic/'
@@ -122,7 +121,7 @@ def newest_government_source(session,state):
     last=str(state.get('mhlw_source_checked',''))
     if last:
         try:
-            if (today-dt.date.fromisoformat(last)).days<30:return state.get('mhlw_source_url',MHLW)
+            if (today-dt.date.fromisoformat(last)).days<30:return state.get('mhlw_source_url') or state.get('mhlw_cached_url')
         except ValueError:pass
     try:
         r=session.get(MHLW_PAGE,timeout=(7,18));r.raise_for_status()
@@ -138,9 +137,9 @@ def newest_government_source(session,state):
             state['mhlw_source_checked']=today.isoformat()
     except requests.RequestException as exc:
         print('MHLW source-index refresh failed:',str(exc)[:100])
-    return state.get('mhlw_source_url',MHLW)
+    return state.get('mhlw_source_url') or state.get('mhlw_cached_url')
 
-def get_registry(session,force=False,source_url=MHLW):
+def get_registry(session,force=False,source_url=None):
     if REGISTRY.exists() and not force:
         try:
             blob=gzip.decompress(REGISTRY.read_bytes())
@@ -270,10 +269,15 @@ def add_leads(cat,leads,limit):
         same_host=existing_hosts[domain]
         # Avoid duplicating an existing provider's official site, even when
         # its Japanese legal title differs from the public brand.
-        if same_host:
-            if any(x.get('status')=='active' for x in same_host):continue
-            if any(normalized(x['name'])==nn or x.get('mhlw_id') and x.get('mhlw_id')==lead.get('mhlw_id') for x in same_host):continue
-        collision=bool(names[nn])
+        matches=[x for x in same_host if normalized(x['name'])==nn or
+                 (x.get('mhlw_id') and x['mhlw_id']==lead.get('mhlw_id'))]
+        if matches:
+            for row in matches:
+                if lead.get('gov_matched'):
+                    row.update(mhlw_id=lead['mhlw_id'],mhlw_identity_matched=True,identity_conflict=False)
+                    row.setdefault('official_url_hint',u)
+            continue
+        collision=bool(names[nn] and not lead.get('gov_matched'))
         ident='national-'+hashlib.sha1((str(lead.get('mhlw_id') or '')+domain+nn).encode()).hexdigest()[:14]
         if any(x['id']==ident for x in clinics):continue
         r={'id':ident,'name':name,'region':region_for(lead.get('prefecture','')),'city':lead.get('prefecture') or '미확인',
@@ -297,7 +301,7 @@ def add_leads(cat,leads,limit):
 def inspect_gov(session,registry,state,limit):
     # A medical-registry entry is NOT a Mounjaro clinic. Require the drug on
     # the actual provider website before adding it as an unverified lead.
-    eligible=[r for r in registry if re.search(r'美容|メディカル|ダイエット|肥満|内科|皮膚科',r['name'])]
+    eligible=registry
     if not eligible:return [],0
     cursor=int(state.get('mhlw_cursor',0))%len(eligible);leads=[];tested=0
     for n in range(min(limit,len(eligible))):
@@ -357,7 +361,7 @@ def main():
         print('MHLW registry:',len(registry),'website entries;',mode)
     except Exception as e:
         registry=[]
-        report['sources'].append({'source':'MHLW 2026 clinic open data','ok':False,'error':str(e)[:200]})
+        report['sources'].append({'source':'MHLW clinic open data','ok':False,'error':str(e)[:200]})
         print('MHLW unavailable:',str(e)[:200])
     leads=[];seen=set()
     for kind,root in [('sayaka',SAYAKA),('mirai',MIRAI)]:

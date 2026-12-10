@@ -19,11 +19,11 @@ DISC=ROOT/'discoveries.json'
 DOSES={'2.5','5','7.5','10','12.5','15'}
 SNS=('x.com','twitter.com','instagram.com','facebook.com','threads.net')
 DOSE_RE=re.compile(r'(?<!\d)(2\.5|5(?:\.0)?|7\.5|10(?:\.0)?|12\.5|15(?:\.0)?)\s*mg',re.I)
-YEN_RE=re.compile(r'(?:[¥￥]\s*([\d,]{4,8})|([\d,]{4,8})\s*(?:円|엔))')
+YEN_RE=re.compile(r'(?:[¥￥]\s*([\d,]{4,8})|([\d,]{4,8})\s*(?:円|엔|JPY))')
 PACK12=re.compile(r'12\s*(?:本|펜|개|キット|pens?)|3\s*(?:ヶ|か|ヵ|개)?\s*(?:月|개월)|12\s*주',re.I)
 PACK4=re.compile(r'4\s*(?:本|펜|개|キット|pens?)|1\s*(?:ヶ|か|ヵ|개)?\s*(?:月|개월)|4\s*주',re.I)
 PUB_DATE=re.compile(r'(?<!\d)(20\d{2})[-/.年]\s*(0?[1-9]|1[0-2])[-/.月]\s*(3[01]|[12]\d|0?[1-9])(?:日)?(?=\D|$)')
-SOCIAL_PHRASE=re.compile(r'キャンペーン|価格|料金|割引|特価|12本|4本|원|円|엔|할인|행사|価格表',re.I)
+SOCIAL_PHRASE=re.compile(r'キャンペーン|価格|料金|割引|特価|12本|4本|원|円|엔|할인|행사|価格表|[¥￥]|JPY',re.I)
 
 def norm(s):
     return re.sub(r'[^a-z0-9가-힣ぁ-んァ-ヴ一-龥]', '',unicodedata.normalize('NFKC',str(s)).lower())
@@ -78,12 +78,15 @@ def detect_offers(text):
         # next dosage token to prevent one price being assigned to two doses.
         nextm=DOSE_RE.search(txt,m.end())
         cap=min(len(txt),m.end()+95,nextm.start() if nextm else len(txt))
-        snippet=txt[max(0,m.start()-22):cap]
+        snippet=txt[m.start():cap]
+        if not PACK4.search(snippet) and not PACK12.search(snippet):
+            prefix=txt[max(0,m.start()-22):m.start()]
+            if not DOSE_RE.search(prefix) and not YEN_RE.search(prefix):snippet=prefix+snippet
         yen_matches=list(YEN_RE.finditer(txt[m.end():cap]))
         if len(yen_matches)!=1:
             continue
         price=int((yen_matches[0][1] or yen_matches[0][2]).replace(',',''))
-        if not 1800<=price<=350000:
+        if price<=0:
             continue
         twelve=bool(PACK12.search(snippet))
         four=bool(PACK4.search(snippet))
@@ -105,22 +108,25 @@ def clinic_index(cat):
                 if not any(x['id']==c['id'] for x in rows):rows.append(c)
     return index
 
+def self_test():
+    assert detect_offers('東京シルククリニック マンジャロ10mg 12本 90,000円')[0]['equivalent_12']==90000
+    assert detect_offers('10mg 4本 30,000円')[0]['equivalent_12']==90000
+    assert not detect_offers('10mg 50,000円') # no explicit unit count
+    assert not detect_offers('10mg 4本 12本 30,000円') # ambiguous packaging
+    assert posted_date({'posted_date':'2026-11-21T12:00:00+09:00'})=='2026-11-21'
+    assert posted_date({'snippet':'2026/11/30まで'})==''
+    assert norm('도쿄 스시자로 클리닉')=='도쿄스시자로클리닉'
+    assert clinic_index({'clinics':[{'id':'a','name':'TEST CLINIC','search_aliases':['테스트 클리닉']}]})['테스트클리닉'][0]['id']=='a'
+    synthetic=(1700000000000-1288834974657)<<22
+    assert x_status_date('https://x.com/test/status/'+str(synthetic))=='2023-11-15'
+    print('advertised-price extraction self-test passed')
+
 def run():
     ap=argparse.ArgumentParser()
     ap.add_argument('--self-test',action='store_true')
     args=ap.parse_args()
     if args.self_test:
-        assert detect_offers('東京シルククリニック マンジャロ10mg 12本 90,000円')[0]['equivalent_12']==90000
-        assert detect_offers('10mg 4本 30,000円')[0]['equivalent_12']==90000
-        assert not detect_offers('10mg 50,000円') # no explicit unit count
-        assert not detect_offers('10mg 4本 12本 30,000円') # ambiguous packaging
-        assert posted_date({'posted_date':'2026-11-21T12:00:00+09:00'})=='2026-11-21'
-        assert posted_date({'snippet':'2026/11/30まで'})==''
-        assert norm('도쿄 스시자로 클리닉')=='도쿄스시자로클리닉'
-        assert clinic_index({'clinics':[{'id':'a','name':'TEST CLINIC','search_aliases':['테스트 클리닉']}]})['테스트클리닉'][0]['id']=='a'
-        synthetic=(1700000000000-1288834974657)<<22
-        assert x_status_date('https://x.com/test/status/'+str(synthetic))=='2023-11-15'
-        print('advertised-price extraction self-test passed')
+        self_test()
         return
     cat=json.loads(CAT.read_text(encoding='utf-8'))
     disc=json.loads(DISC.read_text(encoding='utf-8'))
