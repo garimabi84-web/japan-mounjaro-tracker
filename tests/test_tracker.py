@@ -113,6 +113,30 @@ class ClinicTests(unittest.TestCase):
         for r in rows[:2]:r['website_attempted_at']='9'
         self.assertEqual([r['id'] for r in queue(rows,0,2)],['2','3'])
 
+    def test_default_queue_covers_every_registered_row(self):
+        verified=[dict(self.row,id=f'v{i}') for i in range(300)]
+        linked=[dict(self.row,id=f'l{i}',status='candidate',identity_verified=False) for i in range(400)]
+        names=[dict(self.row,id=f'n{i}',status='candidate',identity_verified=False,
+                    official_url_hint='',discovery='national') for i in range(450)]
+        conflicts=[dict(self.row,id=f'c{i}',identity_conflict=True) for i in range(30)]
+        other=[dict(self.row,id='sns-only',status='candidate',official_url_hint='',
+                    identity_verified=False,discovery='sns'),
+               dict(self.row,id='paused',status='paused')]
+        rows=verified+linked+names+conflicts+other
+        batch=queue(rows)
+        self.assertEqual(len(batch),len(rows))
+        self.assertCountEqual([r['id'] for r in batch],[r['id'] for r in rows])
+
+    def test_identity_conflict_is_reported_without_attributing_prices(self):
+        self.row['identity_conflict']=True
+        with patch('tracker_scan.fetch_page') as fetch, patch('tracker_scan.official_link') as resolve:
+            report=run([self.row],queue([self.row]),DAY)[0]
+        fetch.assert_not_called()
+        resolve.assert_not_called()
+        self.assertEqual(report['status'],'unresolved')
+        self.assertEqual(self.row['website_collection']['checked_at'],DAY)
+        self.assertFalse(self.row['prices'])
+
     def test_yahoo_structured_media(self):
         from unittest.mock import Mock
         post={'id':'123','screenName':'clinic','url':'https://x.com/clinic/status/123','displayText':'マンジャロ',
