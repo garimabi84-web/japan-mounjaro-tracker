@@ -42,7 +42,8 @@ class ClinicTests(unittest.TestCase):
             report=run([self.row],[self.row],NEXT)[0]
         self.assertEqual(report['status'],'error')
         self.assertEqual(self.row['status'],'active')
-        self.assertEqual(published_price(self.row,'5'),72000)
+        self.assertIsNone(published_price(self.row,'5'))
+        self.assertEqual(self.row['last_checked_prices']['5'],72000)
         self.check('<p>お問い合わせください</p>',NEXT)
         self.assertIsNone(published_price(self.row,'5'))
         self.assertEqual(self.row['status'],'active')
@@ -79,7 +80,8 @@ class ClinicTests(unittest.TestCase):
         with patch('tracker_scan.read_prices',side_effect=RuntimeError('broken page')):
             report=self.check('<p>マンジャロ 5mg 4本 21,000円</p>',NEXT)
         self.assertEqual(report['status'],'error')
-        self.assertEqual(published_price(self.row,'5'),60000)
+        self.assertIsNone(published_price(self.row,'5'))
+        self.assertEqual(self.row['last_checked_prices']['5'],60000)
 
     def test_quantity_limit(self):
         self.check('<p>マンジャロの処方は最大4本</p>')
@@ -135,7 +137,7 @@ class ClinicTests(unittest.TestCase):
         resolve.assert_not_called()
         self.assertEqual(report['status'],'unresolved')
         self.assertEqual(self.row['website_collection']['checked_at'],DAY)
-        self.assertFalse(self.row['prices'])
+        self.assertFalse(any(self.row['prices'].values()))
 
     def test_explicit_recovery_new_layouts(self):
         from price_explicit_recovery import recover_explicit
@@ -200,25 +202,35 @@ class ClinicTests(unittest.TestCase):
         self.assertEqual(len(rows),1)
         self.assertEqual(rows[0][3],[post['media'][0]['item']['mediaUrl']])
 
-    def test_single_x_candidate_and_price(self):
-        from collect_promotions import collect_archive
+    def test_x_candidates_not_replayed(self):
         from discover import entry
         u='https://x.com/example/status/2127222346239152323'
         h=entry(u,'新星クリニック','マンジャロ 10mg 4本 30,000円','yahoo_x','test')
         cat={'clinics':[]}
         found,archive=merge_into_catalog(cat,[h],{})
-        self.assertEqual(len(found),1)
-        row=cat['clinics'][0]
-        self.assertTrue(row['x_discovered'])
-        self.assertEqual(row['status'],'candidate')
-        disc={'archive':[{'hit':v} for v in archive.values()]}
-        self.assertEqual(collect_archive(cat,disc),1)
-        self.assertEqual(row['promotions'][0]['offers'][0]['equivalent_12'],90000)
-        self.assertFalse(row['promotions'][0]['attributed_account'])
-        self.assertIsNone(published_price(row,'10'))
-        self.assertEqual(collect_archive(cat,disc),0)
-        self.assertEqual(len(row['promotions']),1)
-        self.assertEqual(merge_into_catalog(cat,[],archive)[0],[])
+        self.assertFalse(found)
+        self.assertFalse(cat['clinics'])
+        self.assertFalse(merge_into_catalog(cat,[],archive)[0])
+
+    def test_comparison_publisher_cannot_be_clinic(self):
+        from enrich_official import branded_identity
+        article='<meta property="og:site_name" content="Price Review"><h1>Example Clinic</h1><p>Example Clinic マンジャロ</p>'
+        self.assertFalse(branded_identity(self.row,article))
+        self.assertTrue(branded_identity(self.row,'<header>Example Clinic</header><main>マンジャロ</main>'))
+        page=URL,article.encode(),BeautifulSoup(article,'html.parser')
+        with patch('tracker_scan.fetch_page',return_value=page), patch('tracker_scan.official_link',return_value=None):
+            result=run([self.row],[self.row],DAY)[0]
+        self.assertEqual(result['status'],'unresolved')
+        self.assertFalse(self.row['identity_verified'])
+
+    def test_failed_conflict_is_archived(self):
+        from price_integrity import public_catalog
+        self.row['price_conflicts']={'10':{'amounts':[12000,14400],'sources':[],'checked_at':DAY}}
+        self.assertFalse(public_catalog({'clinics':[self.row]})['clinics'][0]['price_conflicts'])
+        with patch('tracker_scan.fetch_page',side_effect=requests.Timeout('timeout')):
+            run([self.row],[self.row],NEXT)
+        self.assertFalse(self.row['price_conflicts'])
+        self.assertEqual(self.row['price_history'][-1]['fields']['price_conflicts']['10']['amounts'],[12000,14400])
 
     def test_ocr_disagreement(self):
         a='Mounjaro 10mg 4 pens ¥30,000'

@@ -9,7 +9,8 @@ finds=json.loads((ROOT/'discoveries.json').read_text(encoding='utf-8')) if (ROOT
 changes=json.loads((ROOT/'scan_changes.json').read_text(encoding='utf-8')) if (ROOT/'scan_changes.json').exists() else {}
 national=json.loads((ROOT/'national_discovery.json').read_text(encoding='utf-8')) if (ROOT/'national_discovery.json').exists() else {}
 read=lambda x:(ROOT/x).read_text(encoding='utf-8')
-# Diagnose every row, including never-verified discovery candidates.
+# Diagnose and export only the same validated public snapshot.
+cat=public_catalog(cat)
 from collections import Counter
 for c in cat.get('clinics',[]):
     valid=[d for d in DOSES if published_price(c,d) is not None]
@@ -54,7 +55,7 @@ for c in cat.get('clinics',[]):
     c['review_valid_doses']=valid
 print('PRICE REVIEW COVERAGE',dict(Counter(c['review_state'] for c in cat['clinics'])))
 def jsjson(d):return json.dumps(d,ensure_ascii=False,separators=(',',':')).replace('<','\\u003c').replace('>','\\u003e').replace('&','\\u0026')
-public=public_catalog(cat)
+public=cat
 historical_terms=json.loads(read('data/historical_terms.json'))
 aliases={}
 for alias,clinic_id in json.loads(read('data/discovery_names.json'))['aliases'].items():
@@ -92,7 +93,7 @@ with (ROOT/'catalog.csv').open('w',encoding='utf-8-sig',newline='') as fh:
               *[safe_price(r,x) for x in DS], *event_vals,
               ' / '.join(e['name'] for e in events), ' / '.join(e.get('start','') for e in events),
               ' / '.join(e.get('end','') for e in events), ' / '.join(e.get('conditions','') for e in events),
-              r.get('basis',''),r.get('fees',''),r.get('booking_method',''),r.get('booking_type',''),r.get('booking_url',''),r.get('booking_notes',''),r.get('booking_checked',''),r.get('notes',''),r.get('url',''),r.get('updated',''),*cheapest_promo,
+              r.get('basis',''),r.get('fees',''),r.get('booking_method',''),r.get('booking_type',''),r.get('booking_url',''),r.get('booking_notes',''),r.get('booking_checked',''),r.get('notes',''),r.get('official_url_hint',''),r.get('updated',''),*cheapest_promo,
               ' / '.join(p.get('posted_date','') or '게시일 미확인' for d,v,p in promo),
               ' / '.join(str(p.get('first_seen',''))[:10] for d,v,p in promo),
               ' / '.join(p.get('url','') for d,v,p in promo),

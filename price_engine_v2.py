@@ -267,6 +267,7 @@ def parse_official_v2(source,source_url='',diagnostics=None):
         if len({x['amount'] for x in finalists})!=1:
             if diagnostics is not None:
                 diagnostics.setdefault('conflicts',{})[dose]=sorted({x['amount'] for x in finalists})
+                diagnostics.setdefault('conflict_items',{})[dose]=[{k:v for k,v in e.items() if k!='rank'} for e in finalists]
             continue
         winner=finalists[0]
         prices[dose]=winner['amount']

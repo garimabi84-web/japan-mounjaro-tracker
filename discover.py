@@ -423,9 +423,8 @@ def x_discovery_queries(full=False):
 def planned_queries(full=False):
     # Daily: the highest-yield Korean/traveler searches plus rotating SNS and cities.
     day = dt.date.today().toordinal()
-    social = SOCIAL if full else [SOCIAL[(day * 4 + i) % len(SOCIAL)] for i in range(4)]
     region = REGIONS if full else [REGIONS[(day * 4 + i) % len(REGIONS)] for i in range(4)]
-    return list(dict.fromkeys(CORE + X_DAILY + social + [f"マンジャロ 韓国人 旅行者 クリニック {x} 予約" for x in region]))
+    return list(dict.fromkeys([q for q in CORE if 'SNS' not in q] + [f"マンジャロ 韓国人 旅行者 クリニック {x} 予約" for x in region]))
 
 def directory_entries(source, base_url, limit=500):
     """Find names/links only in publicly accessible directories.
@@ -559,7 +558,7 @@ def discover(session, limit=210, full=False):
         qualified = 0
         nonlocal probe_budget
         for title, url, description in items:
-            if not url or url in seen:
+            if not url or url in seen or hostname(url) in SOCIAL_HOSTS:
                 continue
             # Search snippets frequently name other clinics in comparison
             # articles. NEVER promote a title to an official clinic identity.
@@ -622,32 +621,6 @@ def discover(session, limit=210, full=False):
         except Exception as exc:
             status.append({"source": "official_site_search_yahoo", "query": query,
                            "ok": False, "reason": str(exc)[:100]})
-    for query in x_discovery_queries(full):
-        try:
-            # Preserve same-post images and the display name for later price OCR.
-            items=list(fetch_yahoo(session,query,include_media=True))
-            qualified=0
-            for title,url,body,media in items:
-                canonical=x_post_url(url)
-                if not canonical:continue
-                item=entry(canonical,title,body,'yahoo_x',query)
-                if not item:continue
-                item['image_urls']=media
-                item['post_text']=body[:3000]
-                item['publisher_name']=title[:160]
-                # Upgrade earlier search-engine evidence for this same URL.
-                existing=next((i for i,v in enumerate(public_hits) if x_post_url(v['url'])==canonical),None)
-                if existing is not None:
-                    previous=public_hits[existing]
-                    item['clinic_names']=list(dict.fromkeys(previous.get('clinic_names',[])+item['clinic_names']))
-                    public_hits[existing]=item
-                else:
-                    public_hits.append(item)
-                seen.add(canonical)
-                qualified+=bool(item['clinic_names'])
-            status.append({'source':'yahoo_x','query':query,'ok':True,'items':len(items),'qualified':qualified})
-        except Exception as exc:
-            status.append({"source": "yahoo_x", "query": query, "ok": False, "reason": str(exc)[:100]})
     for query in NEWS:
         try:
             ingest("google_news", query, fetch_rss(session, query, "google_news"))
@@ -660,10 +633,7 @@ def discover(session, limit=210, full=False):
     directory_hits = [x for x in directory_hits if x["url"] not in seen]
     # All parsed directory records are cheap name-only leads. Do not truncate
     # before deduplication against the existing catalog.
-    # Give public X posts their own budget; other web/SNS hits must not crowd them out.
-    x_hits = [h for h in public_hits if hostname(h["url"]) in ("x.com","twitter.com","mobile.twitter.com")]
-    other_hits = [h for h in public_hits if hostname(h["url"]) not in ("x.com","twitter.com","mobile.twitter.com")]
-    return (official_hits[:70] + x_hits + other_hits[:60] + directory_hits), status
+    return official_hits[:70] + public_hits[:60] + directory_hits, status
 
 def mention_publisher(url):
     parsed = urllib.parse.urlsplit(url)
@@ -727,7 +697,7 @@ def merge_into_catalog(cat, rawhits, archive):
                                       else 'uncorroborated_social_name')
     # Replay existing X evidence once or on every run (idempotent) so formerly
     # suppressed single-source candidates are recovered even without new posts.
-    candidates=rawhits+[h for h in archive.values() if x_post_url(h.get('url',''))]
+    candidates=[h for h in rawhits if h.get('channel')!='sns' and hostname(h.get('url','')) not in SOCIAL_HOSTS]
     for hit in candidates:
         x_source=x_post_url(hit.get('url',''))
         official = hit.get("channel") == "official" and hit.get("source") == "official_site_search"
@@ -819,19 +789,17 @@ def self_test():
     assert compare_items[0]["official_url_hint"] == "https://sample-clinic.jp/mounjaro/"
     cat = {"clinics": []}
     found, archive = merge_into_catalog(cat, [positive], {})
-    assert len(found)==1 and len(archive)==1
-    assert cat['clinics'][0]['x_discovered'] and cat['clinics'][0]['status']=='candidate'
-    assert cat['clinics'][0]['candidate_quality']=='uncorroborated_social_name'
+    assert not found and len(archive)==1 and not cat['clinics']
     repeated=dict(positive,url="https://x.com/example/status/124")
     assert not merge_into_catalog(cat,[repeated],archive)[0]
     corroborated=dict(positive,url="https://x.com/second_source/status/125")
     found, _ = merge_into_catalog(cat, [corroborated], archive)
-    assert not found and len(cat['clinics'])==1
+    assert not found and not cat['clinics']
     recovered,_=merge_into_catalog({'clinics':[]},[],archive)
-    assert len(recovered)==1
+    assert not recovered
     unnamed = entry("https://x.com/example/status/price", "マンジャロ 10mg 12本 90,000円", "", "test", "test")
     assert unnamed and unnamed["channel"] == "sns" and unnamed["clinic_names"] == []
-    assert all(v is None for v in cat["clinics"][0]["prices"].values())
+    assert not cat['clinics']
     directory_hit = {"url": "https://sushijaro.app/ja/clinic/new-clinic",
         "clinic_names": ["テスト医療クリニック"], "channel":"web",
         "source":"public_directory_lead"}
@@ -888,7 +856,7 @@ def self_test():
     localized = '<a href="/clinic/tokyo-sushi-clinic?dose=2.5">도쿄 스시자로 클리닉 도쿄 방문 한국어</a><a href="/ja/clinic/tokyo-sushi-clinic?dose=5">東京スシジャロクリニック</a>'
     leads = directory_entries(localized, "https://sushijaro.app/")
     assert len(leads) == 1 and leads[0]["clinic_names"] == ["도쿄 스시자로 클리닉"], leads
-    assert all(q in planned_queries(False) for q in X_DAILY)
+    assert not any('site:x.com' in q for q in planned_queries(False))
     print("discovery self-test passed: real name, false-positive rejection, safe candidates")
 
 def run():
@@ -906,6 +874,8 @@ def run():
     session = requests.Session()
     session.headers.update({"User-Agent": UA, "Accept-Language": "ja,ko;q=0.9,en;q=0.7"})
     hits, sources = discover(session, full=args.full_scan)
+    # Retire social-only leads without deleting separately confirmed clinics.
+    cat['clinics']=[r for r in cat['clinics'] if not (r.get('status')=='candidate' and hostname(r.get('url','')) in SOCIAL_HOSTS and not r.get('mhlw_identity_matched') and not r.get('identity_verified'))]
     fresh, archive = merge_into_catalog(cat, hits, archive)
     if args.dry_run:
         print(json.dumps({"hits": len(hits), "new_candidates": fresh,

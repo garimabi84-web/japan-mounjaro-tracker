@@ -8,6 +8,35 @@ from __future__ import annotations
 import copy
 import re
 import unicodedata
+import json
+from pathlib import Path
+from urllib.parse import urlsplit
+
+REGISTRY=json.loads((Path(__file__).resolve().parent/'data/source_registry.json').read_text(encoding='utf-8'))
+def host(url):
+    try:return (urlsplit(url or '').hostname or '').lower().removeprefix('www.')
+    except (TypeError,ValueError):return ''
+
+def source_ok(c,url):
+    # Parser-only evidence fixtures have no catalog identity; catalog rows do.
+    if not c.get('id'):return bool(host(url))
+    if c.get('identity_conflict'):return False
+    root=c.get('verified_source_host') or host(REGISTRY.get(c['id'],{}).get('website'))
+    if not root or host(url)!=root:return False
+    return c.get('website_collection',{}).get('status') not in ('error','unresolved')
+
+def verified_conflicts(c):
+    out={}
+    for d,record in c.get('price_conflicts',{}).items():
+        if d not in DOSES or not isinstance(record,dict):continue
+        if c.get('website_collection',{}).get('checked_at') and record.get('checked_at')!=c['website_collection']['checked_at']:continue
+        entries=[e for e in record.get('sources',[]) if source_ok(c,e.get('source_url')) and
+                 e.get('checked_at')==record.get('checked_at') and
+                 trusted(dict(prices={d:e.get('equivalent_12')},price_evidence={d:e},price_integrity='strict_v2'),d)]
+        vals=sorted({e['equivalent_12'] for e in entries})
+        if len(vals)>1 and vals==sorted(set(record.get('amounts',[]))):
+            out[d]={**record,'amounts':vals,'minimum':min(vals),'sources':entries,'source_url':entries[0]['source_url']}
+    return out
 
 DOSES=('2.5','5','7.5','10','12.5','15')
 AUTOMATED={'national','auto'}
@@ -72,16 +101,35 @@ def trusted(c,d):
     return True
 
 def published_price(c,d):
-    return c.get('prices',{}).get(d) if trusted(c,d) else None
+    return c.get('prices',{}).get(d) if trusted(c,d) and source_ok(c,c.get('price_evidence',{}).get(d,{}).get('source_url')) else None
 
 def public_catalog(cat):
     out=copy.deepcopy(cat)
     for c in out.get('clinics',[]):
+        c['price_conflicts']=verified_conflicts(c)
+        c['promotions']=[]
+        c.pop('website_claims',None)
+        c['notices']=[n for n in c.get('notices',[]) if source_ok(c,n.get('url'))]
+        # A comparison article or unverified domain is not a price source.
+        root=c.get('verified_source_host') or host(REGISTRY.get(c.get('id'),{}).get('website'))
+        if not root:
+            c['identity_verified']=False
+            c['website_name_matched']=False
+            c['official_url_hint']=''
+            c['official_domain']=''
+            c['last_checked_prices']={}
+            c['current_conditions']={}
+            for field in ('foreign','online','ship','prescribing_state'):
+                c[field]='unknown'
+            for field in ('fees','reservation_status','booking_url','booking_method'):
+                c[field]=''
+            c['purchase_limit_pens']=None
         previously=[d for d in DOSES if isinstance(c.get('prices',{}).get(d),(int,float))]
         c['prices']={d:published_price(c,d) for d in DOSES}
         if previously and not any(c['prices'].values()):
             original=next((x for x in cat.get('clinics',[]) if x.get('id')==c.get('id')), {})
-            c['last_checked_prices']={**c.get('last_checked_prices',{}),**{d:v for d,v in original.get('prices',{}).items() if isinstance(v,(int,float))}}
+            if root:
+                c['last_checked_prices']={**c.get('last_checked_prices',{}),**{d:v for d,v in original.get('prices',{}).items() if isinstance(v,(int,float)) and host(original.get('price_evidence',{}).get(d,{}).get('source_url'))==root}}
             c['price_verified']=False
             c['price_review_pending']=True
     return out

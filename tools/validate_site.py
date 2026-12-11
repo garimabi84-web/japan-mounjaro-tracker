@@ -28,7 +28,7 @@ def main():
             amount=published_price(raw,d)
             assert amount==row['prices'].get(d), (row['id'],d)
             assert export[f'{d}mg 12펜 기본가(엔)']==('' if amount is None else str(amount))
-    for key in ('dose','tbody','scanstart','editform','importinput','xconflictonly','visitor','shipping'):
+    for key in ('dose','tbody','scanstart','editform','importinput','visitor','shipping'):
         assert soup.find(id=key),key
     js='\n'.join(s.get_text() for s in soup.select('script:not([src])') if s.get('type')!='application/json')
     with tempfile.TemporaryDirectory() as temp:
