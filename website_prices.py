@@ -11,6 +11,7 @@ from price_recovery import paired_prices
 from strict_price_parser import extract_with_evidence
 from pack_layouts import explicit_rows, prepare
 from price_explicit_recovery import recover_explicit
+from multilingual_pack_tables import multilingual_pack_offers
 
 def table_offers(soup, url, at):
     page = clean(soup.get_text(' ', strip=True))
@@ -120,6 +121,7 @@ def read_prices(html, url, at, mode='', shared=False):
         extra.extend(table_offers(soup,url,at))
         extra.extend(explicit_rows(soup,url))
         extra.extend(recover_explicit(soup,url))
+        extra.extend(multilingual_pack_offers(soup,url))
         plan=plan_page(str(soup),url)
         if plan:
             extra.append(plan)
