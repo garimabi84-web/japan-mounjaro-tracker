@@ -29,6 +29,13 @@ def main():
         historical=sum(x.get('retired_at')==at and x.get('reason')=='historical_price_observation' for x in cat.get(ARCHIVE,{}).values()),
         pending=len(ids & remaining),active_before=len(before),active_after=len(cat['clinics']),
         existing_prices_preserved=True,archived_ids=sorted(ids-remaining))
+    monitor=ROOT/'monitor.js'
+    old=json.loads(monitor.read_text().strip().removeprefix('window.__PRICE_WATCH__ = ').removesuffix(';'))
+    entries=[x for x in old.get('sources',[]) if not touched.intersection(x.get('clinic_ids',[])) and remaining.intersection(x.get('clinic_ids',[]))]
+    for result in results:
+        result.pop('hash',None)
+        if remaining.intersection(result['clinic_ids']):entries.append(result)
+    monitor.write_text('window.__PRICE_WATCH__ = '+json.dumps(dict(ran_at=at,sources=entries,summary=Counter(x['status'] for x in entries)),ensure_ascii=False)+';\n')
     save(CATALOG,cat)
     save(ROOT/'product_evidence_audit.json',report)
     print(report,flush=True)

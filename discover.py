@@ -710,7 +710,7 @@ def merge_into_catalog(cat, rawhits, archive):
                     ids.add(restored['id'])
                     seen.add(norm_name(restored['name']))
                     seen_official_pairs.add((official_domain,norm_name(name)))
-                    fresh.append(restored)
+                    fresh.append({'id':restored['id'],'name':restored['name'],'source_url':hit['url'],'source':hit['source'],'channel':hit['channel']})
         if official and (not official_domain or all((official_domain,norm_name(n)) in seen_official_pairs for n in hit['clinic_names'])):
             # This provider's clinic website has already been verified.
             continue
