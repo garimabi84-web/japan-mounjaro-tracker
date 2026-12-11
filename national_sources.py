@@ -395,8 +395,13 @@ def main():
         gov_leads,gov_tests=inspect_gov(session,registry,state,35 if args.full_scan else 15)
     else:matches=match_registry(leads,[]);gov_leads=[];gov_tests=0
     cat=load(CATALOG)
+    from catalog_policy import quarantine
+    removed=quarantine(cat,now())
     added=add_leads(cat,matches+gov_leads,1200 if args.full_scan else 300)
-    if added:save(CATALOG,cat)
+    removed+=quarantine(cat,now())
+    active={r['id'] for r in cat['clinics']}
+    added=[r for r in added if r['id'] in active]
+    if added or removed:save(CATALOG,cat)
     report['count'].update({'directory_links':len(leads),'matched_registry':sum(x.get('gov_matched',False) for x in matches),
        'registry_sites_checked':gov_tests,'gov_drug_site_leads':len(gov_leads),
        'new_candidates':len(added),'new_gov_matched':sum(x.get('mhlw_identity_matched') for x in added)})
