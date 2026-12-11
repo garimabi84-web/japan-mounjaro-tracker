@@ -11,12 +11,13 @@ from bs4 import BeautifulSoup
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
 from price_integrity import DOSES, published_price
+from catalog_policy import active_rows
 
 def main():
     html=Path(sys.argv[1]) if len(sys.argv)>1 else ROOT/'index.html'
     soup=BeautifulSoup(html.read_bytes(),'html.parser')
     records=json.loads(soup.select_one('script#seed').string)['clinics']
-    source=json.loads((ROOT/'catalog.json').read_text())['clinics']
+    source=active_rows(json.loads((ROOT/'catalog.json').read_text()))
     assert len(records)==len(source)==len({c['id'] for c in records})
     with (ROOT/'catalog.csv').open(encoding='utf-8-sig',newline='') as f:
         exports=list(csv.DictReader(f))

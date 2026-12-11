@@ -6,6 +6,7 @@ requires its own row/quantity/price evidence from the clinic's official page.
 """
 from __future__ import annotations
 import copy
+from catalog_policy import active_rows, retired_ids
 import re
 import unicodedata
 import json
@@ -104,7 +105,9 @@ def published_price(c,d):
     return c.get('prices',{}).get(d) if trusted(c,d) and source_ok(c,c.get('price_evidence',{}).get(d,{}).get('source_url')) else None
 
 def public_catalog(cat):
-    out=copy.deepcopy(cat)
+    out=copy.deepcopy({k:v for k,v in cat.items() if k not in ('clinics','retired_social_leads')})
+    out['clinics']=copy.deepcopy(active_rows(cat))
+    out['retired_clinic_ids']=retired_ids(cat)
     for c in out.get('clinics',[]):
         c['price_conflicts']=verified_conflicts(c)
         c['promotions']=[]
