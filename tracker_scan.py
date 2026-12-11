@@ -19,6 +19,10 @@ from price_integrity import DOSES, trusted
 from website_prices import read_prices
 from price_assets import pdf_html, image_links, read_image
 from registry_price_scope import scoped_entries
+from official_navigation import page_links, search_links, sitemap_links, rank
+
+MAX_EXTRA_PAGES=36
+MAX_EXTRA_DEPTH=4
 
 REGISTRY=json.loads((ROOT/'data/source_registry.json').read_text(encoding='utf-8'))
 PRODUCT_LINK=re.compile(r'mounjaro|マンジャロ|마운자로|チルゼパチド|GLP.?1|medical.?diet|メディカルダイエット|医療ダイエット|肥満治療',re.I)
@@ -241,6 +245,49 @@ def collect(row, at, shared, owners):
                     frontier.extend((u,depth+1) for u in candidate_links(page[2],page[0]) if u not in visited)
             except (requests.RequestException,ValueError) as exc:
                 errors.append({'url':link,'error':str(exc)[:140]})
+        # Expand only unresolved institutions with unambiguous domain ownership.
+        # Never broaden branch/route attribution or disturb previously confirmed prices.
+        expansion=not row.get('price_verified') and not shared and len(owners.get(root,set()))<=1
+        if expansion and not any(p or d.get('conflicts') for p,_,d in parsed):
+            extra={}
+            search_urls=set()
+            def add_extra(u,depth,score):
+                if u not in visited and depth<=MAX_EXTRA_DEPTH:
+                    extra[u]=min(extra.get(u,(99,99)),(score,depth))
+            def discover_extra(doc,page_url,depth):
+                for u in page_links(doc,page_url):
+                    score=rank(u)
+                    add_extra(u,depth,score if score is not None else 4)
+                if len(search_urls)<2:
+                    for u in search_links(doc,page_url):
+                        if len(search_urls)>=2:break
+                        search_urls.add(u)
+                        add_extra(u,depth,5)
+            for page_url,_,doc in pages:
+                discover_extra(doc,page_url,1)
+            for u in sitemap_links(session,url):
+                add_extra(u,1,rank(u) if rank(u) is not None else 4)
+            examined=0
+            while extra and examined<MAX_EXTRA_PAGES:
+                link=min(extra,key=lambda u:(extra[u],len(u),u))
+                _,depth=extra.pop(link)
+                if link in visited:continue
+                visited.add(link)
+                examined+=1
+                try:
+                    page=fetch_page(session,link,root)
+                    if page[0] in visited and page[0]!=link:continue
+                    visited.add(page[0])
+                    # Search result snippets are navigation hints, not evidence.
+                    if link not in search_urls:
+                        parsed.append(parse_page(page))
+                        pages.append(page)
+                    if depth<MAX_EXTRA_DEPTH:
+                        discover_extra(page[2],page[0],depth+1)
+                except (requests.RequestException,ValueError) as exc:
+                    errors.append({'url':link,'error':str(exc)[:140]})
+            truncated=truncated or bool(extra)
+            result['extra_navigation_checked']=examined
         result['page_errors']=errors
         result['pages_checked']=len(pages)
         result['navigation_truncated']=truncated
@@ -277,12 +324,13 @@ def collect(row, at, shared, owners):
         if not prices and not conflicts:
             assets=list(dict.fromkeys(u for page_url,_,doc in pages for u in image_links(doc,page_url)))
             result['image_candidates']=[]
-            for asset in assets[:4]:
+            image_limit=8 if expansion else 4
+            for asset in assets[:image_limit]:
                 try:
                     result['image_candidates'].append(read_image(session,asset))
                 except Exception as exc:
                     result['image_candidates'].append(dict(url=asset,status='error',error=str(exc)[:120]))
-            result['image_candidates_truncated']=len(assets)>4
+            result['image_candidates_truncated']=len(assets)>image_limit
         # A failed unrelated link must not hide successful page diagnostics.
         # Retain all errors and classify the available official pages.
         if errors and not prices and not conflicts and len(pages)==1:
@@ -377,7 +425,7 @@ def run(rows,batch,at):
             if report['status']=='unresolved':
                 trial['verified_source_host']=''
                 trial['source_identity_checked_at']=''
-        trial['website_collection']={k:v for k,v in report.items() if k in ('status','error','url','checked_at','page_errors','pages_checked','navigation_truncated','page_diagnostics','price_review_code','image_candidates','image_candidates_truncated')}
+        trial['website_collection']={k:v for k,v in report.items() if k in ('status','error','url','checked_at','page_errors','pages_checked','navigation_truncated','page_diagnostics','price_review_code','image_candidates','image_candidates_truncated','extra_navigation_checked')}
         row.clear()
         row.update(trial)
         return report
