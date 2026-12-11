@@ -101,6 +101,8 @@ def duplicate_targets(cat):
                 if len(candidates)==1:
                     result[rid]=[candidates[0]['id']]
                     break
+    from registry_price_scope import registry_duplicates
+    result.update(registry_duplicates(rows,has_price,result))
     return result
 
 def active_rows(cat):
