@@ -32,7 +32,18 @@ def save(path, value):
     tmp.write_text(json.dumps(value,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
     tmp.replace(path)
 
+def audited_registry(row):
+    proof=row.get('official_identity_audit') or {}
+    gov=proof.get('registry') or {}
+    if (proof.get('status')=='confirmed' and gov.get('id') and
+        gov.get('id')==row.get('mhlw_id') and proof.get('candidate_url') and
+        official_host(proof['candidate_url'])==official_host(gov.get('url',''))):
+        return gov
+    return None
+
 def website(row):
+    if audited_registry(row):
+        return row['official_identity_audit']['candidate_url']
     registered=REGISTRY.get(row['id'],{}).get('website')
     if registered:
         return registered
@@ -135,7 +146,15 @@ def collect(row, at, shared, owners):
             result['error']=str(exc)[:240]
             return result
         registered=row['id'] in REGISTRY
-        if not registered:
+        gov=audited_registry(row)
+        if gov:
+            from official_url_audit import identity
+            status,reason=identity(row,gov,soup,url)
+            if status!='confirmed':
+                result.update(status='unresolved',error='독립 홈페이지 재검증 실패: '+reason)
+                return result
+            row.update(identity_verified=True,website_name_matched=True,official_url_hint=url,official_domain=root)
+        if not registered and not gov:
             if root in owners and row['id'] not in owners[root]:
                 result.update(status='unresolved',error='다른 기관에 연결된 도메인')
                 return result
