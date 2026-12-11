@@ -101,6 +101,8 @@ def read_prices(html, url, at, mode='', shared=False):
         if re.search(r'(?:来院|対面)(?:診療|処方|価格|料金)?|방문(?:진료|처방|가격)',label):
             route_labels.add('visit')
     if shared or route_labels=={'online','visit'}:
+        if mode not in ('온라인','방문'):
+            return {},{},dict(reason='공통 페이지에서 진료 경로별 가격을 구분할 수 없음')
         prices,proof=route_prices(html,url,mode)
         if not prices:
             prices,proof=scoped_structured_prices(str(soup),url,mode,at)
