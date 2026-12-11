@@ -136,7 +136,10 @@ def public_catalog(cat):
                 c['last_checked_prices']={**c.get('last_checked_prices',{}),**{d:v for d,v in original.get('prices',{}).items() if isinstance(v,(int,float)) and host(original.get('price_evidence',{}).get(d,{}).get('source_url'))==root}}
             c['price_verified']=False
             c['price_review_pending']=True
+    before={r.get('id') for r in out['clinics'] if r.get('id')}
     out['clinics']=group_public_rows(out['clinics'])
+    hidden=before-{r.get('id') for r in out['clinics']}
+    out['retired_clinic_ids']=sorted(set(out['retired_clinic_ids'])|hidden)
     return out
 
 def self_test():
