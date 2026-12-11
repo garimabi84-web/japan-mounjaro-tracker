@@ -106,7 +106,7 @@ def published_price(c,d):
     return c.get('prices',{}).get(d) if trusted(c,d) and source_ok(c,c.get('price_evidence',{}).get(d,{}).get('source_url')) else None
 
 def public_catalog(cat):
-    out=copy.deepcopy({k:v for k,v in cat.items() if k not in ('clinics','retired_social_leads','retired_duplicate_leads')})
+    out=copy.deepcopy({k:v for k,v in cat.items() if k not in ('clinics','retired_social_leads','retired_duplicate_leads','retired_product_leads')})
     out['clinics']=copy.deepcopy(active_rows(cat))
     out['retired_clinic_ids']=retired_ids(cat)
     for c in out.get('clinics',[]):

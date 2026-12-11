@@ -702,6 +702,15 @@ def merge_into_catalog(cat, rawhits, archive):
         x_source=x_post_url(hit.get('url',''))
         official = hit.get("channel") == "official" and hit.get("source") == "official_site_search"
         official_domain = hostname(hit.get("official_url_hint") or hit.get("url", "")) if official else ""
+        if official:
+            from product_evidence_policy import try_restore
+            for name in hit['clinic_names']:
+                if try_restore(cat,name,hit.get('official_url_hint') or hit['url'],stamp):
+                    restored=cat['clinics'][-1]
+                    ids.add(restored['id'])
+                    seen.add(norm_name(restored['name']))
+                    seen_official_pairs.add((official_domain,norm_name(name)))
+                    fresh.append({'id':restored['id'],'name':restored['name'],'source_url':hit['url'],'source':hit['source'],'channel':hit['channel']})
         if official and (not official_domain or all((official_domain,norm_name(n)) in seen_official_pairs for n in hit['clinic_names'])):
             # This provider's clinic website has already been verified.
             continue
@@ -756,6 +765,8 @@ def merge_into_catalog(cat, rawhits, archive):
                    "booking_method": "예약 방법 미확인", "booking_url": "",
                    "booking_type": "none", "booking_notes": "공식 예약 경로 확인 전",
                    "booking_checked": "", "first_seen": stamp[:10]}
+            from product_evidence_policy import archive_match
+            if archive_match(cat,row):continue
             if x_source:
                 row['x_discovered']=True
                 row['x_discovery_sources']=[x_source]

@@ -112,7 +112,7 @@ def active_rows(cat):
 def retired_ids(cat):
     # Parser-only fixtures may omit identity; only concrete IDs can be retired.
     current={r['id'] for r in active_rows(cat) if r.get('id')}
-    return sorted((set(cat.get('retired_social_leads',{})) | set(cat.get('retired_duplicate_leads',{})) | set(duplicate_targets(cat)) |
+    return sorted((set(cat.get('retired_social_leads',{})) | set(cat.get('retired_duplicate_leads',{})) | {i for k,v in cat.get('retired_product_leads',{}).items() if not v.get('restored_at') for i in [k,*v.get('blocked_alias_ids',[])]} | set(duplicate_targets(cat)) |
                    {r['id'] for r in cat.get('clinics',[]) if r.get('id') and should_retire(r)})-current)
 
 def quarantine(cat, at):
@@ -130,7 +130,8 @@ def quarantine(cat, at):
             active.append(row)
     removed=len(cat.get('clinics',[]))-len(active)
     cat['clinics']=active
-    return removed
+    from product_evidence_policy import quarantine_products
+    return removed+quarantine_products(cat,at)
 
 def public_discovery(report):
     """Keep historical raw findings in the repository, not in the public UI."""

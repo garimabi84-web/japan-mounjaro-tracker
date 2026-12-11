@@ -228,7 +228,7 @@ def match_registry(leads,registry):
         if len(options)==1:
             r=options[0]
             result.append({**lead,'name':r['name'],'prefecture':r['prefecture'],
-                           'address':r['address'],'mhlw_id':r['id'],'gov_matched':True})
+                           'address':r['address'],'mhlw_id':r['id'],'gov_matched':True,'official_product_probe':True})
         else:
             name=lead['name_hint']
             similar=[r for r in options if normalized(name) in normalized(r['name']) or normalized(r['name']) in normalized(name)]
@@ -260,6 +260,11 @@ def add_leads(cat,leads,limit):
         if not clean_url(u):continue
         name=lead.get('name','').strip()
         if not name:continue
+        from product_evidence_policy import try_restore, archive_match
+        if lead.get('official_product_probe') and try_restore(cat,name,u,now(),lead.get('mhlw_id','')):
+            restored=cat['clinics'][-1];fresh.append(restored)
+            names[normalized(restored['name'])].append(restored);existing_hosts[host(u)].append(restored)
+            continue
         domain=host(u)
         nn=normalized(name)
         same_host=existing_hosts[domain]
@@ -289,6 +294,7 @@ def add_leads(cat,leads,limit):
            'comparison_source':lead.get('referer',''),'events':[],'booking_method':'예약 방법 미확인',
            'booking_url':'','booking_type':'none','booking_notes':'외국인/관광객 여부 미확인',
            'booking_checked':'','first_seen':now()[:10]}
+        if archive_match(cat,r):continue
         clinics.append(r);fresh.append(r)
         names[nn].append(r);existing_hosts[domain].append(r)
         if len(fresh)>=limit:break
