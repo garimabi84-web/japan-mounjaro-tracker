@@ -133,6 +133,7 @@ def read_prices(html, url, at, mode='', shared=False):
         else:
             diag.setdefault('conflicts',[]).append(d)
             diag.setdefault('conflict_prices',{})[d]=sorted(vals)
+            diag.setdefault('conflict_evidence',{})[d]=candidates
     if not prices and not diag.get('conflicts'):
         diag.setdefault('reason','price_evidence_unresolved' if has_dose and has_yen else 'price_not_found')
     return prices,proof,diag
