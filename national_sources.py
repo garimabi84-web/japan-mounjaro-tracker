@@ -85,7 +85,7 @@ def official_page_candidates(html,page_url,hostnames):
         out.append({'name_hint':name,'official_url':url,'referer':page_url})
     return out
 
-def parse_registry_zip(blob):
+def parse_registry_zip(blob, include_missing_urls=False):
     import zipfile
     z=zipfile.ZipFile(io.BytesIO(blob))
     entries=[]
@@ -97,7 +97,7 @@ def parse_registry_zip(blob):
         for r in reader:
             url=clean_url(r.get('案内用ホームページアドレス',''))
             name=str(r.get('正式名称','')).strip()
-            if not url or not name:continue
+            if not name or (not url and not include_missing_urls):continue
             number=str(r.get('都道府県コード','')).strip()
             try:pref=PREFS[int(number)-1]+'県' if int(number) not in (1,13,26,27,40) else {'01':'北海道','13':'東京都','26':'京都府','27':'大阪府','40':'福岡県'}.get(number,'')
             except (ValueError,IndexError):pref=''
