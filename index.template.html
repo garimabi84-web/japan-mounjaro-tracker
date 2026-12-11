@@ -305,7 +305,7 @@ async function fullDataset(){
  if(!remote)return dataset();
  const full=await loadAsset(remote.full);
  if(full.version!==remote.version)throw Error('백업 데이터 버전 불일치');
- return withLocalEdits(full.clinics,overrides);
+ return withLocalEdits(full.clinics,overrides).filter(x=>!(seed.retired_clinic_ids||[]).includes(x.id));
 }
 const ui=['q','dose','region','sort','active','visitor','remote','shipping','onlyprices','allmg','eventonly','changedonly','snsonly','showcandidates'];ui.forEach(i=>$(i).addEventListener('input',()=>{clinicPage=1;opened=null;render()}));function confirmedIdentity(x){return !x.identity_conflict&&(x.identity_verified===true||x.mhlw_identity_matched===true)}
 function clinicSearchText(x){return [x.name,x.region,x.city,x.notes,x.address,x.channel,x.discovery,x.official_domain,x.official_url_hint,x.website_claims?.city,x.website_claims?.region,...(Array.isArray(x.search_aliases)?x.search_aliases:[])].join(' ').toLowerCase()}
