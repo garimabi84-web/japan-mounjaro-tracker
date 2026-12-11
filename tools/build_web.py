@@ -12,7 +12,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 # Only fields used by table, filters, price integrity and CSV export.
 SUMMARY = set("""
-id name region city notes address channel discovery official_domain official_url_hint
+id name region regions city notes address channel discovery official_domain official_url_hint common_guide_url shared_price_scope
 website_claims search_aliases candidate_quality status identity_conflict identity_verified
 mhlw_identity_matched website_name_matched x_discovered x_discovery_sources
 last_checked_prices candidate_review_reason prescribing_state foreign online ship
