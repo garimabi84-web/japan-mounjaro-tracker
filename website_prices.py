@@ -85,7 +85,24 @@ def read_prices(html, url, at, mode='', shared=False):
     revision=re.search(r'(?:新料金適用(?:開始)?日|料金改定日)\s*[:：]?\s*(20\d\d年\s*\d+月\s*\d+日)',text)
     if revision and source_day(revision[1])>at[:10]:
         return {},{},dict(reason='향후 적용 가격표')
-    if shared:
+    # A route-specific table is detected from the price context itself, even
+    # when there is only one catalog row for the URL.
+    route_labels=set()
+    for table in soup.select('table'):
+        caption=table.find('caption')
+        prev=table.find_previous_sibling()
+        heading=table.find_previous(['h2','h3','h4'])
+        label=clean(' '.join(x.get_text(' ',strip=True) for x in (caption,prev,heading) if x))
+        local=clean(table.get_text(' ',strip=True))
+        if not BRAND.search(label+' '+local) or not DOSE.search(local) or not YEN.search(local):
+            continue
+        if re.search(r'オンライン(?:診療|処方)|온라인(?:진료|처방)',label):
+            route_labels.add('online')
+        if re.search(r'(?:来院|対面)(?:診療|処方|価格|料金)?|방문(?:진료|처방|가격)',label):
+            route_labels.add('visit')
+    if shared or route_labels=={'online','visit'}:
+        if mode not in ('온라인','방문'):
+            return {},{},dict(reason='공통 페이지에서 진료 경로별 가격을 구분할 수 없음')
         prices,proof=route_prices(html,url,mode)
         if not prices:
             prices,proof=scoped_structured_prices(str(soup),url,mode,at)
