@@ -54,7 +54,12 @@ def main():
                         mhlw_identity_matched=False,x_discovered=True,price_verified=False,
                         candidate_quality='uncorroborated_social_name',promotions=[dict(post,attributed_account=False)],
                         x_discovery_sources=[post['url']])
-        current['clinics']=[base,dated,web_newer,unverified]
+        restricted=dict(dated,id='restricted-fixture',name='구매제한 테스트',purchase_limit_pens=4,
+                        prices={'10':30000},price_evidence={'10':dict(official,raw_yen=10000,equivalent_12=30000)},promotions=[])
+        paused=dict(restricted,id='paused-fixture',name='처방중단 테스트',status='paused',prescribing_state='paused',
+                    prices={'10':33000},price_evidence={'10':dict(official,raw_yen=11000,equivalent_12=33000)})
+        missing=dict(base,id='missing-fixture',name='가격없음 테스트',prices={},promotions=[],price_conflicts={})
+        current['clinics']=[base,dated,web_newer,unverified,restricted,paused,missing]
         html=(ROOT/'index.html').read_text()
         import re
         html=re.sub(r'(<script[^>]*\bid="seed"[^>]*>).*?(</script>)',
@@ -83,6 +88,16 @@ def main():
             page.locator('#allmg').uncheck()
             page.locator('#q').fill('')
             assert '미확인 신규병원' in page.locator('#tbody').inner_text()
+            names=page.locator('#tbody tr.record td:first-child').all_text_contents()
+            assert '구매제한 테스트' in names[0] and '1회 최대 4펜' in names[0],names
+            assert '처방중단 테스트' in names[1] and '처방 중단' in names[1],names
+            assert '가격없음 테스트' in names[-1],names
+            page.locator('#sort').select_option('pricehi')
+            assert '가격없음 테스트' in page.locator('#tbody tr.record td:first-child').all_text_contents()[-1]
+            page.locator('#sort').select_option('price')
+            page.locator('#active').check()
+            assert '처방중단 테스트' not in page.locator('#tbody').inner_text()
+            page.locator('#active').uncheck()
             page.locator('#q').fill(unverified['name'])
             assert '미인증' in page.locator('#tbody').inner_text()
             assert '84,000' in page.locator('#tbody tr.record td:nth-child(3)').inner_text()
