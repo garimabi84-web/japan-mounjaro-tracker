@@ -1,0 +1,2047 @@
+{
+  "ran_at": "2026-12-11T19:14:15+09:00",
+  "phase": "registry_and_price_scope",
+  "original_targets": 31,
+  "active_targets": 21,
+  "attempted": 21,
+  "raw_before": 1046,
+  "raw_after": 1024,
+  "archived_aliases": {
+    "national-598e749386ec06": [
+      "found-4d7e144e6e1c"
+    ],
+    "national-18d67104d832b6": [
+      "found-c29596326d4a"
+    ],
+    "national-0f4f73a49a24a6": [
+      "found-0b32a6912ec2"
+    ],
+    "national-b8d5003ed7337f": [
+      "national-8c39c18c8f0b2f"
+    ],
+    "found-8a2f3fba8e41": [
+      "national-5c5d6d31dee9d8"
+    ],
+    "national-55c379e345316e": [
+      "national-ebb84a618afc84"
+    ],
+    "national-c1cd2936efd602": [
+      "national-d712be5d9a63e8"
+    ],
+    "national-7549242b149197": [
+      "national-b01b9647df2735"
+    ],
+    "found-1e14316f3c81": [
+      "national-fce992ff18fa4b"
+    ],
+    "found-b5bffbd09bfa": [
+      "national-a81b826631809a"
+    ],
+    "national-2b9e5f304c97f2": [
+      "found-32212bd46f31"
+    ],
+    "found-a7cf09996bd9": [
+      "national-d138e8c03b3dc7"
+    ],
+    "found-db7875e9b7df": [
+      "national-ca7e644ba7876a"
+    ],
+    "national-d84423e4ba2c32": [
+      "found-9efc753889fa"
+    ],
+    "national-d947a4ad6b026b": [
+      "national-953b4ce20c7302"
+    ],
+    "found-e35d7fa95b98": [
+      "national-35fbd6a7efdb17"
+    ],
+    "national-303ef6dbfd6d54": [
+      "national-375b24c3dbd912"
+    ],
+    "found-71a88abfbb5a": [
+      "national-a9ff40f0752060"
+    ],
+    "national-093274717f0437": [
+      "found-c985dfced3fa"
+    ],
+    "national-76f46f740434f1": [
+      "found-95b66ed12786"
+    ],
+    "national-2ff56ffaacaec2": [
+      "found-caad2686bd60"
+    ],
+    "national-1c09d397ce705f": [
+      "found-39a7f4bdca81"
+    ]
+  },
+  "verified": 6,
+  "by_dose": {
+    "2.5": 6,
+    "5": 6,
+    "7.5": 5,
+    "10": 4,
+    "12.5": 1,
+    "15": 1
+  },
+  "already_verified": 0,
+  "results": [
+    {
+      "clinic_ids": [
+        "found-1cabfd1f895a"
+      ],
+      "name": "新宿しまだ内科クリニック",
+      "url": "https://naika.clinic/",
+      "checked_at": "2026-12-11T19:14:15+09:00",
+      "status": "checked",
+      "page_errors": [
+        {
+          "url": "https://naika.clinic/blog/medical/mounjaro.html",
+          "error": "404 Client Error: Not Found for url: https://naika.clinic/blog/medical/mounjaro.html"
+        },
+        {
+          "url": "https://naika.clinic/blog/medical/colonoscopy.html",
+          "error": "404 Client Error: Not Found for url: https://naika.clinic/blog/medical/colonoscopy.html"
+        },
+        {
+          "url": "https://naika.clinic/blog/medical/endoscope_dock.html",
+          "error": "404 Client Error: Not Found for url: https://naika.clinic/blog/medical/endoscope_dock.html"
+        },
+        {
+          "url": "https://naika.clinic/blog/medical/serf-pay-treatment.html",
+          "error": "404 Client Error: Not Found for url: https://naika.clinic/blog/medical/serf-pay-treatment.html"
+        }
+      ],
+      "pages_checked": 17,
+      "navigation_truncated": false,
+      "page_diagnostics": [
+        {
+          "url": "https://naika.clinic/",
+          "reason": "price_not_found",
+          "doses": [],
+          "conflicts": []
+        },
+        {
+          "url": "https://naika.clinic/blog/mounjaro-about/",
+          "reason": "price_evidence_unresolved",
+          "doses": [],
+          "conflicts": []
+        },
+        {
+          "url": "https://naika.clinic/medical/mounjaro.html",
+          "reason": "",
+          "doses": [],
+          "conflicts": [
+            "10",
+            "12.5",
+            "15",
+            "2.5",
+            "5",
+            "7.5"
+          ]
+        },
+        {
+          "url": "https://naika.clinic/blog/mounjaro-side-effects/",
+          "reason": "price_not_found",
+          "doses": [],
+          "conflicts": []
+        },
+        {
+          "url": "https://naika.clinic/blog/mounjaro-continuation-price/",
+          "reason": "",
+          "doses": [
+            "10",
+            "12.5",
+            "15",
+            "2.5",
+            "5",
+            "7.5"
+          ],
+          "conflicts": []
+        },
+        {
+          "url": "https://naika.clinic/medical/colonoscopy.html",
+          "reason": "price_not_found",
+          "doses": [],
+          "conflicts": []
+        },
+        {
+          "url": "https://naika.clinic/medical/endoscope_dock.html",
+          "reason": "price_not_found",
+          "doses": [],
+          "conflicts": []
+        },
+        {
+          "url": "https://naika.clinic/medical/serf-pay-treatment.html",
+          "reason": "price_evidence_unresolved",
+          "doses": [],
+          "conflicts": []
+        },
+        {
+          "url": "https://naika.clinic/blog/mounjaro-korea/",
+          "reason": "",
+          "doses": [
+            "10",
+            "12.5",
+            "15",
+            "2.5",
+            "5",
+            "7.5"
+          ],
+          "conflicts": []
+        },
+        {
+          "url": "https://naika.clinic/blog/mounjaro-ko-faq/",
+          "reason": "price_evidence_unresolved",
+          "doses": [],
+          "conflicts": []
+        },
+        {
+          "url": "https://naika.clinic/blog/mounjaro-chinese/",
+          "reason": "price_not_found",
+          "doses": [],
+          "conflicts": []
+        },
+        {
+          "url": "https://naika.clinic/blog/mounjaro-english/",
+          "reason": "price_not_found",
+          "doses": [],
+          "conflicts": []
+        },
+        {
+          "url": "https://naika.clinic/blog/category/mounjaro/",
+          "reason": "price_not_found",
+          "doses": [],
+          "conflicts": []
+        },
+        {
+          "url": "https://naika.clinic/blog/mounjaro-dapagliflozin/",
+          "reason": "",
+          "doses": [],
+          "conflicts": [
+            "10",
+            "12.5",
+            "15",
+            "2.5",
+            "5",
+            "7.5"
+          ]
+        },
+        {
+          "url": "https://naika.clinic/blog/mounjaro-injection-fear/",
+          "reason": "price_not_found",
+          "doses": [],
+          "conflicts": []
+        },
+        {
+          "url": "https://naika.clinic/blog/mounjaro-injection-site/",
+          "reason": "price_not_found",
+          "doses": [],
+          "conflicts": []
+        },
+        {
+          "url": "https://naika.clinic/blog/mounjaro-price-revision/",
+          "reason": "price_evidence_unresolved",
+          "doses": [],
+          "conflicts": []
+        }
+      ],
+      "price_review_code": "conflict",
+      "price_refresh": "pending",
+      "verified_doses": []
+    },
+    {
+      "clinic_ids": [
+        "found-95b66ed12786"
+      ],
+      "name": "広島ウェルネスクリニック",
+      "url": "https://hiroshima-wellness.com/",
+      "checked_at": "2026-12-11T19:14:15+09:00",
+      "status": "checked",
+      "page_errors": [],
+      "pages_checked": 6,
+      "navigation_truncated": false,
+      "page_diagnostics": [
+        {
+          "url": "https://hiroshima-wellness.com/",
+          "reason": "price_not_found",
+          "doses": [],
+          "conflicts": []
+        },
+        {
+          "url": "https://hiroshima-wellness.com/6140/",
+          "reason": "price_not_found",
+          "doses": [],
+          "conflicts": []
+        },
+        {
+          "url": "https://hiroshima-wellness.com/departments/slimming/",
+          "reason": "price_evidence_unresolved",
+          "doses": [],
+          "conflicts": []
+        },
+        {
+          "url": "https://hiroshima-wellness.com/faq/",
+          "reason": "price_not_found",
+          "doses": [],
+          "conflicts": []
+        },
+        {
+          "url": "https://hiroshima-wellness.com/information/price/",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": []
+        },
+        {
+          "url": "https://hiroshima-wellness.com/mounjaro_korea/",
+          "reason": "price_evidence_unresolved",
+          "doses": [],
+          "conflicts": []
+        }
+      ],
+      "image_candidates": [],
+      "image_candidates_truncated": false,
+      "price_review_code": "table_format_unconfirmed",
+      "price_refresh": "pending",
+      "verified_doses": []
+    },
+    {
+      "clinic_ids": [
+        "found-32212bd46f31"
+      ],
+      "name": "N2クリニック ホテル椿山荘東京院",
+      "url": "https://n2clinic-chinzanso.com/",
+      "checked_at": "2026-12-11T19:14:15+09:00",
+      "status": "checked",
+      "page_errors": [],
+      "pages_checked": 10,
+      "navigation_truncated": false,
+      "page_diagnostics": [
+        {
+          "url": "https://n2clinic-chinzanso.com/",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": []
+        },
+        {
+          "url": "https://n2clinic-chinzanso.com/price/",
+          "reason": "price_evidence_unresolved",
+          "doses": [],
+          "conflicts": []
+        },
+        {
+          "url": "https://n2clinic-chinzanso.com/other-treatment/",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": []
+        },
+        {
+          "url": "https://n2clinic-chinzanso.com/regenerative-medicine/ed-treatment-via-local-injection-of-concentrated-svf/",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": []
+        },
+        {
+          "url": "https://n2clinic-chinzanso.com/en/price/",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": []
+        },
+        {
+          "url": "https://n2clinic-chinzanso.com/zh/price/",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": []
+        },
+        {
+          "url": "https://n2clinic-chinzanso.com/en/other-treatment/",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": []
+        },
+        {
+          "url": "https://n2clinic-chinzanso.com/zh/other-treatment/",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": []
+        },
+        {
+          "url": "https://n2clinic-chinzanso.com/en/regenerative-medicine/ed-treatment-via-local-injection-of-concentrated-svf/",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": []
+        },
+        {
+          "url": "https://n2clinic-chinzanso.com/zh/regenerative-medicine/ed-treatment-via-local-injection-of-concentrated-svf/",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": []
+        }
+      ],
+      "image_candidates": [],
+      "image_candidates_truncated": false,
+      "price_review_code": "table_format_unconfirmed",
+      "price_refresh": "pending",
+      "verified_doses": []
+    },
+    {
+      "clinic_ids": [
+        "found-c985dfced3fa"
+      ],
+      "name": "若松河田クリニック",
+      "url": "https://wakamatsukawada-clinic.jp/",
+      "checked_at": "2026-12-11T19:14:15+09:00",
+      "status": "checked",
+      "page_errors": [],
+      "pages_checked": 4,
+      "navigation_truncated": false,
+      "page_diagnostics": [
+        {
+          "url": "https://wakamatsukawada-clinic.jp/",
+          "reason": "price_not_found",
+          "doses": [],
+          "conflicts": []
+        },
+        {
+          "url": "https://wakamatsukawada-clinic.jp/2026/12/07/%E3%83%9E%E3%83%B3%E3%82%B8%E3%83%A3%E3%83%AD%E3%81%AE%E5%87%A6%E6%96%B9%E4%B8%AD%E6%AD%A2%E3%81%AE%E3%81%8A%E7%9F%A5%E3%82%89%E3%81%9B/",
+          "reason": "price_not_found",
+          "doses": [],
+          "conflicts": []
+        },
+        {
+          "url": "https://wakamatsukawada-clinic.jp/%E8%87%AA%E7%94%B1%E8%A8%BA%E7%99%82/",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": []
+        },
+        {
+          "url": "https://wakamatsukawada-clinic.jp/%E8%A8%BA%E7%99%82%E7%A7%91%E7%9B%AE/",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": []
+        }
+      ],
+      "image_candidates": [],
+      "image_candidates_truncated": false,
+      "price_review_code": "price_not_found",
+      "price_refresh": "pending",
+      "verified_doses": []
+    },
+    {
+      "clinic_ids": [
+        "found-c29596326d4a"
+      ],
+      "name": "エースクリニック大阪梅田HEPナビオ院",
+      "url": "https://osaka.ace-clinic.com/",
+      "checked_at": "2026-12-11T19:14:15+09:00",
+      "status": "checked",
+      "page_errors": [
+        {
+          "url": "https://osaka.ace-clinic.com/shinryo/body_diet/saxenda/",
+          "error": "404 Client Error: Not Found for url: https://osaka.ace-clinic.com/shinryo/body_diet/saxenda/"
+        },
+        {
+          "url": "https://osaka.ace-clinic.com/shinryo/body_kyuin/vaser/",
+          "error": "404 Client Error: Not Found for url: https://osaka.ace-clinic.com/shinryo/body_kyuin/vaser/"
+        }
+      ],
+      "pages_checked": 22,
+      "navigation_truncated": true,
+      "page_diagnostics": [
+        {
+          "url": "https://osaka.ace-clinic.com/",
+          "reason": "price_not_found",
+          "doses": [],
+          "conflicts": []
+        },
+        {
+          "url": "https://osaka.ace-clinic.com/shinryo/mounjaro/",
+          "reason": "price_evidence_unresolved",
+          "doses": [],
+          "conflicts": []
+        },
+        {
+          "url": "https://osaka.ace-clinic.com/shinryo/body_diet/glp1/",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": []
+        },
+        {
+          "url": "https://osaka.ace-clinic.com/price/",
+          "reason": "price_evidence_unresolved",
+          "doses": [],
+          "conflicts": []
+        },
+        {
+          "url": "https://osaka.ace-clinic.com/feedback/",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": []
+        },
+        {
+          "url": "https://osaka.ace-clinic.com/case/case-47079/",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": []
+        },
+        {
+          "url": "https://osaka.ace-clinic.com/case/case-47083/",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": []
+        },
+        {
+          "url": "https://osaka.ace-clinic.com/case/case-47090/",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": []
+        },
+        {
+          "url": "https://osaka.ace-clinic.com/case/case-47102/",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": []
+        },
+        {
+          "url": "https://osaka.ace-clinic.com/case/case-47131/",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": []
+        },
+        {
+          "url": "https://osaka.ace-clinic.com/case/case-47139/",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": []
+        },
+        {
+          "url": "https://osaka.ace-clinic.com/case/case-47143/",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": []
+        },
+        {
+          "url": "https://osaka.ace-clinic.com/case/case-47147/",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": []
+        },
+        {
+          "url": "https://osaka.ace-clinic.com/case/case-47151/",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": []
+        },
+        {
+          "url": "https://osaka.ace-clinic.com/case/case-47155/",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": []
+        },
+        {
+          "url": "https://osaka.ace-clinic.com/shinryo/",
+          "reason": "price_not_found",
+          "doses": [],
+          "conflicts": []
+        },
+        {
+          "url": "https://osaka.ace-clinic.com/case/case-33420/",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": []
+        },
+        {
+          "url": "https://osaka.ace-clinic.com/case/case-38906/",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": []
+        },
+        {
+          "url": "https://osaka.ace-clinic.com/case/case-44764/",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": []
+        },
+        {
+          "url": "https://osaka.ace-clinic.com/case/case-46477/",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": []
+        },
+        {
+          "url": "https://osaka.ace-clinic.com/case/case-0-62/",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": []
+        },
+        {
+          "url": "https://osaka.ace-clinic.com/case/case-0-63/",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": []
+        }
+      ],
+      "image_candidates": [
+        {
+          "url": "https://osaka.ace-clinic.com/wp-content/uploads/2025/01/mounjaro_FV-1200x600.jpg",
+          "status": "no_consistent_price_text",
+          "excerpts": []
+        },
+        {
+          "url": "https://osaka.ace-clinic.com/wp-content/uploads/2025/01/mounjaro-pricelist-2.png",
+          "status": "no_consistent_price_text",
+          "excerpts": []
+        },
+        {
+          "url": "https://osaka.ace-clinic.com/wp-content/uploads/2025/01/mounjaro5mg-image-2-450x300.png",
+          "status": "no_consistent_price_text",
+          "excerpts": []
+        },
+        {
+          "url": "https://osaka.ace-clinic.com/wp-content/uploads/2025/01/mounjaro-injection-375x250.png",
+          "status": "no_consistent_price_text",
+          "excerpts": []
+        }
+      ],
+      "image_candidates_truncated": true,
+      "price_review_code": "table_format_unconfirmed",
+      "price_refresh": "pending",
+      "verified_doses": []
+    },
+    {
+      "clinic_ids": [
+        "found-caad2686bd60"
+      ],
+      "name": "ONE CLINIC 梅田",
+      "url": "https://one-clinic-umeda.com/",
+      "checked_at": "2026-12-11T19:14:15+09:00",
+      "status": "checked",
+      "page_errors": [
+        {
+          "url": "https://one-clinic-umeda.com/acne-treatment-dermatology/",
+          "error": "404 Client Error: Not Found for url: https://one-clinic-umeda.com/acne-treatment-dermatology/"
+        }
+      ],
+      "pages_checked": 13,
+      "navigation_truncated": false,
+      "page_diagnostics": [
+        {
+          "url": "https://one-clinic-umeda.com/",
+          "reason": "price_not_found",
+          "doses": [],
+          "conflicts": []
+        },
+        {
+          "url": "https://one-clinic-umeda.com/manjaro/",
+          "reason": "",
+          "doses": [
+            "10",
+            "12.5",
+            "2.5",
+            "5",
+            "7.5"
+          ],
+          "conflicts": []
+        },
+        {
+          "url": "https://one-clinic-umeda.com/medical-diet/",
+          "reason": "",
+          "doses": [
+            "10",
+            "12.5",
+            "2.5",
+            "5",
+            "7.5"
+          ],
+          "conflicts": []
+        },
+        {
+          "url": "https://one-clinic-umeda.com/price-page/",
+          "reason": "",
+          "doses": [
+            "10",
+            "12.5",
+            "2.5",
+            "5",
+            "7.5"
+          ],
+          "conflicts": []
+        },
+        {
+          "url": "https://one-clinic-umeda.com/ed-treatment/",
+          "reason": "price_not_found",
+          "doses": [],
+          "conflicts": []
+        },
+        {
+          "url": "https://one-clinic-umeda.com/aga-treatment-drug/",
+          "reason": "price_evidence_unresolved",
+          "doses": [],
+          "conflicts": []
+        },
+        {
+          "url": "https://one-clinic-umeda.com/blackhead-treatment/",
+          "reason": "price_not_found",
+          "doses": [],
+          "conflicts": []
+        },
+        {
+          "url": "https://one-clinic-umeda.com/hay-fever-treatment/",
+          "reason": "price_not_found",
+          "doses": [],
+          "conflicts": []
+        },
+        {
+          "url": "https://one-clinic-umeda.com/acne-scar-and-crater-treatment/",
+          "reason": "price_not_found",
+          "doses": [],
+          "conflicts": []
+        },
+        {
+          "url": "https://one-clinic-umeda.com/to-provide-safe-and-secure-treatment/",
+          "reason": "price_not_found",
+          "doses": [],
+          "conflicts": []
+        },
+        {
+          "url": "https://one-clinic-umeda.com/flow-of-medical-treatment-and-treatment/",
+          "reason": "price_not_found",
+          "doses": [],
+          "conflicts": []
+        },
+        {
+          "url": "https://one-clinic-umeda.com/treatment-for-acne-scars-and-pitted-scars/",
+          "reason": "price_not_found",
+          "doses": [],
+          "conflicts": []
+        },
+        {
+          "url": "https://one-clinic-umeda.com/adipose-derived-stem-cells-culture-supernatant-treatment/",
+          "reason": "price_not_found",
+          "doses": [],
+          "conflicts": []
+        }
+      ],
+      "price_review_code": "table_format_unconfirmed",
+      "price_refresh": "pending",
+      "verified_doses": []
+    },
+    {
+      "clinic_ids": [
+        "found-4d7e144e6e1c"
+      ],
+      "name": "たなか循環器内科クリニック",
+      "url": "https://www.tanaka-heart.jp/",
+      "checked_at": "2026-12-11T19:14:15+09:00",
+      "status": "checked",
+      "page_errors": [],
+      "pages_checked": 16,
+      "navigation_truncated": false,
+      "page_diagnostics": [
+        {
+          "url": "https://www.tanaka-heart.jp/",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": []
+        },
+        {
+          "url": "https://www.tanaka-heart.jp/beauty/",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": []
+        },
+        {
+          "url": "https://www.tanaka-heart.jp/news/page-1044/",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": []
+        },
+        {
+          "url": "https://www.tanaka-heart.jp/survice/",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": []
+        },
+        {
+          "url": "https://www.tanaka-heart.jp/beauty/pricerist/",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": []
+        },
+        {
+          "url": "https://www.tanaka-heart.jp/beauty/news/page-210/",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": []
+        },
+        {
+          "url": "https://www.tanaka-heart.jp/beauty/pricerist/index.html",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": []
+        },
+        {
+          "url": "https://www.tanaka-heart.jp/beauty/menu/",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": []
+        },
+        {
+          "url": "https://www.tanaka-heart.jp/beauty/menu/diet/",
+          "reason": "price_evidence_unresolved",
+          "doses": [],
+          "conflicts": []
+        },
+        {
+          "url": "https://www.tanaka-heart.jp/beauty/menu/hada/",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": []
+        },
+        {
+          "url": "https://www.tanaka-heart.jp/beauty/menu/hair-laser/",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": []
+        },
+        {
+          "url": "https://www.tanaka-heart.jp/beauty/menu/hair-needle/",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": []
+        },
+        {
+          "url": "https://www.tanaka-heart.jp/beauty/menu/diet/index.html",
+          "reason": "price_evidence_unresolved",
+          "doses": [],
+          "conflicts": []
+        },
+        {
+          "url": "https://www.tanaka-heart.jp/beauty/menu/hada/index.html",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": []
+        },
+        {
+          "url": "https://www.tanaka-heart.jp/beauty/menu/hair-laser/index.html",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": []
+        },
+        {
+          "url": "https://www.tanaka-heart.jp/beauty/menu/hair-needle/index.html",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": []
+        }
+      ],
+      "image_candidates": [],
+      "image_candidates_truncated": false,
+      "price_review_code": "table_format_unconfirmed",
+      "price_refresh": "pending",
+      "verified_doses": []
+    },
+    {
+      "clinic_ids": [
+        "found-39a7f4bdca81"
+      ],
+      "name": "新宿東口プライマリケアクリニック",
+      "url": "https://shinjuku.clinic/",
+      "checked_at": "2026-12-11T19:14:15+09:00",
+      "status": "checked",
+      "page_errors": [],
+      "pages_checked": 2,
+      "navigation_truncated": false,
+      "page_diagnostics": [
+        {
+          "url": "https://shinjuku.clinic/",
+          "reason": "price_evidence_unresolved",
+          "doses": [],
+          "conflicts": []
+        },
+        {
+          "url": "https://shinjuku.clinic/private.html",
+          "reason": "price_evidence_unresolved",
+          "doses": [],
+          "conflicts": []
+        }
+      ],
+      "image_candidates": [],
+      "image_candidates_truncated": false,
+      "price_review_code": "table_format_unconfirmed",
+      "price_refresh": "pending",
+      "verified_doses": []
+    },
+    {
+      "clinic_ids": [
+        "national-ca7e644ba7876a"
+      ],
+      "name": "医療法人インテグレス　新橋消化器内科・泌尿器科クリニック",
+      "url": "https://shokaki-hinyouki.jp/",
+      "checked_at": "2026-12-11T19:14:15+09:00",
+      "status": "checked",
+      "page_errors": [],
+      "pages_checked": 11,
+      "navigation_truncated": false,
+      "page_diagnostics": [
+        {
+          "url": "https://shokaki-hinyouki.jp/",
+          "reason": "price_not_found",
+          "doses": [],
+          "conflicts": []
+        },
+        {
+          "url": "https://shokaki-hinyouki.jp/glp-1-%E5%8F%97%E5%AE%B9%E4%BD%93%E4%BD%9C%E5%8B%95%E8%96%AC%EF%BC%88%E3%82%AA%E3%82%BC%E3%83%B3%E3%83%94%E3%83%83%E3%82%AF%E3%83%BB%E3%83%AA%E3%83%99%E3%83%AB%E3%82%B5%E3%82%B9%EF%BC%89",
+          "reason": "price_not_found",
+          "doses": [],
+          "conflicts": []
+        },
+        {
+          "url": "https://shokaki-hinyouki.jp/%E3%83%9E%E3%83%B3%E3%82%B8%E3%83%A3%E3%83%AD%E3%82%92%E4%BD%BF%E3%81%A3%E3%81%9F%E3%83%80%E3%82%A4%E3%82%A8%E3%83%83%E3%83%88%E3%80%80%E5%AE%89%E3%81%8F%E3%82%AA%E3%83%B3%E3%83%A9%E3%82%A4%E3%83%B3",
+          "reason": "",
+          "doses": [
+            "10",
+            "2.5",
+            "5",
+            "7.5"
+          ],
+          "conflicts": []
+        },
+        {
+          "url": "https://shokaki-hinyouki.jp/%E5%8C%BB%E7%99%82%E3%81%AE%E5%8A%9B%E3%81%A7%E5%A4%AA%E3%82%8A%E3%81%AB%E3%81%8F%E3%81%84%E4%BD%93%E8%B3%AA%E3%81%B8%E3%80%8C%E3%83%A1%E3%83%88%E3%83%9B%E3%83%AB%E3%83%9F%E3%83%B3%E3%81%A7%E3%83%A1",
+          "reason": "price_not_found",
+          "doses": [],
+          "conflicts": []
+        },
+        {
+          "url": "https://shokaki-hinyouki.jp/%E6%96%99%E9%87%91%E8%A1%A8",
+          "reason": "",
+          "doses": [
+            "10",
+            "2.5",
+            "5",
+            "7.5"
+          ],
+          "conflicts": []
+        },
+        {
+          "url": "https://shokaki-hinyouki.jp/psa%E5%89%8D%E7%AB%8B%E8%85%BA%E7%89%B9%E7%95%B0%E6%8A%97%E5%8E%9F%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6",
+          "reason": "price_not_found",
+          "doses": [],
+          "conflicts": []
+        },
+        {
+          "url": "https://shokaki-hinyouki.jp/%E6%80%A7%E7%97%85%E6%80%A7%E8%A1%8C%E7%82%BA%E6%84%9F%E6%9F%93%E7%97%87%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6%E5%8E%9F%E5%9B%A0%E3%80%81%E7%97%87%E7%8A%B6%E3%80%81%E6%A4%9C%E6%9F%BB%E3%80%81",
+          "reason": "price_not_found",
+          "doses": [],
+          "conflicts": []
+        },
+        {
+          "url": "https://shokaki-hinyouki.jp/blog/%E9%A3%9F%E4%B8%AD%E6%AF%92%E3%81%AEct%E6%A4%9C%E6%9F%BB%E3%81%A7%E4%BD%95%E3%81%8C%E3%82%8F%E3%81%8B%E3%82%8B%EF%BC%9Fct%E3%82%92%E6%92%AE%E3%82%8B%E7%90%86%E7%94%B1%E3%81%A8%E6%A4%9C%E6%9F%BB",
+          "reason": "price_not_found",
+          "doses": [],
+          "conflicts": []
+        },
+        {
+          "url": "https://shokaki-hinyouki.jp/blog/%E8%A1%80%E4%BE%BF%E3%81%AE%E6%A4%9C%E6%9F%BB%E8%B2%BB%E7%94%A8%E3%81%AF%E3%81%84%E3%81%8F%E3%82%89%EF%BC%9F%E5%A4%A7%E8%85%B8%E3%82%AB%E3%83%A1%E3%83%A9%E3%81%AE%E4%BF%9D%E9%99%BA%E9%81%A9%E7%94%A8",
+          "reason": "price_not_found",
+          "doses": [],
+          "conflicts": []
+        },
+        {
+          "url": "https://shokaki-hinyouki.jp/blog/%E8%85%B9%E9%83%A8ct%E3%81%AE%E8%B2%BB%E7%94%A8%E3%81%AF%E3%81%84%E3%81%8F%E3%82%89%EF%BC%9F%E4%BF%9D%E9%99%BA%E9%81%A9%E7%94%A8%E3%81%A8%E9%80%A0%E5%BD%B1ct%E3%81%A7%E5%A4%89%E3%82%8F%E3%82%8B",
+          "reason": "price_not_found",
+          "doses": [],
+          "conflicts": []
+        },
+        {
+          "url": "https://shokaki-hinyouki.jp/blog/%E5%A4%A7%E8%85%B8ct%E6%A4%9C%E6%9F%BB%E3%81%AE%E8%B2%BB%E7%94%A8%E7%9B%B8%E5%A0%B4%E3%81%AF%EF%BC%9F%E4%BF%9D%E9%99%BA%E9%81%A9%E7%94%A8%E3%81%A8%E8%87%AA%E8%B2%BB%E3%82%84%E5%A4%A7%E8%85%B8%E3%82%AB",
+          "reason": "price_not_found",
+          "doses": [],
+          "conflicts": []
+        }
+      ],
+      "price_review_code": "",
+      "price_refresh": "verified",
+      "verified_doses": [
+        "2.5",
+        "5",
+        "7.5",
+        "10"
+      ]
+    },
+    {
+      "clinic_ids": [
+        "national-ebb84a618afc84"
+      ],
+      "name": "医療法人友広会　千里中央メディカルクリニック",
+      "url": "https://tomohirokai.or.jp/senri/",
+      "checked_at": "2026-12-11T19:14:15+09:00",
+      "status": "checked",
+      "page_errors": [],
+      "pages_checked": 10,
+      "navigation_truncated": false,
+      "page_diagnostics": [
+        {
+          "url": "https://tomohirokai.or.jp/senri/",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": []
+        },
+        {
+          "url": "https://tomohirokai.or.jp/senri/disease-tx/diet-menu/",
+          "reason": "price_not_found",
+          "doses": [],
+          "conflicts": []
+        },
+        {
+          "url": "https://tomohirokai.or.jp/",
+          "reason": "price_not_found",
+          "doses": [],
+          "conflicts": []
+        },
+        {
+          "url": "https://tomohirokai.or.jp/senri/glp-1/",
+          "reason": "price_not_found",
+          "doses": [],
+          "conflicts": []
+        },
+        {
+          "url": "https://tomohirokai.or.jp/senri/manjaro/",
+          "reason": "price_not_found",
+          "doses": [],
+          "conflicts": []
+        },
+        {
+          "url": "https://tomohirokai.or.jp/senri/disease-tx/",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": []
+        },
+        {
+          "url": "https://tomohirokai.or.jp/2023/07/15/glp-1/",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": []
+        },
+        {
+          "url": "https://tomohirokai.or.jp/2026/09/25/%E8%82%A5%E6%BA%80%E5%A4%96%E6%9D%A5%E6%94%B9%E5%A4%89%E3%80%81%E3%83%9E%E3%83%B3%E3%82%B8%E3%83%A3%E3%83%AD%E4%BE%A1%E6%A0%BC%E3%82%92%E6%B8%9B%E9%A1%8D/",
+          "reason": "price_evidence_unresolved",
+          "doses": [],
+          "conflicts": []
+        },
+        {
+          "url": "https://tomohirokai.or.jp/free-price/",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": []
+        },
+        {
+          "url": "https://tomohirokai.or.jp/2026/11/11/%E8%82%A5%E6%BA%80%E5%A4%96%E6%9D%A5%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6%EF%BC%88%E8%87%AA%E8%B2%BB%E8%A8%BA%E7%99%82%EF%BC%89/",
+          "reason": "price_not_found",
+          "doses": [],
+          "conflicts": []
+        }
+      ],
+      "image_candidates": [
+        {
+          "url": "https://tomohirokai.or.jp/senri/wp-content/uploads/2023/08/mounjaro-5.0mg-dosage-form.jpg",
+          "status": "no_consistent_price_text",
+          "excerpts": []
+        }
+      ],
+      "image_candidates_truncated": false,
+      "price_review_code": "table_format_unconfirmed",
+      "price_refresh": "pending",
+      "verified_doses": []
+    },
+    {
+      "clinic_ids": [
+        "national-d712be5d9a63e8"
+      ],
+      "name": "医療法人友広会　大阪本町メディカルクリニック",
+      "url": "https://tomohirokai.or.jp/",
+      "checked_at": "2026-12-11T19:14:15+09:00",
+      "status": "checked",
+      "page_errors": [],
+      "pages_checked": 6,
+      "navigation_truncated": false,
+      "page_diagnostics": [
+        {
+          "url": "https://tomohirokai.or.jp/",
+          "reason": "price_not_found",
+          "doses": [],
+          "conflicts": []
+        },
+        {
+          "url": "https://tomohirokai.or.jp/2023/07/15/glp-1/",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": []
+        },
+        {
+          "url": "https://tomohirokai.or.jp/2026/09/25/%E8%82%A5%E6%BA%80%E5%A4%96%E6%9D%A5%E6%94%B9%E5%A4%89%E3%80%81%E3%83%9E%E3%83%B3%E3%82%B8%E3%83%A3%E3%83%AD%E4%BE%A1%E6%A0%BC%E3%82%92%E6%B8%9B%E9%A1%8D/",
+          "reason": "price_evidence_unresolved",
+          "doses": [],
+          "conflicts": []
+        },
+        {
+          "url": "https://tomohirokai.or.jp/free-price/",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": []
+        },
+        {
+          "url": "https://tomohirokai.or.jp/2026/11/11/%E8%82%A5%E6%BA%80%E5%A4%96%E6%9D%A5%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6%EF%BC%88%E8%87%AA%E8%B2%BB%E8%A8%BA%E7%99%82%EF%BC%89/",
+          "reason": "price_not_found",
+          "doses": [],
+          "conflicts": []
+        },
+        {
+          "url": "https://tomohirokai.or.jp/wp-content/uploads/2023/07/AGA.jpg",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": []
+        }
+      ],
+      "image_candidates": [],
+      "image_candidates_truncated": false,
+      "price_review_code": "table_format_unconfirmed",
+      "price_refresh": "pending",
+      "verified_doses": []
+    },
+    {
+      "clinic_ids": [
+        "national-fce992ff18fa4b"
+      ],
+      "name": "医療法人大田屋会　大田屋クリニック",
+      "url": "https://ootayaclinic.com/",
+      "checked_at": "2026-12-11T19:14:15+09:00",
+      "status": "checked",
+      "page_errors": [],
+      "pages_checked": 3,
+      "navigation_truncated": false,
+      "page_diagnostics": [
+        {
+          "url": "https://ootayaclinic.com/",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": []
+        },
+        {
+          "url": "https://ootayaclinic.com/medical/medical06.html",
+          "reason": "price_evidence_unresolved",
+          "doses": [],
+          "conflicts": []
+        },
+        {
+          "url": "https://ootayaclinic.com/medical/index.html",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": []
+        }
+      ],
+      "image_candidates": [
+        {
+          "url": "https://ootayaclinic.com/images/medical/medical06/medical06_img21.jpg",
+          "status": "no_consistent_price_text",
+          "excerpts": []
+        }
+      ],
+      "image_candidates_truncated": false,
+      "price_review_code": "table_format_unconfirmed",
+      "price_refresh": "pending",
+      "verified_doses": []
+    },
+    {
+      "clinic_ids": [
+        "national-8c39c18c8f0b2f"
+      ],
+      "name": "医療法人社団イースト会　池袋イースト駅前クリニック",
+      "url": "https://www.eastcl.com/ikebukuro/",
+      "checked_at": "2026-12-11T19:14:15+09:00",
+      "status": "checked",
+      "page_errors": [
+        {
+          "url": "https://www.eastcl.com/wegovy/",
+          "error": "404 Client Error: Not Found for url: https://www.eastcl.com/wegovy/"
+        },
+        {
+          "url": "https://www.eastcl.com/manjaro/",
+          "error": "404 Client Error: Not Found for url: https://www.eastcl.com/manjaro/"
+        },
+        {
+          "url": "https://www.eastcl.com/rybelsus/",
+          "error": "404 Client Error: Not Found for url: https://www.eastcl.com/rybelsus/"
+        }
+      ],
+      "pages_checked": 23,
+      "navigation_truncated": true,
+      "page_diagnostics": [
+        {
+          "url": "https://www.eastcl.com/ikebukuro/",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": []
+        },
+        {
+          "url": "https://www.eastcl.com/",
+          "reason": "price_evidence_unresolved",
+          "doses": [],
+          "conflicts": []
+        },
+        {
+          "url": "https://www.eastcl.com/medical-diet/",
+          "reason": "",
+          "doses": [
+            "10",
+            "2.5",
+            "5",
+            "7.5"
+          ],
+          "conflicts": []
+        },
+        {
+          "url": "https://www.eastcl.com/ikebukuro/medical-diet/",
+          "reason": "price_evidence_unresolved",
+          "doses": [],
+          "conflicts": []
+        },
+        {
+          "url": "https://www.eastcl.com/price/",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": []
+        },
+        {
+          "url": "https://www.eastcl.com/select/",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": []
+        },
+        {
+          "url": "https://www.eastcl.com/treatment/",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": []
+        },
+        {
+          "url": "https://www.eastcl.com/medical-diet/faq/",
+          "reason": "price_not_found",
+          "doses": [],
+          "conflicts": []
+        },
+        {
+          "url": "https://www.eastcl.com/ueno/medical-diet/",
+          "reason": "price_evidence_unresolved",
+          "doses": [],
+          "conflicts": []
+        },
+        {
+          "url": "https://www.eastcl.com/kyoto/medical-diet/",
+          "reason": "price_evidence_unresolved",
+          "doses": [],
+          "conflicts": []
+        },
+        {
+          "url": "https://www.eastcl.com/medical-diet/price/",
+          "reason": "price_not_found",
+          "doses": [],
+          "conflicts": []
+        },
+        {
+          "url": "https://www.eastcl.com/omiya/medical-diet/",
+          "reason": "price_evidence_unresolved",
+          "doses": [],
+          "conflicts": []
+        },
+        {
+          "url": "https://www.eastcl.com/sakae/medical-diet/",
+          "reason": "price_evidence_unresolved",
+          "doses": [],
+          "conflicts": []
+        },
+        {
+          "url": "https://www.eastcl.com/hakata/medical-diet/",
+          "reason": "price_evidence_unresolved",
+          "doses": [],
+          "conflicts": []
+        },
+        {
+          "url": "https://www.eastcl.com/kokura/medical-diet/",
+          "reason": "price_evidence_unresolved",
+          "doses": [],
+          "conflicts": []
+        },
+        {
+          "url": "https://www.eastcl.com/kouchi/medical-diet/",
+          "reason": "price_evidence_unresolved",
+          "doses": [],
+          "conflicts": []
+        },
+        {
+          "url": "https://www.eastcl.com/medical-diet/clinic/",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": []
+        },
+        {
+          "url": "https://www.eastcl.com/meieki/medical-diet/",
+          "reason": "price_evidence_unresolved",
+          "doses": [],
+          "conflicts": []
+        },
+        {
+          "url": "https://www.eastcl.com/nagoya/medical-diet/",
+          "reason": "price_evidence_unresolved",
+          "doses": [],
+          "conflicts": []
+        },
+        {
+          "url": "https://www.eastcl.com/nigata/medical-diet/",
+          "reason": "price_evidence_unresolved",
+          "doses": [],
+          "conflicts": []
+        },
+        {
+          "url": "https://www.eastcl.com/sendai/medical-diet/",
+          "reason": "price_evidence_unresolved",
+          "doses": [],
+          "conflicts": []
+        },
+        {
+          "url": "https://www.eastcl.com/gotanda/medical-diet/",
+          "reason": "price_evidence_unresolved",
+          "doses": [],
+          "conflicts": []
+        },
+        {
+          "url": "https://www.eastcl.com/kashiwa/medical-diet/",
+          "reason": "price_evidence_unresolved",
+          "doses": [],
+          "conflicts": []
+        }
+      ],
+      "price_review_code": "",
+      "price_refresh": "verified",
+      "verified_doses": [
+        "2.5",
+        "5",
+        "7.5",
+        "10"
+      ]
+    },
+    {
+      "clinic_ids": [
+        "national-953b4ce20c7302"
+      ],
+      "name": "医療法人社団イースト会　立川イースト駅前クリニック",
+      "url": "https://www.eastcl.com/tachikawa/",
+      "checked_at": "2026-12-11T19:14:15+09:00",
+      "status": "checked",
+      "page_errors": [
+        {
+          "url": "https://www.eastcl.com/wegovy/",
+          "error": "404 Client Error: Not Found for url: https://www.eastcl.com/wegovy/"
+        },
+        {
+          "url": "https://www.eastcl.com/manjaro/",
+          "error": "404 Client Error: Not Found for url: https://www.eastcl.com/manjaro/"
+        },
+        {
+          "url": "https://www.eastcl.com/rybelsus/",
+          "error": "404 Client Error: Not Found for url: https://www.eastcl.com/rybelsus/"
+        }
+      ],
+      "pages_checked": 23,
+      "navigation_truncated": true,
+      "page_diagnostics": [
+        {
+          "url": "https://www.eastcl.com/tachikawa/",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": []
+        },
+        {
+          "url": "https://www.eastcl.com/",
+          "reason": "price_evidence_unresolved",
+          "doses": [],
+          "conflicts": []
+        },
+        {
+          "url": "https://www.eastcl.com/medical-diet/",
+          "reason": "",
+          "doses": [
+            "10",
+            "2.5",
+            "5",
+            "7.5"
+          ],
+          "conflicts": []
+        },
+        {
+          "url": "https://www.eastcl.com/tachikawa/medical-diet/",
+          "reason": "price_evidence_unresolved",
+          "doses": [],
+          "conflicts": []
+        },
+        {
+          "url": "https://www.eastcl.com/price/",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": []
+        },
+        {
+          "url": "https://www.eastcl.com/select/",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": []
+        },
+        {
+          "url": "https://www.eastcl.com/treatment/",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": []
+        },
+        {
+          "url": "https://www.eastcl.com/medical-diet/faq/",
+          "reason": "price_not_found",
+          "doses": [],
+          "conflicts": []
+        },
+        {
+          "url": "https://www.eastcl.com/ueno/medical-diet/",
+          "reason": "price_evidence_unresolved",
+          "doses": [],
+          "conflicts": []
+        },
+        {
+          "url": "https://www.eastcl.com/kyoto/medical-diet/",
+          "reason": "price_evidence_unresolved",
+          "doses": [],
+          "conflicts": []
+        },
+        {
+          "url": "https://www.eastcl.com/medical-diet/price/",
+          "reason": "price_not_found",
+          "doses": [],
+          "conflicts": []
+        },
+        {
+          "url": "https://www.eastcl.com/omiya/medical-diet/",
+          "reason": "price_evidence_unresolved",
+          "doses": [],
+          "conflicts": []
+        },
+        {
+          "url": "https://www.eastcl.com/sakae/medical-diet/",
+          "reason": "price_evidence_unresolved",
+          "doses": [],
+          "conflicts": []
+        },
+        {
+          "url": "https://www.eastcl.com/hakata/medical-diet/",
+          "reason": "price_evidence_unresolved",
+          "doses": [],
+          "conflicts": []
+        },
+        {
+          "url": "https://www.eastcl.com/kokura/medical-diet/",
+          "reason": "price_evidence_unresolved",
+          "doses": [],
+          "conflicts": []
+        },
+        {
+          "url": "https://www.eastcl.com/kouchi/medical-diet/",
+          "reason": "price_evidence_unresolved",
+          "doses": [],
+          "conflicts": []
+        },
+        {
+          "url": "https://www.eastcl.com/medical-diet/clinic/",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": []
+        },
+        {
+          "url": "https://www.eastcl.com/meieki/medical-diet/",
+          "reason": "price_evidence_unresolved",
+          "doses": [],
+          "conflicts": []
+        },
+        {
+          "url": "https://www.eastcl.com/nagoya/medical-diet/",
+          "reason": "price_evidence_unresolved",
+          "doses": [],
+          "conflicts": []
+        },
+        {
+          "url": "https://www.eastcl.com/nigata/medical-diet/",
+          "reason": "price_evidence_unresolved",
+          "doses": [],
+          "conflicts": []
+        },
+        {
+          "url": "https://www.eastcl.com/sendai/medical-diet/",
+          "reason": "price_evidence_unresolved",
+          "doses": [],
+          "conflicts": []
+        },
+        {
+          "url": "https://www.eastcl.com/gotanda/medical-diet/",
+          "reason": "price_evidence_unresolved",
+          "doses": [],
+          "conflicts": []
+        },
+        {
+          "url": "https://www.eastcl.com/kashiwa/medical-diet/",
+          "reason": "price_evidence_unresolved",
+          "doses": [],
+          "conflicts": []
+        }
+      ],
+      "price_review_code": "",
+      "price_refresh": "verified",
+      "verified_doses": [
+        "2.5",
+        "5",
+        "7.5",
+        "10"
+      ]
+    },
+    {
+      "clinic_ids": [
+        "national-a9ff40f0752060"
+      ],
+      "name": "医療法人社団シンシアエージェンシー　秋葉原内科シンシアクリニック",
+      "url": "https://akihabara-sincere.com/",
+      "checked_at": "2026-12-11T19:14:15+09:00",
+      "status": "checked",
+      "page_errors": [],
+      "pages_checked": 7,
+      "navigation_truncated": false,
+      "page_diagnostics": [
+        {
+          "url": "https://akihabara-sincere.com/",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": []
+        },
+        {
+          "url": "https://akihabara-sincere.com/im/antiobesity/",
+          "reason": "",
+          "doses": [
+            "10",
+            "12.5",
+            "15",
+            "2.5",
+            "5",
+            "7.5"
+          ],
+          "conflicts": []
+        },
+        {
+          "url": "https://akihabara-sincere.com/news/common/20261209-01/",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": []
+        },
+        {
+          "url": "https://akihabara-sincere.com/im/",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": []
+        },
+        {
+          "url": "https://akihabara-sincere.com/tag/%E6%8A%97%E8%82%A5%E6%BA%80%E6%B2%BB%E7%99%82/",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": []
+        },
+        {
+          "url": "https://akihabara-sincere.com/news/common/20260917-01/",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": []
+        },
+        {
+          "url": "https://akihabara-sincere.com/tag/%E8%87%AA%E7%94%B1%E8%A8%BA%E7%99%82/",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": []
+        }
+      ],
+      "price_review_code": "",
+      "price_refresh": "verified",
+      "verified_doses": [
+        "2.5",
+        "5",
+        "7.5",
+        "10",
+        "12.5",
+        "15"
+      ]
+    },
+    {
+      "clinic_ids": [
+        "national-375b24c3dbd912"
+      ],
+      "name": "医療法人社団清優会　はなふさ皮膚科新宿院",
+      "url": "https://mitakabiyou.com/shinjuku",
+      "checked_at": "2026-12-11T19:14:15+09:00",
+      "status": "checked",
+      "page_errors": [],
+      "pages_checked": 21,
+      "navigation_truncated": false,
+      "page_diagnostics": [
+        {
+          "url": "https://mitakabiyou.com/shinjuku",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": []
+        },
+        {
+          "url": "https://mitakabiyou.com/shinjuku/price",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": []
+        },
+        {
+          "url": "https://mitakabiyou.com/acne-scars/hanafusa-acne-scar-treatment",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": []
+        },
+        {
+          "url": "https://mitakabiyou.com/",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": []
+        },
+        {
+          "url": "https://mitakabiyou.com/kyoto/price",
+          "reason": "",
+          "doses": [
+            "2.5",
+            "5",
+            "7.5"
+          ],
+          "conflicts": []
+        },
+        {
+          "url": "https://mitakabiyou.com/namba/price",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": []
+        },
+        {
+          "url": "https://mitakabiyou.com/niiza/price",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": []
+        },
+        {
+          "url": "https://mitakabiyou.com/omiya/price",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": []
+        },
+        {
+          "url": "https://mitakabiyou.com/shiki/price",
+          "reason": "",
+          "doses": [
+            "2.5",
+            "5",
+            "7.5"
+          ],
+          "conflicts": []
+        },
+        {
+          "url": "https://mitakabiyou.com/mitaka/price",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": []
+        },
+        {
+          "url": "https://mitakabiyou.com/nagoya/price",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": []
+        },
+        {
+          "url": "https://mitakabiyou.com/fukuoka/price",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": []
+        },
+        {
+          "url": "https://mitakabiyou.com/sapporo/price",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": []
+        },
+        {
+          "url": "https://mitakabiyou.com/shibuya/price",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": []
+        },
+        {
+          "url": "https://mitakabiyou.com/asakadai/price",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": []
+        },
+        {
+          "url": "https://mitakabiyou.com/kugayama/price",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": []
+        },
+        {
+          "url": "https://mitakabiyou.com/shizuoka/price",
+          "reason": "",
+          "doses": [
+            "2.5",
+            "5",
+            "7.5"
+          ],
+          "conflicts": []
+        },
+        {
+          "url": "https://mitakabiyou.com/akihabara/price",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": []
+        },
+        {
+          "url": "https://mitakabiyou.com/ikebukuro/price",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": []
+        },
+        {
+          "url": "https://mitakabiyou.com/kokubunji/price",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": []
+        },
+        {
+          "url": "https://mitakabiyou.com/hair-removal-menu",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": []
+        }
+      ],
+      "price_review_code": "",
+      "price_refresh": "verified",
+      "verified_doses": [
+        "2.5",
+        "5",
+        "7.5"
+      ]
+    },
+    {
+      "clinic_ids": [
+        "national-35fbd6a7efdb17"
+      ],
+      "name": "福岡博多駅前通中央クリニック",
+      "url": "https://www.fukuoka-chuoh-biyo.com/",
+      "checked_at": "2026-12-11T19:14:15+09:00",
+      "status": "checked",
+      "page_errors": [],
+      "pages_checked": 25,
+      "navigation_truncated": true,
+      "page_diagnostics": [
+        {
+          "url": "https://www.fukuoka-chuoh-biyo.com/",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": []
+        },
+        {
+          "url": "https://www.fukuoka-chuoh-biyo.com/price/",
+          "reason": "price_not_found",
+          "doses": [],
+          "conflicts": []
+        },
+        {
+          "url": "https://www.fukuoka-chuoh-biyo.com/menu/",
+          "reason": "price_not_found",
+          "doses": [],
+          "conflicts": []
+        },
+        {
+          "url": "https://www.fukuoka-chuoh-biyo.com/menu/xerf/",
+          "reason": "price_not_found",
+          "doses": [],
+          "conflicts": []
+        },
+        {
+          "url": "https://www.fukuoka-chuoh-biyo.com/menu/er-yag/",
+          "reason": "price_not_found",
+          "doses": [],
+          "conflicts": []
+        },
+        {
+          "url": "https://www.fukuoka-chuoh-biyo.com/menu/fujinka/",
+          "reason": "price_not_found",
+          "doses": [],
+          "conflicts": []
+        },
+        {
+          "url": "https://www.fukuoka-chuoh-biyo.com/menu/lift-up/",
+          "reason": "price_not_found",
+          "doses": [],
+          "conflicts": []
+        },
+        {
+          "url": "https://www.fukuoka-chuoh-biyo.com/menu/wakiga/child/",
+          "reason": "price_not_found",
+          "doses": [],
+          "conflicts": []
+        },
+        {
+          "url": "https://www.fukuoka-chuoh-biyo.com/menu/kids-datsumou/",
+          "reason": "price_not_found",
+          "doses": [],
+          "conflicts": []
+        },
+        {
+          "url": "https://www.fukuoka-chuoh-biyo.com/menu/bust/bust-hyaluronic/",
+          "reason": "price_not_found",
+          "doses": [],
+          "conflicts": []
+        },
+        {
+          "url": "https://www.fukuoka-chuoh-biyo.com/menu/fujinka/labia-minora/",
+          "reason": "price_not_found",
+          "doses": [],
+          "conflicts": []
+        },
+        {
+          "url": "https://www.fukuoka-chuoh-biyo.com/menu/wakiga/inaba-w-treatment/",
+          "reason": "price_not_found",
+          "doses": [],
+          "conflicts": []
+        },
+        {
+          "url": "https://www.fukuoka-chuoh-biyo.com/menu/mounjaro/",
+          "reason": "",
+          "doses": [
+            "2.5",
+            "5"
+          ],
+          "conflicts": []
+        },
+        {
+          "url": "https://www.fukuoka-chuoh-biyo.com/price/eye/",
+          "reason": "price_not_found",
+          "doses": [],
+          "conflicts": []
+        },
+        {
+          "url": "https://www.fukuoka-chuoh-biyo.com/price/body/",
+          "reason": "",
+          "doses": [
+            "2.5",
+            "5"
+          ],
+          "conflicts": []
+        },
+        {
+          "url": "https://www.fukuoka-chuoh-biyo.com/price/bust/",
+          "reason": "price_not_found",
+          "doses": [],
+          "conflicts": []
+        },
+        {
+          "url": "https://www.fukuoka-chuoh-biyo.com/price/hair/",
+          "reason": "price_evidence_unresolved",
+          "doses": [],
+          "conflicts": []
+        },
+        {
+          "url": "https://www.fukuoka-chuoh-biyo.com/price/mole/",
+          "reason": "price_not_found",
+          "doses": [],
+          "conflicts": []
+        },
+        {
+          "url": "https://www.fukuoka-chuoh-biyo.com/price/nose/",
+          "reason": "price_not_found",
+          "doses": [],
+          "conflicts": []
+        },
+        {
+          "url": "https://www.fukuoka-chuoh-biyo.com/price/skin/",
+          "reason": "price_not_found",
+          "doses": [],
+          "conflicts": []
+        },
+        {
+          "url": "https://www.fukuoka-chuoh-biyo.com/price/other/",
+          "reason": "price_not_found",
+          "doses": [],
+          "conflicts": []
+        },
+        {
+          "url": "https://www.fukuoka-chuoh-biyo.com/price/women/",
+          "reason": "price_not_found",
+          "doses": [],
+          "conflicts": []
+        },
+        {
+          "url": "https://www.fukuoka-chuoh-biyo.com/price/tattoo/",
+          "reason": "price_not_found",
+          "doses": [],
+          "conflicts": []
+        },
+        {
+          "url": "https://www.fukuoka-chuoh-biyo.com/price/bodyodor/",
+          "reason": "price_not_found",
+          "doses": [],
+          "conflicts": []
+        },
+        {
+          "url": "https://www.fukuoka-chuoh-biyo.com/price/faceline/",
+          "reason": "price_not_found",
+          "doses": [],
+          "conflicts": []
+        }
+      ],
+      "price_review_code": "",
+      "price_refresh": "verified",
+      "verified_doses": [
+        "2.5",
+        "5"
+      ]
+    },
+    {
+      "clinic_ids": [
+        "national-b01b9647df2735"
+      ],
+      "name": "ふくろう アイ クリニック",
+      "url": "https://ggclinic.jp/",
+      "checked_at": "2026-12-11T19:14:15+09:00",
+      "status": "checked",
+      "page_errors": [],
+      "pages_checked": 5,
+      "navigation_truncated": false,
+      "page_diagnostics": [
+        {
+          "url": "https://ggclinic.jp/",
+          "reason": "price_evidence_unresolved",
+          "doses": [],
+          "conflicts": []
+        },
+        {
+          "url": "https://ggclinic.jp/medical-diet/",
+          "reason": "price_evidence_unresolved",
+          "doses": [],
+          "conflicts": []
+        },
+        {
+          "url": "https://ggclinic.jp/index.html",
+          "reason": "price_evidence_unresolved",
+          "doses": [],
+          "conflicts": []
+        },
+        {
+          "url": "https://ggclinic.jp/medical-diet/en/",
+          "reason": "price_evidence_unresolved",
+          "doses": [],
+          "conflicts": []
+        },
+        {
+          "url": "https://ggclinic.jp/medical-diet/zh/",
+          "reason": "price_not_found",
+          "doses": [],
+          "conflicts": []
+        }
+      ],
+      "image_candidates": [],
+      "image_candidates_truncated": false,
+      "price_review_code": "table_format_unconfirmed",
+      "price_refresh": "pending",
+      "verified_doses": []
+    },
+    {
+      "clinic_ids": [
+        "national-2d6276ef2e6816"
+      ],
+      "name": "今嶺は しもと 内科",
+      "url": "https://gifu-hashimotonaika.com/index.php",
+      "checked_at": "2026-12-11T19:14:15+09:00",
+      "status": "checked",
+      "page_errors": [],
+      "pages_checked": 2,
+      "navigation_truncated": false,
+      "page_diagnostics": [
+        {
+          "url": "https://gifu-hashimotonaika.com/index.php",
+          "reason": "price_not_found",
+          "doses": [],
+          "conflicts": []
+        },
+        {
+          "url": "https://gifu-hashimotonaika.com/",
+          "reason": "price_not_found",
+          "doses": [],
+          "conflicts": []
+        }
+      ],
+      "image_candidates": [],
+      "image_candidates_truncated": false,
+      "price_review_code": "price_not_found",
+      "price_refresh": "pending",
+      "verified_doses": []
+    },
+    {
+      "clinic_ids": [
+        "found-1c48b77e039c"
+      ],
+      "name": "日比谷ヒフ科クリニック",
+      "url": "https://www.hibiya-skin.com/",
+      "checked_at": "2026-12-11T19:14:15+09:00",
+      "status": "unresolved",
+      "error": "공통 URL의 지점별 가격 적용 범위 미확인",
+      "verified_doses": []
+    },
+    {
+      "clinic_ids": [
+        "found-59966e38a643"
+      ],
+      "name": "パーソナルケアクリニック",
+      "url": "https://personalcareclinic.jp/",
+      "checked_at": "2026-12-11T19:14:15+09:00",
+      "status": "checked",
+      "page_errors": [],
+      "pages_checked": 2,
+      "navigation_truncated": false,
+      "page_diagnostics": [
+        {
+          "url": "https://personalcareclinic.jp/",
+          "reason": "",
+          "doses": [
+            "2.5"
+          ],
+          "conflicts": []
+        },
+        {
+          "url": "https://personalcareclinic.jp/diet/",
+          "reason": "",
+          "doses": [],
+          "conflicts": [
+            "10",
+            "2.5",
+            "5",
+            "7.5"
+          ]
+        }
+      ],
+      "price_review_code": "conflict",
+      "price_refresh": "pending",
+      "verified_doses": []
+    }
+  ]
+}
