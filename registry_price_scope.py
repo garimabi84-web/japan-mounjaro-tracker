@@ -99,6 +99,8 @@ def scoped_entries(rows, website):
         ids={r.get('mhlw_id') for r in group if r.get('mhlw_identity_matched') and r.get('mhlw_id')}
         members={r['id'] for r in group}
         common=any(members<=g for g in common_members)
+        keys={registry_key(r) for r in group}
+        same_institution=len(keys)==1 and None not in keys
         for r in group:
             # Distinct legal institutions at one URL require branch evidence.
             # Common guide groups retain the existing conservative review rule.
@@ -106,6 +108,9 @@ def scoped_entries(rows, website):
                 result[r['id']]='branch'
             elif {'online','visit'}<=routes:
                 result[r['id']]='route'
+            elif len(group)>1 and not (same_institution or common):
+                # An uncorroborated shared site must not assign prices to siblings.
+                result[r['id']]='branch'
             else:
                 result[r['id']]='ordinary'
     return result
