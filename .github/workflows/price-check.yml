@@ -1,4 +1,4 @@
-name: Find new clinics from public SNS/web and monitor price sources
+name: Find new clinics from public web and monitor official price sources
 on:
   workflow_dispatch:
     inputs:
@@ -30,7 +30,6 @@ jobs:
       - name: Collect, verify and commit one consistent snapshot
         env:
           FULL_SCAN: ${{ inputs.full_scan }}
-          X_BEARER_TOKEN: ${{ secrets.X_BEARER_TOKEN }}
         run: |
           set -eu
           git config user.name 'github-actions[bot]'
@@ -44,8 +43,6 @@ jobs:
             python national_sources.py "${options[@]}"
             python discover.py "${options[@]}"
             python tracker_scan.py
-            python collect_promotions.py
-            python clinic_notices.py
             python scan_changes.py --after
             python build.py
             python tools/validate_site.py
