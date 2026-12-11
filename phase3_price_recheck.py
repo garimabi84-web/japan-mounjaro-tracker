@@ -1,0 +1,79 @@
+"""Recheck unresolved price layouts without mutating existing verified rows."""
+import json
+from collections import Counter
+from copy import deepcopy
+from price_integrity import DOSES, published_price
+from tracker_scan import CATALOG, ROOT, now, run, save
+
+LAYOUT_CODES={'table_format_unconfirmed','conflict','unresolved','price_evidence_unresolved'}
+
+def targets(*reports):
+    return {i for audit in reports for report in audit['results']
+            if not report.get('verified_doses') and (
+                report.get('price_review_code') in LAYOUT_CODES or
+                report.get('image_candidates') or
+                any(p.get('reason')=='price_evidence_unresolved' or p.get('conflicts')
+                    for p in report.get('page_diagnostics',[])))
+            for i in report['clinic_ids']}
+
+def active_targets(wanted,cat):
+    active={r['id'] for r in cat['clinics']}
+    archived=cat.get('retired_duplicate_leads',{})
+    pending=list(wanted)
+    seen=set()
+    retained=set()
+    while pending:
+        i=pending.pop()
+        if i in seen:continue
+        seen.add(i)
+        if i in active:retained.add(i)
+        elif i in archived:pending.extend(archived[i]['retained_ids'])
+    return retained
+
+def prices(rows):
+    return {(r['id'],d):v for r in rows for d in DOSES if (v:=published_price(r,d)) is not None}
+
+def main():
+    at=now()
+    original=json.loads((ROOT/'confirmed_website_price_audit.json').read_text())
+    phase1=json.loads((ROOT/'phase1_price_audit.json').read_text())
+    phase2=json.loads((ROOT/'phase2_price_audit.json').read_text())
+    wanted=targets(original,phase1,phase2)
+    cat=json.loads(CATALOG.read_text())
+    rows=cat['clinics']
+    before=deepcopy(rows)
+    baseline=prices(rows)
+    actual=active_targets(wanted,cat)
+    batch=[r for r in rows if r['id'] in actual and not any(published_price(r,d) is not None for d in DOSES)
+           and not r.get('price_verified')]
+    print('Phase three:',len(wanted),'original targets;',len(batch),'unresolved active targets',flush=True)
+    results=run(rows,batch,at)
+    if Counter(r['id'] for r in batch)!=Counter(i for r in results for i in r['clinic_ids']):
+        raise RuntimeError('Phase three coverage mismatch')
+    done={r['id'] for r in batch}
+    if [r for r in before if r['id'] not in done]!=[r for r in rows if r['id'] not in done]:
+        raise RuntimeError('Untargeted row changed')
+    after=prices(rows)
+    if any(after.get(k)!=v for k,v in baseline.items()):
+        raise RuntimeError('Existing published price regression')
+    by_id={r['id']:r for r in batch}
+    for result in results:
+        result.pop('hash',None)
+        result['verified_doses']=[d for d in DOSES if any(published_price(by_id[i],d) is not None for i in result['clinic_ids'])]
+    monitor=ROOT/'monitor.js'
+    old=json.loads(monitor.read_text().strip().removeprefix('window.__PRICE_WATCH__ = ').removesuffix(';'))
+    entries=[r for r in old.get('sources',[]) if not done.intersection(r.get('clinic_ids',[]))]
+    entries.extend(results)
+    monitor.write_text('window.__PRICE_WATCH__ = '+json.dumps(dict(ran_at=at,sources=entries,summary=Counter(r['status'] for r in entries)),ensure_ascii=False)+';\n')
+    report=dict(ran_at=at,phase='price_layouts',original_targets=len(wanted),
+                active_targets=len(actual),attempted=len(batch),verified=sum(bool(r['verified_doses']) for r in results),
+                by_dose={d:sum(d in r['verified_doses'] for r in results) for d in DOSES},
+                before_price_count=len(baseline),after_price_count=len(after),
+                existing_prices_preserved=True,failures=dict(Counter(r.get('price_review_code') or r.get('status')
+                    for r in results if not r['verified_doses'])),results=results)
+    save(CATALOG,cat)
+    save(ROOT/'phase3_price_audit.json',report)
+    print({k:v for k,v in report.items() if k!='results'},flush=True)
+
+if __name__=='__main__':
+    main()
