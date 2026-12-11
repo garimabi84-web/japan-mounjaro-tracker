@@ -152,6 +152,28 @@ def extract_with_evidence(source,source_url='',diagnostics=None):
         except Exception as exc:
             print('Rendered price verification unavailable:',source_url,str(exc)[:100],flush=True)
     if diagnostics is not None:
+        def conflict_proof(e,d):
+            return dict(dose=d,raw_yen=e['source_amount'],pens=e['source_pens'],
+                        equivalent_12=e['amount'],quote=e['source_fragment'],tax=e['tax'],
+                        source_url=source_url,source_type=e['source_type'],
+                        source_kind=e['source_kind'],method=e['method'])
+        # On rendered pages, only alternatives present in both visible views
+        # qualify. Raw hidden alternatives remain diagnostics, not prices.
+        if eligible:
+            common={}
+            if 'views' in locals() and views and len(views)==2:
+                per_view=[]
+                for rendered,_ in views:
+                    detail={}
+                    parse_official_v2(rendered,source_url,detail)
+                    per_view.append(detail.get('conflict_items',{}))
+                for d,entries in per_view[0].items():
+                    amounts={e['amount'] for e in per_view[1].get(d,[])}
+                    common[d]=[e for e in entries if e['amount'] in amounts]
+        else:
+            common=raw_diag.get('conflict_items',{})
+        diagnostics['conflict_evidence']={d:[conflict_proof(e,d) for e in entries]
+                                          for d,entries in common.items() if d in blocked}
         diagnostics['conflicts']=sorted(blocked)
         diagnostics['raw_conflicts']=raw_diag.get('conflicts',{})
         diagnostics['conflict_prices']={d:sorted(observed.get(d,set())) for d in blocked
