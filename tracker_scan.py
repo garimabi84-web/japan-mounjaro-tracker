@@ -18,6 +18,7 @@ from observations import project_conditions, replace_web_facts, website_facts
 from price_integrity import DOSES, trusted
 from website_prices import read_prices
 from price_assets import pdf_html, image_links, read_image
+from registry_price_scope import scoped_entries
 
 REGISTRY=json.loads((ROOT/'data/source_registry.json').read_text(encoding='utf-8'))
 PRODUCT_LINK=re.compile(r'mounjaro|マンジャロ|마운자로|チルゼパチド|GLP.?1|medical.?diet|メディカルダイエット|医療ダイエット|肥満治療',re.I)
@@ -43,7 +44,11 @@ def audited_registry(row):
 
 def website(row):
     if audited_registry(row):
-        return row['official_identity_audit']['candidate_url']
+        audit=row['official_identity_audit']
+        gov=audit['registry']
+        # Preserve a registered branch-specific path rather than replacing it
+        # with the common brand homepage.
+        return gov['url'] if urlsplit(gov['url']).path.rstrip('/') and not gov['url'].lower().endswith('.pdf') else audit['candidate_url']
     registered=REGISTRY.get(row['id'],{}).get('website')
     if registered:
         return registered
@@ -278,7 +283,9 @@ def collect(row, at, shared, owners):
                 except Exception as exc:
                     result['image_candidates'].append(dict(url=asset,status='error',error=str(exc)[:120]))
             result['image_candidates_truncated']=len(assets)>4
-        if errors and not prices and not conflicts:
+        # A failed unrelated link must not hide successful page diagnostics.
+        # Retain all errors and classify the available official pages.
+        if errors and not prices and not conflicts and len(pages)==1:
             result['error']='공식 하위 페이지 접근 실패'
             return result
         store_prices(row,prices,proof,conflicts,by_dose,url,at,conflict_proofs)
@@ -343,7 +350,7 @@ def store_prices(row,prices,proof,conflicts,by_dose,url,at,conflict_proofs=None)
         row['updated']=at[:10]
 
 def run(rows,batch,at):
-    shared=Counter(website(c) for c in rows if website(c))
+    scopes=scoped_entries(rows,website)
     owners=defaultdict(set)
     for c in rows:
         if website(c) and (c['id'] in REGISTRY or c.get('identity_verified')):
@@ -351,7 +358,11 @@ def run(rows,batch,at):
     def work(row):
         trial=deepcopy(row)
         try:
-            report=collect(trial,at,shared[website(row)]>1,owners)
+            if scopes.get(row['id'])=='branch':
+                report=dict(clinic_ids=[row['id']],name=row['name'],url=website(row),checked_at=at,
+                            status='unresolved',error='공통 URL의 지점별 가격 적용 범위 미확인')
+            else:
+                report=collect(trial,at,scopes.get(row['id'])=='route',owners)
         except Exception as exc:
             # Keep other clinics in the batch runnable and discard partial parser writes.
             trial=deepcopy(row)
