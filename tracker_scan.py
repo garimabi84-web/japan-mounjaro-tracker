@@ -361,7 +361,10 @@ def main():
     ap.add_argument('--verified',type=int,default=None,help='Optional diagnostic cap; default: all verified clinics')
     ap.add_argument('--dry-run',action='store_true')
     args=ap.parse_args()
-    cat=json.loads(CATALOG.read_text()); rows=cat['clinics']; at=now()
+    from catalog_policy import quarantine
+    cat=json.loads(CATALOG.read_text()); at=now()
+    print('Quarantined unverified social leads:',quarantine(cat,at),flush=True)
+    rows=cat['clinics']
     batch=([r for r in rows if r['id'] in args.only] if args.only else queue(rows,args.candidates,args.verified))
     if any(v is not None and v<0 for v in (args.candidates,args.verified)):
         ap.error('diagnostic caps must be nonnegative')
@@ -400,7 +403,8 @@ def main():
     display=ROOT/'monitor.js'
     prev=json.loads(display.read_text().strip().removeprefix('window.__PRICE_WATCH__ = ').removesuffix(';'))
     done={c['id'] for c in batch}
-    entries=[r for r in prev.get('sources',[]) if not done.intersection(r.get('clinic_ids',[]))]+results
+    active={c['id'] for c in rows}
+    entries=[r for r in prev.get('sources',[]) if active.intersection(r.get('clinic_ids',[])) and not done.intersection(r.get('clinic_ids',[]))]+results
     display.write_text('window.__PRICE_WATCH__ = '+json.dumps(dict(ran_at=at,sources=entries,summary=Counter(r['status'] for r in entries)),ensure_ascii=False)+';\n')
 
 if __name__=='__main__':

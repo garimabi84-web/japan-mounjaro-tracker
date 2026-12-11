@@ -874,15 +874,16 @@ def run():
     session = requests.Session()
     session.headers.update({"User-Agent": UA, "Accept-Language": "ja,ko;q=0.9,en;q=0.7"})
     hits, sources = discover(session, full=args.full_scan)
-    # Retire social-only leads without deleting separately confirmed clinics.
-    cat['clinics']=[r for r in cat['clinics'] if not (r.get('status')=='candidate' and hostname(r.get('url','')) in SOCIAL_HOSTS and not r.get('mhlw_identity_matched') and not r.get('identity_verified'))]
+    from catalog_policy import quarantine
+    print('Quarantined unverified social leads:',quarantine(cat,now()))
     fresh, archive = merge_into_catalog(cat, hits, archive)
     if args.dry_run:
         print(json.dumps({"hits": len(hits), "new_candidates": fresh,
                           "sources": sources}, ensure_ascii=False, indent=2))
         return
     cat["updated"] = now()[:10]
-    cat["auto_candidate_quality_version"] = 3
+    cat["auto_candidate_quality_version"] = 4
+    quarantine(cat,now())
     CATALOG.write_text(json.dumps(cat, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     channels = {"official": sum(h["channel"]=="official" for h in hits),
                 "sns": sum(h["channel"]=="sns" for h in hits),

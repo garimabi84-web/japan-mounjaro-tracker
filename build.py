@@ -3,9 +3,11 @@
 from pathlib import Path
 import csv, hashlib, json
 from price_integrity import public_catalog, published_price, DOSES
+from catalog_policy import public_discovery
 ROOT=Path(__file__).resolve().parent
 cat=json.loads((ROOT/'catalog.json').read_text(encoding='utf-8'))
 finds=json.loads((ROOT/'discoveries.json').read_text(encoding='utf-8')) if (ROOT/'discoveries.json').exists() else {}
+finds=public_discovery(finds)
 changes=json.loads((ROOT/'scan_changes.json').read_text(encoding='utf-8')) if (ROOT/'scan_changes.json').exists() else {}
 national=json.loads((ROOT/'national_discovery.json').read_text(encoding='utf-8')) if (ROOT/'national_discovery.json').exists() else {}
 read=lambda x:(ROOT/x).read_text(encoding='utf-8')
@@ -68,6 +70,12 @@ for row in public['clinics']:
 html=read('index.template.html').replace('__CATALOG_JSON__',jsjson(public)).replace('__DISCOVERIES_JSON__',jsjson(finds)).replace('__CHANGES_JSON__',jsjson(changes)).replace('__NATIONAL_JSON__',jsjson(national))
 # Avoid file:// import errors from standalone HTML, inline monitor snapshot (no web request)
 monitor=read('monitor.js') if (ROOT/'monitor.js').exists() else ''
+if monitor:
+    monitor_data=json.loads(monitor.strip().removeprefix('window.__PRICE_WATCH__ = ').removesuffix(';'))
+    active_ids={c['id'] for c in cat['clinics']}
+    monitor_data['sources']=[r for r in monitor_data.get('sources',[]) if active_ids.intersection(r.get('clinic_ids',[]))]
+    monitor_data['summary']=dict(Counter(r['status'] for r in monitor_data['sources']))
+    monitor='window.__PRICE_WATCH__ = '+jsjson(monitor_data)+';'
 html=html.replace('/* __LOCAL_EDITS__ */',read('local_edits.js'))
 html=html.replace('<script src="monitor.js"></script>','<script>'+monitor+'</script>')
 (ROOT/'index.html').write_text(html,encoding='utf-8')
