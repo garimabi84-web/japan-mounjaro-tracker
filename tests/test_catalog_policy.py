@@ -26,3 +26,26 @@ class CatalogPolicyTests(unittest.TestCase):
                         {'id':'active-fixture','discovery':'national'}],
              'retired_social_leads':{'active-fixture':{}, 'archived-fixture':{}}}
         self.assertEqual(retired_ids(cat), ['archived-fixture','retired-fixture'])
+
+    def test_duplicate_comparison_suffix_and_distinct_branches(self):
+        root='https://clinic.example/'
+        clean={'id':'clean-fixture','name':'東京クリニック新宿院','official_url_hint':root,'prices':{'5':123}}
+        duplicate={'id':'duplicate-fixture','name':'東京クリニック新宿院は 1本4,000円','official_url_hint':root}
+        other={'id':'other-branch-fixture','name':'東京クリニック渋谷院','official_url_hint':root}
+        cat={'clinics':[clean,duplicate,other]}
+        self.assertEqual([r['id'] for r in active_rows(cat)],['clean-fixture','other-branch-fixture'])
+        self.assertEqual(quarantine(cat,'2026-01-01'),1)
+        self.assertEqual(cat['retired_duplicate_leads']['duplicate-fixture']['row'],duplicate)
+        self.assertEqual(cat['retired_duplicate_leads']['duplicate-fixture']['retained_ids'],['clean-fixture'])
+        self.assertEqual(quarantine(cat,'2026-01-02'),0)
+        cat['clinics'].append(dict(duplicate,id='rediscovered-fixture'))
+        self.assertEqual(quarantine(cat,'2026-01-03'),1)
+        self.assertIn('rediscovered-fixture',retired_ids(cat))
+        self.assertEqual(clean['prices']['5'],123)
+
+    def test_conflicting_government_id_and_price_protected(self):
+        root='https://clinic.example/'
+        clean={'id':'a-fixture','name':'東京クリニック','official_url_hint':root,'mhlw_id':'a'}
+        distinct={'id':'b-fixture','name':'東京クリニックは 1本4,000円','official_url_hint':root,'mhlw_id':'b'}
+        priced={'id':'c-fixture','name':'東京クリニックは 1本4,000円','official_url_hint':root,'prices':{'5':123}}
+        self.assertEqual(len(active_rows({'clinics':[clean,distinct,priced]})),3)
