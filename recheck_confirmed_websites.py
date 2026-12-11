@@ -5,7 +5,7 @@ from collections import Counter, defaultdict
 from catalog_policy import active_rows
 from price_integrity import DOSES, published_price
 from national_sources import region_for
-from tracker_scan import CATALOG, ROOT, now, run, save, audited_registry
+from tracker_scan import CATALOG, ROOT, now, run, save, audited_registry, official_host
 from official_url_audit import site
 
 UNRESOLVED={'공식 URL 미확인','기관 동일성 미확인'}
@@ -17,10 +17,9 @@ def targets(report, review_rows):
 def apply_proof(row, proof):
     gov=proof['registry']
     url=proof['candidate_url']
-    if not site(url) or not gov.get('id'):
+    if not site(url) or not gov.get('id') or official_host(url)!=official_host(gov.get('url','')):
         return False
-    # Keep existing registered branch-specific entry URL when it belongs to the
-    # confirmed site; the independently audited URL remains the binding evidence.
+    # Bind the source to the independent registry/website observation.
     row['official_identity_audit']={k:proof[k] for k in ('registry','candidate_url','status','checked_at','reason')}
     row['mhlw_id']=gov['id']
     if not audited_registry(row):
