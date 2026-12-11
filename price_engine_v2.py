@@ -21,6 +21,7 @@ QTY=re.compile(r'(?<!\d)(1|2|4|8|12|24)\s*(?:本|キット|ペン|펜|개|回(?:
 MONTH=re.compile(r'(?<!\d)(1|2|3|6|12)\s*(?:ヶ?月|か月|ヵ月|カ月|ヶ月|개월)(?:분|分|分間|コース|プラン|定期|契約)?')
 WEEKS=re.compile(r'(?<!\d)(1|2|4|8|12)\s*週(?:間|分)?')
 INTRO=re.compile(r'初回|初月|初診限定|お試し|トライアル|キャンペーン|割引コード|クーポン|限定|特別価格|첫\s*달|첫\s*구매|쿠폰|이벤트',re.I)
+NON_PRICE=re.compile(r'割引額|値引(?:き)?額|差額|節約額|お得(?:額|になる金額)?|割引金額| 할인액|할인 금액|절약액|차액',re.I)
 OLD=re.compile(r'旧価格|改定前|変更前|従来価格|변경\s*전|인상\s*전')
 EXCLUSIVE=re.compile(r'税抜|税別|税抜き|税抜価格|VAT\s*별도|세금\s*별도')
 INCLUSIVE=re.compile(r'税込|税込み|税こみ|VAT\s*포함|세금\s*포함')
@@ -88,7 +89,7 @@ def collect(candidates,dose,raw,unit,fragment,origin,context,source_url=''):
     if dose not in VALID_DOSES or not isinstance(raw,int):return
     pens,kind=unit
     if pens not in (1,2,4,8,12):return
-    if INTRO.search(fragment) or OLD.search(fragment) or INTRO.search(context) or OLD.search(context):return
+    if NON_PRICE.search(fragment) or INTRO.search(fragment) or OLD.search(fragment) or INTRO.search(context) or OLD.search(context):return
     if OTHER.search(fragment) or re.search(r'診察料\s*[0-9,]+円込|送料\s*[0-9,]+円込',context):return
     # Monthly subscription for 6/12 month contract is NOT a 12-pen price.
     lower=norm(context+' '+fragment)
@@ -151,6 +152,9 @@ def parse_official_v2(source,source_url='',diagnostics=None):
                 if OTHER.search(cells[0]):current=False
                 continue
             if BRAND.search(cells[0]):current=True
+            elif cells[0] and not re.fullmatch(r'\s*(?:2\.5|5(?:\.0)?|7\.5|10(?:\.0)?|12\.5|15(?:\.0)?)\s*mg(?:\s*[/／(（].*|\s*\d+\s*本.*)?\s*',cells[0],re.I):
+                # Non-dose product labels terminate inherited product scope.
+                current=False
             if not current:continue
             # A list of strengths followed by one "from ¥..." price is
             # NOT a dose-specific price. This caused Oji Kaneda's "2.5,
@@ -172,7 +176,7 @@ def parse_official_v2(source,source_url='',diagnostics=None):
                 label=headers[j] if j<len(headers) else ''
                 # A specific price-column term takes precedence over a table
                 # footer or plan duration appearing somewhere else on page.
-                if INTRO.search(label+' '+cells[j]) or OLD.search(label):continue
+                if NON_PRICE.search(label+' '+cells[j]) or INTRO.search(label+' '+cells[j]) or OLD.search(label):continue
                 if OTHER.search(label):continue
                 # Per-box prices have no usable pen count without an
                 # explicit pack size (unrelated minimum order does not count).
@@ -272,6 +276,8 @@ def parse_official_v2(source,source_url='',diagnostics=None):
 
 def self_test():
     fixtures=[
+        ('discount_column_not_price', '<h2>マンジャロ</h2><table><tr><th>用量</th><th>3ヶ月分</th><th>3ヶ月分 割引額</th></tr><tr><td>10mg</td><td>144,000円</td><td>12,000円</td></tr></table>', {'10':144000}),
+        ('mixed_product_scope', '<h2>マンジャロ</h2><table><tr><th>薬剤</th><th>用量</th><th>1本価格</th></tr><tr><td>マンジャロ</td><td>5mg</td><td>8,000円</td></tr><tr><td>別の治療薬</td><td>10mg</td><td>1,000円</td></tr></table>', {'5':96000}),
         ('sakai',"""<h2>マンジャロ</h2><table><tr><th>用量</th><th>本数(1ヶ月分)</th><th>価格(税込)</th></tr>
         <tr><td>2.5mg</td><td>4本</td><td>19,800円</td></tr>
         <tr><td>5mg</td><td>4本</td><td>40,000円</td></tr>

@@ -4,7 +4,7 @@ from collections import defaultdict
 
 from bs4 import BeautifulSoup
 from observations import source_day
-from price_engine_v2 import BRAND, DOSE, OTHER, OLD, INTRO, YEN
+from price_engine_v2 import BRAND, DOSE, OTHER, OLD, INTRO, YEN, NON_PRICE
 from price_layouts import (branded_pack_rows, clean, dose, evidence, grid, plan_page,
                            route_prices, shipping_breakdown, yen, column_price_tables, scoped_structured_prices)
 from price_recovery import paired_prices
@@ -21,11 +21,14 @@ def table_offers(soup, url, at):
         rows = grid(table)
         heading = table.find_previous(['h1','h2','h3','h4','caption'])
         title = clean(heading.get_text(' ',strip=True)) if heading else ''
+        previous = table.find_previous_sibling()
+        local_note = clean(previous.get_text(' ',strip=True)) if previous and previous.name in ('p','div','h1','h2','h3','h4','h5','h6') else ''
+        local_revision = bool(revision and BRAND.search(local_note) and not OTHER.search(local_note) and re.search(r'4本\s*(?:/|\()\s*4週',local_note))
         if not rows or OTHER.search(title):
             continue
         for i, headers in enumerate(rows):
             for j, label in enumerate(headers):
-                if j==0 or INTRO.search(label) or OLD.search(label):
+                if j==0 or NON_PRICE.search(label) or INTRO.search(label) or OLD.search(label):
                     continue
                 pack = re.fullmatch(r'(1|2|4|8|12)\s*本(?:\s*\([^)]*\))?|(?:3\s*[ヶか]?月|3개월)\s*\(\s*(12)\s*(?:本|펜|개)\s*\)',label)
                 pens = int(pack[1] or pack[2]) if pack else 0
@@ -38,10 +41,10 @@ def table_offers(soup, url, at):
                 for row in rows[i+1:]:
                     if len(row)<=j or not row[0] or INTRO.search(row[0]) or OTHER.search(' '.join(row)):
                         continue
-                    if not BRAND.search(title+' '+row[0]) and (OTHER.search(page) or not BRAND.search(page)):
+                    if not BRAND.search(title+' '+row[0]) and not (local_revision and effective and pens==4 and re.fullmatch(r'(?:\d+月\d+日以降|料金\(税込\))',label)):
                         continue
                     d=dose(row[0])
-                    if not d:
+                    if not d or NON_PRICE.search(row[j]):
                         continue
                     raw=yen(row[j],allow_bare='単位:円' in page)
                     if not raw:
