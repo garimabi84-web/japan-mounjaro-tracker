@@ -12,7 +12,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 # Only fields used by table, filters, price integrity and CSV export.
 SUMMARY = set("""
-id name region city notes address channel discovery official_domain official_url_hint
+id name region regions city notes address channel discovery official_domain official_url_hint common_guide_url shared_price_scope
 website_claims search_aliases candidate_quality status identity_conflict identity_verified
 mhlw_identity_matched website_name_matched x_discovered x_discovery_sources
 last_checked_prices candidate_review_reason prescribing_state foreign online ship
@@ -80,7 +80,7 @@ def make(dest):
     summary=asset('summary',{'version':version,'clinics':summaries})
     notice=asset('notices',{'version':version,'notices':notices})
     full=asset('backup',{'version':version,'clinics':catalog['clinics']})
-    replace_seed(cp,{'remote':{'version':version,'summary':summary,'notices':notice,'full':full}})
+    replace_seed(cp,{'retired_clinic_ids':catalog.get('retired_clinic_ids',[]),'remote':{'version':version,'summary':summary,'notices':notice,'full':full}})
     replace_seed(chp,{'latest':{'at':latest.get('at'),'clinic_ids':ids} if latest else None})
     # The UI only shows the last 20 discoveries. Keep the actual aggregate counts.
     finds['archive']=finds.get('archive',[])[-20:]
