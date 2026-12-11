@@ -476,6 +476,9 @@ def main():
             elif r['status']=='changed':
                 pending.setdefault(url,dict(since=at,name=r['name']))
     state['ran_at']=at
+    from product_evidence_policy import quarantine_products
+    print('Archived unsupported product leads:',quarantine_products(cat,at),flush=True)
+    rows=cat['clinics']
     save(CATALOG,cat); save(state_path,state)
     save(ROOT/'price_audit.json',dict(ran_at=at,coverage=coverage,results=results))
     display=ROOT/'monitor.js'
