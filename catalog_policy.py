@@ -110,16 +110,20 @@ def active_rows(cat):
 def retired_ids(cat):
     # Parser-only fixtures may omit identity; only concrete IDs can be retired.
     current={r['id'] for r in active_rows(cat) if r.get('id')}
-    return sorted((set(cat.get('retired_social_leads',{})) |
+    return sorted((set(cat.get('retired_social_leads',{})) | set(cat.get('retired_duplicate_leads',{})) | set(duplicate_targets(cat)) |
                    {r['id'] for r in cat.get('clinics',[]) if r.get('id') and should_retire(r)})-current)
 
 def quarantine(cat, at):
     """Persist the original rows outside the working catalog; idempotent."""
     archive=cat.setdefault('retired_social_leads',{})
+    duplicates=duplicate_targets(cat)
+    duplicate_archive=cat.setdefault('retired_duplicate_leads',{})
     active=[]
     for row in cat.get('clinics',[]):
         if should_retire(row):
             archive.setdefault(row['id'],{'retired_at':at,'reason':'social_origin_without_independent_identity','row':row})
+        elif row.get('id') in duplicates:
+            duplicate_archive.setdefault(row['id'],{'retired_at':at,'reason':'duplicate_identity','retained_ids':duplicates[row['id']],'row':row})
         else:
             active.append(row)
     removed=len(cat.get('clinics',[]))-len(active)
