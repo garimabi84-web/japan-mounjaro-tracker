@@ -324,12 +324,13 @@ def collect(row, at, shared, owners):
         if not prices and not conflicts:
             assets=list(dict.fromkeys(u for page_url,_,doc in pages for u in image_links(doc,page_url)))
             result['image_candidates']=[]
-            for asset in assets[:4]:
+            image_limit=8 if expansion else 4
+            for asset in assets[:image_limit]:
                 try:
                     result['image_candidates'].append(read_image(session,asset))
                 except Exception as exc:
                     result['image_candidates'].append(dict(url=asset,status='error',error=str(exc)[:120]))
-            result['image_candidates_truncated']=len(assets)>4
+            result['image_candidates_truncated']=len(assets)>image_limit
         # A failed unrelated link must not hide successful page diagnostics.
         # Retain all errors and classify the available official pages.
         if errors and not prices and not conflicts and len(pages)==1:
