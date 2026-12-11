@@ -21,6 +21,9 @@ def table_offers(soup, url, at):
         rows = grid(table)
         heading = table.find_previous(['h1','h2','h3','h4','caption'])
         title = clean(heading.get_text(' ',strip=True)) if heading else ''
+        previous = table.find_previous_sibling()
+        local_note = clean(previous.get_text(' ',strip=True)) if previous and previous.name in ('p','div','h1','h2','h3','h4','h5','h6') else ''
+        local_revision = bool(revision and BRAND.search(local_note) and not OTHER.search(local_note) and re.search(r'4本\s*(?:/|\()\s*4週',local_note))
         if not rows or OTHER.search(title):
             continue
         for i, headers in enumerate(rows):
@@ -38,7 +41,7 @@ def table_offers(soup, url, at):
                 for row in rows[i+1:]:
                     if len(row)<=j or not row[0] or INTRO.search(row[0]) or OTHER.search(' '.join(row)):
                         continue
-                    if not BRAND.search(title+' '+row[0]):
+                    if not BRAND.search(title+' '+row[0]) and not (local_revision and effective and pens==4 and re.fullmatch(r'(?:\d+月\d+日以降|料金\(税込\))',label)):
                         continue
                     d=dose(row[0])
                     if not d or NON_PRICE.search(row[j]):
