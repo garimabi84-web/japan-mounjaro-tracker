@@ -80,7 +80,7 @@ def make(dest):
     summary=asset('summary',{'version':version,'clinics':summaries})
     notice=asset('notices',{'version':version,'notices':notices})
     full=asset('backup',{'version':version,'clinics':catalog['clinics']})
-    replace_seed(cp,{'remote':{'version':version,'summary':summary,'notices':notice,'full':full}})
+    replace_seed(cp,{'retired_clinic_ids':catalog.get('retired_clinic_ids',[]),'remote':{'version':version,'summary':summary,'notices':notice,'full':full}})
     replace_seed(chp,{'latest':{'at':latest.get('at'),'clinic_ids':ids} if latest else None})
     # The UI only shows the last 20 discoveries. Keep the actual aggregate counts.
     finds['archive']=finds.get('archive',[])[-20:]
