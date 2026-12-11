@@ -40,43 +40,7 @@ def should_retire(row):
 
 # Dated identity observations are data, not clinic-specific runtime rules.
 IDENTITY_REVIEW=Path(__file__).resolve().parent/'data/duplicate_identity_review.json'
-SUFFIX=re.compile(r'は\s*1\s*本\s*[\d,]+\s*円.*
-
-def retired_ids(cat):
-    # Parser-only fixtures may omit identity; only concrete IDs can be retired.
-    current={r['id'] for r in active_rows(cat) if r.get('id')}
-    return sorted((set(cat.get('retired_social_leads',{})) | set(cat.get('retired_duplicate_leads',{})) | set(duplicate_targets(cat)) |
-                   {r['id'] for r in cat.get('clinics',[]) if r.get('id') and should_retire(r)})-current)
-
-def quarantine(cat, at):
-    """Persist the original rows outside the working catalog; idempotent."""
-    archive=cat.setdefault('retired_social_leads',{})
-    duplicates=duplicate_targets(cat)
-    duplicate_archive=cat.setdefault('retired_duplicate_leads',{})
-    active=[]
-    for row in cat.get('clinics',[]):
-        if should_retire(row):
-            archive.setdefault(row['id'],{'retired_at':at,'reason':'social_origin_without_independent_identity','row':row})
-        elif row.get('id') in duplicates:
-            duplicate_archive.setdefault(row['id'],{'retired_at':at,'reason':'duplicate_identity','retained_ids':duplicates[row['id']],'row':row})
-        else:
-            active.append(row)
-    removed=len(cat.get('clinics',[]))-len(active)
-    cat['clinics']=active
-    return removed
-
-def public_discovery(report):
-    """Keep historical raw findings in the repository, not in the public UI."""
-    out=dict(report)
-    out['archive']=[x for x in report.get('archive',[]) if
-        x.get('hit',{}).get('channel')!='sns' and not social_url(x.get('hit',{}).get('url'))]
-    out['new_candidates']=[x for x in report.get('new_candidates',[]) if
-        x.get('channel')!='sns' and not social_url(x.get('source_url'))]
-    out['source_status']=[x for x in report.get('source_status',[]) if
-        x.get('channel')!='sns' and not str(x.get('source','')).lower().startswith(('x_','sns'))]
-    out['channel_counts']={k:v for k,v in report.get('channel_counts',{}).items() if k!='sns'}
-    return out
-)
+SUFFIX=re.compile(r'は\s*1\s*本\s*[\d,]+\s*円.*\Z')
 
 def normalized_name(name):
     return re.sub(r'[\s・･]+','',SUFFIX.sub('',unicodedata.normalize('NFKC',str(name or '')).lower()))
