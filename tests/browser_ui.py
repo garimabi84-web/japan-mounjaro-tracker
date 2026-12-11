@@ -59,6 +59,12 @@ def main():
         paused=dict(restricted,id='paused-fixture',name='처방중단 테스트',status='paused',prescribing_state='paused',
                     prices={'10':33000},price_evidence={'10':dict(official,raw_yen=11000,equivalent_12=33000)})
         missing=dict(base,id='missing-fixture',name='가격없음 테스트',prices={},promotions=[],price_conflicts={})
+        restricted['notices']=[
+            dict(date='2025-01-01',text='マンジャロ 価格 OLD PRICE',url='https://clinic.example/old',link_type='article'),
+            dict(date='2025-02-01',text='マンジャロ 価格 NEW PRICE',url='https://clinic.example/new',link_type='article'),
+            dict(date='2025-03-01',text='マンジャロ 処方 NEW SUPPLY',url='https://clinic.example/supply',link_type='article'),
+            dict(date='2099-01-01',text='マンジャロ 価格 FUTURE',url='https://clinic.example/future'),
+            dict(date='',seen='2026-12-01',text='マンジャロ 価格 UNDATED',url='https://clinic.example/undated')]
         current['clinics']=[base,dated,web_newer,unverified,restricted,paused,missing]
         html=(ROOT/'index.html').read_text()
         import re
@@ -80,11 +86,11 @@ def main():
             assert '72,000' in page.locator('#tbody tr.record td:nth-child(4)').inner_text()
             assert '84,000' in page.locator('#tbody tr.record td:nth-child(3)').inner_text()
             assert '이전 X 게시가' in page.locator('#tbody').inner_text()
-            assert page.locator('#thead th').all_text_contents()==['병원명','위치','SNS 가격','공홈 가격','원문 링크']
-            assert page.locator('#tbody tr.record td').count()==5
+            assert page.locator('#thead th').all_text_contents()==['병원명','위치','SNS 가격','공홈 가격','원문 링크','최신 공지']
+            assert page.locator('#tbody tr.record td').count()==6
             assert page.locator('#tbody tr.record td:nth-child(5) a').count()==2
             page.locator('#allmg').check()
-            assert page.locator('#tbody tr.record td').count()==5
+            assert page.locator('#tbody tr.record td').count()==6
             page.locator('#allmg').uncheck()
             page.locator('#q').fill('')
             assert '미확인 신규병원' in page.locator('#tbody').inner_text()
@@ -92,6 +98,14 @@ def main():
             assert '구매제한 테스트' in names[0] and '1회 최대 4펜' in names[0],names
             assert '처방중단 테스트' in names[1] and '처방 중단' in names[1],names
             assert '가격없음 테스트' in names[-1],names
+            assert page.locator('#clinic-notices').count()==0
+            cell=page.locator('#tbody tr.record').first.locator('td:last-child')
+            notice=cell.inner_text()
+            assert 'NEW PRICE' in notice and 'NEW SUPPLY' in notice,notice
+            assert 'OLD PRICE' not in notice and 'FUTURE' not in notice and 'UNDATED' not in notice,notice
+            assert cell.locator('a').count()==2
+            assert cell.locator('a').nth(0).get_attribute('href')=='https://clinic.example/new'
+            assert cell.locator('a').nth(1).get_attribute('href')=='https://clinic.example/supply'
             page.locator('#sort').select_option('pricehi')
             assert '가격없음 테스트' in page.locator('#tbody tr.record td:first-child').all_text_contents()[-1]
             page.locator('#sort').select_option('price')

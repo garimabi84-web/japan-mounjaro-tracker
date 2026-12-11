@@ -73,7 +73,7 @@ def make(dest):
                 day=date.fromisoformat(str(n.get('date',''))[:10])
             except ValueError:
                 continue
-            if 0 <= (today-day).days < 30:
+            if day <= today:
                 recent.append(n)
         if recent:
             notices[row['id']]=recent
