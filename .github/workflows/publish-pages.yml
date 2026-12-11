@@ -5,7 +5,8 @@ name: Publish Mounjaro Tracker website
 on:
   workflow_run:
     workflows:
-      - "Find new clinics from public SNS/web and monitor price sources"
+      - "Find new clinics from public web and monitor official price sources"
+      - "Archive duplicate clinic identities"
     types: [completed]
     branches: [main]
   workflow_dispatch:
@@ -22,6 +23,8 @@ on:
       - "local_edits.js"
       - "tools/validate_site.py"
       - "build.py"
+      - "catalog_policy.py"
+      - "data/duplicate_identity_review.json"
       - "tools/build_web.py"
 
 permissions:
