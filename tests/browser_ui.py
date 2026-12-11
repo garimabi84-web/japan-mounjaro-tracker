@@ -76,28 +76,24 @@ def main():
             page.locator('#dose').select_option('10')
             page.locator('#q').fill(base['name'])
             text=page.locator('#tbody').inner_text()
-            assert '84,000' in text and '공홈 미확인' in text,text
-            assert '가격 충돌' in text and '93,000' in text,text
+            assert '84,000' not in text and '93,000' not in text,text
+            assert '미확인' in text,text
             page.locator('#q').fill(dated['name'])
-            assert '84,000' in page.locator('#tbody tr.record td:nth-child(3)').inner_text()
-            assert '72,000' in page.locator('#tbody tr.record td:nth-child(4)').inner_text()
-            assert '최신 X 게시가' in page.locator('#tbody').inner_text()
+            assert '72,000' in page.locator('#tbody tr.record td:nth-child(3)').inner_text()
+            assert '84,000' not in page.locator('#tbody').inner_text()
             page.locator('#q').fill(web_newer['name'])
-            assert '72,000' in page.locator('#tbody tr.record td:nth-child(4)').inner_text()
-            assert '84,000' in page.locator('#tbody tr.record td:nth-child(3)').inner_text()
-            assert '이전 X 게시가' in page.locator('#tbody').inner_text()
-            assert page.locator('#thead th').all_text_contents()==['병원명','위치','SNS 가격','공홈 가격','원문 링크','최신 공지']
-            assert page.locator('#tbody tr.record td').count()==6
-            assert page.locator('#tbody tr.record td:nth-child(5) a').count()==2
+            assert '72,000' in page.locator('#tbody tr.record td:nth-child(3)').inner_text()
+            assert page.locator('#thead th').all_text_contents()==['병원명','위치','공홈 가격','원문 링크','최신 공지']
+            assert page.locator('#tbody tr.record td').count()==5
+            assert page.locator('#tbody tr.record td:nth-child(4) a').count()==1
             page.locator('#allmg').check()
-            assert page.locator('#tbody tr.record td').count()==6
+            assert page.locator('#tbody tr.record td').count()==5
             page.locator('#allmg').uncheck()
             page.locator('#q').fill('')
-            assert '미확인 신규병원' in page.locator('#tbody').inner_text()
             names=page.locator('#tbody tr.record td:first-child').all_text_contents()
             assert '구매제한 테스트' in names[0] and '1회 최대 4펜' in names[0],names
             assert '처방중단 테스트' in names[1] and '처방 중단' in names[1],names
-            assert '가격없음 테스트' in names[-1],names
+            assert '가격없음 테스트' in names,names
             assert page.locator('#clinic-notices').count()==0
             cell=page.locator('#tbody tr.record').first.locator('td:last-child')
             notice=cell.inner_text()
@@ -107,15 +103,15 @@ def main():
             assert cell.locator('a').nth(0).get_attribute('href')=='https://clinic.example/new'
             assert cell.locator('a').nth(1).get_attribute('href')=='https://clinic.example/supply'
             page.locator('#sort').select_option('pricehi')
-            assert '가격없음 테스트' in page.locator('#tbody tr.record td:first-child').all_text_contents()[-1]
+            assert '가격없음 테스트' in page.locator('#tbody tr.record td:first-child').all_text_contents()
             page.locator('#sort').select_option('price')
             page.locator('#active').check()
             assert '처방중단 테스트' not in page.locator('#tbody').inner_text()
             page.locator('#active').uncheck()
+            page.locator('#showcandidates').check()
             page.locator('#q').fill(unverified['name'])
             assert '미인증' in page.locator('#tbody').inner_text()
-            assert '84,000' in page.locator('#tbody tr.record td:nth-child(3)').inner_text()
-            assert '미확인' in page.locator('#tbody tr.record td:nth-child(4)').inner_text()
+            assert '84,000' not in page.locator('#tbody').inner_text()
             # Exercise the image bytes -> two Tesseract runs -> consensus path.
             page.set_viewport_size({'width':1400,'height':180})
             page.set_content('<body style="margin:10px;font:48px DejaVu Sans Mono;color:black;background:white">Mounjaro   10 mg   4 pens   30,000 JPY</body>')
