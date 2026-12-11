@@ -88,7 +88,10 @@ def registry_index(records):
 def registry_matches(row,index):
     by_id,by_name=index
     if row.get('mhlw_id') in by_id:
-        return [by_id[row['mhlw_id']]]
+        prior=by_id[row['mhlw_id']]
+        a,b=key(row.get('address')),key(prior.get('address'))
+        if names(row['name']) & names(prior['name']) or (min(len(a),len(b))>=10 and (a in b or b in a)):
+            return [prior]
     matches={r['id']:r for n in names(row['name']) for r in by_name.get(n,[])}
     city=plain(row.get('city'))
     if city and city!='미확인':
