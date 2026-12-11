@@ -58,6 +58,9 @@ def registry_duplicates(rows, has_price, excluded=()):
             if k:
                 groups[(k,route(r))].append(r)
     out={}
+    policy=Path(__file__).resolve().parent/'data/shared_price_groups.json'
+    reviewed=json.loads(policy.read_text()).get('groups',[]) if policy.exists() else []
+    group_membership={i:g['name'] for g in reviewed for i in g['member_ids']}
     for group in groups.values():
         if len(group)<2 or not any(has_audit(r) for r in group):
             continue
@@ -67,9 +70,11 @@ def registry_duplicates(rows, has_price, excluded=()):
             continue
         if len({str(r.get('fees')) for r in group if r.get('fees') not in (None,'','미확인','unknown')})>1:
             continue
-        primary=max(group,key=lambda r:(has_price(r),has_audit(r),bool(r.get('identity_verified')),not bool(re.search(r'は\s*1\s*本',str(r.get('name')))),r.get('id','')))
+        primary=max(group,key=lambda r:(has_price(r),r['id'] in group_membership,has_audit(r),bool(r.get('identity_verified')),not bool(re.search(r'は\s*1\s*本',str(r.get('name')))),r.get('id','')))
         for r in group:
             if r is primary or has_price(r) or r.get('price_conflicts') or r.get('events') or r.get('promotions'):
+                continue
+            if r['id'] in group_membership and group_membership.get(primary['id'])!=group_membership[r['id']]:
                 continue
             # Keep independently scoped price-source pages even for one institution.
             a,b=r.get('price_source_verified_url'),primary.get('price_source_verified_url')
