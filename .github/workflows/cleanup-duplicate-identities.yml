@@ -5,6 +5,8 @@ on:
     branches: [main]
     paths:
       - 'catalog_policy.py'
+      - 'shared_price_groups.py'
+      - 'data/shared_price_groups.json'
       - 'data/duplicate_identity_review.json'
       - '.github/workflows/cleanup-duplicate-identities.yml'
 permissions:
