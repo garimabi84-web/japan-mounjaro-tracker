@@ -26,14 +26,18 @@ def pdf_html(body):
 
 def image_links(soup,url):
     host=urlsplit(url).hostname
-    out=[]
+    out={}
     for img in soup.select('img'):
         label=' '.join([img.get('alt',''),img.get('title',''),img.get('src',''),img.get('data-src','')])
-        if not re.search(r'マンジャロ|mounjaro|料金|price|価格表|가격표',label,re.I):continue
+        product=bool(re.search(r'マンジャロ|mounjaro|manjaro|마운자로|tirzepatide',label,re.I))
+        fee=bool(re.search(r'料金|price|価格表|가격표|費用|价格|價格',label,re.I))
+        if not (product or fee):continue
         u=urljoin(url,img.get('data-src') or img.get('src',''))
         p=urlsplit(u)
-        if p.scheme=='https' and p.hostname==host and u not in out:out.append(u)
-    return out
+        if p.scheme=='https' and p.hostname==host:
+            score=0 if product and fee else 1 if fee else 2
+            out[u]=min(score,out.get(u,score))
+    return sorted(out,key=lambda u:(out[u],len(u),u))
 
 def read_image(session,url):
     """OCR twice; return a review lead only, never an automatically verified price."""
