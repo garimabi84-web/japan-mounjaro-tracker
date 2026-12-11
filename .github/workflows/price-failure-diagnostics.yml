@@ -1,0 +1,54 @@
+name: Audit unresolved price layouts
+on:
+  pull_request:
+    paths:
+      - 'price_failure_diagnostics.py'
+      - 'audit_price_failures.py'
+      - 'tests/test_price_failure_diagnostics.py'
+      - '.github/workflows/price-failure-diagnostics.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'price_failure_diagnostics.py'
+      - 'audit_price_failures.py'
+      - '.github/workflows/price-failure-diagnostics.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: tracker-catalog-main
+  cancel-in-progress: false
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - run: python tools/check_hardcoding.py
+      - run: python -m unittest discover -s tests -p test_price_failure_diagnostics.py
+  audit:
+    needs: tests
+    if: github.ref == 'refs/heads/main'
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git fetch origin main
+          git checkout --detach origin/main
+          python audit_price_failures.py
+          git add -- price_failure_diagnostics.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m 'Record unresolved price layout diagnostics'
+          git push origin HEAD:main
