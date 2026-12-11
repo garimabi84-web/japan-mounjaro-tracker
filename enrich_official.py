@@ -34,7 +34,7 @@ def official_link(session,name,hint=None,exclude_hosts=()):
             # another clinic's Mounjaro price page. Page identity is checked later.
             exact=[u for t,u,d in usable if len(key)>=6 and key in normalize_name(t+' '+d)]
             if exact:return exact[0]
-            if usable:return usable[0][1]
+            # An unrelated search result is not an official-site candidate.
         except Exception:pass
     return None
 
@@ -55,6 +55,27 @@ PREF_REGIONS={
  '주고쿠':'鳥取県 島根県 岡山県 広島県 山口県','시코쿠':'徳島県 香川県 愛媛県 高知県'}
 def normalize_name(value):
     return re.sub(r'[^a-z0-9가-힣ぁ-んァ-ヴ一-龥]','',unicodedata.normalize('NFKC',value).lower())
+
+def branded_identity(item, html):
+    """Check the provider's own branding, not mentions in an article body."""
+    key=normalize_name(item['name'])
+    if len(key)<5:
+        return False
+    soup=BeautifulSoup(html,'html.parser')
+    def norm(node):
+        return normalize_name(node.get_text(' ',strip=True))
+    brand=[normalize_name(n.get('content','')) for n in soup.select('meta[property="og:site_name"]')]
+    for node in soup.select('header, [role=banner]'):
+        brand.append(norm(node)[:350])
+        brand.extend(normalize_name(img.get('alt','')) for img in node.select('img[alt]'))
+    # Explicit different publisher branding must not be overridden by a named article.
+    if brand and any(brand):
+        return any(key in b for b in brand)
+    # Fallback: exact heading or name repeated in title and footer.
+    title=norm(soup.title) if soup.title else ''
+    footer=' '.join(norm(n) for n in soup.select('footer'))
+    headings=[norm(n) for n in soup.select('h1')]
+    return key in headings or (key in title and key in footer)
 
 def capture_website_claims(item,url,html,text):
     """Keep page assertions separate from verified institution and price fields."""
