@@ -36,6 +36,15 @@ for c in cat.get('clinics',[]):
         state='접근 실패';reason=c.get('price_review_reason') or '공식 원문 접근 실패'
     elif code=='table_format_unconfirmed':
         state='가격표 구조 재확인';reason=c.get('price_review_reason','')
+    elif (code=='price_not_found' and c.get('official_price_audit_status')=='checked'
+          and (c.get('prescribing_state')=='active' or c.get('status')=='active')
+          and c.get('prescribing_state')!='paused' and c.get('status')!='paused'
+          and collection.get('status')=='checked' and collection.get('pages_checked',0)>0
+          and not collection.get('page_errors') and not collection.get('navigation_truncated')
+          and not collection.get('image_candidates') and not collection.get('image_candidates_truncated')
+          and not c.get('partial_price_verification')
+          and not any(isinstance(v,(int,float)) for v in c.get('last_checked_prices',{}).values())):
+        state='가격 공개 안함';reason='취급 확인 및 공식 페이지 검색 완료; 공개 가격을 찾지 못함 (용량별 취급 여부는 별도 확인)'
     elif code=='price_not_found':
         state='확인 페이지 가격 없음';reason=c.get('price_review_reason','')
     elif code=='product_not_found':
