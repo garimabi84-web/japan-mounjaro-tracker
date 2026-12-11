@@ -7,8 +7,6 @@ from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
 from tracker_scan import REGISTRY, run, now
-from clinic_notices import scan
-from x_image_ocr import status_id
 
 def main():
     catalog=json.loads((ROOT/'catalog.json').read_text())
@@ -30,9 +28,6 @@ def main():
         count=len(r.get('price_evidence',{})) if report['status']=='checked' else 0
         verified+=bool(count)
         lines.append(f"- {r['id']} | {report['status']} | {count} doses | {report['url']}")
-    handles=[r['id'] for r in rows if r['id'] in REGISTRY and any(status_id(n.get('url','')) for n in r.get('notices',[]))]
-    for r in scan(handles[:2],dry_run=True) if handles else []:
-        lines.append(f"- X {r['id']} | {r.get('sns_collection_state','no account')} | {r.get('sns_posts_seen',0)} posts | {r.get('sns_notice_error','')}")
     result='\n'.join(lines)
     print(result)
     if os.getenv('GITHUB_STEP_SUMMARY'):
