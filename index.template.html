@@ -324,7 +324,7 @@ function renderHiddenMatches(all,shown){const q=$('q').value.trim().toLowerCase(
 function regionMatches(x,r){return !r||r===x.region||(Array.isArray(x.regions)&&x.regions.includes(r))||(x.region==='미확인'&&x.website_claims?.region===r)}
 function xDiscovered(x){return !!x.x_discovered||(x.x_discovery_sources||[]).length>0||(x.status==='candidate'&&/^https:\/\/(?:www\.)?(?:x\.com|twitter\.com|mobile\.twitter\.com)\/[^/]+\/status\/\d+/.test(x.url||''))}
 function unverifiedClinic(x){return !!x.identity_conflict||((x.status==='candidate'||x.x_discovered)&&!confirmedIdentity(x))}
-function filtered(){const list=dataset(),q=$('q').value.trim().toLowerCase(),d=$('dose').value,r=$('region').value,s=$('sort').value;let out=list.filter(x=> (x.candidate_quality!=='uncorroborated_social_name'||$('showcandidates').checked||!!q)&&(!q||clinicSearchText(x).includes(q))&&regionMatches(x,r)&&($('showcandidates').checked||x.status!=='candidate'||confirmedIdentity(x)||x.website_name_matched===true||hasConflict(x)||Object.values(x.last_checked_prices||{}).some(v=>typeof v==='number')||($('changedonly').checked&&CURRENT_IDS.has(x.id)))&&(!$('active').checked||(x.prescribing_state||x.status)!=='paused'||!!q)&&(!$('visitor').checked||x.foreign==='yes')&&(!$('remote').checked||x.online==='yes')&&(!$('shipping').checked||x.ship==='yes')&&(!$('onlyprices').checked||rankingPrice(x,d)!==null)&&(!$('eventonly').checked||(x.events||[]).length>0)&&(!$('changedonly').checked||CURRENT_IDS.has(x.id))&&(!$('snsonly').checked||x.discovery==='sns'||x.discovery==='auto'));out.sort((a,b)=>{let x=rankingPrice(a,d),y=rankingPrice(b,d);if(s==='name')return a.name.localeCompare(b.name,'ko');if(s==='date')return (b.updated||'').localeCompare(a.updated||'');if(x===null||y===null)return x===y?a.name.localeCompare(b.name,'ko'):x===null?1:-1;return (s==='pricehi'?y-x:x-y)||a.name.localeCompare(b.name,'ko')});return out}function bookingHref(x){return typeof x.booking_url==='string'&&/^https:\/\/[^\s<>"]+$/i.test(x.booking_url)?x.booking_url:''}
+function filtered(){const list=dataset(),q=$('q').value.trim().toLowerCase(),d=$('dose').value,r=$('region').value,s=$('sort').value;let out=list.filter(x=> (x.candidate_quality!=='uncorroborated_social_name'||$('showcandidates').checked||!!q)&&(!q||clinicSearchText(x).includes(q))&&regionMatches(x,r)&&($('showcandidates').checked||x.status!=='candidate'||confirmedIdentity(x)||x.website_name_matched===true||hasConflict(x)||Object.values(x.last_checked_prices||{}).some(v=>typeof v==='number')||($('changedonly').checked&&CURRENT_IDS.has(x.id)))&&(!$('active').checked||(x.prescribing_state||x.status)!=='paused'||!!q)&&(!$('visitor').checked||x.foreign==='yes')&&(!$('remote').checked||x.online==='yes')&&(!$('shipping').checked||x.ship==='yes')&&(!$('onlyprices').checked||rankingPrice(x,d)!==null)&&(!$('eventonly').checked||(x.events||[]).length>0)&&(!$('changedonly').checked||CURRENT_IDS.has(x.id))&&(!$('snsonly').checked||x.discovery==='sns'||x.discovery==='auto'));out.sort((a,b)=>{let x=rankingPrice(a,d),y=rankingPrice(b,d);if(s==='name')return a.name.localeCompare(b.name,'ko');if(s==='date')return (b.updated||'').localeCompare(a.updated||'');const group=priceSortGroup(a,d)-priceSortGroup(b,d);if(group)return group;if(x!==null&&y!==null)return (s==='pricehi'?y-x:x-y)||a.name.localeCompare(b.name,'ko');return a.name.localeCompare(b.name,'ko')});return out}function bookingHref(x){return typeof x.booking_url==='string'&&/^https:\/\/[^\s<>"]+$/i.test(x.booking_url)?x.booking_url:''}
 function bookingLabel(x){const t=x.booking_type||'none';return t==='booking'?'예약 페이지':t==='contact'?'예약 문의':t==='guide'?'예약 안내':'예약 링크 미확인'}
 function bookingLink(x){const u=bookingHref(x);return u?'<a href="'+escape(u)+'" target="_blank" rel="noopener noreferrer">'+bookingLabel(x)+' ↗</a>':'<span class="smalltext">예약 링크 미확인</span>'}
 function bookingBrief(x){const s=x.booking_method||'예약 방법 미확인';return s.length>34?s.slice(0,32)+'…':s}
@@ -405,10 +405,19 @@ function missingDoseLabel(x,d){
  if(pendingPriceAudit(x)||x.partial_price_verification||x.official_price_audit_status!=='checked')return '미확인';
  return DS.some(k=>k!==d&&isTrustedPrice(x,k))?'취급 안함':'미확인';
 }
+function priceSortGroup(x,d){
+ if(rankingPrice(x,d)!==null)return 0;
+ const label=missingDoseLabel(x,d);
+ return label==='취급 안함'?1:label==='가격 공개 안함'?2:3;
+}
+function confirmedDoseText(x){
+ return DS.filter(k=>isTrustedPrice(x,k)).map(k=>k+'mg').join(' / ');
+}
 function missingDoseHtml(x,d){
  const label=missingDoseLabel(x,d);
  const title=label==='취급 안함'?'공식 가격표 기준 해당 용량 미기재 · 실제 처방 가능 여부는 별도 확인':label==='가격 공개 안함'?'마운자로 취급 확인 · 검색한 공식 페이지에서 공개 가격을 찾지 못함 · 용량별 취급 여부는 별도 확인':'';
- return '<span class="muted"'+(title?' title="'+escape(title)+'"':'')+'>'+label+'</span>';
+ const doses=label==='취급 안함'?confirmedDoseText(x):'';
+ return '<span class="muted"'+(title?' title="'+escape(title)+'"':'')+'>'+label+'</span>'+(doses?'<div class="smalltext">확인 용량: '+escape(doses)+'</div>':'');
 }
 function historicalPriceInline(x,d){if(typeof displayPrice(x,d)==='number')return '';let p=x.last_checked_prices?.[d];return typeof p==='number'?'<div class="smalltext">이전 확인가 '+fmt(p)+' · 현재 미검증</div>':''}
 function limitedPriceInline(x,d){let v=x.limited_supply_prices?.[d];if(!v||!Number.isInteger(v.pens)||v.pens<=0||v.pens>=12||!Number.isInteger(v.amount)||v.amount<=0)return '';return '<div class="smalltext"><b>'+v.pens+'펜 '+fmt(v.amount)+'</b> · '+(x.price_review_pending?'이전 확인가·재확인 필요':'단회만 접수')+'<br>12펜 일괄가 없음</div>'}
