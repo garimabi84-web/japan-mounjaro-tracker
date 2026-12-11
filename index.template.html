@@ -54,7 +54,7 @@
 .pagination{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;padding:12px 16px;border-top:1px solid var(--line)}.pagination .btn:disabled{opacity:.45;cursor:default}.pagination select{max-width:120px;padding:7px;border:1px solid var(--line);border-radius:8px;background:white}.notice-entry{padding:9px 0;border-bottom:1px solid var(--line)}.notice-entry summary{cursor:pointer;overflow-wrap:anywhere}
 </style></head>
 <body><header><div class="brand"><span class="eyebrow">JAPAN · MOUNJARO · OFFICIAL + DIRECTORY</span><span class="date" id="headerscantime">최근 재검색 확인 중…</span></div><h1>일본 마운자로 12주 가격 추적기</h1><p>2.5–15mg 전체 용량 비교 · 외국인 처방 · 온라인 진료 · 일본 전국 냉장배송 · 공식 홈페이지·가격 비교 사이트에서 신규 병원 발굴</p></header>
-<main><div class="intro"><span class="pill">기준: 12펜 = 주 1회 × 12주</span><span class="pill">통화: 일본 엔(¥)</span><span class="pill">약값 중심 · 추가비용 별도 표기</span><span class="pill">미검증 후보와 공식 확인 병원을 분리 · 미확인 ≠ 불가</span><span class="pill">공식 원문이 확인된 가격만 비교</span><span class="pill">취급 안함: 확인된 공식 가격표에 해당 용량 미기재 (실제 처방 여부 별도 확인)</span></div>
+<main><div class="intro"><span class="pill">기준: 12펜 = 주 1회 × 12주</span><span class="pill">통화: 일본 엔(¥)</span><span class="pill">약값 중심 · 추가비용 별도 표기</span><span class="pill">미검증 후보와 공식 확인 병원을 분리 · 미확인 ≠ 불가</span><span class="pill">공식 원문이 확인된 가격만 비교</span><span class="pill">취급 안함: 확인된 공식 가격표에 해당 용량 미기재 (실제 처방 여부 별도 확인)</span><span class="pill">가격 공개 안함: 취급 확인 · 검색한 공식 페이지에서 가격을 찾지 못함 (용량별 취급 여부 별도 확인)</span></div>
 <div class="kpis"><div class="kpi"><small>전체 병원·후보</small><strong id="metric-all">–</strong><em>건</em></div><div class="kpi"><small>관광객/외국인 명시 가능</small><strong id="metric-visitor">–</strong><em>건</em></div><div class="kpi"><small>온라인 진료 가능</small><strong id="metric-online">–</strong><em>건</em></div><div class="kpi"><small id="metric-cheapest-label">선택 용량 최저 약값</small><strong id="metric-cheapest">–</strong></div></div>
 
 <section class="section"><div class="sheader"><h2>검색 및 비교 조건</h2><button class="btn" id="resetfilters">필터 초기화</button></div><div class="filters">
@@ -399,13 +399,16 @@ function latestNoticeCell(x){
  }).join('');
 }
 function missingDoseLabel(x,d){
- if(x.status==='paused'||x.prescribing_state==='paused'||pendingPriceAudit(x)||x.partial_price_verification||x.official_price_audit_status!=='checked'||x.identity_conflict)return '미확인';
+ if(x.status==='paused'||x.prescribing_state==='paused'||x.identity_conflict)return '미확인';
  if(x.limited_supply_prices?.[d]?.amount>0||typeof x.last_checked_prices?.[d]==='number'||conflictInfo(x,d)||typeof websiteClaimPrice(x,d)==='number'||promotionalPrices(x,d).length||(x.official_price_references||[]).some(r=>typeof r.per_pen?.[d]==='number')||(x.price_variants||[]).some(r=>typeof r.prices?.[d]==='number'))return '미확인';
+ if(x.review_state==='가격 공개 안함'&&!DS.some(k=>isTrustedPrice(x,k)))return '가격 공개 안함';
+ if(pendingPriceAudit(x)||x.partial_price_verification||x.official_price_audit_status!=='checked')return '미확인';
  return DS.some(k=>k!==d&&isTrustedPrice(x,k))?'취급 안함':'미확인';
 }
 function missingDoseHtml(x,d){
  const label=missingDoseLabel(x,d);
- return '<span class="muted"'+(label==='취급 안함'?' title="공식 가격표 기준 해당 용량 미기재 · 실제 처방 가능 여부는 별도 확인"':'')+'>'+label+'</span>';
+ const title=label==='취급 안함'?'공식 가격표 기준 해당 용량 미기재 · 실제 처방 가능 여부는 별도 확인':label==='가격 공개 안함'?'마운자로 취급 확인 · 검색한 공식 페이지에서 공개 가격을 찾지 못함 · 용량별 취급 여부는 별도 확인':'';
+ return '<span class="muted"'+(title?' title="'+escape(title)+'"':'')+'>'+label+'</span>';
 }
 function historicalPriceInline(x,d){if(typeof displayPrice(x,d)==='number')return '';let p=x.last_checked_prices?.[d];return typeof p==='number'?'<div class="smalltext">이전 확인가 '+fmt(p)+' · 현재 미검증</div>':''}
 function limitedPriceInline(x,d){let v=x.limited_supply_prices?.[d];if(!v||!Number.isInteger(v.pens)||v.pens<=0||v.pens>=12||!Number.isInteger(v.amount)||v.amount<=0)return '';return '<div class="smalltext"><b>'+v.pens+'펜 '+fmt(v.amount)+'</b> · '+(x.price_review_pending?'이전 확인가·재확인 필요':'단회만 접수')+'<br>12펜 일괄가 없음</div>'}
