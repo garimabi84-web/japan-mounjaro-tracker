@@ -13,7 +13,7 @@ import requests
 from bs4 import BeautifulSoup
 
 from discover import CATALOG, ROOT, UA, now, potential_official_site
-from enrich_official import capture_website_claims, official_host, official_link, set_identity
+from enrich_official import branded_identity, official_host, official_link, set_identity
 from observations import project_conditions, replace_web_facts, website_facts
 from price_integrity import DOSES, trusted
 from website_prices import read_prices
@@ -77,6 +77,7 @@ def candidate_links(soup,url):
         u=urljoin(url,a['href']).split('#')[0]
         bits=urlsplit(u)
         label=a.get_text(' ',strip=True)+' '+u
+        if re.search(r'(?:^|&)(?:preview|preview_id|preview_nonce)=',bits.query):continue
         if u==url or bits.scheme!='https' or official_host(u)!=official_host(url) or not FOLLOW.search(label):
             continue
         # Rank actual drug links first, then fee schedules, then broad menus.
@@ -138,15 +139,42 @@ def collect(row, at, shared, owners):
             if root in owners and row['id'] not in owners[root]:
                 result.update(status='unresolved',error='다른 기관에 연결된 도메인')
                 return result
+            if not branded_identity(row,html):
+                rejected={root}|foreign_owners
+                replacement=official_link(session,row['name'],exclude_hosts=rejected)
+                if replacement:
+                    try:
+                        new_root=official_host(replacement)
+                        new_url,new_html,new_soup=fetch_entry(session,replacement,new_root)
+                        if branded_identity(row,new_html):
+                            source,root,url,html,soup=replacement,new_root,new_url,new_html,new_soup
+                            result['url']=source
+                    except (requests.RequestException,ValueError):
+                        pass
+                if not branded_identity(row,html):
+                    row.update(identity_verified=False,website_name_matched=False)
+                    row.pop('official_url_hint',None)
+                    row.pop('official_domain',None)
+                    row.pop('website_claims',None)
+                    result.update(status='unresolved',error='기관 자체 브랜드 및 공식 도메인 미확인')
+                    return result
             if not set_identity(row,url,soup.get_text(' ',strip=True)):
-                capture_website_claims(row,url,html,soup.get_text(' ',strip=True))
                 result.update(status='unresolved',error='기관 동일성 미확인')
                 return result
+        row['verified_source_host']=root
+        row['source_identity_checked_at']=at
+        # Historic observations from unrelated domains and social sources
+        # must not supply current prescribing conditions.
+        for fact in row.get('condition_observations',[]):
+            if fact.get('channel')!='website' or official_host(fact.get('source_url',''))!=root:
+                fact.setdefault('superseded_at',at)
+        row['notices']=[n for n in row.get('notices',[]) if official_host(n.get('url',''))==root]
+        row.pop('website_claims',None)
         pages=[(url,html,soup)]
         # Discover product and notice pages from the actual clinic's navigation.
         # Always revisit the previously used source, even if its navigation moved.
         links=candidate_links(soup,url)
-        remembered=[e['url'] for e in REGISTRY.get(row['id'],{}).get('price_pages',[])]
+        remembered=[e['url'] for e in REGISTRY.get(row['id'],{}).get('price_pages',[]) if official_host(e['url'])==root]
         remembered+=sorted({e['source_url'] for e in row.get('price_evidence',{}).values()
                             if e.get('source_url') and official_host(e['source_url'])==root})
         links=list(dict.fromkeys(u for u in remembered+links if u!=url))
@@ -198,12 +226,15 @@ def collect(row, at, shared, owners):
         by_dose=defaultdict(dict)
         blocked=set()
         conflicts=defaultdict(set)
+        conflict_proofs=defaultdict(list)
         for (p,ev,diag),(page_url,_,doc) in zip(parsed,pages):
             for d,v in p.items():
                 by_dose[d][page_url]=dict(ev[d],checked_at=at)
             blocked.update(diag.get('conflicts',[]))
             for d,vs in diag.get('conflict_prices',{}).items():
                 conflicts[d].update(vs)
+            for d,entries in diag.get('conflict_evidence',{}).items():
+                conflict_proofs[d].extend(dict(e,checked_at=at) for e in entries)
         prices,proof={},{}
         for d,urls in by_dose.items():
             observations=list(urls.values())
@@ -218,6 +249,7 @@ def collect(row, at, shared, owners):
                 proof[d]=observations[0]
             else:
                 conflicts[d].update(values)
+                conflict_proofs[d].extend(observations)
         if not prices and not conflicts:
             assets=list(dict.fromkeys(u for page_url,_,doc in pages for u in image_links(doc,page_url)))
             result['image_candidates']=[]
@@ -230,7 +262,7 @@ def collect(row, at, shared, owners):
         if errors and not prices and not conflicts:
             result['error']='공식 하위 페이지 접근 실패'
             return result
-        store_prices(row,prices,proof,conflicts,by_dose,url,at)
+        store_prices(row,prices,proof,conflicts,by_dose,url,at,conflict_proofs)
         if not row['price_verified'] and not row.get('price_conflicts'):
             code,reason=price_diagnosis(parsed,pages,truncated)
             if any(a['status']=='price_text_candidate' for a in result.get('image_candidates',[])):
@@ -242,7 +274,7 @@ def collect(row, at, shared, owners):
         result['hash']=hashlib.sha256('\n'.join(doc.get_text(' ',strip=True) for _,_,doc in pages).encode()).hexdigest()
         return result
 
-def store_prices(row,prices,proof,conflicts,by_dose,url,at):
+def store_prices(row,prices,proof,conflicts,by_dose,url,at,conflict_proofs=None):
     before={key:deepcopy(row[key]) for key in SNAPSHOT_FIELDS if key in row}
     prev_date=row.get('official_price_audited_at') or row.get('updated')
     old={d:v for d,v in row.get('prices',{}).items() if isinstance(v,(float,int))}
@@ -252,9 +284,16 @@ def store_prices(row,prices,proof,conflicts,by_dose,url,at):
         if not trusted(row,d):
             row['prices'][d]=None
             del proof[d]
-    row['price_conflicts']={d:dict(amounts=sorted(vals),minimum=min(vals),source_url=url,
-                                   sources=list(by_dose[d].values()),checked_at=at)
-                            for d,vals in conflicts.items() if len(vals)>1}
+    row['price_conflicts']={}
+    for d,vals in conflicts.items():
+        entries=[e for e in (conflict_proofs or {}).get(d,[]) if
+                 official_host(e.get('source_url',''))==official_host(url) and e.get('quote') and
+                 trusted(dict(prices={d:e.get('equivalent_12')},price_evidence={d:e},
+                              price_integrity='strict_v2'),d)]
+        amounts=sorted({e['equivalent_12'] for e in entries})
+        if len(amounts)>1 and set(amounts)==set(vals):
+            row['price_conflicts'][d]=dict(amounts=amounts,minimum=min(amounts),
+                 source_url=entries[0]['source_url'],sources=entries,checked_at=at)
     row.update(price_verified=bool(proof),price_review_pending=not bool(proof),
                price_review_attempted_at=at,official_price_audited_at=at,
                partial_price_verification=bool(set(old)-proof.keys() or row['price_conflicts']),
@@ -300,6 +339,14 @@ def run(rows,batch,at):
             trial['website_attempted_at']=at
             report=dict(clinic_ids=[row['id']],name=row['name'],url=website(row),checked_at=at,
                         status='error',error=f'{type(exc).__name__}: {exc}'[:240])
+        if report['status'] in ('error','unresolved'):
+            store_prices(trial,{}, {}, {}, {}, report.get('url',''),at)
+            trial.update(official_price_audit_status='page_unavailable',
+                         price_review_code='collection_unconfirmed',
+                         price_review_reason=report.get('error','공식 출처 재검증 실패'))
+            if report['status']=='unresolved':
+                trial['verified_source_host']=''
+                trial['source_identity_checked_at']=''
         trial['website_collection']={k:v for k,v in report.items() if k in ('status','error','url','checked_at','page_errors','pages_checked','navigation_truncated','page_diagnostics','price_review_code','image_candidates','image_candidates_truncated')}
         row.clear()
         row.update(trial)
