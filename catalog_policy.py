@@ -39,9 +39,10 @@ def active_rows(cat):
     return [r for r in cat.get('clinics',[]) if not should_retire(r)]
 
 def retired_ids(cat):
-    current={r['id'] for r in active_rows(cat)}
+    # Parser-only fixtures may omit identity; only concrete IDs can be retired.
+    current={r['id'] for r in active_rows(cat) if r.get('id')}
     return sorted((set(cat.get('retired_social_leads',{})) |
-                   {r['id'] for r in cat.get('clinics',[]) if should_retire(r)})-current)
+                   {r['id'] for r in cat.get('clinics',[]) if r.get('id') and should_retire(r)})-current)
 
 def quarantine(cat, at):
     """Persist the original rows outside the working catalog; idempotent."""

@@ -19,3 +19,10 @@ class CatalogPolicyTests(unittest.TestCase):
     def test_public_discovery_excludes_social_archive(self):
         data={'archive':[{'hit':{'url':'https://mobile.twitter.com/foo/status/1'}},{'hit':{'url':'https://clinic.example'}}]}
         self.assertEqual(len(public_discovery(data)['archive']),1)
+
+    def test_retired_ids_handles_identity_free_parser_fixtures(self):
+        cat={'clinics':[{'discovery':'national'}, {'discovery':'sns'},
+                        {'id':'retired-fixture','discovery':'sns'},
+                        {'id':'active-fixture','discovery':'national'}],
+             'retired_social_leads':{'active-fixture':{}, 'archived-fixture':{}}}
+        self.assertEqual(retired_ids(cat), ['archived-fixture','retired-fixture'])
