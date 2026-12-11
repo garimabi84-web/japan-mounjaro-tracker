@@ -1,13 +1,38 @@
 """Conservative official document and image-price evidence recovery."""
 import html
 import io
+import os
 import re
 import subprocess
 import tempfile
 from pathlib import Path
 from urllib.parse import urljoin, urlsplit
 
-from price_engine_v2 import BRAND, DOSE, YEN, OTHER, norm
+from price_engine_v2 import BRAND, DOSE, YEN, OTHER, norm, quantity, OLD, INTRO, EXCLUSIVE
+
+def pdf_lines_html(rows):
+    """Accept only complete rows, or consecutive explicit rows under a product-only heading."""
+    lines=[]
+    heading=''
+    for raw in rows:
+        line=norm(raw.strip())
+        if not line:continue
+        if re.fullmatch(r'(?:マンジャロ|Mounjaro|마운자로)\s*(?:料金表|価格表|가격표|price list)?\s*(?:\(税込\))?',line,re.I):
+            heading=line
+            continue
+        if OTHER.search(line) or OLD.search(line) or INTRO.search(line) or EXCLUSIVE.search(line):
+            heading=''
+            continue
+        if BRAND.search(line) and DOSE.search(line) and YEN.search(line):
+            lines.append('<p>'+html.escape(line)+'</p>')
+            heading=''
+            continue
+        if heading and re.fullmatch(r'(?:2\.5|5(?:\.0)?|7\.5|10(?:\.0)?|12\.5|15(?:\.0)?)\s*mg\s+(?:1|2|4|8|12)\s*本\s+(?:¥\s*[\d,]+|[\d,]+\s*円)(?:\s*\(税込\))?',line,re.I) and quantity(line):
+            lines.append('<p>'+html.escape(heading+' '+line)+'</p>')
+            continue
+        heading=''
+    return lines
+
 
 def pdf_html(body):
     """Only expose selectable-text rows; never infer column alignment from PDF."""
@@ -16,10 +41,7 @@ def pdf_html(body):
     try:
         reader=PdfReader(io.BytesIO(body))
         for page in reader.pages[:30]:
-            for line in (page.extract_text(extraction_mode='layout') or '').splitlines():
-                line=norm(line.strip())
-                if BRAND.search(line) and not OTHER.search(line) and DOSE.search(line) and YEN.search(line):
-                    lines.append('<p>'+html.escape(line)+'</p>')
+            lines.extend(pdf_lines_html((page.extract_text(extraction_mode='layout') or '').splitlines()))
     except Exception as exc:
         raise ValueError('PDF text extraction failed') from exc
     return ('<html><body>'+''.join(lines)+'</body></html>').encode('utf-8')
@@ -55,7 +77,8 @@ def read_image(session,url):
         path.write_bytes(data)
         for mode in ('6','11'):
             p=subprocess.run(['tesseract',str(path),'stdout','-l','jpn+kor+eng','--psm',mode],
-                             capture_output=True,text=True,timeout=25,check=True)
+                             capture_output=True,text=True,timeout=25,check=True,
+                             env={**os.environ,'OMP_THREAD_LIMIT':'1'})
             texts.append(norm(p.stdout))
     matched=all(BRAND.search(t) and DOSE.search(t) and YEN.search(t) for t in texts)
     return dict(url=url,status='price_text_candidate' if matched else 'no_consistent_price_text',
