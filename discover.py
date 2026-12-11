@@ -884,6 +884,8 @@ def run():
     cat["updated"] = now()[:10]
     cat["auto_candidate_quality_version"] = 4
     quarantine(cat,now())
+    active={r['id'] for r in cat['clinics']}
+    fresh=[r for r in fresh if r['id'] in active]
     CATALOG.write_text(json.dumps(cat, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     channels = {"official": sum(h["channel"]=="official" for h in hits),
                 "sns": sum(h["channel"]=="sns" for h in hits),
