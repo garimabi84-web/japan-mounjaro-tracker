@@ -39,7 +39,7 @@ def main():
         post=dict(url='https://x.com/example/status/123',posted_date='2026-01-01',attributed_account=True,
                   offers=[dict(dose='10',pens=4,price_yen=28000,equivalent_12=84000)])
         base=dict(item,id='fixture',name='가격검증',status='active',prescribing_state='active',
-                  identity_conflict=False,purchase_limit_pens=None,discovery='national',prices={},promotions=[post])
+                  identity_conflict=False,purchase_limit_pens=None,discovery='national',prices={},promotions=[post],price_conflicts={})
         second=dict(post,url='https://x.com/example/status/456',
                         offers=[dict(dose='10',pens=4,price_yen=31000,equivalent_12=93000)])
         base['promotions'].append(second)
@@ -93,7 +93,7 @@ def main():
             names=page.locator('#tbody tr.record td:first-child').all_text_contents()
             assert '구매제한 테스트' in names[0] and '1회 최대 4펜' in names[0],names
             assert '처방중단 테스트' in names[1] and '처방 중단' in names[1],names
-            assert '가격없음 테스트' in names,names
+            assert any('가격없음 테스트' in name for name in names),names
             assert page.locator('#clinic-notices').count()==0
             cell=page.locator('#tbody tr.record').first.locator('td:last-child')
             notice=cell.inner_text()
@@ -103,7 +103,7 @@ def main():
             assert cell.locator('a').nth(0).get_attribute('href')=='https://clinic.example/new'
             assert cell.locator('a').nth(1).get_attribute('href')=='https://clinic.example/supply'
             page.locator('#sort').select_option('pricehi')
-            assert '가격없음 테스트' in page.locator('#tbody tr.record td:first-child').all_text_contents()
+            assert any('가격없음 테스트' in name for name in page.locator('#tbody tr.record td:first-child').all_text_contents())
             page.locator('#sort').select_option('price')
             page.locator('#active').check()
             assert '처방중단 테스트' not in page.locator('#tbody').inner_text()
