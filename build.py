@@ -16,6 +16,8 @@ cat=public_catalog(cat)
 from collections import Counter
 from review_schedule import tier, history
 from contact_review import decision
+from layout_review import load_reviews, matching_review
+layout_reviews=load_reviews(ROOT/'data/layout_observations.csv')
 for c in cat.get('clinics',[]):
     c['management_tier']=tier(c)
     review=decision(c,history(c))
@@ -23,6 +25,8 @@ for c in cat.get('clinics',[]):
         c['management_reason']=review[1]
     else:
         c.pop('contact_review',None)
+    c.pop('layout_category',None)
+    c.pop('layout_source',None)
     valid=[d for d in DOSES if published_price(c,d) is not None]
     code=c.get('price_review_code','')
     collection=c.get('website_collection',{})
@@ -44,6 +48,11 @@ for c in cat.get('clinics',[]):
         state='접근 실패';reason=c.get('price_review_reason') or '공식 원문 접근 실패'
     elif code=='table_format_unconfirmed':
         state='가격표 구조 재확인';reason=c.get('price_review_reason','')
+        item=matching_review(c,layout_reviews)
+        if item:
+            state=c['layout_category']=item['category']
+            c['layout_source']=item['source_url']
+            reason=f"{item['observed_on']} {item['source_type']} 검토 · {item['note']}"
     elif code=='price_not_found':
         state='공개 가격 미발견';reason=c.get('price_review_reason','')
         if any(d.get('dynamic_options') for d in collection.get('page_diagnostics',[])):
@@ -121,5 +130,5 @@ with (ROOT/'catalog.csv').open('w',encoding='utf-8-sig',newline='') as fh:
 with (ROOT/'price-review.csv').open('w',encoding='utf-8-sig',newline='') as f:
  w=csv.writer(f);w.writerow(['병원 ID','병원명','발견 경로','기관 상태','가격 검증 상태','사유','마지막 검증 시각','검증 용량','원문 주소'])
  for c in cat['clinics']:
-  w.writerow([c['id'],c['name'],c.get('discovery',''),c.get('status',''),c['review_state'],c['review_reason'],c['review_checked_at'],' / '.join(c['review_valid_doses']),c.get('price_source_verified_url') or c.get('url','')])
+  w.writerow([c['id'],c['name'],c.get('discovery',''),c.get('status',''),c['review_state'],c['review_reason'],c['review_checked_at'],' / '.join(c['review_valid_doses']),c.get('layout_source') or c.get('price_source_verified_url') or c.get('url','')])
 print('Built HTML+CSV:',len(cat['clinics']),'items',sum(bool(r.get('events')) for r in cat['clinics']),'with events',len(finds.get('archive',[])),'discovery hits')

@@ -18,7 +18,7 @@ mhlw_identity_matched website_name_matched x_discovered x_discovery_sources
 last_checked_prices candidate_review_reason prescribing_state foreign online ship
 price_review_pending limited_supply_prices events promotions prices price_integrity price_verified
 official_price_audit_status price_evidence price_conflicts price_effective_from
-management_tier purchase_limit_pens updated url review_state server_revision basis fees
+management_tier purchase_limit_pens updated url review_state layout_category server_revision basis fees
 """.split())
 
 def packed(obj):
