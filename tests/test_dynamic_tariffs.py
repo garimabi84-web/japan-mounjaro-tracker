@@ -71,3 +71,11 @@ class DynamicTests(unittest.TestCase):
              patch('tracker_scan.sitemap_links',return_value=[]):
             run([row],[row],'2026-12-12T12:00:00+09:00',review_urls={'fixture':URL})
         self.assertEqual(row['prices']['5'],70200)
+        # Daily scans have no explicit review URL. An entry fallback must still retry.
+        row=dict(id='fixture',name='Example Clinic',status='active',prices={},
+                 official_url_hint=URL,identity_verified=True,discovery='national')
+        with patch('tracker_scan.fetch_entry',return_value=page(home,'')), \
+             patch('tracker_scan.fetch_page',return_value=page(URL,'<p>マンジャロ 5mg 4本 24,400円</p>')), \
+             patch('tracker_scan.sitemap_links',return_value=[]):
+            run([row],[row],'2026-12-13T12:00:00+09:00')
+        self.assertEqual(row['prices']['5'],73200)

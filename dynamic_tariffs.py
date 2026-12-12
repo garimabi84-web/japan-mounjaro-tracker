@@ -98,6 +98,7 @@ def read_view(browser,url,html,assets,labels,width):
         context.route('**/*',serve)
         page=context.new_page()
         page.set_default_timeout(3500)
+        if labels is None:return card_view(page,url)
         results={}
         for label in labels:
             page.goto(url,wait_until='load',timeout=10000)
@@ -148,9 +149,10 @@ def inspect_rates(html,url,doc,diag):
     except ImportError:
         diag['dynamic_status']='browser_unavailable'
         return {}
-    labels=option_labels(doc)
-    diag['dynamic_options']=labels
-    if not 1<=len(labels)<=6 or len(set(labels))!=len(labels):return {}
+    cards=period_cards(doc) and not option_labels(doc)
+    labels=None if cards else option_labels(doc)
+    diag['dynamic_options']=['3개월'] if cards else labels
+    if not cards and (not 1<=len(labels)<=6 or len(set(labels))!=len(labels)):return {}
     try:
         with SLOTS:
             assets=static_assets(url,doc)
@@ -159,9 +161,56 @@ def inspect_rates(html,url,doc,diag):
                 try:
                     views=[read_view(browser,url,html,assets,labels,w) for w in (1366,390)]
                 finally:browser.close()
-        proof=consensus(views,url)
+        proof=(views[0] if views[0]==views[1] else {}) if cards else consensus(views,url)
         diag['dynamic_status']='verified' if proof else 'unconfirmed'
         return proof
     except (Error,requests.RequestException,ValueError) as exc:
         diag['dynamic_status']=type(exc).__name__
         return {}
+
+
+def period_cards(doc):
+    h=doc.find('h1')
+    return bool(h and BRAND.search(h.get_text()) and doc.select_one('[role=tablist]') and
+                re.search(r'3\s*개월',str(doc)) and re.search(r'총액',str(doc)))
+
+
+def card_view(page,url):
+    """Use only a visible duration tab in an offline replay of the official page."""
+    page.goto(url,wait_until='load',timeout=10000)
+    tabs=page.locator('[role=tablist]:visible')
+    if tabs.count()!=1:return {}
+    controls=tabs.locator('button[role=tab]:visible').all()
+    choices=[c for c in controls if c.evaluate("""e=>!e.form && !e.closest('form,a') &&
+        e.childNodes[0]?.nodeType===3 && e.childNodes[0].textContent.trim()==='3개월'""")]
+    if len(choices)!=1:return {}
+    tab=choices[0]
+    if not selected(tab):tab.click()
+    tab.page.wait_for_timeout(250)
+    if not selected(tab) or page.url!=url:return {}
+    title=clean(page.locator('h1').inner_text())
+    section=tabs.locator('xpath=ancestor::section[1]')
+    if section.count()!=1 or not BRAND.search(title) or OTHER.search(section.inner_text()):return {}
+    heading=clean(section.locator('h2').inner_text())
+    if not re.search('요금|가격',heading) or any(p.search(title+' '+heading) for p in (RISK,INTRO,OLD)):return {}
+    cards=tabs.locator('xpath=following-sibling::*[1]').locator(':scope > :visible').all()
+    return card_totals([clean(c.inner_text()) for c in cards],url)
+
+
+def card_totals(cards,url):
+    from price_layouts import evidence,yen
+    from linked_tariffs import STRENGTH,dose
+    out={}
+    for card in cards:
+        if any(p.search(card) for p in (RISK,INTRO,OLD,OTHER)):return {}
+        m=STRENGTH.search(card)
+        amounts=re.findall(r'¥[\d,]+',card)
+        if not m or len(STRENGTH.findall(card))!=1 or len(amounts)!=3:return {}
+        d=dose(m)
+        total=re.search(r'총액\s*(¥[\d,]+)\s*\(12개\)$',card)
+        if not total or d in out or not re.search(r'월\s*\(펜 4개\)\s*¥',card) or not re.search(r'1개당\s*¥',card):return {}
+        monthly,unit,raw=map(yen,amounts)
+        if not all((monthly,unit,raw)) or monthly!=unit*4 or raw!=monthly*3:return {}
+        out[d]=dict(evidence(d,12,raw,' | '.join([m[0],'3개월',total[0]]),url,tax='원문 확인'),
+                    full_quote=card,method='3개월 선택 · 12펜 총액과 월액·단가 대조')
+    return out

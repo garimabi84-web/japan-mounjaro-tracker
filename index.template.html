@@ -317,6 +317,11 @@ const ui=['q','dose','region','sort','active','visitor','remote','shipping','rev
  if(i==='reviewfilter'&&$('reviewfilter').value==='identity'&&!$('management').value)$('management').value='all';
  if(i==='management'&&!$('management').value&&$('reviewfilter').value==='identity')$('reviewfilter').value='';
  clinicPage=1;opened=null;render()}));function confirmedIdentity(x){return !x.identity_conflict&&(x.identity_verified===true||x.mhlw_identity_matched===true)}
+function clinicSearchMatch(x,q){
+ if(clinicSearchText(x).includes(q))return true;
+ const words=q.split(/\s+/),name=(x.name||'').toLowerCase();
+ return words.length>1&&words.every(word=>name.includes(word))
+}
 function clinicSearchText(x){return [x.name,x.region,x.city,x.notes,x.address,x.channel,x.discovery,x.official_domain,x.official_url_hint,x.website_claims?.city,x.website_claims?.region,...(Array.isArray(x.search_aliases)?x.search_aliases:[])].join(' ').toLowerCase()}
 function officialSourceHref(x){return confirmedIdentity(x)&&/^https:\/\/[^\s<>"]+$/i.test(x.official_url_hint||'')?x.official_url_hint:x.url}
 function websiteClaimPrice(x,d){const p=x.website_claims?.prices?.[d];return typeof p==='number'&&p>0?p:null}
@@ -343,7 +348,7 @@ function renderManagement(all){
  $('cadence').textContent=tierNotes[$('management').value||'normal'];
 }
 function renderHiddenMatches(all){
- const q=$('q').value.trim().toLowerCase(),n=q?all.filter(x=>!managementMatch(x)&&clinicSearchText(x).includes(q)).length:0;
+ const q=$('q').value.trim().toLowerCase(),n=q?all.filter(x=>!managementMatch(x)&&clinicSearchMatch(x,q)).length:0;
  $('hiddenmatches').innerHTML=n?'<div class="promo-block">다른 관리 분류에 검색어와 일치하는 병원이 '+n+'곳 있습니다. <button id="searchall" class="linkbtn">전체에서 보기</button></div>':'';
  if(n)$('searchall').onclick=()=>{$('management').value='all';$('management').dispatchEvent(new Event('input'))};
 }
@@ -365,7 +370,7 @@ function reviewMatch(x){
   default:return true;
  }
 }
-function filtered(){const list=dataset(),q=$('q').value.trim().toLowerCase(),d=$('dose').value,r=$('region').value,s=$('sort').value;let out=list.filter(x=>managementMatch(x)&&reviewMatch(x)&&(!q||clinicSearchText(x).includes(q))&&regionMatches(x,r)&&(!$('active').checked||(x.prescribing_state||x.status)!=='paused'||!!q)&&(!$('visitor').checked||x.foreign==='yes')&&(!$('remote').checked||x.online==='yes')&&(!$('shipping').checked||x.ship==='yes')&&(!$('onlyprices').checked||rankingPrice(x,d)!==null)&&(!$('eventonly').checked||(x.events||[]).length>0)&&(!$('changedonly').checked||CURRENT_IDS.has(x.id))&&(!$('snsonly').checked||x.discovery==='sns'||x.discovery==='auto'));out.sort((a,b)=>{let x=rankingPrice(a,d),y=rankingPrice(b,d);if(s==='name')return a.name.localeCompare(b.name,'ko');if(s==='date')return (b.updated||'').localeCompare(a.updated||'');const group=priceSortGroup(a,d)-priceSortGroup(b,d);if(group)return group;if(x!==null&&y!==null)return (s==='pricehi'?y-x:x-y)||a.name.localeCompare(b.name,'ko');return a.name.localeCompare(b.name,'ko')});return out}function bookingHref(x){return typeof x.booking_url==='string'&&/^https:\/\/[^\s<>"]+$/i.test(x.booking_url)?x.booking_url:''}
+function filtered(){const list=dataset(),q=$('q').value.trim().toLowerCase(),d=$('dose').value,r=$('region').value,s=$('sort').value;let out=list.filter(x=>managementMatch(x)&&reviewMatch(x)&&(!q||clinicSearchMatch(x,q))&&regionMatches(x,r)&&(!$('active').checked||(x.prescribing_state||x.status)!=='paused'||!!q)&&(!$('visitor').checked||x.foreign==='yes')&&(!$('remote').checked||x.online==='yes')&&(!$('shipping').checked||x.ship==='yes')&&(!$('onlyprices').checked||rankingPrice(x,d)!==null)&&(!$('eventonly').checked||(x.events||[]).length>0)&&(!$('changedonly').checked||CURRENT_IDS.has(x.id))&&(!$('snsonly').checked||x.discovery==='sns'||x.discovery==='auto'));out.sort((a,b)=>{let x=rankingPrice(a,d),y=rankingPrice(b,d);if(s==='name')return a.name.localeCompare(b.name,'ko');if(s==='date')return (b.updated||'').localeCompare(a.updated||'');const group=priceSortGroup(a,d)-priceSortGroup(b,d);if(group)return group;if(x!==null&&y!==null)return (s==='pricehi'?y-x:x-y)||a.name.localeCompare(b.name,'ko');return a.name.localeCompare(b.name,'ko')});return out}function bookingHref(x){return typeof x.booking_url==='string'&&/^https:\/\/[^\s<>"]+$/i.test(x.booking_url)?x.booking_url:''}
 function bookingLabel(x){const t=x.booking_type||'none';return t==='booking'?'예약 페이지':t==='contact'?'예약 문의':t==='guide'?'예약 안내':'예약 링크 미확인'}
 function bookingLink(x){const u=bookingHref(x);return u?'<a href="'+escape(u)+'" target="_blank" rel="noopener noreferrer">'+bookingLabel(x)+' ↗</a>':'<span class="smalltext">예약 링크 미확인</span>'}
 function bookingBrief(x){const s=x.booking_method||'예약 방법 미확인';return s.length>34?s.slice(0,32)+'…':s}

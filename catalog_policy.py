@@ -101,7 +101,8 @@ def duplicate_targets(cat):
                 if len(candidates)==1:
                     result[rid]=[candidates[0]['id']]
                     break
-    from registry_price_scope import registry_duplicates
+    from registry_price_scope import registry_duplicates, priced_aliases
+    result.update(priced_aliases(rows))
     result.update(registry_duplicates(rows,has_price,result))
     return result
 
@@ -115,21 +116,30 @@ def retired_ids(cat):
     return sorted((set(cat.get('retired_social_leads',{})) | set(cat.get('retired_duplicate_leads',{})) | {i for k,v in cat.get('retired_product_leads',{}).items() if not v.get('restored_at') for i in [k,*v.get('blocked_alias_ids',[])]} | set(duplicate_targets(cat)) |
                    {r['id'] for r in cat.get('clinics',[]) if r.get('id') and should_retire(r)})-current)
 
-def quarantine(cat, at):
+def quarantine(cat, at, *, priced_only=False):
     """Persist the original rows outside the working catalog; idempotent."""
     archive=cat.setdefault('retired_social_leads',{})
     duplicates=duplicate_targets(cat)
+    if priced_only:
+        from registry_price_scope import priced_aliases
+        duplicates=priced_aliases(cat['clinics'])
     duplicate_archive=cat.setdefault('retired_duplicate_leads',{})
+    by_id={r.get('id'):r for r in cat.get('clinics',[])}
     active=[]
     for row in cat.get('clinics',[]):
-        if should_retire(row):
+        if not priced_only and should_retire(row):
             archive.setdefault(row['id'],{'retired_at':at,'reason':'social_origin_without_independent_identity','row':row})
         elif row.get('id') in duplicates:
+            if has_price(row):
+                for target in duplicates[row['id']]:
+                    aliases=by_id[target].setdefault('search_aliases',[])
+                    if row['name'] not in aliases:aliases.append(row['name'])
             duplicate_archive.setdefault(row['id'],{'retired_at':at,'reason':'duplicate_identity','retained_ids':duplicates[row['id']],'row':row})
         else:
             active.append(row)
     removed=len(cat.get('clinics',[]))-len(active)
     cat['clinics']=active
+    if priced_only:return removed
     from product_evidence_policy import quarantine_products
     return removed+quarantine_products(cat,at)
 

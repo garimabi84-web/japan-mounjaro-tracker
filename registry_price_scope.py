@@ -114,3 +114,45 @@ def scoped_entries(rows, website):
             else:
                 result[r['id']]='ordinary'
     return result
+
+
+def street_floor(address):
+    # Keep street numbers, building prefix and floor. Reject missing address parts.
+    s=unicodedata.normalize('NFKC',address or '').lower()
+    match=re.fullmatch(r'(.+?[区市町村].*?)(\d+)(?:丁目|[-−])(\d+)(?:番地?|[-−])(\d+)号?\s*(.+?)(\d+)(?:階|f)(?:,\s*japan)?',s)
+    if not match:return None
+    city,a,b,c,building,floor=match.groups()
+    building=norm(building.removesuffix('ビル'))
+    if len(building)<3:return None
+    return norm(city),a,b,c,building,floor
+
+
+def priced_aliases(rows):
+    """Keep curated online records only when registry, address and tariffs corroborate them."""
+    by_host=defaultdict(list)
+    for r in rows:
+        if r.get('id') and r.get('verified_source_host'):
+            by_host[r['verified_source_host']].append(r)
+    result={}
+    for domain,group in by_host.items():
+        if len(group)!=2:continue
+        kept,alias=sorted(group,key=lambda r:r.get('discovery')=='auto')
+        if kept.get('discovery')!='korean_official' or alias.get('discovery')!='auto':continue
+        if kept.get('status')!='active' or alias.get('status')!='candidate':continue
+        if route(kept)!='online' or route(alias) not in ('unknown','online'):continue
+        if any(r.get('online')!='yes' or r.get('identity_conflict') or not r.get('price_verified')
+               or r.get('price_conflicts') or r.get('prescribing_state')=='paused' for r in group):continue
+        if not registry_key(alias) or registry_key(alias)[1]!=domain or not has_audit(alias):continue
+        if kept.get('mhlw_id') and kept['mhlw_id']!=alias['mhlw_id']:continue
+        a=street_floor(alias['official_identity_audit']['registry']['address'])
+        b=street_floor(kept.get('address'))
+        if not a or not b or a[:4]!=b[:4] or a[-1]!=b[-1]:continue
+        # A building name may include the locality already given in the street address.
+        if b[4] not in (a[4],a[4]+a[0].split('都')[-1].split('区')[0]):continue
+        source=kept.get('price_source_verified_url')
+        if host(source)!=domain or source!=alias.get('price_source_verified_url'):continue
+        if kept.get('prices')!=alias.get('prices') or sum(bool(v) for v in kept.get('prices',{}).values())<2:continue
+        if any(kept.get('price_evidence',{}).get(d,{}).get('quote')!=e.get('quote') or not e.get('quote')
+               for d,e in alias.get('price_evidence',{}).items()):continue
+        result[alias['id']]=[kept['id']]
+    return result

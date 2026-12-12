@@ -162,8 +162,20 @@ def main():
         last=ROOT/'phase3_price_audit.json'
         if last.exists():
             previous=json.loads(last.read_text()).get('phase')
-            scope={'price_layouts':'packs','reviewed_packs':'terms','conditional_tariffs':'screened','screened_layouts':'remaining'}.get(previous,'layouts')
-    if scope=='dynamic':
+            scope={'price_layouts':'packs','reviewed_packs':'terms','conditional_tariffs':'screened','screened_layouts':'remaining','remaining_layouts':'history'}.get(previous,'layouts')
+    retired=set()
+    approved={}
+    if scope=='history':
+        from catalog_policy import quarantine
+        from tariff_review import probe_history
+        original={r['id'] for r in rows}
+        quarantine(cat,at,priced_only=True)
+        rows=cat['clinics']
+        retired=original-{r['id'] for r in rows}
+        probes=probe_history(rows,at)
+        wanted={p['id'] for p in probes if p['match']}
+        approved={(p['id'],d):v for p in probes if p['match'] for d,v in p['expected'].items()}
+    elif scope=='dynamic':
         from price_integrity import public_catalog
         missing=[r for r in public_catalog(cat)['clinics'] if r.get('price_review_code')=='price_not_found'
                  and not any(r.get('prices',{}).values()) and not r.get('price_verified')]
@@ -211,6 +223,7 @@ def main():
     actual=active_targets(wanted,cat)
     batch=[r for r in rows if r['id'] in actual and not any(published_price(r,d) is not None for d in DOSES)
            and not r.get('price_verified')]
+    if scope=='history':batch=[r for r in rows if r['id'] in wanted]
     if {r['id'] for r in batch}!=wanted:raise RuntimeError('Review target mismatch')
     print('Phase three:',len(wanted),'original targets;',len(batch),'unresolved active targets',flush=True)
     results=run(rows,batch,at,review_urls={p['id']:p['url'] for p in probes if p['match']})
@@ -227,7 +240,9 @@ def main():
         with ThreadPoolExecutor(max_workers=8) as pool:
             contacts=list(pool.map(lambda r:review_contacts(r,contact_sources[r['id']],at),review_batch))
     after=prices(rows)
-    if any(after.get(k)!=v for k,v in baseline.items()):
+    if any(after.get(k)!=v for k,v in approved.items()):
+        raise RuntimeError('Second scan disagrees with the selected duration')
+    if any(after.get(k)!=approved.get(k,v) for k,v in baseline.items()):
         raise RuntimeError('Existing published price regression')
     by_id={r['id']:r for r in batch}
     for result in results:
@@ -235,17 +250,19 @@ def main():
         result['verified_doses']=[d for d in DOSES if any(published_price(by_id[i],d) is not None for i in result['clinic_ids'])]
     monitor=ROOT/'monitor.js'
     old=json.loads(monitor.read_text().strip().removeprefix('window.__PRICE_WATCH__ = ').removesuffix(';'))
-    entries=[r for r in old.get('sources',[]) if not done.intersection(r.get('clinic_ids',[]))]
+    entries=[r for r in old.get('sources',[]) if not (done|retired).intersection(r.get('clinic_ids',[]))]
     entries.extend(results)
     monitor.write_text('window.__PRICE_WATCH__ = '+json.dumps(dict(ran_at=at,sources=entries,summary=Counter(r['status'] for r in entries)),ensure_ascii=False)+';\n')
     recovered=sorted({i for i,d in after.keys()-baseline.keys()})
-    report=dict(ran_at=at,phase={'dynamic':'dynamic_tariffs','packs':'reviewed_packs','terms':'conditional_tariffs','screened':'screened_layouts','remaining':'remaining_layouts'}.get(scope,'price_layouts'),original_targets=len(probes) or len(wanted),probes=probes,
+    report=dict(ran_at=at,phase={'dynamic':'dynamic_tariffs','packs':'reviewed_packs','terms':'conditional_tariffs','screened':'screened_layouts','remaining':'remaining_layouts','history':'tariff_history'}.get(scope,'price_layouts'),original_targets=len(probes) or len(wanted),probes=probes,
                 recovered_clinic_ids=recovered,added_dose_count=len(after.keys()-baseline.keys()),
                 active_targets=len(actual),attempted=len(batch),verified=sum(bool(r['verified_doses']) for r in results),
                 by_dose={d:sum(d in r['verified_doses'] for r in results) for d in DOSES},
                 before_price_count=len(baseline),after_price_count=len(after),
-                existing_prices_preserved=True,failures=dict(Counter(r.get('price_review_code') or r.get('status')
+                existing_prices_preserved=all(after.get(k)==v for k,v in baseline.items()),failures=dict(Counter(r.get('price_review_code') or r.get('status')
                     for r in results if not r['verified_doses'])),results=results)
+    if scope=='history':
+        report.update(archived_aliases=sorted(retired),corrected_prices=sum(after[k]!=v for k,v in baseline.items()))
     if contacts:report['contact_reviews']=contacts
     save(CATALOG,cat)
     save(ROOT/'phase3_price_audit.json',report)

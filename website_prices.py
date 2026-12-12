@@ -16,7 +16,7 @@ from scoped_tariffs import tariff_offers
 from comparable_packs import comparable_offers, pack_tables, reconcile_week_rows
 from conditional_tariffs import conditional_offers
 from linked_tariffs import linked_offers, isolate_verified_packs
-from dynamic_tariffs import eligible, inspect_rates
+from dynamic_tariffs import eligible, inspect_rates, period_cards
 
 def table_offers(soup, url, at):
     page = clean(soup.get_text(' ', strip=True))
@@ -80,7 +80,9 @@ def table_offers(soup, url, at):
 
 def read_prices(html, url, at, mode='', shared=False):
     soup = BeautifulSoup(html,'html.parser')
-    interactive=eligible(soup)
+    card_proof={}
+    cards=period_cards(soup)
+    interactive=eligible(soup) or cards
     for hidden in soup.select('script,style,template,noscript,[hidden],[aria-hidden=true],del,s'):
         hidden.decompose()
     text=clean(soup.get_text(' ',strip=True))
@@ -125,9 +127,10 @@ def read_prices(html, url, at, mode='', shared=False):
         if not prices:
             return {},{},dict(reason='공통 페이지에서 진료 경로별 가격을 구분할 수 없음')
         return prices,proof,diag
-    if url.startswith('https://') and interactive and not (has_dose and has_yen):
+    if url.startswith('https://') and interactive and (cards or not (has_dose and has_yen)):
         proof=inspect_rates(html,url,BeautifulSoup(html,'html.parser'),diag)
-        if proof:return {d:e['equivalent_12'] for d,e in proof.items()},proof,diag
+        if proof and not cards:return {d:e['equivalent_12'] for d,e in proof.items()},proof,diag
+        if cards:card_proof=proof
     prepare(soup)
     prices,proof=extract_with_evidence(str(soup),url,diag)
     extra=[]
@@ -162,7 +165,7 @@ def read_prices(html, url, at, mode='', shared=False):
     # Prefer a directly quoted 12-pack over extrapolating smaller packs.
     # Equal-size disagreements are genuine alternatives, not last-write-wins.
     grouped=defaultdict(list)
-    for ev in [*proof.values(), *extra]:
+    for ev in [*proof.values(), *extra, *card_proof.values()]:
         grouped[ev['dose']].append(ev)
     prices,proof={},{}
     for d, entries in grouped.items():

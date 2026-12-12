@@ -23,6 +23,7 @@ from price_assets import pdf_html, image_links, read_image
 from registry_price_scope import scoped_entries
 from review_schedule import tier, due, finish_review
 import contact_review
+from tariff_review import previous_tariffs, changes as tariff_changes
 from link_priority import link_scores, order_key
 from official_navigation import safe_link, search_links, sitemap_links, rank
 
@@ -270,10 +271,13 @@ def collect(row, at, shared, owners, review_url=None):
         last=row.get('website_collection') or {}
         previous={d['url'] for d in last.get('page_diagnostics',[]) if d.get('url')} if last.get('navigation_truncated') else set()
         remembered=[e['url'] for e in REGISTRY.get(row['id'],{}).get('price_pages',[]) if official_host(e['url'])==root]
+        if url!=source and safe_link(url,source)==source and url==homepage(source):
+            remembered.append(source)
         if review_url and safe_link(url,review_url)==review_url:
             remembered.append(review_url)
         remembered+=sorted({e['source_url'] for e in row.get('price_evidence',{}).values()
                             if e.get('source_type')!='공식 이미지 OCR' and e.get('source_url') and official_host(e['source_url'])==root})
+        remembered+=previous_tariffs(row,url)
         links=list(dict.fromkeys(u for u in remembered+links if u!=url))
         prior=row.get('price_source_verified_url','')
         if prior and prior!=url and official_host(prior)==root:
@@ -370,6 +374,40 @@ def collect(row, at, shared, owners, review_url=None):
             result['extra_navigation_checked']=examined
         result['page_errors']=errors
         result['pages_checked']=len(pages)
+        # Recheck lost doses and sharp increases before replacing a verified snapshot.
+        previous_prices=row.get('prices') or {}
+        current={}
+        for p,ev,_ in parsed:
+            for d,v in p.items():
+                if d not in current or ev[d]['pens']>current[d][0]:current[d]=(ev[d]['pens'],v)
+        flags=tariff_changes(previous_prices,{d:v for d,(_,v) in current.items()})
+        if flags:
+            result['price_recheck']=flags
+            retry={row.get('price_evidence',{}).get(d,{}).get('source_url') for d in flags}
+            retry.update(page[0] for page,(p,_,_) in zip(pages,parsed) if flags.keys() & p.keys())
+            for link in sorted(u for u in retry if u and safe_link(url,u)==u):
+                try:
+                    refreshed=fetch_page(session,link,root)
+                    if refreshed[0]!=link:continue
+                    again=parse_page(refreshed)
+                    if again[2].get('reason')=='parser_error':continue
+                    # Keep disagreements visible to the normal conflict resolver.
+                    idx=next((i for i,page in enumerate(pages) if page[0]==link),None)
+                    if idx is None:
+                        pages.append(refreshed)
+                        parsed.append(again)
+                    elif not parsed[idx][0] and not parsed[idx][2].get('conflicts'):
+                        pages[idx],parsed[idx]=refreshed,again
+                    else:
+                        p,ev,diag=parsed[idx]
+                        for d in flags:
+                            if d in p and again[0].get(d)!=p[d]:
+                                diag.setdefault('conflicts',[]).append(d)
+                                diag.setdefault('conflict_prices',{})[d]=sorted({p[d]} | ({again[0][d]} if d in again[0] else set()))
+                            elif d not in p and d in again[0] and d not in diag.get('conflicts',[]):
+                                p[d],ev[d]=again[0][d],again[1][d]
+                except (requests.RequestException,ValueError) as exc:
+                    errors.append(dict(url=link,error=str(exc)[:140]))
         pending=deferred-visited
         truncated=bool(pending)
         result['navigation_truncated']=truncated
