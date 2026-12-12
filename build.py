@@ -16,7 +16,8 @@ cat=public_catalog(cat)
 from collections import Counter
 from review_schedule import tier, history
 from contact_review import decision
-from layout_review import load_reviews, matching_review
+from layout_review import load_reviews, matching_review, SCREENING
+screening=load_reviews(ROOT/'data/layout_screening.csv',SCREENING)
 layout_reviews=load_reviews(ROOT/'data/layout_observations.csv')
 for c in cat.get('clinics',[]):
     c['management_tier']=tier(c)
@@ -25,6 +26,7 @@ for c in cat.get('clinics',[]):
         c['management_reason']=review[1]
     else:
         c.pop('contact_review',None)
+    c.pop('layout_screening',None)
     c.pop('layout_category',None)
     c.pop('layout_source',None)
     valid=[d for d in DOSES if published_price(c,d) is not None]
@@ -52,6 +54,10 @@ for c in cat.get('clinics',[]):
         if item:
             state=c['layout_category']=item['category']
             c['layout_source']=item['source_url']
+            result=matching_review(c,screening)
+            if result and result['source_url']==item['source_url']:
+                item=result
+                state=c['layout_screening']=result['category']
             reason=f"{item['observed_on']} {item['source_type']} 검토 · {item['note']}"
     elif code=='price_not_found':
         state='공개 가격 미발견';reason=c.get('price_review_reason','')

@@ -23,3 +23,15 @@ class LayoutReviewTest(unittest.TestCase):
         html = (root/'index.template.html').read_text()
         for category in CATEGORIES:
             self.assertIn(f'value="layout-{category}"', html)
+
+    def test_screening_is_bound_to_a_dated_source(self):
+        from layout_review import SCREENING
+        root = Path(__file__).resolve().parents[1]
+        reviews = load_reviews(root/'data/layout_observations.csv')
+        screened = load_reviews(root/'data/layout_screening.csv', SCREENING)
+        html = (root/'index.template.html').read_text()
+        for key, result in screened.items():
+            self.assertTrue(all(result.values()))
+            for field in ('source_url','source_checked_at'):
+                self.assertEqual(result[field],reviews[key][field])
+            self.assertIn(f'value="layout-screen-{result["category"]}"',html)
