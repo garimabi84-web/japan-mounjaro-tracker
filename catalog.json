@@ -12345,6 +12345,35 @@
       },
       "legacy_conditions": {
         "booking_url": "https://www.uchida-naishikyo.com/news/2813/"
+      },
+      "contact_review": {
+        "checked_at": "2026-12-13T00:30:29+09:00",
+        "pages": 2,
+        "errors": [
+          {
+            "url": "https://www.uchida-naishikyo.com/news/2813/",
+            "error": "404 Client Error: Not Found for url: https://www.uchida-naishikyo.com/news/2813/"
+          }
+        ],
+        "channels": [
+          {
+            "kind": "LINE",
+            "url": "https://page.line.me/261mxvvg?openQrModal=true",
+            "source": "https://uchida-naishikyo.com/beauty/news/",
+            "quote": ""
+          }
+        ],
+        "product": {
+          "source": "https://uchida-naishikyo.com/beauty/news/",
+          "quote": "ているダイエット薬は主に内服のリベルサス、注射のマンジャロ、ウゴービがありますが、この度ウゴービが新しくお安く発売されましたのでご案内いたします。 ダイエット薬ウ"
+        },
+        "scope": "insufficient_layout",
+        "source_root": "https://www.uchida-naishikyo.com/news/2813/",
+        "source_checked_at": "2026-12-12T12:33:48+09:00",
+        "urls": [
+          "https://uchida-naishikyo.com/beauty/news/",
+          "https://uchida-naishikyo.com/beauty/contact/"
+        ]
       }
     },
     {
@@ -56021,14 +56050,14 @@
       "online": "unknown",
       "ship": "unknown",
       "prices": {
-        "2.5": null,
-        "5": null,
+        "2.5": 42000,
+        "5": 84000,
         "7.5": null,
         "10": null,
         "12.5": null,
         "15": null
       },
-      "basis": "공식 가격 재확인 필요",
+      "basis": "공식 원문 용량별 판매 단위의 12펜 환산",
       "url": "https://sayaka-biyou-clinic.com/mounjaro/fukuoka/",
       "official_url_hint": "https://abecl-ibd.com/",
       "notes": "후생노동성 등록 기관/공개 비교 사이트 공식 URL 단서. 마운자로 취급과 가격·방문 조건은 검증 전.",
@@ -56036,9 +56065,9 @@
       "status": "candidate",
       "address": "福岡県福岡市南区寺塚１ー２ー１１",
       "channel": "후생노동성 공식 DB + 공개 비교 사이트",
-      "updated": "2026-11-21",
+      "updated": "2026-12-13",
       "discovery": "national",
-      "price_verified": false,
+      "price_verified": true,
       "identity_conflict": false,
       "mhlw_id": "4022400000078",
       "mhlw_identity_matched": true,
@@ -56049,7 +56078,7 @@
       "booking_url": "https://qr.digikar-smart.jp/31e26fd2-8550-4ab0-98d5-c648cd9eb97d/reserve",
       "booking_type": "booking",
       "booking_notes": "외국인/관광객 여부 미확인",
-      "booking_checked": "2026-12-12",
+      "booking_checked": "2026-12-13",
       "first_seen": "2026-11-21",
       "official_checked_at": "2026-12-09T19:17:04+09:00",
       "official_attempts": 9,
@@ -56086,7 +56115,7 @@
       ],
       "official_domain": "abecl-ibd.com",
       "identity_verified": true,
-      "identity_checked_at": "2026-12-12T10:37:38+09:00",
+      "identity_checked_at": "2026-12-13T00:30:49+09:00",
       "candidate_review_reason": "공식 기관 확인 완료; 가격 원문 및 판매 단위 별도 검증 대기",
       "current_conditions": {
         "booking_url": {
@@ -56099,7 +56128,7 @@
               "channel": "website",
               "source_date": "",
               "checked_at": "2026-12-10T21:49:05+09:00",
-              "last_seen": "2026-12-12T09:58:23+09:00"
+              "last_seen": "2026-12-13T00:30:29+09:00"
             },
             {
               "field": "booking_url",
@@ -56109,7 +56138,7 @@
               "channel": "website",
               "source_date": "",
               "checked_at": "2026-12-11T00:12:50+09:00",
-              "last_seen": "2026-12-12T09:58:23+09:00"
+              "last_seen": "2026-12-13T00:30:29+09:00"
             },
             {
               "field": "booking_url",
@@ -56119,7 +56148,7 @@
               "channel": "website",
               "source_date": "",
               "checked_at": "2026-12-11T00:12:50+09:00",
-              "last_seen": "2026-12-12T09:58:23+09:00"
+              "last_seen": "2026-12-13T00:30:29+09:00"
             },
             {
               "field": "booking_url",
@@ -56129,7 +56158,7 @@
               "channel": "website",
               "source_date": "",
               "checked_at": "2026-12-11T00:12:50+09:00",
-              "last_seen": "2026-12-12T09:58:23+09:00"
+              "last_seen": "2026-12-13T00:30:29+09:00"
             },
             {
               "field": "booking_url",
@@ -56139,17 +56168,7 @@
               "channel": "website",
               "source_date": "",
               "checked_at": "2026-12-11T00:12:50+09:00",
-              "last_seen": "2026-12-12T09:58:23+09:00"
-            },
-            {
-              "field": "booking_url",
-              "value": "https://qr.digikar-smart.jp/31e26fd2-8550-4ab0-98d5-c648cd9eb97d/reserve",
-              "quote": "WEB予約",
-              "source_url": "https://abecl-ibd.com/menu/ibd/",
-              "channel": "website",
-              "source_date": "",
-              "checked_at": "2026-12-11T00:12:50+09:00",
-              "last_seen": "2026-12-12T09:58:23+09:00"
+              "last_seen": "2026-12-13T00:30:29+09:00"
             },
             {
               "field": "booking_url",
@@ -56159,7 +56178,7 @@
               "channel": "website",
               "source_date": "",
               "checked_at": "2026-12-11T00:12:50+09:00",
-              "last_seen": "2026-12-12T09:58:23+09:00"
+              "last_seen": "2026-12-13T00:30:29+09:00"
             },
             {
               "field": "booking_url",
@@ -56169,7 +56188,7 @@
               "channel": "website",
               "source_date": "",
               "checked_at": "2026-12-11T00:12:50+09:00",
-              "last_seen": "2026-12-12T09:58:23+09:00"
+              "last_seen": "2026-12-13T00:30:29+09:00"
             },
             {
               "field": "booking_url",
@@ -56179,7 +56198,7 @@
               "channel": "website",
               "source_date": "",
               "checked_at": "2026-12-11T00:12:50+09:00",
-              "last_seen": "2026-12-12T09:58:23+09:00"
+              "last_seen": "2026-12-13T00:30:29+09:00"
             },
             {
               "field": "booking_url",
@@ -56189,7 +56208,7 @@
               "channel": "website",
               "source_date": "",
               "checked_at": "2026-12-11T00:12:50+09:00",
-              "last_seen": "2026-12-12T09:58:23+09:00"
+              "last_seen": "2026-12-13T00:30:29+09:00"
             },
             {
               "field": "booking_url",
@@ -56199,7 +56218,7 @@
               "channel": "website",
               "source_date": "",
               "checked_at": "2026-12-11T00:12:50+09:00",
-              "last_seen": "2026-12-12T09:58:23+09:00"
+              "last_seen": "2026-12-13T00:30:29+09:00"
             },
             {
               "field": "booking_url",
@@ -56209,7 +56228,7 @@
               "channel": "website",
               "source_date": "",
               "checked_at": "2026-12-11T00:12:50+09:00",
-              "last_seen": "2026-12-12T09:58:23+09:00"
+              "last_seen": "2026-12-13T00:30:29+09:00"
             },
             {
               "field": "booking_url",
@@ -56219,7 +56238,7 @@
               "channel": "website",
               "source_date": "",
               "checked_at": "2026-12-11T00:12:50+09:00",
-              "last_seen": "2026-12-12T09:58:23+09:00"
+              "last_seen": "2026-12-13T00:30:29+09:00"
             },
             {
               "field": "booking_url",
@@ -56229,7 +56248,7 @@
               "channel": "website",
               "source_date": "",
               "checked_at": "2026-12-11T00:12:50+09:00",
-              "last_seen": "2026-12-12T09:58:23+09:00"
+              "last_seen": "2026-12-13T00:30:29+09:00"
             },
             {
               "field": "booking_url",
@@ -56239,7 +56258,7 @@
               "channel": "website",
               "source_date": "",
               "checked_at": "2026-12-11T00:12:50+09:00",
-              "last_seen": "2026-12-12T09:58:23+09:00"
+              "last_seen": "2026-12-13T00:30:29+09:00"
             },
             {
               "field": "booking_url",
@@ -56249,7 +56268,7 @@
               "channel": "website",
               "source_date": "",
               "checked_at": "2026-12-11T00:12:50+09:00",
-              "last_seen": "2026-12-12T09:58:23+09:00"
+              "last_seen": "2026-12-13T00:30:29+09:00"
             },
             {
               "field": "booking_url",
@@ -56259,7 +56278,7 @@
               "channel": "website",
               "source_date": "",
               "checked_at": "2026-12-12T09:58:23+09:00",
-              "last_seen": "2026-12-12T09:58:23+09:00"
+              "last_seen": "2026-12-13T00:30:29+09:00"
             },
             {
               "field": "booking_url",
@@ -56269,46 +56288,16 @@
               "channel": "website",
               "source_date": "",
               "checked_at": "2026-12-12T09:58:23+09:00",
-              "last_seen": "2026-12-12T09:58:23+09:00"
-            },
-            {
-              "field": "booking_url",
-              "value": "https://qr.digikar-smart.jp/31e26fd2-8550-4ab0-98d5-c648cd9eb97d/reserve",
-              "quote": "WEB予約",
-              "source_url": "https://abecl-ibd.com/news/",
-              "channel": "website",
-              "source_date": "",
-              "checked_at": "2026-12-12T09:58:23+09:00",
-              "last_seen": "2026-12-12T09:58:23+09:00"
-            },
-            {
-              "field": "booking_url",
-              "value": "https://qr.digikar-smart.jp/31e26fd2-8550-4ab0-98d5-c648cd9eb97d/reserve",
-              "quote": "WEB予約",
-              "source_url": "https://abecl-ibd.com/menu/emr%EF%BC%88%E5%86%85%E8%A6%96%E9%8F%A1%E7%9A%84%E7%B2%98%E8%86%9C%E5%88%87%E9%99%A4%E8%A1%93%EF%BC%89/",
-              "channel": "website",
-              "source_date": "",
-              "checked_at": "2026-12-12T09:58:23+09:00",
-              "last_seen": "2026-12-12T09:58:23+09:00"
-            },
-            {
-              "field": "booking_url",
-              "value": "https://qr.digikar-smart.jp/31e26fd2-8550-4ab0-98d5-c648cd9eb97d/reserve",
-              "quote": "WEB予約",
-              "source_url": "https://abecl-ibd.com/menu/esd%EF%BC%88%E5%86%85%E8%A6%96%E9%8F%A1%E7%9A%84%E7%B2%98%E8%86%9C%E4%B8%8B%E5%B1%A4%E5%89%A5%E9%9B%A2%E8%A1%93%EF%BC%89/",
-              "channel": "website",
-              "source_date": "",
-              "checked_at": "2026-12-12T09:58:23+09:00",
-              "last_seen": "2026-12-12T09:58:23+09:00"
+              "last_seen": "2026-12-13T00:30:29+09:00"
             }
           ],
           "conflict": false,
           "value": "https://qr.digikar-smart.jp/31e26fd2-8550-4ab0-98d5-c648cd9eb97d/reserve"
         }
       },
-      "website_attempted_at": "2026-12-12T09:58:23+09:00",
+      "website_attempted_at": "2026-12-13T00:30:29+09:00",
       "website_name_matched": true,
-      "notice_checked_at": "2026-12-12T09:58:23+09:00",
+      "notice_checked_at": "2026-12-13T00:30:29+09:00",
       "condition_observations": [
         {
           "field": "booking_url",
@@ -56318,7 +56307,7 @@
           "channel": "website",
           "source_date": "",
           "checked_at": "2026-12-10T21:49:05+09:00",
-          "last_seen": "2026-12-12T09:58:23+09:00"
+          "last_seen": "2026-12-13T00:30:29+09:00"
         },
         {
           "field": "booking_url",
@@ -56328,7 +56317,7 @@
           "channel": "website",
           "source_date": "",
           "checked_at": "2026-12-11T00:12:50+09:00",
-          "last_seen": "2026-12-12T09:58:23+09:00"
+          "last_seen": "2026-12-13T00:30:29+09:00"
         },
         {
           "field": "booking_url",
@@ -56338,7 +56327,7 @@
           "channel": "website",
           "source_date": "",
           "checked_at": "2026-12-11T00:12:50+09:00",
-          "last_seen": "2026-12-12T09:58:23+09:00"
+          "last_seen": "2026-12-13T00:30:29+09:00"
         },
         {
           "field": "booking_url",
@@ -56348,7 +56337,7 @@
           "channel": "website",
           "source_date": "",
           "checked_at": "2026-12-11T00:12:50+09:00",
-          "last_seen": "2026-12-12T09:58:23+09:00"
+          "last_seen": "2026-12-13T00:30:29+09:00"
         },
         {
           "field": "booking_url",
@@ -56358,7 +56347,7 @@
           "channel": "website",
           "source_date": "",
           "checked_at": "2026-12-11T00:12:50+09:00",
-          "last_seen": "2026-12-12T09:58:23+09:00"
+          "last_seen": "2026-12-13T00:30:29+09:00"
         },
         {
           "field": "booking_url",
@@ -56378,7 +56367,7 @@
           "channel": "website",
           "source_date": "",
           "checked_at": "2026-12-11T00:12:50+09:00",
-          "last_seen": "2026-12-12T09:58:23+09:00"
+          "last_seen": "2026-12-13T00:30:29+09:00"
         },
         {
           "field": "booking_url",
@@ -56388,7 +56377,7 @@
           "channel": "website",
           "source_date": "",
           "checked_at": "2026-12-11T00:12:50+09:00",
-          "last_seen": "2026-12-12T09:58:23+09:00"
+          "last_seen": "2026-12-13T00:30:29+09:00"
         },
         {
           "field": "booking_url",
@@ -56398,7 +56387,7 @@
           "channel": "website",
           "source_date": "",
           "checked_at": "2026-12-11T00:12:50+09:00",
-          "last_seen": "2026-12-12T09:58:23+09:00"
+          "last_seen": "2026-12-13T00:30:29+09:00"
         },
         {
           "field": "booking_url",
@@ -56408,7 +56397,7 @@
           "channel": "website",
           "source_date": "",
           "checked_at": "2026-12-11T00:12:50+09:00",
-          "last_seen": "2026-12-12T09:58:23+09:00"
+          "last_seen": "2026-12-13T00:30:29+09:00"
         },
         {
           "field": "booking_url",
@@ -56418,7 +56407,7 @@
           "channel": "website",
           "source_date": "",
           "checked_at": "2026-12-11T00:12:50+09:00",
-          "last_seen": "2026-12-12T09:58:23+09:00"
+          "last_seen": "2026-12-13T00:30:29+09:00"
         },
         {
           "field": "booking_url",
@@ -56428,7 +56417,7 @@
           "channel": "website",
           "source_date": "",
           "checked_at": "2026-12-11T00:12:50+09:00",
-          "last_seen": "2026-12-12T09:58:23+09:00"
+          "last_seen": "2026-12-13T00:30:29+09:00"
         },
         {
           "field": "booking_url",
@@ -56438,7 +56427,7 @@
           "channel": "website",
           "source_date": "",
           "checked_at": "2026-12-11T00:12:50+09:00",
-          "last_seen": "2026-12-12T09:58:23+09:00"
+          "last_seen": "2026-12-13T00:30:29+09:00"
         },
         {
           "field": "booking_url",
@@ -56448,7 +56437,7 @@
           "channel": "website",
           "source_date": "",
           "checked_at": "2026-12-11T00:12:50+09:00",
-          "last_seen": "2026-12-12T09:58:23+09:00"
+          "last_seen": "2026-12-13T00:30:29+09:00"
         },
         {
           "field": "booking_url",
@@ -56458,7 +56447,7 @@
           "channel": "website",
           "source_date": "",
           "checked_at": "2026-12-11T00:12:50+09:00",
-          "last_seen": "2026-12-12T09:58:23+09:00"
+          "last_seen": "2026-12-13T00:30:29+09:00"
         },
         {
           "field": "booking_url",
@@ -56468,7 +56457,7 @@
           "channel": "website",
           "source_date": "",
           "checked_at": "2026-12-11T00:12:50+09:00",
-          "last_seen": "2026-12-12T09:58:23+09:00"
+          "last_seen": "2026-12-13T00:30:29+09:00"
         },
         {
           "field": "booking_url",
@@ -56478,7 +56467,7 @@
           "channel": "website",
           "source_date": "",
           "checked_at": "2026-12-12T09:58:23+09:00",
-          "last_seen": "2026-12-12T09:58:23+09:00"
+          "last_seen": "2026-12-13T00:30:29+09:00"
         },
         {
           "field": "booking_url",
@@ -56488,7 +56477,7 @@
           "channel": "website",
           "source_date": "",
           "checked_at": "2026-12-12T09:58:23+09:00",
-          "last_seen": "2026-12-12T09:58:23+09:00"
+          "last_seen": "2026-12-13T00:30:29+09:00"
         },
         {
           "field": "booking_url",
@@ -56524,170 +56513,212 @@
       "legacy_conditions": {
         "booking_url": ""
       },
-      "price_evidence": {},
+      "price_evidence": {
+        "2.5": {
+          "dose": "2.5",
+          "raw_yen": 3500,
+          "pens": 1,
+          "equivalent_12": 42000,
+          "quote": "(マンジャロ) | 2.5mg 1本3,500円(税込) | ※別途自己注射の指導料あり",
+          "source_url": "https://abecl-ibd.com/menu/%E3%83%A1%E3%83%87%E3%82%A3%E3%82%AB%E3%83%AB%E3%83%80%E3%82%A4%E3%82%A8%E3%83%83%E3%83%88/",
+          "source_type": "명시된 펜 단위",
+          "unit_label": "명시된 펜 단위",
+          "method": "1펜 약값 · 주사 지도료 별도",
+          "tax": "세금 포함",
+          "review_note": "1펜 약값 · 주사 지도료 별도",
+          "checked_at": "2026-12-13T00:30:29+09:00"
+        },
+        "5": {
+          "dose": "5",
+          "raw_yen": 7000,
+          "pens": 1,
+          "equivalent_12": 84000,
+          "quote": "(マンジャロ) | 5.0mg 1本7,000円(税込) | ※別途自己注射の指導料あり",
+          "source_url": "https://abecl-ibd.com/menu/%E3%83%A1%E3%83%87%E3%82%A3%E3%82%AB%E3%83%AB%E3%83%80%E3%82%A4%E3%82%A8%E3%83%83%E3%83%88/",
+          "source_type": "명시된 펜 단위",
+          "unit_label": "명시된 펜 단위",
+          "method": "1펜 약값 · 주사 지도료 별도",
+          "tax": "세금 포함",
+          "review_note": "1펜 약값 · 주사 지도료 별도",
+          "checked_at": "2026-12-13T00:30:29+09:00"
+        }
+      },
       "price_integrity": "strict_v2",
       "official_price_audit_status": "checked",
-      "price_review_pending": true,
+      "price_review_pending": false,
       "price_conflicts": {},
-      "price_review_attempted_at": "2026-12-12T09:58:23+09:00",
-      "official_price_audited_at": "2026-12-12T09:58:23+09:00",
+      "price_review_attempted_at": "2026-12-13T00:30:29+09:00",
+      "official_price_audited_at": "2026-12-13T00:30:29+09:00",
       "partial_price_verification": false,
       "price_source_kind": "official_website",
-      "price_source_verified_url": "https://abecl-ibd.com/",
-      "price_review_code": "table_format_unconfirmed",
-      "price_review_reason": "약명·용량·금액 단서는 있으나 가격/판매 단위 연결 미확인",
+      "price_source_verified_url": "https://abecl-ibd.com/menu/%E3%83%A1%E3%83%87%E3%82%A3%E3%82%AB%E3%83%AB%E3%83%80%E3%82%A4%E3%82%A8%E3%83%83%E3%83%88/",
+      "price_review_code": "",
+      "price_review_reason": "",
       "website_collection": {
         "url": "https://abecl-ibd.com/",
-        "checked_at": "2026-12-12T09:58:23+09:00",
+        "checked_at": "2026-12-13T00:30:29+09:00",
         "status": "checked",
-        "extra_navigation_checked": 13,
         "page_errors": [
           {
             "url": "https://abecl-ibd.com/menu/予防接種・自費診療/",
             "error": "404 Client Error: Not Found for url: https://abecl-ibd.com/menu/%E4%BA%88%E9%98%B2%E6%8E%A5%E7%A8%AE%E3%83%BB%E8%87%AA%E8%B2%BB%E8%A8%BA%E7%"
-          },
-          {
-            "url": "https://abecl-ibd.com/menu/%E4%BA%88%E9%98%B2%E6%8E%A5%E7%A8%AE%E3%83%BB%E8%87%AA%E8%B2%BB%E8%A8%BA%E7%99%82/",
-            "error": "404 Client Error: Not Found for url: https://abecl-ibd.com/menu/%E4%BA%88%E9%98%B2%E6%8E%A5%E7%A8%AE%E3%83%BB%E8%87%AA%E8%B2%BB%E8%A8%BA%E7%"
           }
         ],
-        "pages_checked": 21,
+        "pages_checked": 17,
         "navigation_truncated": true,
+        "navigation_remaining": 9,
+        "navigation_new_pages": 0,
         "page_diagnostics": [
           {
             "url": "https://abecl-ibd.com/",
             "reason": "product_not_found",
             "doses": [],
-            "conflicts": []
+            "conflicts": [],
+            "layout_issues": []
           },
           {
             "url": "https://abecl-ibd.com/menu/%E3%83%A1%E3%83%87%E3%82%A3%E3%82%AB%E3%83%AB%E3%83%80%E3%82%A4%E3%82%A8%E3%83%83%E3%83%88/",
-            "reason": "price_evidence_unresolved",
-            "doses": [],
-            "conflicts": []
+            "reason": "",
+            "doses": [
+              "2.5",
+              "5"
+            ],
+            "conflicts": [],
+            "layout_issues": []
           },
           {
             "url": "https://abecl-ibd.com/menu/%E8%83%83%E3%82%AB%E3%83%A1%E3%83%A9%E6%A4%9C%E6%9F%BB/",
             "reason": "product_not_found",
             "doses": [],
-            "conflicts": []
+            "conflicts": [],
+            "layout_issues": []
           },
           {
             "url": "https://abecl-ibd.com/menu/%E5%A4%A7%E8%85%B8%E3%82%AB%E3%83%A1%E3%83%A9%E6%A4%9C%E6%9F%BB/",
             "reason": "product_not_found",
             "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://abecl-ibd.com/menu/%E5%86%85%E7%A7%91/",
-            "reason": "product_not_found",
-            "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://abecl-ibd.com/menu/ibd/",
-            "reason": "product_not_found",
-            "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://abecl-ibd.com/menu/%E5%90%84%E7%A8%AE%E6%A4%9C%E8%A8%BA/",
-            "reason": "product_not_found",
-            "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://abecl-ibd.com/menu/%E6%B3%8C%E5%B0%BF%E5%99%A8%E7%A7%91/",
-            "reason": "product_not_found",
-            "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://abecl-ibd.com/menu/%E8%82%9B%E9%96%80%E5%86%85%E7%A7%91/",
-            "reason": "product_not_found",
-            "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://abecl-ibd.com/menu/%E6%9B%B4%E5%B9%B4%E6%9C%9F%E9%9A%9C%E5%AE%B3/",
-            "reason": "product_not_found",
-            "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://abecl-ibd.com/menu/%E6%B6%88%E5%8C%96%E5%99%A8%E5%86%85%E7%A7%91/",
-            "reason": "product_not_found",
-            "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://abecl-ibd.com/menu/%E8%85%B9%E9%83%A8%E3%82%A8%E3%82%B3%E3%83%BC/",
-            "reason": "product_not_found",
-            "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://abecl-ibd.com/menu/%E3%82%A2%E3%83%AC%E3%83%AB%E3%82%AE%E3%83%BC%E7%A7%91/",
-            "reason": "product_not_found",
-            "doses": [],
-            "conflicts": []
+            "conflicts": [],
+            "layout_issues": []
           },
           {
             "url": "https://abecl-ibd.com/menu/%E7%BE%8E%E5%AE%B9%E5%86%85%E7%A7%91%E3%83%BB%E7%9A%AE%E8%86%9A%E7%A7%91/",
             "reason": "product_not_found",
             "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://abecl-ibd.com/menu/%E7%99%BA%E7%86%B1%E3%83%BB%E5%B0%8F%E5%85%90%E6%84%9F%E6%9F%93%E7%97%87%E5%A4%96%E6%9D%A5/",
-            "reason": "product_not_found",
-            "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://abecl-ibd.com/menu/%E4%BA%88%E9%98%B2%E6%8E%A5%E7%A8%AE/",
-            "reason": "product_not_found",
-            "doses": [],
-            "conflicts": []
+            "conflicts": [],
+            "layout_issues": []
           },
           {
             "url": "https://abecl-ibd.com/category/%E3%83%80%E3%82%A4%E3%82%A8%E3%83%83%E3%83%88/",
             "reason": "product_not_found",
             "doses": [],
-            "conflicts": []
+            "conflicts": [],
+            "layout_issues": []
           },
           {
             "url": "https://abecl-ibd.com/blog/%E3%83%80%E3%82%A4%E3%82%A8%E3%83%83%E3%83%88%E6%96%B9%E6%B3%95%E2%91%A0/",
             "reason": "product_not_found",
             "doses": [],
-            "conflicts": []
+            "conflicts": [],
+            "layout_issues": []
           },
           {
-            "url": "https://abecl-ibd.com/news/",
+            "url": "https://abecl-ibd.com/menu/%E5%86%85%E7%A7%91/",
             "reason": "product_not_found",
             "doses": [],
-            "conflicts": []
+            "conflicts": [],
+            "layout_issues": []
           },
           {
-            "url": "https://abecl-ibd.com/menu/emr%EF%BC%88%E5%86%85%E8%A6%96%E9%8F%A1%E7%9A%84%E7%B2%98%E8%86%9C%E5%88%87%E9%99%A4%E8%A1%93%EF%BC%89/",
+            "url": "https://abecl-ibd.com/menu/%E5%90%84%E7%A8%AE%E6%A4%9C%E8%A8%BA/",
             "reason": "product_not_found",
             "doses": [],
-            "conflicts": []
+            "conflicts": [],
+            "layout_issues": []
           },
           {
-            "url": "https://abecl-ibd.com/menu/esd%EF%BC%88%E5%86%85%E8%A6%96%E9%8F%A1%E7%9A%84%E7%B2%98%E8%86%9C%E4%B8%8B%E5%B1%A4%E5%89%A5%E9%9B%A2%E8%A1%93%EF%BC%89/",
+            "url": "https://abecl-ibd.com/menu/%E6%B3%8C%E5%B0%BF%E5%99%A8%E7%A7%91/",
             "reason": "product_not_found",
             "doses": [],
-            "conflicts": []
+            "conflicts": [],
+            "layout_issues": []
+          },
+          {
+            "url": "https://abecl-ibd.com/menu/%E8%82%9B%E9%96%80%E5%86%85%E7%A7%91/",
+            "reason": "product_not_found",
+            "doses": [],
+            "conflicts": [],
+            "layout_issues": []
+          },
+          {
+            "url": "https://abecl-ibd.com/menu/%E6%9B%B4%E5%B9%B4%E6%9C%9F%E9%9A%9C%E5%AE%B3/",
+            "reason": "product_not_found",
+            "doses": [],
+            "conflicts": [],
+            "layout_issues": []
+          },
+          {
+            "url": "https://abecl-ibd.com/menu/%E6%B6%88%E5%8C%96%E5%99%A8%E5%86%85%E7%A7%91/",
+            "reason": "product_not_found",
+            "doses": [],
+            "conflicts": [],
+            "layout_issues": []
+          },
+          {
+            "url": "https://abecl-ibd.com/menu/%E8%85%B9%E9%83%A8%E3%82%A8%E3%82%B3%E3%83%BC/",
+            "reason": "product_not_found",
+            "doses": [],
+            "conflicts": [],
+            "layout_issues": []
+          },
+          {
+            "url": "https://abecl-ibd.com/menu/%E3%82%A2%E3%83%AC%E3%83%AB%E3%82%AE%E3%83%BC%E7%A7%91/",
+            "reason": "product_not_found",
+            "doses": [],
+            "conflicts": [],
+            "layout_issues": []
+          },
+          {
+            "url": "https://abecl-ibd.com/menu/%E7%99%BA%E7%86%B1%E3%83%BB%E5%B0%8F%E5%85%90%E6%84%9F%E6%9F%93%E7%97%87%E5%A4%96%E6%9D%A5/",
+            "reason": "product_not_found",
+            "doses": [],
+            "conflicts": [],
+            "layout_issues": []
+          },
+          {
+            "url": "https://abecl-ibd.com/menu/%E4%BA%88%E9%98%B2%E6%8E%A5%E7%A8%AE/",
+            "reason": "product_not_found",
+            "doses": [],
+            "conflicts": [],
+            "layout_issues": []
           }
         ],
-        "image_candidates": [],
-        "image_candidates_truncated": false,
-        "price_review_code": "table_format_unconfirmed"
+        "price_review_code": ""
       },
       "verified_source_host": "abecl-ibd.com",
-      "source_identity_checked_at": "2026-12-12T09:58:23+09:00",
-      "notices": []
+      "source_identity_checked_at": "2026-12-13T00:30:29+09:00",
+      "notices": [],
+      "price_history": [
+        {
+          "observed_at": "2026-12-12T09:58:23+09:00",
+          "archived_at": "2026-12-13T00:30:29+09:00",
+          "source_url": "https://abecl-ibd.com/",
+          "fields": {
+            "prices": {
+              "2.5": null,
+              "5": null,
+              "7.5": null,
+              "10": null,
+              "12.5": null,
+              "15": null
+            },
+            "price_evidence": {},
+            "price_conflicts": {},
+            "basis": "공식 가격 재확인 필요",
+            "price_source_verified_url": "https://abecl-ibd.com/"
+          }
+        }
+      ],
+      "last_checked_prices": {}
     },
     {
       "id": "national-96f52c435fb9ca",
@@ -66397,7 +66428,24 @@
       },
       "purchase_limit_pens": null,
       "verified_source_host": "nozomiclinic.jp",
-      "source_identity_checked_at": "2026-12-12T09:58:23+09:00"
+      "source_identity_checked_at": "2026-12-12T09:58:23+09:00",
+      "contact_review": {
+        "checked_at": "2026-12-13T00:30:29+09:00",
+        "pages": 2,
+        "errors": [],
+        "channels": [],
+        "product": {
+          "source": "https://www.nozomiclinic.jp/blog/post-373/",
+          "quote": "送費高騰の影響で価格を一部変更しております。 ■マンジャロ 2.5mg 1本 3900円 2本 7900円 4本 13000円 5mg 1本 6900円 2本 1"
+        },
+        "scope": "insufficient_layout",
+        "source_root": "https://www.nozomiclinic.jp/",
+        "source_checked_at": "2026-12-12T09:58:23+09:00",
+        "urls": [
+          "https://www.nozomiclinic.jp/",
+          "https://www.nozomiclinic.jp/blog/post-373/"
+        ]
+      }
     },
     {
       "id": "national-1ea71ba8ef264a",
@@ -85746,7 +85794,38 @@
       "verified_source_host": "healthmanagementclinic.com",
       "source_identity_checked_at": "2026-12-12T09:58:23+09:00",
       "notices": [],
-      "limited_supply_prices": {}
+      "limited_supply_prices": {},
+      "contact_review": {
+        "checked_at": "2026-12-13T00:30:29+09:00",
+        "pages": 3,
+        "errors": [],
+        "channels": [
+          {
+            "kind": "LINE",
+            "url": "https://lin.ee/vbF1QiV",
+            "source": "https://www.healthmanagementclinic.com/obesity/side_effect/",
+            "quote": ""
+          },
+          {
+            "kind": "LINE",
+            "url": "https://lin.ee/WNuH76K",
+            "source": "https://www.healthmanagementclinic.com/obesity/side_effect/",
+            "quote": ""
+          }
+        ],
+        "product": {
+          "source": "https://www.healthmanagementclinic.com/",
+          "quote": "WS 新着情報 MORE 2026.12.05 マンジャロに関する昨今の報道について 2026.11.30 年末年始の診療について 2026.11.30 休診のご"
+        },
+        "scope": "insufficient_layout",
+        "source_root": "https://www.healthmanagementclinic.com/",
+        "source_checked_at": "2026-12-12T09:58:23+09:00",
+        "urls": [
+          "https://www.healthmanagementclinic.com/",
+          "https://www.healthmanagementclinic.com/obesity/side_effect/",
+          "https://www.healthmanagementclinic.com/contact/"
+        ]
+      }
     },
     {
       "id": "national-761c3c2311f7ca",
@@ -93470,7 +93549,31 @@
         "reason": "government-listed website and clinic branding match"
       },
       "official_url_hint": "https://www.keiseiclinic.jp/",
-      "official_domain": "keiseiclinic.jp"
+      "official_domain": "keiseiclinic.jp",
+      "contact_review": {
+        "checked_at": "2026-12-13T00:30:29+09:00",
+        "pages": 2,
+        "errors": [],
+        "channels": [
+          {
+            "kind": "LINE",
+            "url": "https://page.line.me/546sgonn?oat__id=2907427&openQrModal=true",
+            "source": "https://www.keiseiclinic.jp/",
+            "quote": ""
+          }
+        ],
+        "product": {
+          "source": "https://www.keiseiclinic.jp/",
+          "quote": "ルエンザ予防接種について 2026.09.11 マンジャロの価格改定について 外来担当表 11月 12月 CALENDAR 泌尿器科・一般皮膚科・美容皮膚科・アレ"
+        },
+        "scope": "insufficient_layout",
+        "source_root": "https://www.keiseiclinic.jp/",
+        "source_checked_at": "2026-12-12T09:58:23+09:00",
+        "urls": [
+          "https://www.keiseiclinic.jp/",
+          "https://www.keiseiclinic.jp/glp-1/"
+        ]
+      }
     },
     {
       "id": "national-3e214d29ed83ed",
@@ -99678,14 +99781,14 @@
       "online": "unknown",
       "ship": "unknown",
       "prices": {
-        "2.5": null,
-        "5": null,
-        "7.5": null,
+        "2.5": 66000,
+        "5": 92400,
+        "7.5": 118800,
         "10": null,
         "12.5": null,
         "15": null
       },
-      "basis": "공식 가격 재확인 필요",
+      "basis": "공식 원문 용량별 판매 단위의 12펜 환산",
       "url": "https://kugayama-medical.clinic/private.html",
       "official_url_hint": "https://kugayama-medical.clinic/private.html",
       "notes": "공식 가격 재검증 완료. 처방 조건 및 일괄 구매 가능 여부 별도 확인.",
@@ -99693,9 +99796,9 @@
       "status": "active",
       "address": "東京都杉並区久我山２－２８－４　久我山ＭＣビル２Ｆ・３Ｆ",
       "channel": "공식 홈페이지 검색 → 공식 가격 검증",
-      "updated": "2026-12-10",
+      "updated": "2026-12-13",
       "discovery": "national",
-      "price_verified": false,
+      "price_verified": true,
       "identity_conflict": false,
       "mhlw_id": "1322135700169",
       "mhlw_identity_matched": true,
@@ -99706,31 +99809,77 @@
       "booking_url": "https://kugayama-medical.mdja.jp/",
       "booking_type": "booking",
       "booking_notes": "외국인/관광객 여부 미확인",
-      "booking_checked": "2026-12-12",
+      "booking_checked": "2026-12-13",
       "first_seen": "2026-11-21",
       "official_checked_at": "2026-12-02T14:00:14+09:00",
       "official_attempts": 5,
       "official_domain": "kugayama-medical.clinic",
       "official_price_audit_status": "checked",
-      "official_price_audited_at": "2026-12-12T12:33:48+09:00",
+      "official_price_audited_at": "2026-12-13T00:30:29+09:00",
       "price_integrity": "strict_v2",
-      "price_evidence": {},
+      "price_evidence": {
+        "2.5": {
+          "dose": "2.5",
+          "raw_yen": 22000,
+          "pens": 4,
+          "equivalent_12": 66000,
+          "quote": "費用(全て税込価格) | マンジャロ皮下注 2.5mg | 1か月分(1週間に1度皮下注射 4本入り) 22,000円",
+          "source_url": "https://kugayama-medical.clinic/private.html",
+          "source_type": "명시된 펜 단위",
+          "unit_label": "명시된 펜 단위",
+          "method": "4펜 약값 · 연간 48펜 단가 대조",
+          "tax": "세금 포함",
+          "review_note": "4펜 약값 · 연간 48펜 단가 대조",
+          "full_quote": "マンジャロ皮下注 2.5mg | 1か月分(1週間に1度皮下注射 4本入り) 22,000円〜12ヶ月分(1週間に1度皮下注射 48本入り) 264,000円",
+          "checked_at": "2026-12-13T00:30:29+09:00"
+        },
+        "5": {
+          "dose": "5",
+          "raw_yen": 30800,
+          "pens": 4,
+          "equivalent_12": 92400,
+          "quote": "費用(全て税込価格) | マンジャロ皮下注 5mg | 1か月分1か月分(1週間に1度皮下注射 4本入り) 30,800円",
+          "source_url": "https://kugayama-medical.clinic/private.html",
+          "source_type": "명시된 펜 단위",
+          "unit_label": "명시된 펜 단위",
+          "method": "4펜 약값 · 연간 48펜 단가 대조",
+          "tax": "세금 포함",
+          "review_note": "4펜 약값 · 연간 48펜 단가 대조",
+          "full_quote": "マンジャロ皮下注 5mg | 1か月分1か月分(1週間に1度皮下注射 4本入り) 30,800円〜12ヶ月分(1週間に1度皮下注射 48本入り) 369,600円",
+          "checked_at": "2026-12-13T00:30:29+09:00"
+        },
+        "7.5": {
+          "dose": "7.5",
+          "raw_yen": 39600,
+          "pens": 4,
+          "equivalent_12": 118800,
+          "quote": "費用(全て税込価格) | マンジャロ皮下注 7.5mg | 1か月分(1週間に1度皮下注射 4本入り) 39,600円",
+          "source_url": "https://kugayama-medical.clinic/private.html",
+          "source_type": "명시된 펜 단위",
+          "unit_label": "명시된 펜 단위",
+          "method": "4펜 약값 · 연간 48펜 단가 대조",
+          "tax": "세금 포함",
+          "review_note": "4펜 약값 · 연간 48펜 단가 대조",
+          "full_quote": "マンジャロ皮下注 7.5mg | 1か月分(1週間に1度皮下注射 4本入り) 39,600円〜12ヶ月分(1週間に1度皮下注射 48本入り) 475,200円",
+          "checked_at": "2026-12-13T00:30:29+09:00"
+        }
+      },
       "notice_channels": [
         "https://kugayama-medical.clinic/",
         "https://kugayama-medical.clinic/private.html"
       ],
-      "price_review_attempted_at": "2026-12-12T12:33:48+09:00",
+      "price_review_attempted_at": "2026-12-13T00:30:29+09:00",
       "last_checked_prices": {
         "2.5": 66000,
         "5": 92400,
         "7.5": 118800
       },
-      "price_review_pending": true,
+      "price_review_pending": false,
       "identity_verified": true,
-      "identity_checked_at": "2026-12-12T12:34:37+09:00",
+      "identity_checked_at": "2026-12-13T00:30:48+09:00",
       "partial_price_verification": false,
-      "notice_checked_at": "2026-12-12T12:33:48+09:00",
-      "website_attempted_at": "2026-12-12T12:33:48+09:00",
+      "notice_checked_at": "2026-12-13T00:30:29+09:00",
+      "website_attempted_at": "2026-12-13T00:30:29+09:00",
       "website_name_matched": true,
       "candidate_review_reason": "공식 기관 확인 완료; 가격 원문 및 판매 단위 별도 검증 대기",
       "condition_observations": [
@@ -99742,7 +99891,7 @@
           "channel": "website",
           "source_date": "",
           "checked_at": "2026-12-10T16:08:09+09:00",
-          "last_seen": "2026-12-12T12:33:48+09:00"
+          "last_seen": "2026-12-13T00:30:29+09:00"
         },
         {
           "field": "booking_url",
@@ -99752,7 +99901,7 @@
           "channel": "website",
           "source_date": "",
           "checked_at": "2026-12-10T16:08:09+09:00",
-          "last_seen": "2026-12-12T12:33:48+09:00"
+          "last_seen": "2026-12-13T00:30:29+09:00"
         },
         {
           "field": "booking_url",
@@ -99762,7 +99911,7 @@
           "channel": "website",
           "source_date": "",
           "checked_at": "2026-12-11T00:12:50+09:00",
-          "last_seen": "2026-12-12T12:33:48+09:00"
+          "last_seen": "2026-12-13T00:30:29+09:00"
         },
         {
           "field": "booking_url",
@@ -99772,7 +99921,7 @@
           "channel": "website",
           "source_date": "",
           "checked_at": "2026-12-11T00:12:50+09:00",
-          "last_seen": "2026-12-12T12:33:48+09:00"
+          "last_seen": "2026-12-13T00:30:29+09:00"
         }
       ],
       "legacy_conditions": {
@@ -99789,7 +99938,7 @@
               "channel": "website",
               "source_date": "",
               "checked_at": "2026-12-10T16:08:09+09:00",
-              "last_seen": "2026-12-12T12:33:48+09:00"
+              "last_seen": "2026-12-13T00:30:29+09:00"
             },
             {
               "field": "booking_url",
@@ -99799,7 +99948,7 @@
               "channel": "website",
               "source_date": "",
               "checked_at": "2026-12-10T16:08:09+09:00",
-              "last_seen": "2026-12-12T12:33:48+09:00"
+              "last_seen": "2026-12-13T00:30:29+09:00"
             },
             {
               "field": "booking_url",
@@ -99809,7 +99958,7 @@
               "channel": "website",
               "source_date": "",
               "checked_at": "2026-12-11T00:12:50+09:00",
-              "last_seen": "2026-12-12T12:33:48+09:00"
+              "last_seen": "2026-12-13T00:30:29+09:00"
             },
             {
               "field": "booking_url",
@@ -99819,7 +99968,7 @@
               "channel": "website",
               "source_date": "",
               "checked_at": "2026-12-11T00:12:50+09:00",
-              "last_seen": "2026-12-12T12:33:48+09:00"
+              "last_seen": "2026-12-13T00:30:29+09:00"
             }
           ],
           "conflict": false,
@@ -99829,8 +99978,8 @@
       "price_conflicts": {},
       "price_source_kind": "official_website",
       "price_source_verified_url": "https://kugayama-medical.clinic/private.html",
-      "price_review_code": "table_format_unconfirmed",
-      "price_review_reason": "판매 수량 누락 또는 복수 단위",
+      "price_review_code": "",
+      "price_review_reason": "",
       "price_history": [
         {
           "observed_at": "2026-12-10T10:08:33+09:00",
@@ -99885,21 +100034,45 @@
             },
             "basis": "독립 증거검증: 원문 단위·용량·금액 확인; 12펜 환산 근거는 price_evidence에 용량별 저장"
           }
+        },
+        {
+          "observed_at": "2026-12-12T12:33:48+09:00",
+          "archived_at": "2026-12-13T00:30:29+09:00",
+          "source_url": "https://kugayama-medical.clinic/private.html",
+          "fields": {
+            "prices": {
+              "2.5": null,
+              "5": null,
+              "7.5": null,
+              "10": null,
+              "12.5": null,
+              "15": null
+            },
+            "price_evidence": {},
+            "price_conflicts": {},
+            "basis": "공식 가격 재확인 필요",
+            "price_source_verified_url": "https://kugayama-medical.clinic/private.html"
+          }
         }
       ],
       "website_collection": {
         "url": "https://kugayama-medical.clinic/private.html",
-        "checked_at": "2026-12-12T12:33:48+09:00",
+        "checked_at": "2026-12-13T00:30:29+09:00",
         "status": "checked",
-        "extra_navigation_checked": 0,
         "page_errors": [],
         "pages_checked": 2,
         "navigation_truncated": false,
+        "navigation_remaining": 0,
+        "navigation_new_pages": null,
         "page_diagnostics": [
           {
             "url": "https://kugayama-medical.clinic/private.html",
-            "reason": "price_evidence_unresolved",
-            "doses": [],
+            "reason": "",
+            "doses": [
+              "2.5",
+              "5",
+              "7.5"
+            ],
             "conflicts": [],
             "layout_issues": []
           },
@@ -99911,12 +100084,10 @@
             "layout_issues": []
           }
         ],
-        "image_candidates": [],
-        "image_candidates_truncated": false,
-        "price_review_code": "table_format_unconfirmed"
+        "price_review_code": ""
       },
       "verified_source_host": "kugayama-medical.clinic",
-      "source_identity_checked_at": "2026-12-12T12:33:48+09:00",
+      "source_identity_checked_at": "2026-12-13T00:30:29+09:00",
       "notices": []
     },
     {
@@ -120042,7 +120213,26 @@
       },
       "verified_source_host": "natule-beauty.com",
       "source_identity_checked_at": "2026-12-12T09:58:23+09:00",
-      "notices": []
+      "notices": [],
+      "contact_review": {
+        "checked_at": "2026-12-13T00:30:29+09:00",
+        "pages": 4,
+        "errors": [],
+        "channels": [],
+        "product": {
+          "source": "https://natule-beauty.com/price/",
+          "quote": "円 にんにく注射 2,000円 ダイエット注射 マンジャロ(2.5mg) 5,000円(1シリンジ) マンジャロ(5mg) 10,000円(1シリンジ) 薬による"
+        },
+        "scope": "insufficient_layout",
+        "source_root": "https://natule-beauty.com/",
+        "source_checked_at": "2026-12-12T09:58:23+09:00",
+        "urls": [
+          "https://natule-beauty.com/",
+          "https://natule-beauty.com/price/",
+          "https://natule-beauty.com/contact/",
+          "https://natule-beauty.com/contact/"
+        ]
+      }
     },
     {
       "id": "national-456f1e52068eb3",
@@ -183691,7 +183881,24 @@
         "price_review_code": "table_format_unconfirmed"
       },
       "verified_source_host": "fukaya-clinic.com",
-      "source_identity_checked_at": "2026-12-12T09:58:23+09:00"
+      "source_identity_checked_at": "2026-12-12T09:58:23+09:00",
+      "contact_review": {
+        "checked_at": "2026-12-13T00:30:29+09:00",
+        "pages": 2,
+        "errors": [],
+        "channels": [],
+        "product": {
+          "source": "https://fukaya-clinic.com/",
+          "quote": "から 肥満症治療についてのルール変更と料金改定 マンジャロを自費で希望される方へ、減量下限の変更と料金改定(一部値下げ)を行いました。 詳細はこちら 診療時間と休"
+        },
+        "scope": "insufficient_layout",
+        "source_root": "https://fukaya-clinic.com/",
+        "source_checked_at": "2026-12-12T09:58:23+09:00",
+        "urls": [
+          "https://fukaya-clinic.com/",
+          "https://fukaya-clinic.com/ord.html"
+        ]
+      }
     },
     {
       "id": "national-802b7e457b42e5",
@@ -186193,7 +186400,31 @@
       },
       "verified_source_host": "yoshino-naika.com",
       "source_identity_checked_at": "2026-12-12T09:58:23+09:00",
-      "notices": []
+      "notices": [],
+      "contact_review": {
+        "checked_at": "2026-12-13T00:30:29+09:00",
+        "pages": 2,
+        "errors": [],
+        "channels": [
+          {
+            "kind": "LINE",
+            "url": "https://lin.ee/XqnyK22",
+            "source": "https://www.yoshino-naika.com/",
+            "quote": ""
+          }
+        ],
+        "product": {
+          "source": "https://www.yoshino-naika.com/p/53/",
+          "quote": "ば、診療時間内いつでもお電話でご相談ください。 マンジャロ2.5 1本 6,200円(税込) マンジャロ5.0 1本 9,200円(税込) マンジャロ7.5 1本"
+        },
+        "scope": "insufficient_layout",
+        "source_root": "https://www.yoshino-naika.com/",
+        "source_checked_at": "2026-12-12T09:58:23+09:00",
+        "urls": [
+          "https://www.yoshino-naika.com/",
+          "https://www.yoshino-naika.com/p/53/"
+        ]
+      }
     },
     {
       "id": "national-d530ac8cd00dfa",
@@ -192556,7 +192787,32 @@
       },
       "verified_source_host": "mmc-web.jp",
       "source_identity_checked_at": "2026-12-12T09:58:23+09:00",
-      "notices": []
+      "notices": [],
+      "contact_review": {
+        "checked_at": "2026-12-13T00:30:29+09:00",
+        "pages": 3,
+        "errors": [],
+        "channels": [
+          {
+            "kind": "LINE",
+            "url": "https://line.me/R/ti/p/@792axuon",
+            "source": "https://mmc-web.jp/",
+            "quote": ""
+          }
+        ],
+        "product": {
+          "source": "https://mmc-web.jp/",
+          "quote": "more Pick up 05 医療ダイエット「マンジャロ」 食欲をコントロールして、無理なく体重管理をサポートする医療ダイエットを続けやすい価格でご案内中! V"
+        },
+        "scope": "insufficient_layout",
+        "source_root": "https://mmc-web.jp/",
+        "source_checked_at": "2026-12-12T09:58:23+09:00",
+        "urls": [
+          "https://mmc-web.jp/",
+          "https://mmc-web.jp/news/%E5%8C%BB%E7%99%82%E3%83%80%E3%82%A4%E3%82%A8%E3%83%83%E3%83%88%E3%80%8C%E3%83%9E%E3%83%B3%E3%82%B8%E3%83%A3%E3%83%AD%E3%80%8D%E3%81%8C%EF%BC%91%E6%9C%AC3800%E5%86%86%EF%BC%88%E7%A8%8E%E8%BE%BC/",
+          "https://mmc-web.jp/contact/"
+        ]
+      }
     },
     {
       "id": "national-6680e0749485ca",
@@ -194739,7 +194995,32 @@
       "sns_collection_state": "empty",
       "verified_source_host": "lula-beauty.jp",
       "source_identity_checked_at": "2026-12-12T09:58:23+09:00",
-      "notices": []
+      "notices": [],
+      "contact_review": {
+        "checked_at": "2026-12-13T00:30:29+09:00",
+        "pages": 3,
+        "errors": [],
+        "channels": [
+          {
+            "kind": "LINE",
+            "url": "https://liff.line.me/2007098686-1qJP6jX7/landing?follow=%40798dwydv&lp=rAijeW&liff_id=2007098686-1qJP6jX7",
+            "source": "https://www.lula-beauty.jp/clinic/",
+            "quote": "LINE予約 クーポン配信中！"
+          }
+        ],
+        "product": {
+          "source": "https://www.lula-beauty.jp/lulalight-price/",
+          "quote": "収を抑える) 1錠 ¥250 (税込¥275) マンジャロ2.5mg 2週間分 2本 ¥4,773 (税込¥5,250) マンジャロ2.5mg 1ヵ月分 4本 ¥"
+        },
+        "scope": "insufficient_layout",
+        "source_root": "https://www.lula-beauty.jp/clinic/",
+        "source_checked_at": "2026-12-12T09:58:23+09:00",
+        "urls": [
+          "https://www.lula-beauty.jp/clinic/",
+          "https://www.lula-beauty.jp/lulalight-price/",
+          "https://www.lula-beauty.jp/contact/"
+        ]
+      }
     },
     {
       "id": "national-31edeca2562c3d",
@@ -199560,7 +199841,24 @@
       },
       "verified_source_host": "yao-family-cl.com",
       "source_identity_checked_at": "2026-12-12T09:58:23+09:00",
-      "notices": []
+      "notices": [],
+      "contact_review": {
+        "checked_at": "2026-12-13T00:30:29+09:00",
+        "pages": 2,
+        "errors": [],
+        "channels": [],
+        "product": {
+          "source": "https://yao-family-cl.com/medical-beauty/",
+          "quote": "い」とお考えの方にご検討いただける選択肢です。 マンジャロ マンジャロ(Mounjaro)は、2022年に米国FDA(食品医薬品局)で2型糖尿病治療薬として承認さ"
+        },
+        "scope": "insufficient_layout",
+        "source_root": "https://yao-family-cl.com/",
+        "source_checked_at": "2026-12-12T09:58:23+09:00",
+        "urls": [
+          "https://yao-family-cl.com/",
+          "https://yao-family-cl.com/medical-beauty/"
+        ]
+      }
     },
     {
       "id": "national-37c33f10d1eab3",
@@ -204540,7 +204838,24 @@
       },
       "official_url_hint": "https://kitakami-naika.com/",
       "official_domain": "kitakami-naika.com",
-      "notices": []
+      "notices": [],
+      "contact_review": {
+        "checked_at": "2026-12-13T00:30:29+09:00",
+        "pages": 2,
+        "errors": [],
+        "channels": [],
+        "product": {
+          "source": "https://kitakami-naika.com/medical-diet/",
+          "quote": "00 30,000 59,000 88,000 マンジャロ マンジャロの主な効果と注意すべき3つの副作用 マンジャロは、2型糖尿病の治療や体重管理に用いられる新し"
+        },
+        "scope": "insufficient_layout",
+        "source_root": "https://kitakami-naika.com/",
+        "source_checked_at": "2026-12-12T09:58:23+09:00",
+        "urls": [
+          "https://kitakami-naika.com/",
+          "https://kitakami-naika.com/medical-diet/"
+        ]
+      }
     },
     {
       "id": "national-9afd648951a59e",
@@ -216262,7 +216577,24 @@
         "reason": "government-listed website and clinic branding match"
       },
       "official_url_hint": "https://tiara.clinic/",
-      "official_domain": "tiara.clinic"
+      "official_domain": "tiara.clinic",
+      "contact_review": {
+        "checked_at": "2026-12-13T00:30:29+09:00",
+        "pages": 2,
+        "errors": [],
+        "channels": [],
+        "product": {
+          "source": "https://tiara.clinic/",
+          "quote": "でした。 2026 09 26 【9月30日よりマンジャロ料金変更のお知らせ】より続けやすい価格に変更になりました。詳しくは コチラ をご覧ください。 2026 "
+        },
+        "scope": "insufficient_layout",
+        "source_root": "https://tiara.clinic/",
+        "source_checked_at": "2026-12-12T09:58:23+09:00",
+        "urls": [
+          "https://tiara.clinic/",
+          "https://tiara.clinic/price/"
+        ]
+      }
     },
     {
       "id": "national-322219e5020482",
@@ -418709,7 +419041,39 @@
       },
       "official_url_hint": "https://ic-clinic-ueno.com/",
       "official_domain": "ic-clinic-ueno.com",
-      "notices": []
+      "notices": [],
+      "contact_review": {
+        "checked_at": "2026-12-13T00:30:29+09:00",
+        "pages": 4,
+        "errors": [],
+        "channels": [
+          {
+            "kind": "LINE",
+            "url": "https://lin.ee/KntSnx0",
+            "source": "https://ic-clinic-ueno.com/",
+            "quote": "LINE公式アカウント"
+          }
+        ],
+        "product": {
+          "source": "https://ic-clinic-ueno.com/en/treatment/mounjaro/",
+          "quote": "ght Loss Treatment with Mounjaro (Tirzepatide) - Atheroma, Osmidrosis & Rosacea Trea"
+        },
+        "contact": {
+          "source": "https://ic-clinic-ueno.com/ko/treatment/mounjaro/",
+          "quote": " 요금 안내 요금 안내 캠페인 정보 온라인 예약 오시는 길 원장·의사 소개 채용 정보 의사·간호사 채용 스태프 채용 기타 홈 » 진료 내용 ",
+          "kind": "다국어 예약·문의 안내",
+          "url": "https://ic-clinic-ueno.com/ko/treatment/mounjaro/"
+        },
+        "scope": "insufficient_layout",
+        "source_root": "https://ic-clinic-ueno.com/",
+        "source_checked_at": "2026-12-12T09:58:23+09:00",
+        "urls": [
+          "https://ic-clinic-ueno.com/",
+          "https://ic-clinic-ueno.com/en/treatment/mounjaro/",
+          "https://ic-clinic-ueno.com/ko/",
+          "https://ic-clinic-ueno.com/ko/treatment/mounjaro/"
+        ]
+      }
     },
     {
       "id": "national-64a3c11c814df4",
@@ -425314,7 +425678,32 @@
       },
       "official_url_hint": "https://www.tokyo-veinclinic.com/",
       "official_domain": "tokyo-veinclinic.com",
-      "notices": []
+      "notices": [],
+      "contact_review": {
+        "checked_at": "2026-12-13T00:30:29+09:00",
+        "pages": 3,
+        "errors": [],
+        "channels": [
+          {
+            "kind": "LINE",
+            "url": "https://lin.ee/bE1vbDQ",
+            "source": "https://www.tokyo-veinclinic.com/",
+            "quote": ""
+          }
+        ],
+        "product": {
+          "source": "https://www.tokyo-veinclinic.com/",
+          "quote": "RP関節注射 マンガで解説!「膝のPRP注射」 マンジャロによるメディカルダイエット 外科・内科・一般皮膚科 シャント治療 ブログ お知らせ English 電話"
+        },
+        "scope": "insufficient_layout",
+        "source_root": "https://www.tokyo-veinclinic.com/",
+        "source_checked_at": "2026-12-12T09:58:23+09:00",
+        "urls": [
+          "https://www.tokyo-veinclinic.com/",
+          "https://www.tokyo-veinclinic.com/medicalinfo/manjarodiet/",
+          "https://www.tokyo-veinclinic.com/contact/"
+        ]
+      }
     },
     {
       "id": "national-eb92bc22fda75e",
@@ -440981,7 +441370,38 @@
       },
       "verified_source_host": "utsunomiya-clinic.com",
       "source_identity_checked_at": "2026-12-12T09:58:23+09:00",
-      "notices": []
+      "notices": [],
+      "contact_review": {
+        "checked_at": "2026-12-13T00:30:29+09:00",
+        "pages": 3,
+        "errors": [],
+        "channels": [
+          {
+            "kind": "LINE",
+            "url": "https://line.me/R/ti/p/@635ehbuu?oat_content=url#~",
+            "source": "https://utsunomiya-clinic.com/",
+            "quote": "予約・問診・クリニック 公式LINEはこちら"
+          },
+          {
+            "kind": "LINE",
+            "url": "https://page.line.me/635ehbuu?oat_content=url&openQrModal=true#~",
+            "source": "https://utsunomiya-clinic.com/",
+            "quote": ""
+          }
+        ],
+        "product": {
+          "source": "https://utsunomiya-clinic.com/healthcare/manjaro/",
+          "quote": "宇都宮の肥満症治療(マンジャロ・チルゼパチド) | 宇都宮腎内科皮膚科クリニック 予約 メニュー 050-3355-7557 028-"
+        },
+        "scope": "insufficient_layout",
+        "source_root": "https://utsunomiya-clinic.com/",
+        "source_checked_at": "2026-12-12T09:58:23+09:00",
+        "urls": [
+          "https://utsunomiya-clinic.com/",
+          "https://utsunomiya-clinic.com/healthcare/manjaro/",
+          "https://utsunomiya-clinic.com/contact/"
+        ]
+      }
     },
     {
       "id": "national-08ac00f781c125",
@@ -462646,7 +463066,26 @@
       },
       "verified_source_host": "fcg.world",
       "source_identity_checked_at": "2026-12-12T09:58:23+09:00",
-      "notices": []
+      "notices": [],
+      "contact_review": {
+        "checked_at": "2026-12-13T00:30:29+09:00",
+        "pages": 4,
+        "errors": [],
+        "channels": [],
+        "product": {
+          "source": "https://fcg.world/ncbi/",
+          "quote": "ット外来で使用する薬剤 費用(税込) 在庫状況 マンジャロ皮下注2.5mg(2本) 8,800 常備 マンジャロ皮下注5mg(2本) 17,600 常備 サノレッ"
+        },
+        "scope": "insufficient_layout",
+        "source_root": "https://fcg.world/",
+        "source_checked_at": "2026-12-12T09:58:23+09:00",
+        "urls": [
+          "https://fcg.world/",
+          "https://fcg.world/ncbi/",
+          "https://fcg.world/home-visit/",
+          "https://fcg.world/access/contact/"
+        ]
+      }
     },
     {
       "id": "national-89dcb68aae2a10",
@@ -465436,7 +465875,32 @@
       },
       "verified_source_host": "shinmaebashi-sukoyaka.com",
       "source_identity_checked_at": "2026-12-12T09:58:23+09:00",
-      "notices": []
+      "notices": [],
+      "contact_review": {
+        "checked_at": "2026-12-13T00:30:29+09:00",
+        "pages": 3,
+        "errors": [],
+        "channels": [
+          {
+            "kind": "LINE",
+            "url": "https://lin.ee/EvFfL7C",
+            "source": "https://shinmaebashi-sukoyaka.com/",
+            "quote": ""
+          }
+        ],
+        "product": {
+          "source": "https://shinmaebashi-sukoyaka.com/",
+          "quote": "モニター募集 2026年10月14日 11月からマンジャロ・ウゴービの自費費用が変更になります 2026年10月4日 インフルエンザ予防接種&アンサー注射のお知ら"
+        },
+        "scope": "insufficient_layout",
+        "source_root": "https://shinmaebashi-sukoyaka.com/",
+        "source_checked_at": "2026-12-12T09:58:23+09:00",
+        "urls": [
+          "https://shinmaebashi-sukoyaka.com/",
+          "https://shinmaebashi-sukoyaka.com/news/542.html",
+          "https://shinmaebashi-sukoyaka.com/contact"
+        ]
+      }
     },
     {
       "id": "national-d83a012535e9d4",
@@ -479052,14 +479516,14 @@
       "online": "unknown",
       "ship": "unknown",
       "prices": {
-        "2.5": null,
-        "5": null,
-        "7.5": null,
-        "10": null,
-        "12.5": null,
-        "15": null
+        "2.5": 64680,
+        "5": 104280,
+        "7.5": 132000,
+        "10": 184800,
+        "12.5": 224400,
+        "15": 264000
       },
-      "basis": "공식 가격 재확인 필요",
+      "basis": "공식 원문 용량별 판매 단위의 12펜 환산",
       "url": "https://sayaka-biyou-clinic.com/mounjaro/tokyo/",
       "official_url_hint": "https://www.nishitokyo-cl.com/",
       "notes": "후생노동성 등록 기관/공개 비교 사이트 공식 URL 단서. 마운자로 취급과 가격·방문 조건은 검증 전.",
@@ -479067,9 +479531,9 @@
       "status": "candidate",
       "address": "東京都西東京市富士町４－１８－１１　フジビル１Ｆ",
       "channel": "후생노동성 공식 DB + 공개 비교 사이트",
-      "updated": "2026-11-21",
+      "updated": "2026-12-13",
       "discovery": "national",
-      "price_verified": false,
+      "price_verified": true,
       "identity_conflict": false,
       "mhlw_id": "1322139700180",
       "mhlw_identity_matched": true,
@@ -479080,7 +479544,7 @@
       "booking_url": "https://www.nishitokyo-cl.com/",
       "booking_type": "booking",
       "booking_notes": "외국인/관광객 여부 미확인",
-      "booking_checked": "2026-12-12",
+      "booking_checked": "2026-12-13",
       "first_seen": "2026-11-21",
       "official_checked_at": "2026-12-09T19:17:04+09:00",
       "official_attempts": 8,
@@ -479106,7 +479570,7 @@
       ],
       "official_domain": "nishitokyo-cl.com",
       "identity_verified": true,
-      "identity_checked_at": "2026-12-12T10:28:38+09:00",
+      "identity_checked_at": "2026-12-13T00:30:49+09:00",
       "candidate_review_reason": "공식 기관 확인 완료; 가격 원문 및 판매 단위 별도 검증 대기",
       "current_conditions": {
         "booking_url": {
@@ -479119,7 +479583,7 @@
               "channel": "website",
               "source_date": "",
               "checked_at": "2026-12-10T21:09:08+09:00",
-              "last_seen": "2026-12-12T09:58:23+09:00"
+              "last_seen": "2026-12-13T00:30:29+09:00"
             },
             {
               "field": "booking_url",
@@ -479129,7 +479593,7 @@
               "channel": "website",
               "source_date": "",
               "checked_at": "2026-12-10T21:09:08+09:00",
-              "last_seen": "2026-12-12T09:58:23+09:00"
+              "last_seen": "2026-12-13T00:30:29+09:00"
             },
             {
               "field": "booking_url",
@@ -479139,7 +479603,7 @@
               "channel": "website",
               "source_date": "",
               "checked_at": "2026-12-11T00:12:50+09:00",
-              "last_seen": "2026-12-12T09:58:23+09:00"
+              "last_seen": "2026-12-13T00:30:29+09:00"
             },
             {
               "field": "booking_url",
@@ -479149,7 +479613,7 @@
               "channel": "website",
               "source_date": "",
               "checked_at": "2026-12-11T00:12:50+09:00",
-              "last_seen": "2026-12-12T09:58:23+09:00"
+              "last_seen": "2026-12-13T00:30:29+09:00"
             },
             {
               "field": "booking_url",
@@ -479159,7 +479623,7 @@
               "channel": "website",
               "source_date": "",
               "checked_at": "2026-12-11T00:12:50+09:00",
-              "last_seen": "2026-12-12T09:58:23+09:00"
+              "last_seen": "2026-12-13T00:30:29+09:00"
             },
             {
               "field": "booking_url",
@@ -479169,56 +479633,16 @@
               "channel": "website",
               "source_date": "",
               "checked_at": "2026-12-12T09:58:23+09:00",
-              "last_seen": "2026-12-12T09:58:23+09:00"
-            },
-            {
-              "field": "booking_url",
-              "value": "https://www.nishitokyo-cl.com/",
-              "quote": "WEB予約はこちら",
-              "source_url": "https://www.nishitokyo-cl.com/news/1191/",
-              "channel": "website",
-              "source_date": "",
-              "checked_at": "2026-12-12T09:58:23+09:00",
-              "last_seen": "2026-12-12T09:58:23+09:00"
-            },
-            {
-              "field": "booking_url",
-              "value": "https://www.nishitokyo-cl.com/",
-              "quote": "WEB予約はこちら",
-              "source_url": "https://www.nishitokyo-cl.com/news/1180/",
-              "channel": "website",
-              "source_date": "",
-              "checked_at": "2026-12-12T09:58:23+09:00",
-              "last_seen": "2026-12-12T09:58:23+09:00"
-            },
-            {
-              "field": "booking_url",
-              "value": "https://www.nishitokyo-cl.com/",
-              "quote": "WEB予約はこちら",
-              "source_url": "https://www.nishitokyo-cl.com/news/1152/",
-              "channel": "website",
-              "source_date": "",
-              "checked_at": "2026-12-12T09:58:23+09:00",
-              "last_seen": "2026-12-12T09:58:23+09:00"
-            },
-            {
-              "field": "booking_url",
-              "value": "https://www.nishitokyo-cl.com/",
-              "quote": "WEB予約はこちら",
-              "source_url": "https://www.nishitokyo-cl.com/news/1142/",
-              "channel": "website",
-              "source_date": "",
-              "checked_at": "2026-12-12T09:58:23+09:00",
-              "last_seen": "2026-12-12T09:58:23+09:00"
+              "last_seen": "2026-12-13T00:30:29+09:00"
             }
           ],
           "conflict": false,
           "value": "https://www.nishitokyo-cl.com/"
         }
       },
-      "website_attempted_at": "2026-12-12T09:58:23+09:00",
+      "website_attempted_at": "2026-12-13T00:30:29+09:00",
       "website_name_matched": true,
-      "notice_checked_at": "2026-12-12T09:58:23+09:00",
+      "notice_checked_at": "2026-12-13T00:30:29+09:00",
       "condition_observations": [
         {
           "field": "booking_url",
@@ -479228,7 +479652,7 @@
           "channel": "website",
           "source_date": "",
           "checked_at": "2026-12-10T21:09:08+09:00",
-          "last_seen": "2026-12-12T09:58:23+09:00"
+          "last_seen": "2026-12-13T00:30:29+09:00"
         },
         {
           "field": "booking_url",
@@ -479238,7 +479662,7 @@
           "channel": "website",
           "source_date": "",
           "checked_at": "2026-12-10T21:09:08+09:00",
-          "last_seen": "2026-12-12T09:58:23+09:00"
+          "last_seen": "2026-12-13T00:30:29+09:00"
         },
         {
           "field": "booking_url",
@@ -479248,7 +479672,7 @@
           "channel": "website",
           "source_date": "",
           "checked_at": "2026-12-11T00:12:50+09:00",
-          "last_seen": "2026-12-12T09:58:23+09:00"
+          "last_seen": "2026-12-13T00:30:29+09:00"
         },
         {
           "field": "booking_url",
@@ -479258,7 +479682,7 @@
           "channel": "website",
           "source_date": "",
           "checked_at": "2026-12-11T00:12:50+09:00",
-          "last_seen": "2026-12-12T09:58:23+09:00"
+          "last_seen": "2026-12-13T00:30:29+09:00"
         },
         {
           "field": "booking_url",
@@ -479268,7 +479692,7 @@
           "channel": "website",
           "source_date": "",
           "checked_at": "2026-12-11T00:12:50+09:00",
-          "last_seen": "2026-12-12T09:58:23+09:00"
+          "last_seen": "2026-12-13T00:30:29+09:00"
         },
         {
           "field": "booking_url",
@@ -479278,7 +479702,7 @@
           "channel": "website",
           "source_date": "",
           "checked_at": "2026-12-12T09:58:23+09:00",
-          "last_seen": "2026-12-12T09:58:23+09:00"
+          "last_seen": "2026-12-13T00:30:29+09:00"
         },
         {
           "field": "booking_url",
@@ -479324,95 +479748,190 @@
       "legacy_conditions": {
         "booking_url": ""
       },
-      "price_evidence": {},
+      "price_evidence": {
+        "2.5": {
+          "dose": "2.5",
+          "raw_yen": 4900,
+          "pens": 1,
+          "equivalent_12": 64680,
+          "quote": "マンジャロ®(チルゼパチド)による自由診療の肥満治療 | 価格(税別) | ※2本単位での販売となります。 | 料金(1本あたり) | 2.5mg | 4,900円",
+          "source_url": "https://www.nishitokyo-cl.com/wegovy/",
+          "source_type": "명시된 펜 단위",
+          "unit_label": "명시된 펜 단위",
+          "method": "세전 약값 · 소비세 10% 가산 추정",
+          "tax": "세전 가격에 소비세 10% 가산",
+          "review_note": "세전 약값 · 소비세 10% 가산 추정",
+          "checked_at": "2026-12-13T00:30:29+09:00"
+        },
+        "5": {
+          "dose": "5",
+          "raw_yen": 7900,
+          "pens": 1,
+          "equivalent_12": 104280,
+          "quote": "マンジャロ®(チルゼパチド)による自由診療の肥満治療 | 価格(税別) | ※2本単位での販売となります。 | 料金(1本あたり) | 5.0mg | 7,900円",
+          "source_url": "https://www.nishitokyo-cl.com/wegovy/",
+          "source_type": "명시된 펜 단위",
+          "unit_label": "명시된 펜 단위",
+          "method": "세전 약값 · 소비세 10% 가산 추정",
+          "tax": "세전 가격에 소비세 10% 가산",
+          "review_note": "세전 약값 · 소비세 10% 가산 추정",
+          "checked_at": "2026-12-13T00:30:29+09:00"
+        },
+        "7.5": {
+          "dose": "7.5",
+          "raw_yen": 10000,
+          "pens": 1,
+          "equivalent_12": 132000,
+          "quote": "マンジャロ®(チルゼパチド)による自由診療の肥満治療 | 価格(税別) | ※2本単位での販売となります。 | 料金(1本あたり) | 7.5mg | 10,000円",
+          "source_url": "https://www.nishitokyo-cl.com/wegovy/",
+          "source_type": "명시된 펜 단위",
+          "unit_label": "명시된 펜 단위",
+          "method": "세전 약값 · 소비세 10% 가산 추정",
+          "tax": "세전 가격에 소비세 10% 가산",
+          "review_note": "세전 약값 · 소비세 10% 가산 추정",
+          "checked_at": "2026-12-13T00:30:29+09:00"
+        },
+        "10": {
+          "dose": "10",
+          "raw_yen": 14000,
+          "pens": 1,
+          "equivalent_12": 184800,
+          "quote": "マンジャロ®(チルゼパチド)による自由診療の肥満治療 | 価格(税別) | ※2本単位での販売となります。 | 料金(1本あたり) | 10.0mg | 14,000円",
+          "source_url": "https://www.nishitokyo-cl.com/wegovy/",
+          "source_type": "명시된 펜 단위",
+          "unit_label": "명시된 펜 단위",
+          "method": "세전 약값 · 소비세 10% 가산 추정",
+          "tax": "세전 가격에 소비세 10% 가산",
+          "review_note": "세전 약값 · 소비세 10% 가산 추정",
+          "checked_at": "2026-12-13T00:30:29+09:00"
+        },
+        "12.5": {
+          "dose": "12.5",
+          "raw_yen": 17000,
+          "pens": 1,
+          "equivalent_12": 224400,
+          "quote": "マンジャロ®(チルゼパチド)による自由診療の肥満治療 | 価格(税別) | ※2本単位での販売となります。 | 料金(1本あたり) | 12.5mg | 17,000円",
+          "source_url": "https://www.nishitokyo-cl.com/wegovy/",
+          "source_type": "명시된 펜 단위",
+          "unit_label": "명시된 펜 단위",
+          "method": "세전 약값 · 소비세 10% 가산 추정",
+          "tax": "세전 가격에 소비세 10% 가산",
+          "review_note": "세전 약값 · 소비세 10% 가산 추정",
+          "checked_at": "2026-12-13T00:30:29+09:00"
+        },
+        "15": {
+          "dose": "15",
+          "raw_yen": 20000,
+          "pens": 1,
+          "equivalent_12": 264000,
+          "quote": "マンジャロ®(チルゼパチド)による自由診療の肥満治療 | 価格(税別) | ※2本単位での販売となります。 | 料金(1本あたり) | 15.0mg | 20,000円",
+          "source_url": "https://www.nishitokyo-cl.com/wegovy/",
+          "source_type": "명시된 펜 단위",
+          "unit_label": "명시된 펜 단위",
+          "method": "세전 약값 · 소비세 10% 가산 추정",
+          "tax": "세전 가격에 소비세 10% 가산",
+          "review_note": "세전 약값 · 소비세 10% 가산 추정",
+          "checked_at": "2026-12-13T00:30:29+09:00"
+        }
+      },
       "price_integrity": "strict_v2",
       "official_price_audit_status": "checked",
-      "price_review_pending": true,
+      "price_review_pending": false,
       "price_conflicts": {},
-      "price_review_attempted_at": "2026-12-12T09:58:23+09:00",
-      "official_price_audited_at": "2026-12-12T09:58:23+09:00",
+      "price_review_attempted_at": "2026-12-13T00:30:29+09:00",
+      "official_price_audited_at": "2026-12-13T00:30:29+09:00",
       "partial_price_verification": false,
       "price_source_kind": "official_website",
-      "price_source_verified_url": "https://www.nishitokyo-cl.com/",
-      "price_review_code": "table_format_unconfirmed",
-      "price_review_reason": "약명·용량·금액 단서는 있으나 가격/판매 단위 연결 미확인",
+      "price_source_verified_url": "https://www.nishitokyo-cl.com/wegovy/",
+      "price_review_code": "",
+      "price_review_reason": "",
       "website_collection": {
         "url": "https://www.nishitokyo-cl.com/",
-        "checked_at": "2026-12-12T09:58:23+09:00",
+        "checked_at": "2026-12-13T00:30:29+09:00",
         "status": "checked",
-        "extra_navigation_checked": 6,
         "page_errors": [],
-        "pages_checked": 10,
+        "pages_checked": 6,
         "navigation_truncated": false,
+        "navigation_remaining": 0,
+        "navigation_new_pages": null,
         "page_diagnostics": [
           {
             "url": "https://www.nishitokyo-cl.com/",
             "reason": "product_not_found",
             "doses": [],
-            "conflicts": []
+            "conflicts": [],
+            "layout_issues": []
+          },
+          {
+            "url": "https://www.nishitokyo-cl.com/wegovy/",
+            "reason": "",
+            "doses": [
+              "10",
+              "12.5",
+              "15",
+              "2.5",
+              "5",
+              "7.5"
+            ],
+            "conflicts": [],
+            "layout_issues": []
           },
           {
             "url": "https://www.nishitokyo-cl.com/news/",
             "reason": "product_not_found",
             "doses": [],
-            "conflicts": []
+            "conflicts": [],
+            "layout_issues": []
           },
           {
             "url": "https://www.nishitokyo-cl.com/vaccination/",
             "reason": "product_not_found",
             "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://www.nishitokyo-cl.com/medical/",
-            "reason": "product_not_found",
-            "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://www.nishitokyo-cl.com/wegovy/",
-            "reason": "price_evidence_unresolved",
-            "doses": [],
-            "conflicts": []
+            "conflicts": [],
+            "layout_issues": []
           },
           {
             "url": "https://www.nishitokyo-cl.com/obesity/",
             "reason": "price_not_found",
             "doses": [],
-            "conflicts": []
+            "conflicts": [],
+            "layout_issues": []
           },
           {
-            "url": "https://www.nishitokyo-cl.com/news/1191/",
+            "url": "https://www.nishitokyo-cl.com/medical/",
             "reason": "product_not_found",
             "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://www.nishitokyo-cl.com/news/1180/",
-            "reason": "product_not_found",
-            "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://www.nishitokyo-cl.com/news/1152/",
-            "reason": "product_not_found",
-            "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://www.nishitokyo-cl.com/news/1142/",
-            "reason": "product_not_found",
-            "doses": [],
-            "conflicts": []
+            "conflicts": [],
+            "layout_issues": []
           }
         ],
-        "image_candidates": [],
-        "image_candidates_truncated": false,
-        "price_review_code": "table_format_unconfirmed"
+        "price_review_code": ""
       },
       "verified_source_host": "nishitokyo-cl.com",
-      "source_identity_checked_at": "2026-12-12T09:58:23+09:00",
-      "notices": []
+      "source_identity_checked_at": "2026-12-13T00:30:29+09:00",
+      "notices": [],
+      "price_history": [
+        {
+          "observed_at": "2026-12-12T09:58:23+09:00",
+          "archived_at": "2026-12-13T00:30:29+09:00",
+          "source_url": "https://www.nishitokyo-cl.com/",
+          "fields": {
+            "prices": {
+              "2.5": null,
+              "5": null,
+              "7.5": null,
+              "10": null,
+              "12.5": null,
+              "15": null
+            },
+            "price_evidence": {},
+            "price_conflicts": {},
+            "basis": "공식 가격 재확인 필요",
+            "price_source_verified_url": "https://www.nishitokyo-cl.com/"
+          }
+        }
+      ],
+      "last_checked_prices": {}
     },
     {
       "id": "national-b9b3b74c51f362",
@@ -480004,14 +480523,14 @@
       "online": "unknown",
       "ship": "unknown",
       "prices": {
-        "2.5": null,
-        "5": null,
-        "7.5": null,
-        "10": null,
+        "2.5": 59400,
+        "5": 112200,
+        "7.5": 141900,
+        "10": 184800,
         "12.5": null,
         "15": null
       },
-      "basis": "공식 가격 재확인 필요",
+      "basis": "공식 원문 용량별 판매 단위의 12펜 환산",
       "url": "https://umeda1010.com/items.html#medicaldiet",
       "official_url_hint": "https://umeda1010.com/items.html#medicaldiet",
       "notes": "처방 중단 판단이 아니라 가격 자동검증 보류. 실제 공식 판매표는 개별 확인 필요.",
@@ -480019,9 +480538,9 @@
       "status": "candidate",
       "address": "大阪府大阪市北区曽根崎２丁目６番２号ＳＴ曽根崎ビル２階",
       "channel": "전국 공개 자료 발견 → 공식 홈페이지 가격 검증",
-      "updated": "2026-12-10",
+      "updated": "2026-12-13",
       "discovery": "national",
-      "price_verified": false,
+      "price_verified": true,
       "identity_conflict": false,
       "mhlw_id": "2722270167630",
       "mhlw_identity_matched": true,
@@ -480038,28 +480557,85 @@
       "official_attempts": 8,
       "official_domain": "umeda1010.com",
       "official_price_audit_status": "checked",
-      "official_price_audited_at": "2026-12-12T09:58:23+09:00",
+      "official_price_audited_at": "2026-12-13T00:30:29+09:00",
       "price_integrity": "strict_v2",
-      "price_evidence": {},
+      "price_evidence": {
+        "2.5": {
+          "dose": "2.5",
+          "raw_yen": 18000,
+          "pens": 4,
+          "equivalent_12": 59400,
+          "quote": "マンジャロ 2.5mg | 4本 18,000 円(税抜)",
+          "source_url": "https://umeda1010.com/items.html#medicaldiet",
+          "source_type": "명시된 펜 단위",
+          "unit_label": "명시된 펜 단위",
+          "method": "세전 약값 · 소비세 10% 가산 추정",
+          "tax": "세전 가격에 소비세 10% 가산",
+          "review_note": "세전 약값 · 소비세 10% 가산 추정",
+          "checked_at": "2026-12-13T00:30:29+09:00"
+        },
+        "5": {
+          "dose": "5",
+          "raw_yen": 34000,
+          "pens": 4,
+          "equivalent_12": 112200,
+          "quote": "マンジャロ 5mg | 4本 34,000 円(税抜)",
+          "source_url": "https://umeda1010.com/items.html#medicaldiet",
+          "source_type": "명시된 펜 단위",
+          "unit_label": "명시된 펜 단위",
+          "method": "세전 약값 · 소비세 10% 가산 추정",
+          "tax": "세전 가격에 소비세 10% 가산",
+          "review_note": "세전 약값 · 소비세 10% 가산 추정",
+          "checked_at": "2026-12-13T00:30:29+09:00"
+        },
+        "7.5": {
+          "dose": "7.5",
+          "raw_yen": 43000,
+          "pens": 4,
+          "equivalent_12": 141900,
+          "quote": "マンジャロ 7.5mg | 4本 43,000 円(税抜)",
+          "source_url": "https://umeda1010.com/items.html#medicaldiet",
+          "source_type": "명시된 펜 단위",
+          "unit_label": "명시된 펜 단위",
+          "method": "세전 약값 · 소비세 10% 가산 추정",
+          "tax": "세전 가격에 소비세 10% 가산",
+          "review_note": "세전 약값 · 소비세 10% 가산 추정",
+          "checked_at": "2026-12-13T00:30:29+09:00"
+        },
+        "10": {
+          "dose": "10",
+          "raw_yen": 56000,
+          "pens": 4,
+          "equivalent_12": 184800,
+          "quote": "マンジャロ 10mg | 4本 56,000 円(税抜)",
+          "source_url": "https://umeda1010.com/items.html#medicaldiet",
+          "source_type": "명시된 펜 단위",
+          "unit_label": "명시된 펜 단위",
+          "method": "세전 약값 · 소비세 10% 가산 추정",
+          "tax": "세전 가격에 소비세 10% 가산",
+          "review_note": "세전 약값 · 소비세 10% 가산 추정",
+          "checked_at": "2026-12-13T00:30:29+09:00"
+        }
+      },
       "notice_channels": [
         "https://umeda1010.com/",
         "https://umeda1010.com/items.html",
         "https://umeda1010.com/items.html#medicaldiet",
         "https://umeda1010.com/news.html"
       ],
-      "price_review_attempted_at": "2026-12-12T09:58:23+09:00",
+      "price_review_attempted_at": "2026-12-13T00:30:29+09:00",
       "last_checked_prices": {
         "5": 112200,
         "10": 184800,
         "2.5": 59400,
         "7.5": 141900
       },
-      "price_review_pending": true,
+      "price_review_pending": false,
       "identity_verified": true,
-      "identity_checked_at": "2026-12-12T10:39:12+09:00",
+      "identity_checked_at": "2026-12-13T00:30:49+09:00",
       "partial_price_verification": false,
-      "price_review_reason": "약명·용량·금액 단서는 있으나 가격/판매 단위 연결 미확인",
-      "price_review_code": "table_format_unconfirmed",
+      "price_review_reason": "",
+      "price_review_code": "",
       "previously_price_verified": true,
       "last_price_evidence": {
         "5": {
@@ -480113,54 +480689,81 @@
       },
       "candidate_review_reason": "공식 기관 확인 완료; 가격 원문 및 판매 단위 별도 검증 대기",
       "current_conditions": {},
-      "website_attempted_at": "2026-12-12T09:58:23+09:00",
+      "website_attempted_at": "2026-12-13T00:30:29+09:00",
       "website_name_matched": true,
-      "notice_checked_at": "2026-12-12T09:58:23+09:00",
+      "notice_checked_at": "2026-12-13T00:30:29+09:00",
       "condition_observations": [],
       "price_conflicts": {},
       "price_source_kind": "official_website",
       "price_source_verified_url": "https://umeda1010.com/items.html#medicaldiet",
       "website_collection": {
         "url": "https://umeda1010.com/items.html#medicaldiet",
-        "checked_at": "2026-12-12T09:58:23+09:00",
+        "checked_at": "2026-12-13T00:30:29+09:00",
         "status": "checked",
-        "extra_navigation_checked": 1,
         "page_errors": [],
-        "pages_checked": 4,
+        "pages_checked": 3,
         "navigation_truncated": false,
+        "navigation_remaining": 0,
+        "navigation_new_pages": null,
         "page_diagnostics": [
           {
             "url": "https://umeda1010.com/items.html#medicaldiet",
-            "reason": "price_evidence_unresolved",
-            "doses": [],
-            "conflicts": []
+            "reason": "",
+            "doses": [
+              "10",
+              "2.5",
+              "5",
+              "7.5"
+            ],
+            "conflicts": [],
+            "layout_issues": []
+          },
+          {
+            "url": "https://umeda1010.com/items.html",
+            "reason": "",
+            "doses": [
+              "10",
+              "2.5",
+              "5",
+              "7.5"
+            ],
+            "conflicts": [],
+            "layout_issues": []
           },
           {
             "url": "https://umeda1010.com/",
             "reason": "product_not_found",
             "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://umeda1010.com/items.html",
-            "reason": "price_evidence_unresolved",
-            "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://umeda1010.com/news.html",
-            "reason": "product_not_found",
-            "doses": [],
-            "conflicts": []
+            "conflicts": [],
+            "layout_issues": []
           }
         ],
-        "image_candidates": [],
-        "image_candidates_truncated": false,
-        "price_review_code": "table_format_unconfirmed"
+        "price_review_code": ""
       },
       "verified_source_host": "umeda1010.com",
-      "source_identity_checked_at": "2026-12-12T09:58:23+09:00",
-      "notices": []
+      "source_identity_checked_at": "2026-12-13T00:30:29+09:00",
+      "notices": [],
+      "price_history": [
+        {
+          "observed_at": "2026-12-12T09:58:23+09:00",
+          "archived_at": "2026-12-13T00:30:29+09:00",
+          "source_url": "https://umeda1010.com/items.html#medicaldiet",
+          "fields": {
+            "prices": {
+              "2.5": null,
+              "5": null,
+              "7.5": null,
+              "10": null,
+              "12.5": null,
+              "15": null
+            },
+            "price_evidence": {},
+            "price_conflicts": {},
+            "basis": "공식 가격 재확인 필요",
+            "price_source_verified_url": "https://umeda1010.com/items.html#medicaldiet"
+          }
+        }
+      ]
     },
     {
       "id": "national-3ea82882877d86",
@@ -488176,7 +488779,24 @@
       },
       "verified_source_host": "m-tsuda.com",
       "source_identity_checked_at": "2026-12-12T09:58:23+09:00",
-      "notices": []
+      "notices": [],
+      "contact_review": {
+        "checked_at": "2026-12-13T00:30:29+09:00",
+        "pages": 2,
+        "errors": [],
+        "channels": [],
+        "product": {
+          "source": "https://m-tsuda.com/",
+          "quote": "金・注意点をご確認ください。 体重管理のご相談 マンジャロによる メディカルダイエット 対象はBMI27以上で、糖尿病ではない方です。 治療の内容、料金、副作用を"
+        },
+        "scope": "insufficient_layout",
+        "source_root": "https://m-tsuda.com/",
+        "source_checked_at": "2026-12-12T09:58:23+09:00",
+        "urls": [
+          "https://m-tsuda.com/",
+          "https://m-tsuda.com/medical-diet/"
+        ]
+      }
     },
     {
       "id": "national-a9fef5049a3cdb",
@@ -501591,7 +502211,23 @@
       },
       "verified_source_host": "naka-hifuka.com",
       "source_identity_checked_at": "2026-12-12T09:58:23+09:00",
-      "notices": []
+      "notices": [],
+      "contact_review": {
+        "checked_at": "2026-12-13T00:30:29+09:00",
+        "pages": 1,
+        "errors": [],
+        "channels": [],
+        "product": {
+          "source": "https://naka-hifuka.com/price/",
+          "quote": "g 30錠剤 ¥26,000(¥28,600) マンジャロ注射 2.5mg 1本 ¥6,000(¥6,600) 4本 ¥20,000(¥22,000) 5mg 1"
+        },
+        "scope": "insufficient_layout",
+        "source_root": "https://naka-hifuka.com/price/",
+        "source_checked_at": "2026-12-12T09:58:23+09:00",
+        "urls": [
+          "https://naka-hifuka.com/price/"
+        ]
+      }
     },
     {
       "id": "national-7a94f90480bd5b",
@@ -545143,7 +545779,40 @@
         "price_review_code": "table_format_unconfirmed"
       },
       "verified_source_host": "kobayashi-naika.clinic",
-      "source_identity_checked_at": "2026-12-12T09:58:23+09:00"
+      "source_identity_checked_at": "2026-12-12T09:58:23+09:00",
+      "contact_review": {
+        "checked_at": "2026-12-13T00:30:29+09:00",
+        "pages": 5,
+        "errors": [],
+        "channels": [
+          {
+            "kind": "LINE",
+            "url": "https://liff.line.me/2005821240-VbBQvXJ7/landing?follow=%40690tgivx&lp=yQl4mw&liff_id=2005821240-VbBQvXJ7",
+            "source": "https://kobayashi-naika.clinic/",
+            "quote": ""
+          },
+          {
+            "kind": "LINE",
+            "url": "https://line.me/R/ti/p/@000hqmav",
+            "source": "https://kobayashi-naika.clinic/",
+            "quote": ""
+          }
+        ],
+        "product": {
+          "source": "https://kobayashi-naika.clinic/",
+          "quote": "開始しました 2026/09/12[お知らせ] マンジャロの価格改定を行いました(こばクリ自由診療オンライン) 2026/04/22[お知らせ] 小学館から院長の"
+        },
+        "scope": "insufficient_layout",
+        "source_root": "https://kobayashi-naika.clinic/",
+        "source_checked_at": "2026-12-12T09:58:23+09:00",
+        "urls": [
+          "https://kobayashi-naika.clinic/",
+          "https://kobayashi-naika.clinic/ownpaidmedicaltreatment/obesity/medicaldiet",
+          "https://kobayashi-naika.clinic/contact/forms/guide",
+          "https://kobayashi-naika.clinic/contact/travelclinic/form",
+          "https://kobayashi-naika.clinic/contact/clinic/soudan/form"
+        ]
+      }
     },
     {
       "id": "national-11aef30667fd69",
@@ -545528,6 +546197,29 @@
       "notices": [],
       "legacy_conditions": {
         "fees": "미확인"
+      },
+      "contact_review": {
+        "checked_at": "2026-12-13T00:30:29+09:00",
+        "pages": 1,
+        "errors": [],
+        "channels": [
+          {
+            "kind": "LINE",
+            "url": "https://lin.ee/UQcrQF7",
+            "source": "https://shimizu-cl-ohashi.com/obesity",
+            "quote": "LINE追加(予約)"
+          }
+        ],
+        "product": {
+          "source": "https://shimizu-cl-ohashi.com/obesity",
+          "quote": "ます。 【2】GLP-1/GIP 受容体作動薬「マンジャロ」にも対応 当院では、最新の肥満治療薬として注目されている「マンジャロ」(GLP-1/GIP受容体作動薬"
+        },
+        "scope": "insufficient_layout",
+        "source_root": "https://shimizu-cl-ohashi.com/obesity",
+        "source_checked_at": "2026-12-12T09:58:23+09:00",
+        "urls": [
+          "https://shimizu-cl-ohashi.com/obesity"
+        ]
       }
     },
     {
@@ -583180,7 +583872,45 @@
           "checked_at": "2026-12-12T09:58:23+09:00"
         }
       },
-      "purchase_limit_pens": 12
+      "purchase_limit_pens": 12,
+      "contact_review": {
+        "checked_at": "2026-12-13T00:30:29+09:00",
+        "pages": 4,
+        "errors": [],
+        "channels": [
+          {
+            "kind": "LINE",
+            "url": "https://liff.line.me/2006366591-Lq6k2KlW/landing?follow=%40870qmcxf&lp=LSUQJk&liff_id=2006366591-Lq6k2KlW",
+            "source": "https://pcr.luna-dr.com/lp/anti-aging/",
+            "quote": "マンジャロオンライン予約はこちら"
+          },
+          {
+            "kind": "LINE",
+            "url": "https://liff.line.me/2006366591-Lq6k2KlW/landing?follow=%40870qmcxf&lp=GQzBZI&liff_id=2006366591-Lq6k2KlW",
+            "source": "https://pcr.luna-dr.com/ueno/column/lp/medical-diet-ueno-ko/",
+            "quote": "리벨서스를 원하시는 분은 가와사키원으로 문의해 주세요."
+          }
+        ],
+        "product": {
+          "source": "https://pcr.luna-dr.com/ueno/column/lp/medical-diet-ueno/",
+          "quote": "マンジャロ医療ダイエット/川崎検査クリニック上野院 日本語 English 简体中文 한국어 Tiếng Việt"
+        },
+        "contact": {
+          "kind": "LINE",
+          "url": "https://liff.line.me/2006366591-Lq6k2KlW/landing?follow=%40870qmcxf&lp=LSUQJk&liff_id=2006366591-Lq6k2KlW",
+          "source": "https://pcr.luna-dr.com/lp/mounjaro-online-ko/",
+          "quote": "마운자로 온라인 진료 예약(LINE, 일본어)"
+        },
+        "scope": "insufficient_layout",
+        "source_root": "https://pcr.luna-dr.com/ueno/column/lp/medical-diet-ueno/",
+        "source_checked_at": "2026-12-12T09:58:23+09:00",
+        "urls": [
+          "https://pcr.luna-dr.com/ueno/column/lp/medical-diet-ueno/",
+          "https://pcr.luna-dr.com/lp/anti-aging/",
+          "https://pcr.luna-dr.com/lp/mounjaro-online-ko/",
+          "https://pcr.luna-dr.com/ueno/column/lp/medical-diet-ueno-ko/"
+        ]
+      }
     },
     {
       "id": "national-0c7cedc472e0f1",
