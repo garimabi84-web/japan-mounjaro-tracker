@@ -7,7 +7,7 @@ from price_integrity import DOSES, published_price
 from concurrent.futures import ThreadPoolExecutor
 import requests
 from official_navigation import safe_link
-from multilingual_pack_tables import structured_offers
+from scoped_tariffs import tariff_offers
 from tracker_scan import CATALOG, ROOT, now, run, save, fetch_page, website, official_host, UA
 
 LAYOUT_CODES={'table_format_unconfirmed','conflict','unresolved','price_evidence_unresolved'}
@@ -66,8 +66,10 @@ def probe(row):
         for i,link in enumerate(links,1):
             try:
                 url,_,doc=fetch_page(session,link,official_host(link))
-                if next(structured_offers(doc,url,{}),None):
-                    return dict(id=row['id'],attempted=i,failed=failed,match=True)
+                for node in doc.select('script,style,template,noscript,[hidden],[aria-hidden=true],del,s'):
+                    node.decompose()
+                if next(tariff_offers(doc,url),None):
+                    return dict(id=row['id'],attempted=i,failed=failed,match=True,url=url)
             except (requests.RequestException,ValueError):
                 failed+=1
     return dict(id=row['id'],attempted=len(links),failed=failed,match=False)
@@ -85,9 +87,16 @@ def main():
     cat=json.loads(CATALOG.read_text())
     rows=cat['clinics']
     probes=[]
-    wanted=review_targets(cat)
-    if os.getenv('PRICE_REVIEW_SCOPE')=='layouts':
-        wanted=current_layout_targets(rows)
+    if os.getenv('PRICE_REVIEW_SCOPE','layouts')=='layouts':
+        from price_integrity import public_catalog
+        public=public_catalog(cat)['clinics']
+        backlog=current_layout_targets(public)
+        with ThreadPoolExecutor(max_workers=8) as pool:
+            probes=list(pool.map(probe,[r for r in public if r['id'] in backlog]))
+        wanted={p['id'] for p in probes if p['match']}
+        print('Screened',len(probes),'layouts, matched',len(wanted),flush=True)
+    else:
+        wanted=review_targets(cat)
     before=deepcopy(rows)
     baseline=prices(rows)
     actual=active_targets(wanted,cat)
@@ -95,7 +104,7 @@ def main():
            and not r.get('price_verified')]
     if {r['id'] for r in batch}!=wanted:raise RuntimeError('Review target mismatch')
     print('Phase three:',len(wanted),'original targets;',len(batch),'unresolved active targets',flush=True)
-    results=run(rows,batch,at)
+    results=run(rows,batch,at,review_urls={p['id']:p['url'] for p in probes if p['match']})
     if Counter(r['id'] for r in batch)!=Counter(i for r in results for i in r['clinic_ids']):
         raise RuntimeError('Phase three coverage mismatch')
     done={r['id'] for r in batch}
@@ -114,7 +123,7 @@ def main():
     entries.extend(results)
     monitor.write_text('window.__PRICE_WATCH__ = '+json.dumps(dict(ran_at=at,sources=entries,summary=Counter(r['status'] for r in entries)),ensure_ascii=False)+';\n')
     recovered=sorted({i for i,d in after.keys()-baseline.keys()})
-    report=dict(ran_at=at,phase='price_layouts',original_targets=len(wanted),probes=probes,
+    report=dict(ran_at=at,phase='price_layouts',original_targets=len(probes) or len(wanted),probes=probes,
                 recovered_clinic_ids=recovered,added_dose_count=len(after.keys()-baseline.keys()),
                 active_targets=len(actual),attempted=len(batch),verified=sum(bool(r['verified_doses']) for r in results),
                 by_dose={d:sum(d in r['verified_doses'] for r in results) for d in DOSES},

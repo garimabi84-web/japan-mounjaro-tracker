@@ -12,6 +12,7 @@ from strict_price_parser import extract_with_evidence
 from pack_layouts import explicit_rows, prepare
 from price_explicit_recovery import recover_explicit
 from multilingual_pack_tables import multilingual_pack_offers, structured_offers
+from scoped_tariffs import tariff_offers
 
 def table_offers(soup, url, at):
     page = clean(soup.get_text(' ', strip=True))
@@ -142,6 +143,8 @@ def read_prices(html, url, at, mode='', shared=False):
             if breakdown[2]>at[:10]:
                 return {},{},dict(reason='향후 예약에 적용되는 가격')
             extra.extend(dict(e,source_date=breakdown[2]) for e in breakdown[1].values())
+        if not prices and not proof and not extra and not diag.get("conflicts"):
+            extra.extend(tariff_offers(soup,url))
     # Prefer a directly quoted 12-pack over extrapolating smaller packs.
     # Equal-size disagreements are genuine alternatives, not last-write-wins.
     grouped=defaultdict(list)

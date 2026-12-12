@@ -178,7 +178,7 @@ def price_diagnosis(parsed, pages, truncated=False):
     if any(r=='price_not_found' for r in reasons):return 'price_not_found','확인한 공식 페이지에서 가격·용량 표기를 찾지 못함'
     return 'product_not_found','확인한 공식 페이지에서 마운자로 원문을 찾지 못함'
 
-def collect(row, at, shared, owners):
+def collect(row, at, shared, owners, review_url=None):
     from clinic_notices import inspect_page
     source=website(row)
     row['website_attempted_at']=at
@@ -269,6 +269,8 @@ def collect(row, at, shared, owners):
         last=row.get('website_collection') or {}
         previous={d['url'] for d in last.get('page_diagnostics',[]) if d.get('url')} if last.get('navigation_truncated') else set()
         remembered=[e['url'] for e in REGISTRY.get(row['id'],{}).get('price_pages',[]) if official_host(e['url'])==root]
+        if review_url and safe_link(url,review_url)==review_url:
+            remembered.append(review_url)
         remembered+=sorted({e['source_url'] for e in row.get('price_evidence',{}).values()
                             if e.get('source_type')!='공식 이미지 OCR' and e.get('source_url') and official_host(e['source_url'])==root})
         links=list(dict.fromkeys(u for u in remembered+links if u!=url))
@@ -495,7 +497,7 @@ def store_prices(row,prices,proof,conflicts,by_dose,url,at,conflict_proofs=None)
         row['last_checked_prices']={**row.get('last_checked_prices',{}),**old}
         row['updated']=at[:10]
 
-def run(rows,batch,at):
+def run(rows,batch,at,review_urls=None):
     scopes=scoped_entries(rows,website)
     owners=defaultdict(set)
     for c in rows:
@@ -509,7 +511,7 @@ def run(rows,batch,at):
                 report=dict(clinic_ids=[row['id']],name=row['name'],url=website(row),checked_at=at,
                             status='unresolved',error='공통 URL의 지점별 가격 적용 범위 미확인')
             else:
-                report=collect(trial,at,scopes.get(row['id'])=='route',owners)
+                report=collect(trial,at,scopes.get(row['id'])=='route',owners,(review_urls or {}).get(row['id']))
         except Exception as exc:
             # Keep other clinics in the batch runnable and discard partial parser writes.
             trial=deepcopy(row)
