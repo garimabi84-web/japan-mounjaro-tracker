@@ -38,6 +38,8 @@ def main():
                     for group in ('normal','inquiry','recovery','weekly','archive','all'):
                         ctx.locator('#management').select_option('' if group=='normal' else group)
                         expected=len(groups) if group=='all' else groups.count(group)
+                        summary=ctx.locator('#review-summary').inner_text()
+                        assert sum(map(int,re.findall(r'(\d+)곳',summary)))==expected,(group,summary)
                         assert ctx.locator('#summary').inner_text().startswith(f'검색 결과 {expected}건'),group
                     ctx.locator('#resetfilters').click()
                     assert ctx.locator('#management').input_value()==''
