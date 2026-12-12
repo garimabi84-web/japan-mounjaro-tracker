@@ -120,6 +120,12 @@ def main():
     rows=cat['clinics']
     probes=[]
     scope=os.getenv('PRICE_REVIEW_SCOPE','layouts')
+    # Automatic parser releases prioritise the reviewed pack backlog.
+    # Manual layout checks still cover all unresolved rows.
+    if 'PRICE_REVIEW_SCOPE' not in os.environ and os.getenv('GITHUB_EVENT_NAME')=='push':
+        last=ROOT/'phase3_price_audit.json'
+        if last.exists() and json.loads(last.read_text()).get('phase')=='price_layouts':
+            scope='packs'
     if scope=='dynamic':
         from price_integrity import public_catalog
         missing=[r for r in public_catalog(cat)['clinics'] if r.get('price_review_code')=='price_not_found'
@@ -128,12 +134,21 @@ def main():
             probes=list(pool.map(missing_probe,missing))
         wanted={p['id'] for p in probes if p['match']}
         print('Screened',len(probes),'unpriced clinics, matched',len(wanted),flush=True)
-    elif scope=='layouts':
+    elif scope in ('layouts','packs'):
         from price_integrity import public_catalog
         public=public_catalog(cat)['clinics']
         backlog=current_layout_targets(public)
         # Revisit extracted but unpublished packs first.
         pending=[r for r in public if r['id'] in backlog]
+        if scope=='packs':
+            from layout_review import load_reviews, matching_review
+            observations=load_reviews(ROOT/'data/layout_observations.csv')
+            priority=[r for r in pending if (item:=matching_review(r,observations))
+                     and item['category']=='판매가·수량 후보']
+            if priority or os.getenv('PRICE_REVIEW_SCOPE')=='packs':
+                pending=priority
+            else:
+                scope='layouts'
         pending.sort(key=lambda r:not any(p.get('doses') for p in r.get('website_collection',{}).get('page_diagnostics',[])))
         with ThreadPoolExecutor(max_workers=8) as pool:
             probes=list(pool.map(probe,pending))
@@ -167,7 +182,7 @@ def main():
     entries.extend(results)
     monitor.write_text('window.__PRICE_WATCH__ = '+json.dumps(dict(ran_at=at,sources=entries,summary=Counter(r['status'] for r in entries)),ensure_ascii=False)+';\n')
     recovered=sorted({i for i,d in after.keys()-baseline.keys()})
-    report=dict(ran_at=at,phase='dynamic_tariffs' if scope=='dynamic' else 'price_layouts',original_targets=len(probes) or len(wanted),probes=probes,
+    report=dict(ran_at=at,phase={'dynamic':'dynamic_tariffs','packs':'reviewed_packs'}.get(scope,'price_layouts'),original_targets=len(probes) or len(wanted),probes=probes,
                 recovered_clinic_ids=recovered,added_dose_count=len(after.keys()-baseline.keys()),
                 active_targets=len(actual),attempted=len(batch),verified=sum(bool(r['verified_doses']) for r in results),
                 by_dose={d:sum(d in r['verified_doses'] for r in results) for d in DOSES},

@@ -48,12 +48,16 @@ def table_rows(table,url):
     prev=table.find_previous_sibling()
     if prev and len(text(prev))<65 and not MONEY.search(text(prev)) and bad(text(prev)):return
     if any(c.get('colspan','1')!='1' and MONEY.search(text(c)) and not text(c).startswith('※') for c in table.select('td,th')):return
-    if table.find('thead') and bad(text(table.thead)):return
+    if table.find('thead') and bad(text(table.thead)):
+        if head==['お薬','容量','価格','1ヶ月分の 価格の目安','用量','備考'] and not table.caption:
+            yield from estimate_rows(rows,url)
+        return
     caption=text(table.caption)
     near=caption if NAME.fullmatch(caption) else local_name(table)
     if caption and not NAME.fullmatch(caption):return
 
     if OTHER.search(text(table)):near=''
+    yield from detailed_rows(rows,near,url)
     # The preceding unit subheading must belong to a named product section.
     h=table.find_previous(HEADINGS)
     parent_title=text(h.find_previous(HEADINGS)) if h else ''
@@ -264,6 +268,224 @@ def runs(doc,url):
                 elif not label or not STRENGTH.match(line):break
                 yield from pairs(line,label+' '+header[1]+' 税込',url)
 
+
+# A heading supplies only the product and pack. Each price must still
+# belong to one complete row, without crossing an intervening label.
+PACK_TITLE=re.compile(r'(マンジャロ|Mounjaro)\s*(?:代)?\s*(\(?\s*(?:1[ヵかヶカ]月分[・ ]*)?\(?[124]本\)?(?:\(1[ヵかヶカ]月分\))?\)?)\s*:?$',re.I)
+MONTH_TITLE=re.compile(r'(マンジャロ|Mounjaro)\(週1回\s*皮下注射\)/1[ヵかヶカ]月あたり',re.I)
+ROW=re.compile(STRENGTH.pattern+r'\s*:?\s*('+MONEY.pattern+r'(?:\s*\(税込み?\))?)、?',re.I)
+
+
+def consecutive(node):
+    for sibling in node.next_siblings:
+        if not sibling.name:
+            if sibling.strip():break
+            continue
+        if not safe(sibling):break
+        yield sibling
+
+
+def shared_rows(label,lines,url):
+    match=PACK_TITLE.fullmatch(label)
+    count=units(match[2]) if match else 4 if MONTH_TITLE.fullmatch(label) else None
+    if not count:return
+    entries=[]
+    for line in lines:
+        m=ROW.fullmatch(line)
+        if not m:
+            if STRENGTH.match(line):return
+            break
+        price=value(m[2],count)
+        if not price or dose(m) in {e['dose'] for e in entries}:return
+        entries.append(offer(dose(m),count,price,label+' | '+line,url,'공통 판매 단위와 용량별 행'))
+    if len(entries)>=2:yield from entries
+
+
+def aligned(label,strengths,counts,amounts,url):
+    if not 2<=len(strengths)<=6 or not len(strengths)==len(counts)==len(amounts):return
+    out={}
+    for strength,count,amount in zip(strengths,counts,amounts):
+        m=STRENGTH.fullmatch(strength)
+        n=units(count)
+        if not m or not n or dose(m) in out or not MONEY.match(amount):return
+        raw=value(amount,n)
+        if not raw:return
+        out[dose(m)]=offer(dose(m),n,raw,' | '.join([label,strength,count,amount]),url,'용량·수량·가격 열 대조')
+    yield from out.values()
+
+
+def card_rates(doc,url):
+    for token in doc.find_all(string=BRAND):
+        node=token.parent
+        if len(token)>110 or not safe(node) or node.find_parent('table'):continue
+        label=text(node)
+        if len(label)>350 or bad(text(node.find_previous(HEADINGS))):continue
+        previous=text(node.find_previous_sibling())
+        if len(previous)<50 and bad(previous):continue
+        if PACK_TITLE.fullmatch(label) or MONTH_TITLE.fullmatch(label):
+            yield from shared_rows(label,(text(s) for s in consecutive(node)),url)
+            sibling=next(consecutive(node),None)
+            if sibling and label.endswith('(1本)'):
+                single=text(sibling)
+                if re.search(r'【購入は\s*1箱\(2本入\)単位\s*からとなります】$',single):
+                    yield from shared_rows(label,single.split('【')[0].strip().split('/'),url)
+        if node.name in ('li','p') and PACK_TITLE.fullmatch(clean(token)):
+            yield from shared_rows(clean(token),(text(s) for s in consecutive(token)),url)
+        if node.name in ('strong','b','span') and node.parent.name in ('p','li'):
+            m=STRENGTH.search(label)
+            if m and PACK_TITLE.fullmatch(label[:m.start()].strip()) and not node.find_previous_sibling():
+                prefix=' '.join(str(x) for x in node.previous_siblings)
+                if not prefix.strip():
+                    yield from shared_rows(label[:m.start()].strip(),[label[m.start():]]+
+                                           [text(s) for s in consecutive(node)],url)
+        if not NAME.fullmatch(label):continue
+        while node.parent and node.parent.name not in ('body','html','[document]') and text(node.parent)==label:
+            node=node.parent
+        nxt=next(consecutive(node),None)
+        if not nxt:continue
+        # A description between the title and a compact list is admissible
+        # only within the same product card, with no competing prices or doses.
+        container=node.parent
+        if not node.find_previous_sibling() and len(text(container))<600 and safe(container) and not container.find(string=lambda s:s.strip() and s.parent==container):
+            block=text(container)
+            if not risky(block) and not re.search(r'ゼップバウンド|ウゴービ|リベルサス|オゼンピック',block):
+                listing=next((s for s in consecutive(node) if MONEY.search(text(s)) or STRENGTH.search(text(s))),None)
+                if listing:
+                    lines=[text(p).lstrip('・') for p in listing.find_all(recursive=False)]
+                    if len(lines)>=2 and all(re.fullmatch(STRENGTH.pattern+r'\s*\d+本\s*'+MONEY.pattern+r'(?:\(税込\))?',s,re.I) for s in lines):
+                        for line in lines:yield from pairs(line,label,url)
+        # Column-oriented cards have one div per column and one child per cell.
+        if not text(nxt).startswith('用量') and nxt.name!='hr':continue
+        for grid_node in [nxt,*nxt.select('div')]:
+            if not grid_node.find(string=re.compile('用量')):continue
+            columns=[s for s in grid_node.find_all(recursive=False) if text(s)]
+            if len(columns)!=6 or [text(s) for s in columns[:3]]!=['用量','1ヶ月分の本数','料金(月額)']:continue
+            if text(grid_node)!=text(nxt):continue
+            data=[[text(c) for c in col.find_all(recursive=False)] for col in columns[3:]]
+            if all(v=='4本' for v in data[1]):yield from aligned(label,*data,url)
+        if nxt.name=='hr':
+            wrapper=next(consecutive(nxt),None)
+            table=wrapper.find('table') if wrapper else None
+            if not table or table.find_previous(string=lambda x:x.strip()) is not token or table.find('caption'):continue
+            rows=grid(table)
+            if len(rows)==2 and not table.select_one('[colspan]') and len(rows[0])==len(rows[1]) and rows[0][0]==rows[1][0] and table.select_one('[rowspan="2"]'):
+                rows[1]=rows[1][1:]
+            if len(rows)==2 and len(rows[0])==len(rows[1])+1 and not table.select_one('[colspan]'):
+                yield from aligned(label,rows[0][1:],[rows[0][0]]*len(rows[1]),rows[1],url)
+
+
+def detailed_rows(rows,near,url):
+    head=rows[0]
+    if head in (['薬剤','内容','料金(税込)'],['薬剤','内容','料金']):
+        for row in rows[1:]:
+            if len(row)!=3:continue
+            label,description,prices=row
+            if not SINGLE.fullmatch(label) or risky(description) or STRENGTH.search(description) or MONEY.search(description):continue
+            if re.fullmatch(r'(?:\s*\d+本\s*'+MONEY.pattern+r')+',prices):
+                yield from pairs(label+' '+prices,head[-1],url)
+    if near and len(head)==2 and '本数' in head[0] and head[1]=='価格':
+        for row in rows[1:]:
+            if len(row)!=2:continue
+            m=re.fullmatch(STRENGTH.pattern+r'\s*[×x]\s*(\d+本)',row[0],re.I)
+            tax=re.fullmatch('('+MONEY.pattern+r')/(週|月)\(税込('+MONEY.pattern+r')\)',row[1])
+            if not m or not tax:continue
+            n=units(m[2])
+            if n!={'週':1,'月':4}[tax[2]]:continue
+            raw=value(tax[1]+' (税込'+tax[3]+')',n)
+            if raw:yield offer(dose(m),n,raw,' | '.join([near,*row]),url,'표시 기간·펜 수·세후 금액 대조')
+    section=''
+    for row in rows:
+        if len(set(row))==1:
+            section=row[0] if NAME.fullmatch(row[0]) else ''
+        elif section:
+            if len(row)!=2 or not re.fullmatch(STRENGTH.pattern+r'\s+\d[ヶかカヵ]月分',row[0],re.I):
+                section=''
+            else:
+                yield from pairs(' '.join(row),section,url)
+
+
+def estimate_rows(rows,url):
+    # Use the explicit sale column, never the neighbouring monthly estimate.
+    head=rows[0]
+    if head==['お薬','容量','価格','1ヶ月分の 価格の目安','用量','備考']:
+        for row in rows[1:]:
+            if len(row)==6 and NAME.fullmatch(row[0]) and not risky(row[5]) and re.fullmatch(STRENGTH.pattern+r'\(1本\)',row[1],re.I):
+                yield from pairs(row[1]+' '+row[2],row[0],url)
+
+
+def checked_totals(doc,url):
+    for cell in doc.select('td'):
+        line=text(cell)
+        if not line.startswith('・マンジャロ') or not safe(cell) or bad(text(cell.find_previous(HEADINGS))):continue
+        if risky(line) or bad(text(cell.find_parent('table'))):continue
+        for part in line.split('・')[1:]:
+            m=re.fullmatch(SINGLE.pattern+r'\s*[x×](\d+本)\s*=\s*('+MONEY.pattern+r')\(税込み?\)\s*1本あたり('+MONEY.pattern+r')\(税込み?\)',re.sub(r'(?<=mg)x(?=\d)', '×',part.strip(),flags=re.I),re.I)
+            if not m:continue
+            n=units(m[2])
+            raw=value(m[3],n)
+            unit=value(m[4],1)
+            if n and unit and raw==unit*n:
+                yield dict(offer(dose(m),n,raw,m[0].split('1本あたり')[0].strip(),url,'총액과 펜당 금액 대조'),matched_pack_quote=part)
+    for dt in doc.select('dt'):
+        if not SINGLE.match(text(dt)) or not safe(dt.parent) or bad(text(dt.find_previous(HEADINGS))):continue
+        if re.fullmatch(SINGLE.pattern+r'\(4本\)30日',text(dt),re.I):
+            dd=next(consecutive(dt),None)
+            if dd and dd.name=='dd':
+                # Some sites leave dd open before the next dt. Retain all
+                # text up to that boundary, including restrictions.
+                chunks=[]
+                for child in dd.children:
+                    if child.name=='dt':break
+                    chunks.append(text(child) if child.name else str(child))
+                amount=clean(' '.join(chunks))
+                if MONEY.fullmatch(amount) and value(amount,4):
+                    yield offer(dose(SINGLE.match(text(dt))),4,value(amount,4),text(dt)+' | '+amount,url,'30일분 명시 펜 수')
+        m=re.fullmatch(SINGLE.pattern+r'\s*\(1本('+MONEY.pattern+r')\)',text(dt),re.I)
+        if not m:continue
+        dd=next(consecutive(dt),None)
+        if not dd or dd.name!='dd':continue
+        p=re.fullmatch(r'(1[ヶかカヵ]月分\(4本\))\s*('+MONEY.pattern+r'(?:\(税込\))?)',text(dd))
+        if p and value(m[2],1) and value(p[2],4)==4*value(m[2],1):
+            yield dict(offer(dose(m),4,value(p[2],4),text(dt).split('(')[0]+' | '+text(dd),url,'월 총액과 펜당 금액 대조'),matched_pack_quote=text(dt.parent))
+
+
+
+def labelled_lists(doc,url):
+    for node in doc.select('p,li'):
+        if not BRAND.search(node.get_text()) or not safe(node):continue
+        label=text(node)
+        heading=text(node.find_previous(HEADINGS))
+        if node.name=='li' and node.contents and not node.contents[0].name:
+            prefix=clean(node.contents[0])
+            # A general section can discuss estimated treatment duration.
+            # Require a separate exact drug-cost heading for the local list.
+            if (PACK_TITLE.fullmatch(prefix) and text(node.parent.find_previous_sibling())=='お薬代(税込)'
+                    and not bad(heading.replace('治療期間の目安',''))):
+                yield from shared_rows(prefix,(text(s) for s in consecutive(node.contents[0])),url)
+        if bad(heading):continue
+        if NAME.fullmatch(label.lstrip('・')):
+            for index,sibling in enumerate(consecutive(node)):
+                line=text(sibling)
+                if index>12 or sibling.name!='p':break
+                if not line:continue
+                if not MONEY.search(line) and re.match(r'※?\s*(用量|減量効果)',line) and not re.search(r'限定|初回|保険|割引|定期|税抜|税別',line):continue
+                match=re.fullmatch(STRENGTH.pattern+r'\s*(\d+\s*本):('+MONEY.pattern+r'\(税込\))',line,re.I)
+                if not match:break
+                yield from explicit(label+' '+match[0][:match.start(2)].strip(),match[2],match[3],url,'판매 단위가 붙은 용량별 목록')
+        if node.name=='p' and 'キット' in label and '税込' in heading:
+            for part in label.split('・'):
+                m=re.fullmatch(r'(マンジャロ皮下注\(週に\s*1\s*回、自己注射\))\s*(.+?)(?:\s*※\s*診察料、血液検査費用等が.*)?',part.strip())
+                if not m:continue
+                segments=re.split(r'(?=\s+(?:2\.5|5(?:\.0)?|7\.5|10(?:\.0)?|12\.5|15(?:\.0)?)\s*mg注)',m[2])
+                for segment in segments:
+                    strength=STRENGTH.match(segment.strip())
+                    if not strength:continue
+                    rest=segment.strip()[strength.end():]
+                    if not re.fullmatch(r'注(?:\s*'+MONEY.pattern+r'\(\s*\d+\s*キット\))+',rest):continue
+                    for price,count in re.findall('('+MONEY.pattern+r')\(\s*(\d+\s*キット)\)',rest):
+                        yield from explicit(m[1]+' '+strength[0],count,price,url,'금액 뒤 키트 수량 대조')
+
+
 def linked_offers(doc,url):
     seen=set()
     def candidates():
@@ -271,6 +493,9 @@ def linked_offers(doc,url):
             yield from table_rows(table,url)
         yield from blocks(doc,url)
         yield from runs(doc,url)
+        yield from card_rates(doc,url)
+        yield from labelled_lists(doc,url)
+        yield from checked_totals(doc,url)
     for ev in candidates():
         key=ev['dose'],ev['pens'],ev['raw_yen'],ev['quote']
         if key not in seen:
@@ -287,17 +512,22 @@ def isolate_verified_packs(doc,url,prices,proof):
     pending={d for d,e in proof.items() if not valid(d,e)}
     if not pending:return
     compact=lambda s:re.sub(r'[\s|]+','',clean(s))
-    for table in doc.select('table'):
-        for entry in table_rows(table,url):
-            d=entry['dose']
-            if d not in pending or not entry.get('matched_pack_quote'):continue
-            old=proof[d]
-            if any(old.get(k)!=entry[k] for k in ('raw_yen','pens','equivalent_12','source_url')):continue
-            original=compact(old.get('quote',''))
-            if compact(entry['matched_pack_quote']) not in original:continue
-            if not all(compact(part) in original for part in entry['quote'].split('|')):continue
-            narrow=dict(old,quote=entry['quote'],method=entry['method'],
-                        matched_pack_quote=entry['matched_pack_quote'])
-            if valid(d,narrow):
-                proof[d]=narrow
-                pending.remove(d)
+    def matched():
+        yield from checked_totals(doc,url)
+        for table in doc.select('table'):
+            yield from table_rows(table,url)
+    for entry in matched():
+        d=entry['dose']
+        if d not in pending or not entry.get('matched_pack_quote'):continue
+        old=proof[d]
+        if any(old.get(k)!=entry[k] for k in ('raw_yen','pens','equivalent_12','source_url')):continue
+        original=compact(old.get('quote',''))
+        if entry['method']=='월 총액과 펜당 금액 대조':
+            original=compact(old.get('full_quote') or old.get('quote',''))
+        if compact(entry['matched_pack_quote']) not in original:continue
+        if not all(compact(part) in original for part in entry['quote'].split('|')):continue
+        narrow=dict(old,quote=entry['quote'],method=entry['method'],
+                    matched_pack_quote=entry['matched_pack_quote'])
+        if valid(d,narrow):
+            proof[d]=narrow
+            pending.remove(d)
