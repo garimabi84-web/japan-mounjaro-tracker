@@ -57898,14 +57898,14 @@
       "online": "unknown",
       "ship": "unknown",
       "prices": {
-        "2.5": null,
-        "5": null,
-        "7.5": null,
-        "10": null,
-        "12.5": null,
+        "2.5": 54000,
+        "5": 90000,
+        "7.5": 123000,
+        "10": 147000,
+        "12.5": 171000,
         "15": null
       },
-      "basis": "공식 가격 재확인 필요",
+      "basis": "공식 원문 용량별 판매 단위의 12펜 환산",
       "url": "https://sayaka-biyou-clinic.com/mounjaro/tokyo/",
       "official_url_hint": "https://akitsu.itsu-cli.com/",
       "notes": "후생노동성 등록 기관/공개 비교 사이트 공식 URL 단서. 마운자로 취급과 가격·방문 조건은 검증 전.",
@@ -57913,9 +57913,9 @@
       "status": "candidate",
       "address": "東京都清瀬市野塩５－２９９－４",
       "channel": "후생노동성 공식 DB + 공개 비교 사이트",
-      "updated": "2026-11-21",
+      "updated": "2026-12-12",
       "discovery": "national",
-      "price_verified": false,
+      "price_verified": true,
       "identity_conflict": false,
       "mhlw_id": "1321314721155",
       "mhlw_identity_matched": true,
@@ -57964,7 +57964,7 @@
       ],
       "official_domain": "akitsu.itsu-cli.com",
       "identity_verified": true,
-      "identity_checked_at": "2026-12-12T10:30:23+09:00",
+      "identity_checked_at": "2026-12-12T23:26:40+09:00",
       "candidate_review_reason": "공식 기관 확인 완료; 가격 원문 및 판매 단위 별도 검증 대기",
       "current_conditions": {
         "fees": {
@@ -57977,16 +57977,16 @@
               "channel": "website",
               "source_date": "",
               "checked_at": "2026-12-11T00:12:50+09:00",
-              "last_seen": "2026-12-12T09:58:23+09:00"
+              "last_seen": "2026-12-12T23:26:19+09:00"
             }
           ],
           "conflict": false,
           "value": "マンジャロ | ※送料(冷所発送):1,000円"
         }
       },
-      "website_attempted_at": "2026-12-12T09:58:23+09:00",
+      "website_attempted_at": "2026-12-12T23:26:19+09:00",
       "website_name_matched": true,
-      "notice_checked_at": "2026-12-12T09:58:23+09:00",
+      "notice_checked_at": "2026-12-12T23:26:19+09:00",
       "condition_observations": [
         {
           "field": "fees",
@@ -57996,256 +57996,181 @@
           "channel": "website",
           "source_date": "",
           "checked_at": "2026-12-11T00:12:50+09:00",
-          "last_seen": "2026-12-12T09:58:23+09:00"
+          "last_seen": "2026-12-12T23:26:19+09:00"
         }
       ],
-      "price_evidence": {},
+      "price_evidence": {
+        "2.5": {
+          "dose": "2.5",
+          "raw_yen": 18000,
+          "pens": 4,
+          "equivalent_12": 54000,
+          "quote": "マンジャロ 2.5mg | 単回 購入 | 1ヶ月 | 18,000円",
+          "source_url": "https://akitsu.itsu-cli.com/online-self-pay/",
+          "source_type": "명시된 펜 단위",
+          "unit_label": "명시된 펜 단위",
+          "method": "단회 구매 · 초회 행사와 정기배송 제외",
+          "tax": "원문 확인",
+          "review_note": "단회 구매 · 초회 행사와 정기배송 제외",
+          "checked_at": "2026-12-12T23:26:19+09:00"
+        },
+        "5": {
+          "dose": "5",
+          "raw_yen": 30000,
+          "pens": 4,
+          "equivalent_12": 90000,
+          "quote": "マンジャロ 5mg | 単回 購入 | 1ヶ月 | 30,000円",
+          "source_url": "https://akitsu.itsu-cli.com/online-self-pay/",
+          "source_type": "명시된 펜 단위",
+          "unit_label": "명시된 펜 단위",
+          "method": "단회 구매 · 초회 행사와 정기배송 제외",
+          "tax": "원문 확인",
+          "review_note": "단회 구매 · 초회 행사와 정기배송 제외",
+          "checked_at": "2026-12-12T23:26:19+09:00"
+        },
+        "7.5": {
+          "dose": "7.5",
+          "raw_yen": 41000,
+          "pens": 4,
+          "equivalent_12": 123000,
+          "quote": "マンジャロ 7.5mg | 単回 購入 | 1ヶ月 | 41,000円",
+          "source_url": "https://akitsu.itsu-cli.com/online-self-pay/",
+          "source_type": "명시된 펜 단위",
+          "unit_label": "명시된 펜 단위",
+          "method": "단회 구매 · 초회 행사와 정기배송 제외",
+          "tax": "원문 확인",
+          "review_note": "단회 구매 · 초회 행사와 정기배송 제외",
+          "checked_at": "2026-12-12T23:26:19+09:00"
+        },
+        "10": {
+          "dose": "10",
+          "raw_yen": 49000,
+          "pens": 4,
+          "equivalent_12": 147000,
+          "quote": "マンジャロ 10mg | 単回 購入 | 1ヶ月 | 49,000円",
+          "source_url": "https://akitsu.itsu-cli.com/online-self-pay/",
+          "source_type": "명시된 펜 단위",
+          "unit_label": "명시된 펜 단위",
+          "method": "단회 구매 · 초회 행사와 정기배송 제외",
+          "tax": "원문 확인",
+          "review_note": "단회 구매 · 초회 행사와 정기배송 제외",
+          "checked_at": "2026-12-12T23:26:19+09:00"
+        },
+        "12.5": {
+          "dose": "12.5",
+          "raw_yen": 57000,
+          "pens": 4,
+          "equivalent_12": 171000,
+          "quote": "マンジャロ 12.5mg | 単回 購入 | 1ヶ月 | 57,000円",
+          "source_url": "https://akitsu.itsu-cli.com/online-self-pay/",
+          "source_type": "명시된 펜 단위",
+          "unit_label": "명시된 펜 단위",
+          "method": "단회 구매 · 초회 행사와 정기배송 제외",
+          "tax": "원문 확인",
+          "review_note": "단회 구매 · 초회 행사와 정기배송 제외",
+          "checked_at": "2026-12-12T23:26:19+09:00"
+        }
+      },
       "price_integrity": "strict_v2",
       "official_price_audit_status": "checked",
-      "price_review_pending": true,
+      "price_review_pending": false,
       "price_conflicts": {},
-      "price_review_attempted_at": "2026-12-12T09:58:23+09:00",
-      "official_price_audited_at": "2026-12-12T09:58:23+09:00",
+      "price_review_attempted_at": "2026-12-12T23:26:19+09:00",
+      "official_price_audited_at": "2026-12-12T23:26:19+09:00",
       "partial_price_verification": false,
       "price_source_kind": "official_website",
-      "price_source_verified_url": "https://akitsu.itsu-cli.com/",
-      "price_review_code": "table_format_unconfirmed",
-      "price_review_reason": "약명·용량·금액 단서는 있으나 가격/판매 단위 연결 미확인",
+      "price_source_verified_url": "https://akitsu.itsu-cli.com/online-self-pay/",
+      "price_review_code": "",
+      "price_review_reason": "",
       "website_collection": {
         "url": "https://akitsu.itsu-cli.com/",
-        "checked_at": "2026-12-12T09:58:23+09:00",
+        "checked_at": "2026-12-12T23:26:19+09:00",
         "status": "checked",
-        "extra_navigation_checked": 36,
-        "page_errors": [
-          {
-            "url": "https://akitsu.itsu-cli.com/menu/oral/",
-            "error": "404 Client Error: Not Found for url: https://akitsu.itsu-cli.com/menu/oral/"
-          },
-          {
-            "url": "https://akitsu.itsu-cli.com/menu/root/",
-            "error": "404 Client Error: Not Found for url: https://akitsu.itsu-cli.com/menu/root/"
-          },
-          {
-            "url": "https://akitsu.itsu-cli.com/menu/child/",
-            "error": "404 Client Error: Not Found for url: https://akitsu.itsu-cli.com/menu/child/"
-          },
-          {
-            "url": "https://akitsu.itsu-cli.com/menu/visit/",
-            "error": "404 Client Error: Not Found for url: https://akitsu.itsu-cli.com/menu/visit/"
-          },
-          {
-            "url": "https://akitsu.itsu-cli.com/menu/cavity/",
-            "error": "404 Client Error: Not Found for url: https://akitsu.itsu-cli.com/menu/cavity/"
-          },
-          {
-            "url": "https://akitsu.itsu-cli.com/menu/wisdom/",
-            "error": "404 Client Error: Not Found for url: https://akitsu.itsu-cli.com/menu/wisdom/"
-          },
-          {
-            "url": "https://akitsu.itsu-cli.com/menu/implant/",
-            "error": "404 Client Error: Not Found for url: https://akitsu.itsu-cli.com/menu/implant/"
-          },
-          {
-            "url": "https://akitsu.itsu-cli.com/menu/dentures/",
-            "error": "404 Client Error: Not Found for url: https://akitsu.itsu-cli.com/menu/dentures/"
-          },
-          {
-            "url": "https://akitsu.itsu-cli.com/menu/grinding/",
-            "error": "404 Client Error: Not Found for url: https://akitsu.itsu-cli.com/menu/grinding/"
-          },
-          {
-            "url": "https://akitsu.itsu-cli.com/menu/aesthetic/",
-            "error": "404 Client Error: Not Found for url: https://akitsu.itsu-cli.com/menu/aesthetic/"
-          },
-          {
-            "url": "https://akitsu.itsu-cli.com/menu/whitening/",
-            "error": "404 Client Error: Not Found for url: https://akitsu.itsu-cli.com/menu/whitening/"
-          },
-          {
-            "url": "https://akitsu.itsu-cli.com/menu/mouthpiece/",
-            "error": "404 Client Error: Not Found for url: https://akitsu.itsu-cli.com/menu/mouthpiece/"
-          },
-          {
-            "url": "https://akitsu.itsu-cli.com/menu/preventive/",
-            "error": "404 Client Error: Not Found for url: https://akitsu.itsu-cli.com/menu/preventive/"
-          },
-          {
-            "url": "https://akitsu.itsu-cli.com/menu/periodontal/",
-            "error": "404 Client Error: Not Found for url: https://akitsu.itsu-cli.com/menu/periodontal/"
-          },
-          {
-            "url": "https://akitsu.itsu-cli.com/menu/orthodontics/",
-            "error": "404 Client Error: Not Found for url: https://akitsu.itsu-cli.com/menu/orthodontics/"
-          },
-          {
-            "url": "https://akitsu.itsu-cli.com/menu/child-orthodontics/",
-            "error": "404 Client Error: Not Found for url: https://akitsu.itsu-cli.com/menu/child-orthodontics/"
-          }
-        ],
-        "pages_checked": 24,
-        "navigation_truncated": true,
+        "page_errors": [],
+        "pages_checked": 6,
+        "navigation_truncated": false,
+        "navigation_remaining": 0,
+        "navigation_new_pages": 0,
         "page_diagnostics": [
           {
             "url": "https://akitsu.itsu-cli.com/",
             "reason": "product_not_found",
             "doses": [],
-            "conflicts": []
+            "conflicts": [],
+            "layout_issues": []
           },
           {
-            "url": "https://akitsu.itsu-cli.com/price/",
-            "reason": "product_not_found",
-            "doses": [],
-            "conflicts": []
+            "url": "https://akitsu.itsu-cli.com/online-self-pay/",
+            "reason": "",
+            "doses": [
+              "10",
+              "12.5",
+              "2.5",
+              "5",
+              "7.5"
+            ],
+            "conflicts": [],
+            "layout_issues": []
           },
           {
             "url": "https://akitsu.itsu-cli.com/menu/selfpay/",
             "reason": "product_not_found",
             "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://akitsu.itsu-cli.com/online-self-pay/",
-            "reason": "price_evidence_unresolved",
-            "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://akitsu.itsu-cli.com/menu/",
-            "reason": "product_not_found",
-            "doses": [],
-            "conflicts": []
+            "conflicts": [],
+            "layout_issues": []
           },
           {
             "url": "https://akitsu.itsu-cli.com/menu/optional-vaccination/",
             "reason": "product_not_found",
             "doses": [],
-            "conflicts": []
+            "conflicts": [],
+            "layout_issues": []
           },
           {
-            "url": "https://akitsu.itsu-cli.com/news/",
+            "url": "https://akitsu.itsu-cli.com/price/",
             "reason": "product_not_found",
             "doses": [],
-            "conflicts": []
+            "conflicts": [],
+            "layout_issues": []
           },
           {
-            "url": "https://akitsu.itsu-cli.com/news/%E3%82%A4%E3%83%B3%E3%83%95%E3%83%AB%E3%82%A8%E3%83%B3%E3%82%B6%E3%83%AF%E3%82%AF%E3%83%81%E3%83%B3%E8%87%AA%E8%B2%BB%E6%8E%A5%E7%A8%AE%E3%81%AE%E5%85%88%E8%A1%8C%E9%96%8B%E5%A7%8B%E3%81%AE%E3%81%8A/",
+            "url": "https://akitsu.itsu-cli.com/menu/",
             "reason": "product_not_found",
             "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://akitsu.itsu-cli.com/news/%E5%B9%B4%E6%9C%AB%E5%B9%B4%E5%A7%8B%E3%81%AE%E8%A8%BA%E7%99%82/",
-            "reason": "product_not_found",
-            "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://akitsu.itsu-cli.com/news/2026%E5%B9%B4%E5%BA%A6-%E3%82%A4%E3%83%B3%E3%83%95%E3%83%AB%E3%82%A8%E3%83%B3%E3%82%B6%E3%83%AF%E3%82%AF%E3%83%81%E3%83%B3-%E5%85%AC%E8%B2%BB%E5%8A%A9%E6%88%90%E9%96%8B%E5%A7%8B%E3%81%AE%E3%81%8A/",
-            "reason": "product_not_found",
-            "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://akitsu.itsu-cli.com/news/2026%E5%B9%B4%E5%BA%A6-%E6%96%B0%E5%9E%8B%E3%82%B3%E3%83%AD%E3%83%8A%E3%83%AF%E3%82%AF%E3%83%81%E3%83%B3-%E5%85%AC%E8%B2%BB%E5%8A%A9%E6%88%90%E9%96%8B%E5%A7%8B%E3%81%AE%E3%81%8A%E7%9F%A5%E3%82%89/",
-            "reason": "product_not_found",
-            "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://akitsu.itsu-cli.com/news/2025/12/",
-            "reason": "product_not_found",
-            "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://akitsu.itsu-cli.com/news/2026/04/",
-            "reason": "product_not_found",
-            "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://akitsu.itsu-cli.com/news/%E8%87%AA%E8%B2%BB%E3%83%AF%E3%82%AF%E3%83%81%E3%83%B3%E3%81%AE%E4%BE%A1%E6%A0%BC%E5%A4%89%E6%9B%B4%E3%81%AE%E3%81%8A%E7%9F%A5%E3%82%89%E3%81%9B/",
-            "reason": "product_not_found",
-            "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://akitsu.itsu-cli.com/news/2026/05/",
-            "reason": "product_not_found",
-            "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://akitsu.itsu-cli.com/news/2026/06/",
-            "reason": "product_not_found",
-            "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://akitsu.itsu-cli.com/news/%E8%87%AA%E7%94%B1%E8%A8%BA%E7%99%82%E3%81%AB%E3%81%8A%E3%81%91%E3%82%8B%E3%83%A1%E3%83%87%E3%82%A3%E3%82%AB%E3%83%AB%E3%83%80%E3%82%A4%E3%82%A8%E3%83%83%E3%83%88%E6%96%B0%E8%A6%8F%E5%8F%97%E4%BB%98/",
-            "reason": "price_not_found",
-            "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://akitsu.itsu-cli.com/news/2026/07/",
-            "reason": "product_not_found",
-            "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://akitsu.itsu-cli.com/news/2026/08/",
-            "reason": "product_not_found",
-            "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://akitsu.itsu-cli.com/news/2026/09/",
-            "reason": "product_not_found",
-            "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://akitsu.itsu-cli.com/news/2026/11/",
-            "reason": "product_not_found",
-            "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://akitsu.itsu-cli.com/news/2026/12/",
-            "reason": "product_not_found",
-            "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://akitsu.itsu-cli.com/news/page/2/",
-            "reason": "product_not_found",
-            "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://akitsu.itsu-cli.com/news/2026%E5%B9%B48%E6%9C%88%E3%80%80%E6%8B%85%E5%BD%93%E5%8C%BB%E3%82%AB%E3%83%AC%E3%83%B3%E3%83%80%E3%83%BC/",
-            "reason": "product_not_found",
-            "doses": [],
-            "conflicts": []
+            "conflicts": [],
+            "layout_issues": []
           }
         ],
-        "image_candidates": [
-          {
-            "url": "https://akitsu.itsu-cli.com/wp-content/themes/always_akitsu/assets/img/home/img_price01.webp",
-            "status": "no_consistent_price_text",
-            "excerpts": []
-          }
-        ],
-        "image_candidates_truncated": false,
-        "price_review_code": "table_format_unconfirmed"
+        "price_review_code": ""
       },
       "legacy_conditions": {
         "fees": "미확인"
       },
       "verified_source_host": "akitsu.itsu-cli.com",
-      "source_identity_checked_at": "2026-12-12T09:58:23+09:00",
-      "notices": []
+      "source_identity_checked_at": "2026-12-12T23:26:19+09:00",
+      "notices": [],
+      "price_history": [
+        {
+          "observed_at": "2026-12-12T09:58:23+09:00",
+          "archived_at": "2026-12-12T23:26:19+09:00",
+          "source_url": "https://akitsu.itsu-cli.com/",
+          "fields": {
+            "prices": {
+              "2.5": null,
+              "5": null,
+              "7.5": null,
+              "10": null,
+              "12.5": null,
+              "15": null
+            },
+            "price_evidence": {},
+            "price_conflicts": {},
+            "basis": "공식 가격 재확인 필요",
+            "price_source_verified_url": "https://akitsu.itsu-cli.com/"
+          }
+        }
+      ],
+      "last_checked_prices": {}
     },
     {
       "id": "national-0fdf46817b8a2c",
@@ -160303,14 +160228,14 @@
       "online": "unknown",
       "ship": "unknown",
       "prices": {
-        "2.5": null,
-        "5": null,
-        "7.5": null,
-        "10": null,
-        "12.5": null,
+        "2.5": 54000,
+        "5": 90000,
+        "7.5": 123000,
+        "10": 147000,
+        "12.5": 171000,
         "15": null
       },
-      "basis": "공식 가격 재확인 필요",
+      "basis": "공식 원문 용량별 판매 단위의 12펜 환산",
       "url": "https://sayaka-biyou-clinic.com/mounjaro/kanagawa/",
       "official_url_hint": "https://itsu-cli.com/",
       "notes": "후생노동성 등록 기관/공개 비교 사이트 공식 URL 단서. 마운자로 취급과 가격·방문 조건은 검증 전.",
@@ -160318,9 +160243,9 @@
       "status": "candidate",
       "address": "神奈川県相模原市南区古淵２丁目１６ー１５マスカットビル１階",
       "channel": "후생노동성 공식 DB + 공개 비교 사이트",
-      "updated": "2026-11-21",
+      "updated": "2026-12-12",
       "discovery": "national",
-      "price_verified": false,
+      "price_verified": true,
       "identity_conflict": false,
       "mhlw_id": "1421427146000",
       "mhlw_identity_matched": true,
@@ -160370,7 +160295,7 @@
       "candidate_review_reason": "공식 기관 확인 완료; 가격 원문 및 판매 단위 별도 검증 대기",
       "official_domain": "itsu-cli.com",
       "identity_verified": true,
-      "identity_checked_at": "2026-12-12T10:48:53+09:00",
+      "identity_checked_at": "2026-12-12T23:26:40+09:00",
       "website_name_matched": true,
       "current_conditions": {
         "fees": {
@@ -160383,15 +160308,15 @@
               "channel": "website",
               "source_date": "",
               "checked_at": "2026-12-11T00:12:50+09:00",
-              "last_seen": "2026-12-12T09:58:23+09:00"
+              "last_seen": "2026-12-12T23:26:19+09:00"
             }
           ],
           "conflict": false,
           "value": "マンジャロ | ※送料(冷所発送):1,000円"
         }
       },
-      "website_attempted_at": "2026-12-12T09:58:23+09:00",
-      "notice_checked_at": "2026-12-12T09:58:23+09:00",
+      "website_attempted_at": "2026-12-12T23:26:19+09:00",
+      "notice_checked_at": "2026-12-12T23:26:19+09:00",
       "condition_observations": [
         {
           "field": "fees",
@@ -160401,320 +160326,188 @@
           "channel": "website",
           "source_date": "",
           "checked_at": "2026-12-11T00:12:50+09:00",
-          "last_seen": "2026-12-12T09:58:23+09:00"
+          "last_seen": "2026-12-12T23:26:19+09:00"
         }
       ],
-      "price_evidence": {},
+      "price_evidence": {
+        "2.5": {
+          "dose": "2.5",
+          "raw_yen": 18000,
+          "pens": 4,
+          "equivalent_12": 54000,
+          "quote": "マンジャロ 2.5mg | 単回 購入 | 1ヶ月 | 18,000円",
+          "source_url": "https://itsu-cli.com/online-self-pay/",
+          "source_type": "명시된 펜 단위",
+          "unit_label": "명시된 펜 단위",
+          "method": "단회 구매 · 초회 행사와 정기배송 제외",
+          "tax": "원문 확인",
+          "review_note": "단회 구매 · 초회 행사와 정기배송 제외",
+          "checked_at": "2026-12-12T23:26:19+09:00"
+        },
+        "5": {
+          "dose": "5",
+          "raw_yen": 30000,
+          "pens": 4,
+          "equivalent_12": 90000,
+          "quote": "マンジャロ 5mg | 単回 購入 | 1ヶ月 | 30,000円",
+          "source_url": "https://itsu-cli.com/online-self-pay/",
+          "source_type": "명시된 펜 단위",
+          "unit_label": "명시된 펜 단위",
+          "method": "단회 구매 · 초회 행사와 정기배송 제외",
+          "tax": "원문 확인",
+          "review_note": "단회 구매 · 초회 행사와 정기배송 제외",
+          "checked_at": "2026-12-12T23:26:19+09:00"
+        },
+        "7.5": {
+          "dose": "7.5",
+          "raw_yen": 41000,
+          "pens": 4,
+          "equivalent_12": 123000,
+          "quote": "マンジャロ 7.5mg | 単回 購入 | 1ヶ月 | 41,000円",
+          "source_url": "https://itsu-cli.com/online-self-pay/",
+          "source_type": "명시된 펜 단위",
+          "unit_label": "명시된 펜 단위",
+          "method": "단회 구매 · 초회 행사와 정기배송 제외",
+          "tax": "원문 확인",
+          "review_note": "단회 구매 · 초회 행사와 정기배송 제외",
+          "checked_at": "2026-12-12T23:26:19+09:00"
+        },
+        "10": {
+          "dose": "10",
+          "raw_yen": 49000,
+          "pens": 4,
+          "equivalent_12": 147000,
+          "quote": "マンジャロ 10mg | 単回 購入 | 1ヶ月 | 49,000円",
+          "source_url": "https://itsu-cli.com/online-self-pay/",
+          "source_type": "명시된 펜 단위",
+          "unit_label": "명시된 펜 단위",
+          "method": "단회 구매 · 초회 행사와 정기배송 제외",
+          "tax": "원문 확인",
+          "review_note": "단회 구매 · 초회 행사와 정기배송 제외",
+          "checked_at": "2026-12-12T23:26:19+09:00"
+        },
+        "12.5": {
+          "dose": "12.5",
+          "raw_yen": 57000,
+          "pens": 4,
+          "equivalent_12": 171000,
+          "quote": "マンジャロ 12.5mg | 単回 購入 | 1ヶ月 | 57,000円",
+          "source_url": "https://itsu-cli.com/online-self-pay/",
+          "source_type": "명시된 펜 단위",
+          "unit_label": "명시된 펜 단위",
+          "method": "단회 구매 · 초회 행사와 정기배송 제외",
+          "tax": "원문 확인",
+          "review_note": "단회 구매 · 초회 행사와 정기배송 제외",
+          "checked_at": "2026-12-12T23:26:19+09:00"
+        }
+      },
       "price_integrity": "strict_v2",
       "official_price_audit_status": "checked",
-      "price_review_pending": true,
+      "price_review_pending": false,
       "price_conflicts": {},
-      "price_review_attempted_at": "2026-12-12T09:58:23+09:00",
-      "official_price_audited_at": "2026-12-12T09:58:23+09:00",
+      "price_review_attempted_at": "2026-12-12T23:26:19+09:00",
+      "official_price_audited_at": "2026-12-12T23:26:19+09:00",
       "partial_price_verification": false,
       "price_source_kind": "official_website",
-      "price_source_verified_url": "https://itsu-cli.com/",
-      "price_review_code": "table_format_unconfirmed",
-      "price_review_reason": "약명·용량·금액 단서는 있으나 가격/판매 단위 연결 미확인",
+      "price_source_verified_url": "https://itsu-cli.com/online-self-pay/",
+      "price_review_code": "",
+      "price_review_reason": "",
       "website_collection": {
         "url": "https://itsu-cli.com/",
-        "checked_at": "2026-12-12T09:58:23+09:00",
+        "checked_at": "2026-12-12T23:26:19+09:00",
         "status": "checked",
-        "extra_navigation_checked": 36,
         "page_errors": [],
-        "pages_checked": 43,
-        "navigation_truncated": true,
+        "pages_checked": 7,
+        "navigation_truncated": false,
+        "navigation_remaining": 0,
+        "navigation_new_pages": 0,
         "page_diagnostics": [
           {
             "url": "https://itsu-cli.com/",
             "reason": "product_not_found",
             "doses": [],
-            "conflicts": []
+            "conflicts": [],
+            "layout_issues": []
+          },
+          {
+            "url": "https://itsu-cli.com/online-self-pay/",
+            "reason": "",
+            "doses": [
+              "10",
+              "12.5",
+              "2.5",
+              "5",
+              "7.5"
+            ],
+            "conflicts": [],
+            "layout_issues": []
           },
           {
             "url": "https://itsu-cli.com/price/",
             "reason": "product_not_found",
             "doses": [],
-            "conflicts": []
+            "conflicts": [],
+            "layout_issues": []
           },
           {
             "url": "https://itsu-cli.com/selfpay/",
             "reason": "product_not_found",
             "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://itsu-cli.com/online-self-pay/",
-            "reason": "price_evidence_unresolved",
-            "doses": [],
-            "conflicts": []
+            "conflicts": [],
+            "layout_issues": []
           },
           {
             "url": "https://itsu-cli.com/home-visit-medical-treatment/",
             "reason": "product_not_found",
             "doses": [],
-            "conflicts": []
+            "conflicts": [],
+            "layout_issues": []
           },
           {
             "url": "https://itsu-cli.com/wp-content/uploads/2026/01/AdobeStock_561696771-scaled.jpeg",
             "reason": "product_not_found",
             "doses": [],
-            "conflicts": []
+            "conflicts": [],
+            "layout_issues": []
           },
           {
             "url": "https://itsu-cli.com/wp-content/uploads/2026/01/AdobeStock_586464504-scaled.jpeg",
             "reason": "product_not_found",
             "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://itsu-cli.com/news/%E5%B9%B4%E6%9C%AB%E5%B9%B4%E5%A7%8B%E3%81%AE%E8%A8%BA%E7%99%82%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6-2/",
-            "reason": "product_not_found",
-            "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://itsu-cli.com/news/12%E6%9C%8810%E6%97%A5%E8%A8%BA%E7%99%82%E4%BD%93%E5%88%B6%E5%A4%89%E6%9B%B4%E3%81%AE%E3%81%8A%E7%9F%A5%E3%82%89%E3%81%9B/",
-            "reason": "product_not_found",
-            "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://itsu-cli.com/news/%F0%9F%92%89%E3%82%A4%E3%83%B3%E3%83%95%E3%83%AB%E3%82%A8%E3%83%B3%E3%82%B6%E3%83%AF%E3%82%AF%E3%83%81%E3%83%B3%E4%BA%88%E7%B4%84%E6%9E%A0%E8%BF%BD%E5%8A%A0%E3%81%AE%E3%81%8A%E7%9F%A5%E3%82%89/",
-            "reason": "product_not_found",
-            "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://itsu-cli.com/news/",
-            "reason": "product_not_found",
-            "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://itsu-cli.com/news/2025/02/",
-            "reason": "product_not_found",
-            "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://itsu-cli.com/news/2025/04/",
-            "reason": "product_not_found",
-            "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://itsu-cli.com/news/2025/05/",
-            "reason": "product_not_found",
-            "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://itsu-cli.com/news/2025/06/",
-            "reason": "product_not_found",
-            "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://itsu-cli.com/news/2025/07/",
-            "reason": "product_not_found",
-            "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://itsu-cli.com/news/2025/10/",
-            "reason": "product_not_found",
-            "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://itsu-cli.com/news/2025/11/",
-            "reason": "product_not_found",
-            "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://itsu-cli.com/news/2025/12/",
-            "reason": "product_not_found",
-            "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://itsu-cli.com/news/%E3%80%90%E8%87%AA%E8%B2%BB%E6%B3%A8%E5%B0%84-%E4%B8%80%E9%83%A8%E5%8F%96%E3%82%8A%E6%89%B1%E3%81%84%E7%B5%82%E4%BA%86%E3%81%AE%E3%81%8A%E7%9F%A5%E3%82%89%E3%81%9B%E3%80%91/",
-            "reason": "product_not_found",
-            "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://itsu-cli.com/news/2026/02/",
-            "reason": "product_not_found",
-            "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://itsu-cli.com/news/2026/03/",
-            "reason": "product_not_found",
-            "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://itsu-cli.com/news/2026/04/",
-            "reason": "product_not_found",
-            "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://itsu-cli.com/news/%E3%80%90r8-4%E6%9C%88%E3%80%91%E8%87%AA%E8%B2%BB%E3%83%AF%E3%82%AF%E3%83%81%E3%83%B3%E3%81%AE%E4%BE%A1%E6%A0%BC%E5%A4%89%E6%9B%B4%E3%81%AE%E3%81%8A%E7%9F%A5%E3%82%89%E3%81%9B/",
-            "reason": "product_not_found",
-            "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://itsu-cli.com/news/2026/06/",
-            "reason": "product_not_found",
-            "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://itsu-cli.com/news/2026/07/",
-            "reason": "product_not_found",
-            "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://itsu-cli.com/news/2026/08/",
-            "reason": "product_not_found",
-            "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://itsu-cli.com/news/2026/09/",
-            "reason": "product_not_found",
-            "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://itsu-cli.com/news/2026/11/",
-            "reason": "product_not_found",
-            "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://itsu-cli.com/news/2026/12/",
-            "reason": "product_not_found",
-            "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://itsu-cli.com/news/page/2/",
-            "reason": "product_not_found",
-            "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://itsu-cli.com/news/page/3/",
-            "reason": "product_not_found",
-            "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://itsu-cli.com/news/%E5%8A%A0%E7%AE%97%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6/",
-            "reason": "product_not_found",
-            "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://itsu-cli.com/news/%E3%80%90%E9%87%8D%E8%A6%81%E3%80%91%E6%96%B0%E9%99%A2%E9%95%B7%E5%B0%B1%E4%BB%BB%E3%81%AE%E3%81%8A%E7%9F%A5%E3%82%89%E3%81%9B/",
-            "reason": "product_not_found",
-            "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://itsu-cli.com/news/%F0%9F%93%A2-%E7%81%AB%E6%9B%9C%E6%97%A5%E3%82%82%E8%A8%BA%E7%99%82%E3%82%92%E8%A1%8C%E3%81%A3%E3%81%A6%E3%81%84%E3%81%BE%E3%81%99%EF%BC%81/",
-            "reason": "product_not_found",
-            "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://itsu-cli.com/news/%E3%80%90%E9%87%8D%E8%A6%81%E3%80%91%E6%84%9F%E6%9F%93%E7%97%87%E6%B5%81%E8%A1%8C%E3%81%AB%E4%BC%B4%E3%81%86%E3%81%8A%E7%9F%A5%E3%82%89%E3%81%9B/",
-            "reason": "product_not_found",
-            "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://itsu-cli.com/news/%E3%83%99%E3%83%BC%E3%82%B9%E3%82%A2%E3%83%83%E3%83%97%E8%A9%95%E4%BE%A1%E6%96%99%E3%81%AE%E5%8A%A0%E7%AE%97%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6/",
-            "reason": "product_not_found",
-            "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://itsu-cli.com/news/2025%E5%B9%B4%E3%82%A4%E3%83%B3%E3%83%95%E3%83%AB%E3%82%A8%E3%83%B3%E3%82%B6%E4%BA%88%E9%98%B2%E6%8E%A5%E7%A8%AE%E3%81%AE%E3%81%94%E6%A1%88%E5%86%85-2/",
-            "reason": "product_not_found",
-            "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://itsu-cli.com/news/%E5%8F%97%E4%BB%98%E7%B5%82%E4%BA%86%E3%81%AE%E3%81%8A%E7%9F%A5%E3%82%89%E3%81%9B%E6%96%B9%E6%B3%95%E5%A4%89%E6%9B%B4%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6/",
-            "reason": "product_not_found",
-            "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://itsu-cli.com/news/%E2%9C%85-%E9%A0%86%E7%95%AA%E5%BE%85%E3%81%A1%E3%82%B7%E3%82%B9%E3%83%86%E3%83%A0-%E3%81%94%E5%88%A9%E7%94%A8%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6%E2%9C%85/",
-            "reason": "product_not_found",
-            "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://itsu-cli.com/news/%E3%80%90%E3%83%88%E3%83%AA%E3%82%AC%E3%83%BC%E3%83%9D%E3%82%A4%E3%83%B3%E3%83%88%E6%B3%A8%E5%B0%84%E7%B5%82%E4%BA%86%E3%81%AE%E3%81%8A%E7%9F%A5%E3%82%89%E3%81%9B%E3%80%91/",
-            "reason": "product_not_found",
-            "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://itsu-cli.com/news/%E7%96%91%E7%BE%A9%E7%85%A7%E4%BC%9A%E7%B0%A1%E7%B4%A0%E5%8C%96%E3%83%97%E3%83%AD%E3%83%88%E3%82%B3%E3%83%AB%E3%81%AE%E9%81%8B%E7%94%A8%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6/",
-            "reason": "product_not_found",
-            "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://itsu-cli.com/news/%E3%80%90%E3%82%A4%E3%83%99%E3%83%B3%E3%83%88%E3%81%AE%E3%81%8A%E7%A4%BC%E3%83%A1%E3%83%87%E3%82%A3%E3%82%A2%E6%8E%B2%E8%BC%89%E3%80%91-%E3%82%BF%E3%82%A6%E3%83%B3%E3%83%8B%E3%83%A5%E3%83%BC/",
-            "reason": "product_not_found",
-            "doses": [],
-            "conflicts": []
+            "conflicts": [],
+            "layout_issues": []
           }
         ],
-        "image_candidates": [
-          {
-            "url": "https://itsu-cli.com/wp-content/themes/always_kobuchi/assets/img/home/img_price01.webp",
-            "status": "no_consistent_price_text",
-            "excerpts": []
-          },
-          {
-            "url": "https://itsu-cli.com/wp-content/uploads/2025/11/banner.jpg",
-            "status": "no_consistent_price_text",
-            "excerpts": []
-          },
-          {
-            "url": "https://itsu-cli.com/wp-content/uploads/2025/11/mounjaro.png",
-            "status": "no_consistent_price_text",
-            "excerpts": []
-          },
-          {
-            "url": "https://itsu-cli.com/wp-content/uploads/2026/10/mounjaro-course.webp",
-            "status": "no_consistent_price_text",
-            "excerpts": []
-          }
-        ],
-        "image_candidates_truncated": false,
-        "price_review_code": "table_format_unconfirmed"
+        "price_review_code": ""
       },
       "legacy_conditions": {
         "fees": "미확인"
       },
       "verified_source_host": "itsu-cli.com",
-      "source_identity_checked_at": "2026-12-12T09:58:23+09:00",
-      "notices": []
+      "source_identity_checked_at": "2026-12-12T23:26:19+09:00",
+      "notices": [],
+      "price_history": [
+        {
+          "observed_at": "2026-12-12T09:58:23+09:00",
+          "archived_at": "2026-12-12T23:26:19+09:00",
+          "source_url": "https://itsu-cli.com/",
+          "fields": {
+            "prices": {
+              "2.5": null,
+              "5": null,
+              "7.5": null,
+              "10": null,
+              "12.5": null,
+              "15": null
+            },
+            "price_evidence": {},
+            "price_conflicts": {},
+            "basis": "공식 가격 재확인 필요",
+            "price_source_verified_url": "https://itsu-cli.com/"
+          }
+        }
+      ],
+      "last_checked_prices": {}
     },
     {
       "id": "national-a2596758ce18f8",
@@ -163178,14 +162971,14 @@
       "online": "unknown",
       "ship": "unknown",
       "prices": {
-        "2.5": null,
-        "5": null,
-        "7.5": null,
+        "2.5": 42000,
+        "5": 75000,
+        "7.5": 96000,
         "10": null,
         "12.5": null,
         "15": null
       },
-      "basis": "공식 가격 재확인 필요",
+      "basis": "공식 원문 용량별 판매 단위의 12펜 환산",
       "url": "https://sayaka-biyou-clinic.com/mounjaro/saitama/",
       "official_url_hint": "https://kimurasurg.com/",
       "notes": "후생노동성 등록 기관/공개 비교 사이트 공식 URL 단서. 마운자로 취급과 가격·방문 조건은 검증 전.",
@@ -163193,9 +162986,9 @@
       "status": "candidate",
       "address": "埼玉県川口市西青木１－２１－１９",
       "channel": "후생노동성 공식 DB + 공개 비교 사이트",
-      "updated": "2026-11-21",
+      "updated": "2026-12-12",
       "discovery": "national",
-      "price_verified": false,
+      "price_verified": true,
       "identity_conflict": false,
       "mhlw_id": "1121123631000",
       "mhlw_identity_matched": true,
@@ -163219,7 +163012,7 @@
       "candidate_review_reason": "공식 기관 확인 완료; 가격 원문 및 판매 단위 별도 검증 대기",
       "official_domain": "kimurasurg.com",
       "identity_verified": true,
-      "identity_checked_at": "2026-12-12T10:54:11+09:00",
+      "identity_checked_at": "2026-12-12T23:26:40+09:00",
       "website_name_matched": true,
       "current_conditions": {
         "booking_url": {
@@ -163232,7 +163025,7 @@
               "channel": "website",
               "source_date": "",
               "checked_at": "2026-12-10T21:49:05+09:00",
-              "last_seen": "2026-12-12T09:58:23+09:00"
+              "last_seen": "2026-12-12T23:26:19+09:00"
             },
             {
               "field": "booking_url",
@@ -163242,7 +163035,7 @@
               "channel": "website",
               "source_date": "",
               "checked_at": "2026-12-11T00:12:50+09:00",
-              "last_seen": "2026-12-12T09:58:23+09:00"
+              "last_seen": "2026-12-12T23:26:19+09:00"
             },
             {
               "field": "booking_url",
@@ -163259,7 +163052,7 @@
           "value": "https://4.mfmb.jp/mobile/index.php?PHPSESSID=2edhgrh14vgvqtrc8odfoh9707&clinic_number=900414"
         }
       },
-      "website_attempted_at": "2026-12-12T09:58:23+09:00",
+      "website_attempted_at": "2026-12-12T23:26:19+09:00",
       "notices": [
         {
           "date": "",
@@ -163267,13 +163060,13 @@
           "channel": "공식 페이지",
           "link_type": "inline",
           "anchor_text": "お知らせ",
-          "url": "https://kimurasurg.com/index.html",
+          "url": "https://kimurasurg.com/",
           "text": "お知らせ 2026.11.29 （重要 ）1月12日（火）は午前午後ともに休診いたします。（お薬がない方はお早めに受診を） 1月12日（火）院長が1日不在のため、休診いたします。（午前も午後も休診です。）10月14日（木）午前に診療を再開いたします。ご迷惑をおかけいたします。 2026.11.25 （重要）年末の診察は12月28日（月）午前まで、年始の診察は1月4日（月）午前から行います。（12月28日午後から1月3日まで休診です） 年末の診察は12月28日（月）午前まで行います。年始の診察は1月4日（月）午前から行います。（12月28日（月）午後から1月3日（日）まで休診します）年末年始はお薬が切れることがないように余裕を持って受診してください。皆様、良いお年をお迎えください。 2026.10.08 マンジャロダイエットの価格を大幅に下げました！（およそ20％引き） メディカルダイエット目的のマンジャロの価格を大幅に下げましたので、ご利用しやすくなりました。 当院での安全なメディカルダイエットをご希望の方はぜひご相談ください。 （1か月4本分の費用） マンジャロ2.5mg 17,600円→14,000円 マンジャロ5mg 30,800円→25,000円 マンジャロ7.5mg 39,",
           "kind": "공지 후보",
           "review": "원문 확인 필요"
         }
       ],
-      "notice_checked_at": "2026-12-12T09:58:23+09:00",
+      "notice_checked_at": "2026-12-12T23:26:19+09:00",
       "condition_observations": [
         {
           "field": "booking_url",
@@ -163283,7 +163076,7 @@
           "channel": "website",
           "source_date": "",
           "checked_at": "2026-12-10T21:49:05+09:00",
-          "last_seen": "2026-12-12T09:58:23+09:00"
+          "last_seen": "2026-12-12T23:26:19+09:00"
         },
         {
           "field": "booking_url",
@@ -163293,7 +163086,7 @@
           "channel": "website",
           "source_date": "",
           "checked_at": "2026-12-11T00:12:50+09:00",
-          "last_seen": "2026-12-12T09:58:23+09:00"
+          "last_seen": "2026-12-12T23:26:19+09:00"
         },
         {
           "field": "booking_url",
@@ -163309,52 +163102,116 @@
       "legacy_conditions": {
         "booking_url": ""
       },
-      "price_evidence": {},
+      "price_evidence": {
+        "2.5": {
+          "dose": "2.5",
+          "raw_yen": 14000,
+          "pens": 4,
+          "equivalent_12": 42000,
+          "quote": "1か月4本分の費用 | マンジャロ2.5mg 17,600円→14,000円",
+          "source_url": "https://kimurasurg.com/",
+          "source_type": "명시된 펜 단위",
+          "unit_label": "명시된 펜 단위",
+          "method": "2026-10-08 인하 공지 기준",
+          "tax": "원문 확인",
+          "review_note": "2026-10-08 인하 공지 기준",
+          "checked_at": "2026-12-12T23:26:19+09:00"
+        },
+        "5": {
+          "dose": "5",
+          "raw_yen": 25000,
+          "pens": 4,
+          "equivalent_12": 75000,
+          "quote": "1か月4本分の費用 | マンジャロ5mg 30,800円→25,000円",
+          "source_url": "https://kimurasurg.com/",
+          "source_type": "명시된 펜 단위",
+          "unit_label": "명시된 펜 단위",
+          "method": "2026-10-08 인하 공지 기준",
+          "tax": "원문 확인",
+          "review_note": "2026-10-08 인하 공지 기준",
+          "checked_at": "2026-12-12T23:26:19+09:00"
+        },
+        "7.5": {
+          "dose": "7.5",
+          "raw_yen": 32000,
+          "pens": 4,
+          "equivalent_12": 96000,
+          "quote": "1か月4本分の費用 | マンジャロ7.5mg 39,600円→32,000円",
+          "source_url": "https://kimurasurg.com/",
+          "source_type": "명시된 펜 단위",
+          "unit_label": "명시된 펜 단위",
+          "method": "2026-10-08 인하 공지 기준",
+          "tax": "원문 확인",
+          "review_note": "2026-10-08 인하 공지 기준",
+          "checked_at": "2026-12-12T23:26:19+09:00"
+        }
+      },
       "price_integrity": "strict_v2",
       "official_price_audit_status": "checked",
-      "price_review_pending": true,
+      "price_review_pending": false,
       "price_conflicts": {},
-      "price_review_attempted_at": "2026-12-12T09:58:23+09:00",
-      "official_price_audited_at": "2026-12-12T09:58:23+09:00",
+      "price_review_attempted_at": "2026-12-12T23:26:19+09:00",
+      "official_price_audited_at": "2026-12-12T23:26:19+09:00",
       "partial_price_verification": false,
       "price_source_kind": "official_website",
       "price_source_verified_url": "https://kimurasurg.com/",
-      "price_review_code": "table_format_unconfirmed",
-      "price_review_reason": "약명·용량·금액 단서는 있으나 가격/판매 단위 연결 미확인",
+      "price_review_code": "",
+      "price_review_reason": "",
       "website_collection": {
         "url": "https://kimurasurg.com/",
-        "checked_at": "2026-12-12T09:58:23+09:00",
+        "checked_at": "2026-12-12T23:26:19+09:00",
         "status": "checked",
-        "extra_navigation_checked": 1,
         "page_errors": [],
-        "pages_checked": 3,
+        "pages_checked": 2,
         "navigation_truncated": false,
+        "navigation_remaining": 0,
+        "navigation_new_pages": null,
         "page_diagnostics": [
           {
             "url": "https://kimurasurg.com/",
-            "reason": "price_evidence_unresolved",
-            "doses": [],
-            "conflicts": []
+            "reason": "",
+            "doses": [
+              "2.5",
+              "5",
+              "7.5"
+            ],
+            "conflicts": [],
+            "layout_issues": []
           },
           {
             "url": "https://kimurasurg.com/medical.html",
             "reason": "product_not_found",
             "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://kimurasurg.com/index.html",
-            "reason": "price_evidence_unresolved",
-            "doses": [],
-            "conflicts": []
+            "conflicts": [],
+            "layout_issues": []
           }
         ],
-        "image_candidates": [],
-        "image_candidates_truncated": false,
-        "price_review_code": "table_format_unconfirmed"
+        "price_review_code": ""
       },
       "verified_source_host": "kimurasurg.com",
-      "source_identity_checked_at": "2026-12-12T09:58:23+09:00"
+      "source_identity_checked_at": "2026-12-12T23:26:19+09:00",
+      "price_history": [
+        {
+          "observed_at": "2026-12-12T09:58:23+09:00",
+          "archived_at": "2026-12-12T23:26:19+09:00",
+          "source_url": "https://kimurasurg.com/",
+          "fields": {
+            "prices": {
+              "2.5": null,
+              "5": null,
+              "7.5": null,
+              "10": null,
+              "12.5": null,
+              "15": null
+            },
+            "price_evidence": {},
+            "price_conflicts": {},
+            "basis": "공식 가격 재확인 필요",
+            "price_source_verified_url": "https://kimurasurg.com/"
+          }
+        }
+      ],
+      "last_checked_prices": {}
     },
     {
       "id": "national-41d451dfa000ec",
@@ -200785,14 +200642,14 @@
       "online": "unknown",
       "ship": "unknown",
       "prices": {
-        "2.5": null,
-        "5": null,
+        "2.5": 74400,
+        "5": 148800,
         "7.5": null,
         "10": null,
         "12.5": null,
         "15": null
       },
-      "basis": "공식 가격 재확인 필요",
+      "basis": "공식 원문 용량별 판매 단위의 12펜 환산",
       "url": "https://sayaka-biyou-clinic.com/mounjaro/saitama/",
       "official_url_hint": "https://maekawa.clinic/",
       "notes": "공식 가격 페이지 후보 발견, 기간 한정/쿠폰 조건 때문에 자동 비교가 보류: https://maekawa.clinic/online/medicaldiet/",
@@ -200800,9 +200657,9 @@
       "status": "candidate",
       "address": "埼玉県川口市前川２−１０−１１",
       "channel": "후생노동성 공식 DB + 공개 비교 사이트",
-      "updated": "2026-11-21",
+      "updated": "2026-12-12",
       "discovery": "national",
-      "price_verified": false,
+      "price_verified": true,
       "identity_conflict": false,
       "mhlw_id": "1121122285900",
       "mhlw_identity_matched": true,
@@ -200827,107 +200684,115 @@
       "candidate_review_reason": "공식 기관 확인 완료; 가격 원문 및 판매 단위 별도 검증 대기",
       "official_domain": "maekawa.clinic",
       "identity_verified": true,
-      "identity_checked_at": "2026-12-12T10:18:22+09:00",
-      "website_attempted_at": "2026-12-12T09:58:23+09:00",
+      "identity_checked_at": "2026-12-12T23:26:40+09:00",
+      "website_attempted_at": "2026-12-12T23:26:19+09:00",
       "website_name_matched": true,
-      "notice_checked_at": "2026-12-12T09:58:23+09:00",
+      "notice_checked_at": "2026-12-12T23:26:19+09:00",
       "condition_observations": [],
       "current_conditions": {},
-      "price_evidence": {},
+      "price_evidence": {
+        "2.5": {
+          "dose": "2.5",
+          "raw_yen": 24800,
+          "pens": 4,
+          "equivalent_12": 74400,
+          "quote": "マンジャロ 2.5mg | 通常価格 | 4本 24,800円",
+          "source_url": "https://maekawa.clinic/online/medicaldiet/",
+          "source_type": "명시된 펜 단위",
+          "unit_label": "명시된 펜 단위",
+          "method": "일반가 · 기간 한정 행사 제외",
+          "tax": "원문 확인",
+          "review_note": "일반가 · 기간 한정 행사 제외",
+          "checked_at": "2026-12-12T23:26:19+09:00"
+        },
+        "5": {
+          "dose": "5",
+          "raw_yen": 49600,
+          "pens": 4,
+          "equivalent_12": 148800,
+          "quote": "マンジャロ 5mg | 通常価格 | 4本 49,600円",
+          "source_url": "https://maekawa.clinic/online/medicaldiet/",
+          "source_type": "명시된 펜 단위",
+          "unit_label": "명시된 펜 단위",
+          "method": "일반가 · 기간 한정 행사 제외",
+          "tax": "원문 확인",
+          "review_note": "일반가 · 기간 한정 행사 제외",
+          "checked_at": "2026-12-12T23:26:19+09:00"
+        }
+      },
       "price_integrity": "strict_v2",
       "official_price_audit_status": "checked",
-      "price_review_pending": true,
+      "price_review_pending": false,
       "price_conflicts": {},
-      "price_review_attempted_at": "2026-12-12T09:58:23+09:00",
-      "official_price_audited_at": "2026-12-12T09:58:23+09:00",
+      "price_review_attempted_at": "2026-12-12T23:26:19+09:00",
+      "official_price_audited_at": "2026-12-12T23:26:19+09:00",
       "partial_price_verification": false,
       "price_source_kind": "official_website",
-      "price_source_verified_url": "https://maekawa.clinic/",
-      "price_review_code": "table_format_unconfirmed",
-      "price_review_reason": "약명·용량·금액 단서는 있으나 가격/판매 단위 연결 미확인",
+      "price_source_verified_url": "https://maekawa.clinic/online/medicaldiet/",
+      "price_review_code": "",
+      "price_review_reason": "",
       "website_collection": {
         "url": "https://maekawa.clinic/",
-        "checked_at": "2026-12-12T09:58:23+09:00",
+        "checked_at": "2026-12-12T23:26:19+09:00",
         "status": "checked",
-        "extra_navigation_checked": 3,
         "page_errors": [],
-        "pages_checked": 5,
+        "pages_checked": 3,
         "navigation_truncated": false,
+        "navigation_remaining": 0,
+        "navigation_new_pages": null,
         "page_diagnostics": [
           {
             "url": "https://maekawa.clinic/",
             "reason": "price_not_found",
             "doses": [],
-            "conflicts": []
+            "conflicts": [],
+            "layout_issues": []
           },
           {
             "url": "https://maekawa.clinic/online/medicaldiet/",
-            "reason": "price_evidence_unresolved",
-            "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://maekawa.clinic/online/price/",
-            "reason": "product_not_found",
-            "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://maekawa.clinic/afterpill/price/",
-            "reason": "product_not_found",
-            "doses": [],
-            "conflicts": []
+            "reason": "",
+            "doses": [
+              "2.5",
+              "5"
+            ],
+            "conflicts": [],
+            "layout_issues": []
           },
           {
             "url": "https://maekawa.clinic/ed/ed-fatness/",
             "reason": "price_not_found",
             "doses": [],
-            "conflicts": []
+            "conflicts": [],
+            "layout_issues": []
           }
         ],
-        "image_candidates": [
-          {
-            "url": "https://maekawa.clinic/images/diet/mounjaro2.5.png",
-            "status": "no_consistent_price_text",
-            "excerpts": []
-          },
-          {
-            "url": "https://maekawa.clinic/images/diet/Mounjaro-campaignprice.webp",
-            "status": "no_consistent_price_text",
-            "excerpts": []
-          },
-          {
-            "url": "https://maekawa.clinic/images/diet/mounjaro5.png",
-            "status": "no_consistent_price_text",
-            "excerpts": []
-          },
-          {
-            "url": "https://maekawa.clinic/images/online-toc3.svg",
-            "status": "error",
-            "error": "Command '['tesseract', '/tmp/tmpk1z0e20e/image', 'stdout', '-l', 'jpn+kor+eng', '--psm', '6']' returned non-zero exit st"
-          },
-          {
-            "url": "https://maekawa.clinic/images/priceicon-ed.svg",
-            "status": "error",
-            "error": "Command '['tesseract', '/tmp/tmpqrpcy9dj/image', 'stdout', '-l', 'jpn+kor+eng', '--psm', '6']' returned non-zero exit st"
-          },
-          {
-            "url": "https://maekawa.clinic/images/priceicon-aga.svg",
-            "status": "error",
-            "error": "Command '['tesseract', '/tmp/tmp_z9lb6x0/image', 'stdout', '-l', 'jpn+kor+eng', '--psm', '6']' returned non-zero exit st"
-          },
-          {
-            "url": "https://maekawa.clinic/images/priceicon-afterpill.svg",
-            "status": "error",
-            "error": "Command '['tesseract', '/tmp/tmpxygay2b1/image', 'stdout', '-l', 'jpn+kor+eng', '--psm', '6']' returned non-zero exit st"
-          }
-        ],
-        "image_candidates_truncated": false,
-        "price_review_code": "table_format_unconfirmed"
+        "price_review_code": ""
       },
       "verified_source_host": "maekawa.clinic",
-      "source_identity_checked_at": "2026-12-12T09:58:23+09:00",
-      "notices": []
+      "source_identity_checked_at": "2026-12-12T23:26:19+09:00",
+      "notices": [],
+      "price_history": [
+        {
+          "observed_at": "2026-12-12T09:58:23+09:00",
+          "archived_at": "2026-12-12T23:26:19+09:00",
+          "source_url": "https://maekawa.clinic/",
+          "fields": {
+            "prices": {
+              "2.5": null,
+              "5": null,
+              "7.5": null,
+              "10": null,
+              "12.5": null,
+              "15": null
+            },
+            "price_evidence": {},
+            "price_conflicts": {},
+            "basis": "공식 가격 재확인 필요",
+            "price_source_verified_url": "https://maekawa.clinic/"
+          }
+        }
+      ],
+      "last_checked_prices": {}
     },
     {
       "id": "national-2ba8390da7e285",
@@ -227156,23 +227021,23 @@
       "online": "unknown",
       "ship": "unknown",
       "prices": {
-        "2.5": null,
-        "5": null,
+        "2.5": 54000,
+        "5": 90000,
         "7.5": null,
         "10": null,
         "12.5": null,
         "15": null
       },
-      "basis": "공식 가격 재확인 필요",
+      "basis": "공식 원문 용량별 판매 단위의 12펜 환산",
       "url": "https://sayaka-biyou-clinic.com/mounjaro/chiba/",
       "notes": "후생노동성 등록 기관/공개 비교 사이트 공식 URL 단서. 마운자로 취급과 가격·방문 조건은 검증 전.",
       "fees": "미확인",
       "status": "candidate",
       "address": "千葉県松戸市本町１８－６　壱番館ビル３階",
       "channel": "후생노동성 공식 DB + 공개 비교 사이트",
-      "updated": "2026-11-21",
+      "updated": "2026-12-12",
       "discovery": "national",
-      "price_verified": false,
+      "price_verified": true,
       "identity_conflict": false,
       "mhlw_id": "1221228372000",
       "mhlw_identity_matched": true,
@@ -227220,7 +227085,7 @@
               "channel": "website",
               "source_date": "",
               "checked_at": "2026-12-10T21:09:08+09:00",
-              "last_seen": "2026-12-12T09:58:23+09:00"
+              "last_seen": "2026-12-12T23:26:19+09:00"
             }
           ],
           "conflict": false,
@@ -227243,9 +227108,9 @@
           "value": "【重要】5月より診療日及び受付時間変更のお知らせ 2026年5月より診療日及び受付時間を下記のように変更いたします。 bbfe3e2af720d4a0513390d5c5e81125 ダウンロード よろしくお願い致します。 前後の記事へのリンク << 発熱患者様について(発熱外来は予約制です) 自費肥満外来(マンジャロ自由診療)について >>"
         }
       },
-      "website_attempted_at": "2026-12-12T09:58:23+09:00",
+      "website_attempted_at": "2026-12-12T23:26:19+09:00",
       "website_name_matched": true,
-      "notice_checked_at": "2026-12-12T09:58:23+09:00",
+      "notice_checked_at": "2026-12-12T23:26:19+09:00",
       "condition_observations": [
         {
           "field": "booking_url",
@@ -227255,7 +227120,7 @@
           "channel": "website",
           "source_date": "",
           "checked_at": "2026-12-10T21:09:08+09:00",
-          "last_seen": "2026-12-12T09:58:23+09:00"
+          "last_seen": "2026-12-12T23:26:19+09:00"
         },
         {
           "field": "reservation_status",
@@ -227272,124 +227137,100 @@
         "booking_url": "",
         "reservation_status": null
       },
-      "price_evidence": {},
+      "price_evidence": {
+        "2.5": {
+          "dose": "2.5",
+          "raw_yen": 18000,
+          "pens": 4,
+          "equivalent_12": 54000,
+          "quote": "費用(税込み、診察料・注射指導料込み) | マンジャロ 2.5mg | 4本 18,000円",
+          "source_url": "https://matsudoekimaeclinic.com/521/",
+          "source_type": "명시된 펜 단위",
+          "unit_label": "명시된 펜 단위",
+          "method": "진찰료·주사 지도료 포함",
+          "tax": "세금 포함",
+          "review_note": "진찰료·주사 지도료 포함",
+          "checked_at": "2026-12-12T23:26:19+09:00"
+        },
+        "5": {
+          "dose": "5",
+          "raw_yen": 30000,
+          "pens": 4,
+          "equivalent_12": 90000,
+          "quote": "費用(税込み、診察料・注射指導料込み) | マンジャロ 5mg | 4本 30,000円",
+          "source_url": "https://matsudoekimaeclinic.com/521/",
+          "source_type": "명시된 펜 단위",
+          "unit_label": "명시된 펜 단위",
+          "method": "진찰료·주사 지도료 포함",
+          "tax": "세금 포함",
+          "review_note": "진찰료·주사 지도료 포함",
+          "checked_at": "2026-12-12T23:26:19+09:00"
+        }
+      },
       "price_integrity": "strict_v2",
       "official_price_audit_status": "checked",
-      "price_review_pending": true,
+      "price_review_pending": false,
       "price_conflicts": {},
-      "price_review_attempted_at": "2026-12-12T09:58:23+09:00",
-      "official_price_audited_at": "2026-12-12T09:58:23+09:00",
+      "price_review_attempted_at": "2026-12-12T23:26:19+09:00",
+      "official_price_audited_at": "2026-12-12T23:26:19+09:00",
       "partial_price_verification": false,
       "price_source_kind": "official_website",
-      "price_source_verified_url": "https://matsudoekimaeclinic.com/",
-      "price_review_code": "table_format_unconfirmed",
-      "price_review_reason": "약명·용량·금액 단서는 있으나 가격/판매 단위 연결 미확인",
+      "price_source_verified_url": "https://matsudoekimaeclinic.com/521/",
+      "price_review_code": "",
+      "price_review_reason": "",
       "website_collection": {
         "url": "https://matsudoekimaeclinic.com/",
-        "checked_at": "2026-12-12T09:58:23+09:00",
+        "checked_at": "2026-12-12T23:26:19+09:00",
         "status": "checked",
-        "extra_navigation_checked": 12,
         "page_errors": [],
-        "pages_checked": 15,
+        "pages_checked": 5,
         "navigation_truncated": false,
+        "navigation_remaining": 0,
+        "navigation_new_pages": null,
         "page_diagnostics": [
           {
             "url": "https://matsudoekimaeclinic.com/",
             "reason": "product_not_found",
             "doses": [],
-            "conflicts": []
+            "conflicts": [],
+            "layout_issues": []
           },
           {
-            "url": "https://matsudoekimaeclinic.com/169/",
-            "reason": "product_not_found",
-            "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://matsudoekimaeclinic.com/medical/",
-            "reason": "product_not_found",
-            "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://matsudoekimaeclinic.com/news/",
-            "reason": "price_not_found",
-            "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://matsudoekimaeclinic.com/293/",
-            "reason": "product_not_found",
-            "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://matsudoekimaeclinic.com/311/",
-            "reason": "product_not_found",
-            "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://matsudoekimaeclinic.com/469/",
-            "reason": "price_not_found",
-            "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://matsudoekimaeclinic.com/480/",
-            "reason": "price_not_found",
-            "doses": [],
-            "conflicts": []
+            "url": "https://matsudoekimaeclinic.com/521/",
+            "reason": "",
+            "doses": [
+              "2.5",
+              "5"
+            ],
+            "conflicts": [],
+            "layout_issues": []
           },
           {
             "url": "https://matsudoekimaeclinic.com/514/",
             "reason": "price_not_found",
             "doses": [],
-            "conflicts": []
+            "conflicts": [],
+            "layout_issues": []
           },
           {
-            "url": "https://matsudoekimaeclinic.com/521/",
-            "reason": "price_evidence_unresolved",
-            "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://matsudoekimaeclinic.com/category/news/",
-            "reason": "price_not_found",
-            "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://matsudoekimaeclinic.com/news/page/2/",
+            "url": "https://matsudoekimaeclinic.com/169/",
             "reason": "product_not_found",
             "doses": [],
-            "conflicts": []
+            "conflicts": [],
+            "layout_issues": []
           },
           {
-            "url": "https://matsudoekimaeclinic.com/82/",
+            "url": "https://matsudoekimaeclinic.com/medical/",
             "reason": "product_not_found",
             "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://matsudoekimaeclinic.com/category/news/page/2/",
-            "reason": "product_not_found",
-            "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://matsudoekimaeclinic.com/category/news/page/3/",
-            "reason": "product_not_found",
-            "doses": [],
-            "conflicts": []
+            "conflicts": [],
+            "layout_issues": []
           }
         ],
-        "image_candidates": [],
-        "image_candidates_truncated": false,
-        "price_review_code": "table_format_unconfirmed"
+        "price_review_code": ""
       },
       "verified_source_host": "matsudoekimaeclinic.com",
-      "source_identity_checked_at": "2026-12-12T09:58:23+09:00",
+      "source_identity_checked_at": "2026-12-12T23:26:19+09:00",
       "official_identity_audit": {
         "registry": {
           "id": "1221228372000",
@@ -227473,7 +227314,29 @@
           "review": "원문 확인 필요"
         }
       ],
-      "reservation_status": "【重要】5月より診療日及び受付時間変更のお知らせ 2026年5月より診療日及び受付時間を下記のように変更いたします。 bbfe3e2af720d4a0513390d5c5e81125 ダウンロード よろしくお願い致します。 前後の記事へのリンク << 発熱患者様について(発熱外来は予約制です) 自費肥満外来(マンジャロ自由診療)について >>"
+      "reservation_status": "【重要】5月より診療日及び受付時間変更のお知らせ 2026年5月より診療日及び受付時間を下記のように変更いたします。 bbfe3e2af720d4a0513390d5c5e81125 ダウンロード よろしくお願い致します。 前後の記事へのリンク << 発熱患者様について(発熱外来は予約制です) 自費肥満外来(マンジャロ自由診療)について >>",
+      "price_history": [
+        {
+          "observed_at": "2026-12-12T09:58:23+09:00",
+          "archived_at": "2026-12-12T23:26:19+09:00",
+          "source_url": "https://matsudoekimaeclinic.com/",
+          "fields": {
+            "prices": {
+              "2.5": null,
+              "5": null,
+              "7.5": null,
+              "10": null,
+              "12.5": null,
+              "15": null
+            },
+            "price_evidence": {},
+            "price_conflicts": {},
+            "basis": "공식 가격 재확인 필요",
+            "price_source_verified_url": "https://matsudoekimaeclinic.com/"
+          }
+        }
+      ],
+      "last_checked_prices": {}
     },
     {
       "id": "national-cf9db2a62cf953",
@@ -391951,23 +391814,23 @@
       "online": "unknown",
       "ship": "unknown",
       "prices": {
-        "2.5": null,
-        "5": null,
-        "7.5": null,
-        "10": null,
+        "2.5": 48000,
+        "5": 84000,
+        "7.5": 126000,
+        "10": 153600,
         "12.5": null,
         "15": null
       },
-      "basis": "공식 가격 재확인 필요",
+      "basis": "공식 원문 용량별 판매 단위의 12펜 환산",
       "url": "https://sayaka-biyou-clinic.com/mounjaro/tokyo/",
       "notes": "후생노동성 등록 기관/공개 비교 사이트 공식 URL 단서. 마운자로 취급과 가격·방문 조건은 검증 전.",
       "fees": "미확인",
       "status": "candidate",
       "address": "東京都中央区銀座７－８－７　ＧＩＮＺＡ　ＧＲＥＥＮビル５Ｆ",
       "channel": "후생노동성 공식 DB + 공개 비교 사이트",
-      "updated": "2026-11-21",
+      "updated": "2026-12-12",
       "discovery": "national",
-      "price_verified": false,
+      "price_verified": true,
       "identity_conflict": false,
       "mhlw_id": "1322136900653",
       "mhlw_identity_matched": true,
@@ -392029,7 +391892,7 @@
               "channel": "website",
               "source_date": "",
               "checked_at": "2026-12-10T21:09:08+09:00",
-              "last_seen": "2026-12-12T09:58:23+09:00"
+              "last_seen": "2026-12-12T23:26:19+09:00"
             },
             {
               "field": "booking_url",
@@ -392039,7 +391902,7 @@
               "channel": "website",
               "source_date": "",
               "checked_at": "2026-12-10T21:09:08+09:00",
-              "last_seen": "2026-12-12T09:58:23+09:00"
+              "last_seen": "2026-12-12T23:26:19+09:00"
             },
             {
               "field": "booking_url",
@@ -392049,7 +391912,7 @@
               "channel": "website",
               "source_date": "",
               "checked_at": "2026-12-11T00:12:50+09:00",
-              "last_seen": "2026-12-12T09:58:23+09:00"
+              "last_seen": "2026-12-12T23:26:19+09:00"
             },
             {
               "field": "booking_url",
@@ -392059,7 +391922,7 @@
               "channel": "website",
               "source_date": "",
               "checked_at": "2026-12-11T00:12:50+09:00",
-              "last_seen": "2026-12-12T09:58:23+09:00"
+              "last_seen": "2026-12-12T23:26:19+09:00"
             },
             {
               "field": "booking_url",
@@ -392069,7 +391932,7 @@
               "channel": "website",
               "source_date": "",
               "checked_at": "2026-12-11T00:12:50+09:00",
-              "last_seen": "2026-12-12T09:58:23+09:00"
+              "last_seen": "2026-12-12T23:26:19+09:00"
             },
             {
               "field": "booking_url",
@@ -392079,7 +391942,7 @@
               "channel": "website",
               "source_date": "",
               "checked_at": "2026-12-11T00:12:50+09:00",
-              "last_seen": "2026-12-12T09:58:23+09:00"
+              "last_seen": "2026-12-12T23:26:19+09:00"
             },
             {
               "field": "booking_url",
@@ -392089,7 +391952,7 @@
               "channel": "website",
               "source_date": "",
               "checked_at": "2026-12-11T00:12:50+09:00",
-              "last_seen": "2026-12-12T09:58:23+09:00"
+              "last_seen": "2026-12-12T23:26:19+09:00"
             },
             {
               "field": "booking_url",
@@ -392099,7 +391962,7 @@
               "channel": "website",
               "source_date": "",
               "checked_at": "2026-12-11T00:12:50+09:00",
-              "last_seen": "2026-12-12T09:58:23+09:00"
+              "last_seen": "2026-12-12T23:26:19+09:00"
             },
             {
               "field": "booking_url",
@@ -392109,7 +391972,7 @@
               "channel": "website",
               "source_date": "",
               "checked_at": "2026-12-11T00:12:50+09:00",
-              "last_seen": "2026-12-12T09:58:23+09:00"
+              "last_seen": "2026-12-12T23:26:19+09:00"
             },
             {
               "field": "booking_url",
@@ -392119,7 +391982,7 @@
               "channel": "website",
               "source_date": "",
               "checked_at": "2026-12-11T00:12:50+09:00",
-              "last_seen": "2026-12-12T09:58:23+09:00"
+              "last_seen": "2026-12-12T23:26:19+09:00"
             },
             {
               "field": "booking_url",
@@ -392129,7 +391992,7 @@
               "channel": "website",
               "source_date": "",
               "checked_at": "2026-12-11T00:12:50+09:00",
-              "last_seen": "2026-12-12T09:58:23+09:00"
+              "last_seen": "2026-12-12T23:26:19+09:00"
             },
             {
               "field": "booking_url",
@@ -392139,7 +392002,7 @@
               "channel": "website",
               "source_date": "",
               "checked_at": "2026-12-11T00:12:50+09:00",
-              "last_seen": "2026-12-12T09:58:23+09:00"
+              "last_seen": "2026-12-12T23:26:19+09:00"
             },
             {
               "field": "booking_url",
@@ -392149,7 +392012,7 @@
               "channel": "website",
               "source_date": "",
               "checked_at": "2026-12-11T00:12:50+09:00",
-              "last_seen": "2026-12-12T09:58:23+09:00"
+              "last_seen": "2026-12-12T23:26:19+09:00"
             },
             {
               "field": "booking_url",
@@ -392159,7 +392022,7 @@
               "channel": "website",
               "source_date": "",
               "checked_at": "2026-12-11T00:12:50+09:00",
-              "last_seen": "2026-12-12T09:58:23+09:00"
+              "last_seen": "2026-12-12T23:26:19+09:00"
             },
             {
               "field": "booking_url",
@@ -392169,7 +392032,7 @@
               "channel": "website",
               "source_date": "",
               "checked_at": "2026-12-11T00:12:50+09:00",
-              "last_seen": "2026-12-12T09:58:23+09:00"
+              "last_seen": "2026-12-12T23:26:19+09:00"
             },
             {
               "field": "booking_url",
@@ -392179,7 +392042,7 @@
               "channel": "website",
               "source_date": "",
               "checked_at": "2026-12-11T00:12:50+09:00",
-              "last_seen": "2026-12-12T09:58:23+09:00"
+              "last_seen": "2026-12-12T23:26:19+09:00"
             },
             {
               "field": "booking_url",
@@ -392249,7 +392112,7 @@
               "channel": "website",
               "source_date": "",
               "checked_at": "2026-12-11T00:12:50+09:00",
-              "last_seen": "2026-12-12T09:58:23+09:00"
+              "last_seen": "2026-12-12T23:26:19+09:00"
             },
             {
               "field": "booking_url",
@@ -392259,7 +392122,7 @@
               "channel": "website",
               "source_date": "",
               "checked_at": "2026-12-11T22:42:16+09:00",
-              "last_seen": "2026-12-12T09:58:23+09:00"
+              "last_seen": "2026-12-12T23:26:19+09:00"
             },
             {
               "field": "booking_url",
@@ -392269,7 +392132,7 @@
               "channel": "website",
               "source_date": "",
               "checked_at": "2026-12-11T22:42:16+09:00",
-              "last_seen": "2026-12-12T09:58:23+09:00"
+              "last_seen": "2026-12-12T23:26:19+09:00"
             },
             {
               "field": "booking_url",
@@ -392279,7 +392142,7 @@
               "channel": "website",
               "source_date": "",
               "checked_at": "2026-12-11T22:42:16+09:00",
-              "last_seen": "2026-12-12T09:58:23+09:00"
+              "last_seen": "2026-12-12T23:26:19+09:00"
             },
             {
               "field": "booking_url",
@@ -392289,7 +392152,7 @@
               "channel": "website",
               "source_date": "",
               "checked_at": "2026-12-11T22:42:16+09:00",
-              "last_seen": "2026-12-12T09:58:23+09:00"
+              "last_seen": "2026-12-12T23:26:19+09:00"
             },
             {
               "field": "booking_url",
@@ -392299,7 +392162,7 @@
               "channel": "website",
               "source_date": "",
               "checked_at": "2026-12-11T22:42:16+09:00",
-              "last_seen": "2026-12-12T09:58:23+09:00"
+              "last_seen": "2026-12-12T23:26:19+09:00"
             },
             {
               "field": "booking_url",
@@ -392309,7 +392172,7 @@
               "channel": "website",
               "source_date": "",
               "checked_at": "2026-12-11T22:42:16+09:00",
-              "last_seen": "2026-12-12T09:58:23+09:00"
+              "last_seen": "2026-12-12T23:26:19+09:00"
             },
             {
               "field": "booking_url",
@@ -392319,7 +392182,7 @@
               "channel": "website",
               "source_date": "",
               "checked_at": "2026-12-11T22:42:16+09:00",
-              "last_seen": "2026-12-12T09:58:23+09:00"
+              "last_seen": "2026-12-12T23:26:19+09:00"
             },
             {
               "field": "booking_url",
@@ -392396,8 +392259,8 @@
           "value": "https://reservation.medical-force.com/3d19940cb02d49dbb5d2ea5cfd1a02c4"
         }
       },
-      "website_attempted_at": "2026-12-12T09:58:23+09:00",
-      "notice_checked_at": "2026-12-12T09:58:23+09:00",
+      "website_attempted_at": "2026-12-12T23:26:19+09:00",
+      "notice_checked_at": "2026-12-12T23:26:19+09:00",
       "condition_observations": [
         {
           "field": "booking_url",
@@ -392407,7 +392270,7 @@
           "channel": "website",
           "source_date": "",
           "checked_at": "2026-12-10T21:09:08+09:00",
-          "last_seen": "2026-12-12T09:58:23+09:00"
+          "last_seen": "2026-12-12T23:26:19+09:00"
         },
         {
           "field": "booking_url",
@@ -392417,7 +392280,7 @@
           "channel": "website",
           "source_date": "",
           "checked_at": "2026-12-10T21:09:08+09:00",
-          "last_seen": "2026-12-12T09:58:23+09:00"
+          "last_seen": "2026-12-12T23:26:19+09:00"
         },
         {
           "field": "booking_url",
@@ -392427,7 +392290,7 @@
           "channel": "website",
           "source_date": "",
           "checked_at": "2026-12-11T00:12:50+09:00",
-          "last_seen": "2026-12-12T09:58:23+09:00"
+          "last_seen": "2026-12-12T23:26:19+09:00"
         },
         {
           "field": "booking_url",
@@ -392437,7 +392300,7 @@
           "channel": "website",
           "source_date": "",
           "checked_at": "2026-12-11T00:12:50+09:00",
-          "last_seen": "2026-12-12T09:58:23+09:00"
+          "last_seen": "2026-12-12T23:26:19+09:00"
         },
         {
           "field": "booking_url",
@@ -392447,7 +392310,7 @@
           "channel": "website",
           "source_date": "",
           "checked_at": "2026-12-11T00:12:50+09:00",
-          "last_seen": "2026-12-12T09:58:23+09:00"
+          "last_seen": "2026-12-12T23:26:19+09:00"
         },
         {
           "field": "booking_url",
@@ -392457,7 +392320,7 @@
           "channel": "website",
           "source_date": "",
           "checked_at": "2026-12-11T00:12:50+09:00",
-          "last_seen": "2026-12-12T09:58:23+09:00"
+          "last_seen": "2026-12-12T23:26:19+09:00"
         },
         {
           "field": "booking_url",
@@ -392467,7 +392330,7 @@
           "channel": "website",
           "source_date": "",
           "checked_at": "2026-12-11T00:12:50+09:00",
-          "last_seen": "2026-12-12T09:58:23+09:00"
+          "last_seen": "2026-12-12T23:26:19+09:00"
         },
         {
           "field": "booking_url",
@@ -392477,7 +392340,7 @@
           "channel": "website",
           "source_date": "",
           "checked_at": "2026-12-11T00:12:50+09:00",
-          "last_seen": "2026-12-12T09:58:23+09:00"
+          "last_seen": "2026-12-12T23:26:19+09:00"
         },
         {
           "field": "booking_url",
@@ -392487,7 +392350,7 @@
           "channel": "website",
           "source_date": "",
           "checked_at": "2026-12-11T00:12:50+09:00",
-          "last_seen": "2026-12-12T09:58:23+09:00"
+          "last_seen": "2026-12-12T23:26:19+09:00"
         },
         {
           "field": "booking_url",
@@ -392497,7 +392360,7 @@
           "channel": "website",
           "source_date": "",
           "checked_at": "2026-12-11T00:12:50+09:00",
-          "last_seen": "2026-12-12T09:58:23+09:00"
+          "last_seen": "2026-12-12T23:26:19+09:00"
         },
         {
           "field": "booking_url",
@@ -392507,7 +392370,7 @@
           "channel": "website",
           "source_date": "",
           "checked_at": "2026-12-11T00:12:50+09:00",
-          "last_seen": "2026-12-12T09:58:23+09:00"
+          "last_seen": "2026-12-12T23:26:19+09:00"
         },
         {
           "field": "booking_url",
@@ -392517,7 +392380,7 @@
           "channel": "website",
           "source_date": "",
           "checked_at": "2026-12-11T00:12:50+09:00",
-          "last_seen": "2026-12-12T09:58:23+09:00"
+          "last_seen": "2026-12-12T23:26:19+09:00"
         },
         {
           "field": "booking_url",
@@ -392527,7 +392390,7 @@
           "channel": "website",
           "source_date": "",
           "checked_at": "2026-12-11T00:12:50+09:00",
-          "last_seen": "2026-12-12T09:58:23+09:00"
+          "last_seen": "2026-12-12T23:26:19+09:00"
         },
         {
           "field": "booking_url",
@@ -392537,7 +392400,7 @@
           "channel": "website",
           "source_date": "",
           "checked_at": "2026-12-11T00:12:50+09:00",
-          "last_seen": "2026-12-12T09:58:23+09:00"
+          "last_seen": "2026-12-12T23:26:19+09:00"
         },
         {
           "field": "booking_url",
@@ -392547,7 +392410,7 @@
           "channel": "website",
           "source_date": "",
           "checked_at": "2026-12-11T00:12:50+09:00",
-          "last_seen": "2026-12-12T09:58:23+09:00"
+          "last_seen": "2026-12-12T23:26:19+09:00"
         },
         {
           "field": "booking_url",
@@ -392557,7 +392420,7 @@
           "channel": "website",
           "source_date": "",
           "checked_at": "2026-12-11T00:12:50+09:00",
-          "last_seen": "2026-12-12T09:58:23+09:00"
+          "last_seen": "2026-12-12T23:26:19+09:00"
         },
         {
           "field": "booking_url",
@@ -392627,7 +392490,7 @@
           "channel": "website",
           "source_date": "",
           "checked_at": "2026-12-11T00:12:50+09:00",
-          "last_seen": "2026-12-12T09:58:23+09:00"
+          "last_seen": "2026-12-12T23:26:19+09:00"
         },
         {
           "field": "booking_url",
@@ -392637,7 +392500,7 @@
           "channel": "website",
           "source_date": "",
           "checked_at": "2026-12-11T22:42:16+09:00",
-          "last_seen": "2026-12-12T09:58:23+09:00"
+          "last_seen": "2026-12-12T23:26:19+09:00"
         },
         {
           "field": "booking_url",
@@ -392647,7 +392510,7 @@
           "channel": "website",
           "source_date": "",
           "checked_at": "2026-12-11T22:42:16+09:00",
-          "last_seen": "2026-12-12T09:58:23+09:00"
+          "last_seen": "2026-12-12T23:26:19+09:00"
         },
         {
           "field": "booking_url",
@@ -392657,7 +392520,7 @@
           "channel": "website",
           "source_date": "",
           "checked_at": "2026-12-11T22:42:16+09:00",
-          "last_seen": "2026-12-12T09:58:23+09:00"
+          "last_seen": "2026-12-12T23:26:19+09:00"
         },
         {
           "field": "booking_url",
@@ -392667,7 +392530,7 @@
           "channel": "website",
           "source_date": "",
           "checked_at": "2026-12-11T22:42:16+09:00",
-          "last_seen": "2026-12-12T09:58:23+09:00"
+          "last_seen": "2026-12-12T23:26:19+09:00"
         },
         {
           "field": "booking_url",
@@ -392677,7 +392540,7 @@
           "channel": "website",
           "source_date": "",
           "checked_at": "2026-12-11T22:42:16+09:00",
-          "last_seen": "2026-12-12T09:58:23+09:00"
+          "last_seen": "2026-12-12T23:26:19+09:00"
         },
         {
           "field": "booking_url",
@@ -392687,7 +392550,7 @@
           "channel": "website",
           "source_date": "",
           "checked_at": "2026-12-11T22:42:16+09:00",
-          "last_seen": "2026-12-12T09:58:23+09:00"
+          "last_seen": "2026-12-12T23:26:19+09:00"
         },
         {
           "field": "booking_url",
@@ -392697,7 +392560,7 @@
           "channel": "website",
           "source_date": "",
           "checked_at": "2026-12-11T22:42:16+09:00",
-          "last_seen": "2026-12-12T09:58:23+09:00"
+          "last_seen": "2026-12-12T23:26:19+09:00"
         },
         {
           "field": "booking_url",
@@ -392773,262 +392636,263 @@
       "legacy_conditions": {
         "booking_url": ""
       },
-      "price_evidence": {},
+      "price_evidence": {
+        "2.5": {
+          "dose": "2.5",
+          "raw_yen": 16000,
+          "pens": 4,
+          "equivalent_12": 48000,
+          "quote": "マンジャロ2.5mg | 1ヶ月分 16,000円/月",
+          "source_url": "https://fuji-nature-ginza.com/price/online.html",
+          "source_type": "명시된 펜 단위",
+          "unit_label": "명시된 펜 단위",
+          "method": "일반 1개월 요금 · 정기배송 제외",
+          "tax": "원문 확인",
+          "review_note": "일반 1개월 요금 · 정기배송 제외",
+          "checked_at": "2026-12-12T23:26:19+09:00"
+        },
+        "5": {
+          "dose": "5",
+          "raw_yen": 28000,
+          "pens": 4,
+          "equivalent_12": 84000,
+          "quote": "マンジャロ5.0mg | 1ヶ月分 28,000円/月",
+          "source_url": "https://fuji-nature-ginza.com/price/online.html",
+          "source_type": "명시된 펜 단위",
+          "unit_label": "명시된 펜 단위",
+          "method": "일반 1개월 요금 · 정기배송 제외",
+          "tax": "원문 확인",
+          "review_note": "일반 1개월 요금 · 정기배송 제외",
+          "checked_at": "2026-12-12T23:26:19+09:00"
+        },
+        "7.5": {
+          "dose": "7.5",
+          "raw_yen": 42000,
+          "pens": 4,
+          "equivalent_12": 126000,
+          "quote": "マンジャロ7.5mg | 1ヶ月分 42,000円/月",
+          "source_url": "https://fuji-nature-ginza.com/price/online.html",
+          "source_type": "명시된 펜 단위",
+          "unit_label": "명시된 펜 단위",
+          "method": "일반 1개월 요금 · 정기배송 제외",
+          "tax": "원문 확인",
+          "review_note": "일반 1개월 요금 · 정기배송 제외",
+          "checked_at": "2026-12-12T23:26:19+09:00"
+        },
+        "10": {
+          "dose": "10",
+          "raw_yen": 51200,
+          "pens": 4,
+          "equivalent_12": 153600,
+          "quote": "マンジャロ10mg | 1ヶ月分 51,200円/月",
+          "source_url": "https://fuji-nature-ginza.com/price/online.html",
+          "source_type": "명시된 펜 단위",
+          "unit_label": "명시된 펜 단위",
+          "method": "일반 1개월 요금 · 정기배송 제외",
+          "tax": "원문 확인",
+          "review_note": "일반 1개월 요금 · 정기배송 제외",
+          "checked_at": "2026-12-12T23:26:19+09:00"
+        }
+      },
       "price_integrity": "strict_v2",
       "official_price_audit_status": "checked",
-      "price_review_pending": true,
+      "price_review_pending": false,
       "price_conflicts": {},
-      "price_review_attempted_at": "2026-12-12T09:58:23+09:00",
-      "official_price_audited_at": "2026-12-12T09:58:23+09:00",
+      "price_review_attempted_at": "2026-12-12T23:26:19+09:00",
+      "official_price_audited_at": "2026-12-12T23:26:19+09:00",
       "partial_price_verification": false,
       "price_source_kind": "official_website",
-      "price_source_verified_url": "https://fuji-nature-ginza.com/",
-      "price_review_code": "table_format_unconfirmed",
-      "price_review_reason": "약명·용량·금액 단서는 있으나 가격/판매 단위 연결 미확인",
+      "price_source_verified_url": "https://fuji-nature-ginza.com/price/online.html",
+      "price_review_code": "",
+      "price_review_reason": "",
       "website_collection": {
         "url": "https://fuji-nature-ginza.com/",
-        "checked_at": "2026-12-12T09:58:23+09:00",
+        "checked_at": "2026-12-12T23:26:19+09:00",
         "status": "checked",
-        "extra_navigation_checked": 15,
         "page_errors": [],
-        "pages_checked": 37,
+        "pages_checked": 24,
         "navigation_truncated": true,
+        "navigation_remaining": 13,
+        "navigation_new_pages": 0,
         "page_diagnostics": [
           {
             "url": "https://fuji-nature-ginza.com/",
             "reason": "product_not_found",
             "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://fuji-nature-ginza.com/price/cosmetic-surgery.html",
-            "reason": "product_not_found",
-            "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://fuji-nature-ginza.com/menu/",
-            "reason": "product_not_found",
-            "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://fuji-nature-ginza.com/menu/online/",
-            "reason": "price_not_found",
-            "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://fuji-nature-ginza.com/menu/art-make/",
-            "reason": "product_not_found",
-            "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://fuji-nature-ginza.com/menu/cosmetic-dermatology/",
-            "reason": "product_not_found",
-            "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://fuji-nature-ginza.com/menu/gynecology/",
-            "reason": "product_not_found",
-            "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://fuji-nature-ginza.com/menu/orthodontics/",
-            "reason": "product_not_found",
-            "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://fuji-nature-ginza.com/menu/cosmetic-surgery/eye.html",
-            "reason": "product_not_found",
-            "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://fuji-nature-ginza.com/menu/cosmetic-surgery/body.html",
-            "reason": "product_not_found",
-            "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://fuji-nature-ginza.com/menu/cosmetic-surgery/",
-            "reason": "product_not_found",
-            "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://fuji-nature-ginza.com/menu/cosmetic-surgery/small-face.html",
-            "reason": "product_not_found",
-            "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://fuji-nature-ginza.com/menu/cosmetic-surgery/dark-circles.html",
-            "reason": "product_not_found",
-            "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://fuji-nature-ginza.com/menu/cosmetic-surgery/rejuvenation.html",
-            "reason": "product_not_found",
-            "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://fuji-nature-ginza.com/menu/cosmetic-dermatology/machine/bbl.html",
-            "reason": "product_not_found",
-            "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://fuji-nature-ginza.com/menu/cosmetic-dermatology/machine/hifu.html",
-            "reason": "product_not_found",
-            "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://fuji-nature-ginza.com/menu/cosmetic-dermatology/machine/co2-laser.html",
-            "reason": "product_not_found",
-            "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://fuji-nature-ginza.com/menu/cosmetic-dermatology/injection/dermapen.html",
-            "reason": "product_not_found",
-            "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://fuji-nature-ginza.com/menu/cosmetic-dermatology/machine/pico-laser.html",
-            "reason": "product_not_found",
-            "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://fuji-nature-ginza.com/menu/cosmetic-dermatology/machine/thermacool.html",
-            "reason": "product_not_found",
-            "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://fuji-nature-ginza.com/menu/cosmetic-dermatology/peeling/hydrafacial.html",
-            "reason": "product_not_found",
-            "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://fuji-nature-ginza.com/menu/cosmetic-dermatology/peeling/milanorepeel.html",
-            "reason": "product_not_found",
-            "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://fuji-nature-ginza.com/menu/cosmetic-dermatology/intravenous-drip/",
-            "reason": "product_not_found",
-            "doses": [],
-            "conflicts": []
+            "conflicts": [],
+            "layout_issues": []
           },
           {
             "url": "https://fuji-nature-ginza.com/price/online.html",
-            "reason": "price_evidence_unresolved",
-            "doses": [],
-            "conflicts": []
+            "reason": "",
+            "doses": [
+              "10",
+              "2.5",
+              "5",
+              "7.5"
+            ],
+            "conflicts": [],
+            "layout_issues": []
           },
           {
             "url": "https://fuji-nature-ginza.com/price/art-make.html",
             "reason": "product_not_found",
             "doses": [],
-            "conflicts": []
+            "conflicts": [],
+            "layout_issues": []
           },
           {
             "url": "https://fuji-nature-ginza.com/price/gynecology.html",
             "reason": "product_not_found",
             "doses": [],
-            "conflicts": []
+            "conflicts": [],
+            "layout_issues": []
           },
           {
             "url": "https://fuji-nature-ginza.com/price/orthodontics.html",
             "reason": "product_not_found",
             "doses": [],
-            "conflicts": []
+            "conflicts": [],
+            "layout_issues": []
+          },
+          {
+            "url": "https://fuji-nature-ginza.com/price/cosmetic-surgery.html",
+            "reason": "product_not_found",
+            "doses": [],
+            "conflicts": [],
+            "layout_issues": []
           },
           {
             "url": "https://fuji-nature-ginza.com/price/cosmetic-dermatology.html",
             "reason": "product_not_found",
             "doses": [],
-            "conflicts": []
+            "conflicts": [],
+            "layout_issues": []
+          },
+          {
+            "url": "https://fuji-nature-ginza.com/menu/",
+            "reason": "product_not_found",
+            "doses": [],
+            "conflicts": [],
+            "layout_issues": []
+          },
+          {
+            "url": "https://fuji-nature-ginza.com/menu/online/",
+            "reason": "price_not_found",
+            "doses": [],
+            "conflicts": [],
+            "layout_issues": []
+          },
+          {
+            "url": "https://fuji-nature-ginza.com/menu/art-make/",
+            "reason": "product_not_found",
+            "doses": [],
+            "conflicts": [],
+            "layout_issues": []
+          },
+          {
+            "url": "https://fuji-nature-ginza.com/menu/gynecology/",
+            "reason": "product_not_found",
+            "doses": [],
+            "conflicts": [],
+            "layout_issues": []
+          },
+          {
+            "url": "https://fuji-nature-ginza.com/menu/orthodontics/",
+            "reason": "product_not_found",
+            "doses": [],
+            "conflicts": [],
+            "layout_issues": []
+          },
+          {
+            "url": "https://fuji-nature-ginza.com/menu/cosmetic-surgery/",
+            "reason": "product_not_found",
+            "doses": [],
+            "conflicts": [],
+            "layout_issues": []
+          },
+          {
+            "url": "https://fuji-nature-ginza.com/menu/cosmetic-dermatology/",
+            "reason": "product_not_found",
+            "doses": [],
+            "conflicts": [],
+            "layout_issues": []
+          },
+          {
+            "url": "https://fuji-nature-ginza.com/menu/cosmetic-dermatology/intravenous-drip/",
+            "reason": "product_not_found",
+            "doses": [],
+            "conflicts": [],
+            "layout_issues": []
+          },
+          {
+            "url": "https://fuji-nature-ginza.com/menu/cosmetic-surgery/eye.html",
+            "reason": "product_not_found",
+            "doses": [],
+            "conflicts": [],
+            "layout_issues": []
+          },
+          {
+            "url": "https://fuji-nature-ginza.com/menu/cosmetic-surgery/body.html",
+            "reason": "product_not_found",
+            "doses": [],
+            "conflicts": [],
+            "layout_issues": []
+          },
+          {
+            "url": "https://fuji-nature-ginza.com/menu/cosmetic-surgery/small-face.html",
+            "reason": "product_not_found",
+            "doses": [],
+            "conflicts": [],
+            "layout_issues": []
+          },
+          {
+            "url": "https://fuji-nature-ginza.com/menu/cosmetic-surgery/dark-circles.html",
+            "reason": "product_not_found",
+            "doses": [],
+            "conflicts": [],
+            "layout_issues": []
+          },
+          {
+            "url": "https://fuji-nature-ginza.com/menu/cosmetic-surgery/rejuvenation.html",
+            "reason": "product_not_found",
+            "doses": [],
+            "conflicts": [],
+            "layout_issues": []
+          },
+          {
+            "url": "https://fuji-nature-ginza.com/menu/cosmetic-dermatology/machine/bbl.html",
+            "reason": "product_not_found",
+            "doses": [],
+            "conflicts": [],
+            "layout_issues": []
           },
           {
             "url": "https://fuji-nature-ginza.com/menu/cosmetic-dermatology/other/visia.html",
             "reason": "product_not_found",
             "doses": [],
-            "conflicts": []
+            "conflicts": [],
+            "layout_issues": []
+          },
+          {
+            "url": "https://fuji-nature-ginza.com/menu/cosmetic-dermatology/machine/hifu.html",
+            "reason": "product_not_found",
+            "doses": [],
+            "conflicts": [],
+            "layout_issues": []
           },
           {
             "url": "https://fuji-nature-ginza.com/menu/cosmetic-dermatology/injection/botox.html",
             "reason": "product_not_found",
             "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://fuji-nature-ginza.com/menu/cosmetic-dermatology/injection/sunekos.html",
-            "reason": "product_not_found",
-            "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://fuji-nature-ginza.com/menu/cosmetic-dermatology/peeling/salicylic.html",
-            "reason": "product_not_found",
-            "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://fuji-nature-ginza.com/menu/cosmetic-dermatology/injection/subcision.html",
-            "reason": "product_not_found",
-            "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://fuji-nature-ginza.com/menu/cosmetic-dermatology/peeling/massagepeel.html",
-            "reason": "product_not_found",
-            "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://fuji-nature-ginza.com/menu/cosmetic-dermatology/injection/hyaluronic.html",
-            "reason": "product_not_found",
-            "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://fuji-nature-ginza.com/menu/cosmetic-dermatology/injection/hyaluronidase.html",
-            "reason": "product_not_found",
-            "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://fuji-nature-ginza.com/menu/cosmetic-dermatology/peeling/electroporation.html",
-            "reason": "product_not_found",
-            "doses": [],
-            "conflicts": []
+            "conflicts": [],
+            "layout_issues": []
           }
         ],
-        "image_candidates": [
-          {
-            "url": "https://fuji-nature-ginza.com/images/menu/online/mounjaro.jpg",
-            "status": "no_consistent_price_text",
-            "excerpts": []
-          }
-        ],
-        "image_candidates_truncated": false,
-        "price_review_code": "table_format_unconfirmed"
+        "price_review_code": ""
       },
       "verified_source_host": "fuji-nature-ginza.com",
-      "source_identity_checked_at": "2026-12-12T09:58:23+09:00",
+      "source_identity_checked_at": "2026-12-12T23:26:19+09:00",
       "official_identity_audit": {
         "registry": {
           "id": "1322136900653",
@@ -393044,7 +392908,29 @@
       },
       "official_url_hint": "https://fuji-nature-ginza.com/",
       "official_domain": "fuji-nature-ginza.com",
-      "notices": []
+      "notices": [],
+      "price_history": [
+        {
+          "observed_at": "2026-12-12T09:58:23+09:00",
+          "archived_at": "2026-12-12T23:26:19+09:00",
+          "source_url": "https://fuji-nature-ginza.com/",
+          "fields": {
+            "prices": {
+              "2.5": null,
+              "5": null,
+              "7.5": null,
+              "10": null,
+              "12.5": null,
+              "15": null
+            },
+            "price_evidence": {},
+            "price_conflicts": {},
+            "basis": "공식 가격 재확인 필요",
+            "price_source_verified_url": "https://fuji-nature-ginza.com/"
+          }
+        }
+      ],
+      "last_checked_prices": {}
     },
     {
       "id": "national-f33049dcfc973a",
@@ -394997,23 +394883,23 @@
       "online": "unknown",
       "ship": "unknown",
       "prices": {
-        "2.5": null,
-        "5": null,
-        "7.5": null,
+        "2.5": 54120,
+        "5": 78540,
+        "7.5": 132660,
         "10": null,
         "12.5": null,
         "15": null
       },
-      "basis": "공식 가격 재확인 필요",
+      "basis": "공식 원문 용량별 판매 단위의 12펜 환산",
       "url": "https://sayaka-biyou-clinic.com/mounjaro/kanagawa/",
       "notes": "후생노동성 등록 기관/공개 비교 사이트 공식 URL 단서. 마운자로 취급과 가격·방문 조건은 검증 전.",
       "fees": "平素より当院をご利用いただき、誠にありがとうございます。 このたび、当院で取り扱っております「マンジャロ」の販売価格を引き下げ、よりお買い求めやすい価格へ変更することにいたしました。 価格変更の詳細は以下の通りです。 マンジャロ 2.5mg(1セット/2本入り):(旧)9,900円 → (新)9,020円 マンジャロ 5.0mg(1セット/2本入り):(旧)14,960円 → (新)13,090円 マンジャロ 7.5mg(1セット/2本入り):(旧)24,860円 → (新)22,110円 ※料金は、すべて診察料・税込です。 適用開始日:2026年8月10日(月)決済分より ご不明な点がございましたら、お気軽に当院スタッフまでお問合せください。 今後とも当院をよろしくお願い申し上げます。",
       "status": "candidate",
       "address": "神奈川県三浦市初声町下宮田字長作５番１６",
       "channel": "후생노동성 공식 DB + 공개 비교 사이트",
-      "updated": "2026-11-21",
+      "updated": "2026-12-12",
       "discovery": "national",
-      "price_verified": false,
+      "price_verified": true,
       "identity_conflict": false,
       "mhlw_id": "1421425818800",
       "mhlw_identity_matched": true,
@@ -395055,16 +394941,16 @@
               "channel": "website",
               "source_date": "2026-08-10",
               "checked_at": "2026-12-10T21:09:08+09:00",
-              "last_seen": "2026-12-12T09:58:23+09:00"
+              "last_seen": "2026-12-12T23:26:19+09:00"
             }
           ],
           "conflict": false,
           "value": "平素より当院をご利用いただき、誠にありがとうございます。 このたび、当院で取り扱っております「マンジャロ」の販売価格を引き下げ、よりお買い求めやすい価格へ変更することにいたしました。 価格変更の詳細は以下の通りです。 マンジャロ 2.5mg(1セット/2本入り):(旧)9,900円 → (新)9,020円 マンジャロ 5.0mg(1セット/2本入り):(旧)14,960円 → (新)13,090円 マンジャロ 7.5mg(1セット/2本入り):(旧)24,860円 → (新)22,110円 ※料金は、すべて診察料・税込です。 適用開始日:2026年8月10日(月)決済分より ご不明な点がございましたら、お気軽に当院スタッフまでお問合せください。 今後とも当院をよろしくお願い申し上げます。"
         }
       },
-      "website_attempted_at": "2026-12-12T09:58:23+09:00",
+      "website_attempted_at": "2026-12-12T23:26:19+09:00",
       "website_name_matched": true,
-      "notice_checked_at": "2026-12-12T09:58:23+09:00",
+      "notice_checked_at": "2026-12-12T23:26:19+09:00",
       "condition_observations": [
         {
           "field": "fees",
@@ -395074,82 +394960,117 @@
           "channel": "website",
           "source_date": "2026-08-10",
           "checked_at": "2026-12-10T21:09:08+09:00",
-          "last_seen": "2026-12-12T09:58:23+09:00"
+          "last_seen": "2026-12-12T23:26:19+09:00"
         }
       ],
       "legacy_conditions": {
         "fees": "미확인"
       },
-      "price_evidence": {},
+      "price_evidence": {
+        "2.5": {
+          "dose": "2.5",
+          "raw_yen": 9020,
+          "pens": 2,
+          "equivalent_12": 54120,
+          "quote": "マンジャロ 2.5mg(1セット/2本入り): (新)9,020円",
+          "source_url": "https://miura-medical.clinic/",
+          "source_type": "명시된 펜 단위",
+          "unit_label": "명시된 펜 단위",
+          "method": "개정 후 · 진찰료·세금 포함",
+          "tax": "원문 확인",
+          "review_note": "2026-08-10 적용 · 개정 후 · 진찰료·세금 포함",
+          "source_date": "2026-08-10",
+          "checked_at": "2026-12-12T23:26:19+09:00"
+        },
+        "5": {
+          "dose": "5",
+          "raw_yen": 13090,
+          "pens": 2,
+          "equivalent_12": 78540,
+          "quote": "マンジャロ 5.0mg(1セット/2本入り): (新)13,090円",
+          "source_url": "https://miura-medical.clinic/",
+          "source_type": "명시된 펜 단위",
+          "unit_label": "명시된 펜 단위",
+          "method": "개정 후 · 진찰료·세금 포함",
+          "tax": "원문 확인",
+          "review_note": "2026-08-10 적용 · 개정 후 · 진찰료·세금 포함",
+          "source_date": "2026-08-10",
+          "checked_at": "2026-12-12T23:26:19+09:00"
+        },
+        "7.5": {
+          "dose": "7.5",
+          "raw_yen": 22110,
+          "pens": 2,
+          "equivalent_12": 132660,
+          "quote": "マンジャロ 7.5mg(1セット/2本入り): (新)22,110円",
+          "source_url": "https://miura-medical.clinic/",
+          "source_type": "명시된 펜 단위",
+          "unit_label": "명시된 펜 단위",
+          "method": "개정 후 · 진찰료·세금 포함",
+          "tax": "원문 확인",
+          "review_note": "2026-08-10 적용 · 개정 후 · 진찰료·세금 포함",
+          "source_date": "2026-08-10",
+          "checked_at": "2026-12-12T23:26:19+09:00"
+        }
+      },
       "price_integrity": "strict_v2",
       "official_price_audit_status": "checked",
-      "price_review_pending": true,
+      "price_review_pending": false,
       "price_conflicts": {},
-      "price_review_attempted_at": "2026-12-12T09:58:23+09:00",
-      "official_price_audited_at": "2026-12-12T09:58:23+09:00",
+      "price_review_attempted_at": "2026-12-12T23:26:19+09:00",
+      "official_price_audited_at": "2026-12-12T23:26:19+09:00",
       "partial_price_verification": false,
       "price_source_kind": "official_website",
       "price_source_verified_url": "https://miura-medical.clinic/",
-      "price_review_code": "table_format_unconfirmed",
-      "price_review_reason": "약명·용량·금액 단서는 있으나 가격/판매 단위 연결 미확인",
+      "price_review_code": "",
+      "price_review_reason": "",
       "website_collection": {
         "url": "https://miura-medical.clinic/",
-        "checked_at": "2026-12-12T09:58:23+09:00",
+        "checked_at": "2026-12-12T23:26:19+09:00",
         "status": "checked",
-        "extra_navigation_checked": 5,
         "page_errors": [],
-        "pages_checked": 7,
+        "pages_checked": 4,
         "navigation_truncated": false,
+        "navigation_remaining": 0,
+        "navigation_new_pages": null,
         "page_diagnostics": [
           {
             "url": "https://miura-medical.clinic/",
-            "reason": "price_evidence_unresolved",
-            "doses": [],
-            "conflicts": []
+            "reason": "",
+            "doses": [
+              "2.5",
+              "5",
+              "7.5"
+            ],
+            "conflicts": [],
+            "layout_issues": []
           },
           {
             "url": "https://miura-medical.clinic/medical_diet.html",
             "reason": "price_evidence_unresolved",
             "doses": [],
-            "conflicts": []
+            "conflicts": [],
+            "layout_issues": []
           },
           {
             "url": "https://miura-medical.clinic/blog/archives/2172/",
             "reason": "price_not_found",
             "doses": [],
-            "conflicts": []
+            "conflicts": [],
+            "layout_issues": []
           },
           {
             "url": "https://miura-medical.clinic/treatment.html",
             "reason": "product_not_found",
             "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://miura-medical.clinic/blog/archives/category/%E3%81%8A%E7%9F%A5%E3%82%89%E3%81%9B/",
-            "reason": "product_not_found",
-            "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://miura-medical.clinic/blog/archives/289/",
-            "reason": "product_not_found",
-            "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://miura-medical.clinic/blog/archives/category/%E3%81%8A%E7%9F%A5%E3%82%89%E3%81%9B/page/2/",
-            "reason": "product_not_found",
-            "doses": [],
-            "conflicts": []
+            "conflicts": [],
+            "layout_issues": []
           }
         ],
-        "image_candidates": [],
-        "image_candidates_truncated": false,
-        "price_review_code": "table_format_unconfirmed"
+        "price_review_code": ""
       },
       "verified_source_host": "miura-medical.clinic",
-      "source_identity_checked_at": "2026-12-12T09:58:23+09:00",
+      "source_identity_checked_at": "2026-12-12T23:26:19+09:00",
       "official_identity_audit": {
         "registry": {
           "id": "1421425818800",
@@ -395165,7 +395086,29 @@
       },
       "official_url_hint": "https://miura-medical.clinic/",
       "official_domain": "miura-medical.clinic",
-      "notices": []
+      "notices": [],
+      "price_history": [
+        {
+          "observed_at": "2026-12-12T09:58:23+09:00",
+          "archived_at": "2026-12-12T23:26:19+09:00",
+          "source_url": "https://miura-medical.clinic/",
+          "fields": {
+            "prices": {
+              "2.5": null,
+              "5": null,
+              "7.5": null,
+              "10": null,
+              "12.5": null,
+              "15": null
+            },
+            "price_evidence": {},
+            "price_conflicts": {},
+            "basis": "공식 가격 재확인 필요",
+            "price_source_verified_url": "https://miura-medical.clinic/"
+          }
+        }
+      ],
+      "last_checked_prices": {}
     },
     {
       "id": "national-5b6886cde5e75c",
@@ -395877,14 +395820,14 @@
       "online": "unknown",
       "ship": "unknown",
       "prices": {
-        "2.5": null,
-        "5": null,
-        "7.5": null,
-        "10": null,
+        "2.5": 38400,
+        "5": 69000,
+        "7.5": 108000,
+        "10": 138000,
         "12.5": null,
         "15": null
       },
-      "basis": "공식 가격 재확인 필요",
+      "basis": "공식 원문 용량별 판매 단위의 12펜 환산",
       "url": "https://sayaka-biyou-clinic.com/mounjaro/tokyo/",
       "official_url_hint": "https://hirai.tumsclinic.com/",
       "notes": "후생노동성 등록 기관/공개 비교 사이트 공식 URL 단서. 마운자로 취급과 가격·방문 조건은 검증 전.",
@@ -395892,9 +395835,9 @@
       "status": "candidate",
       "address": "東京都江戸川区平井３－２３－１８　光井グランドハイツ２Ｆ",
       "channel": "후생노동성 공식 DB + 공개 비교 사이트",
-      "updated": "2026-11-21",
+      "updated": "2026-12-12",
       "discovery": "national",
-      "price_verified": false,
+      "price_verified": true,
       "identity_conflict": false,
       "mhlw_id": "1322135200039",
       "mhlw_identity_matched": true,
@@ -395942,21 +395885,39 @@
         "https://hirai.tumsclinic.com/news/page/5/"
       ],
       "candidate_review_reason": "공식 기관 확인 완료; 가격 원문 및 판매 단위 별도 검증 대기",
-      "website_attempted_at": "2026-12-12T13:29:07+09:00",
+      "website_attempted_at": "2026-12-12T23:26:19+09:00",
       "website_collection": {
         "url": "https://hirai.tumsclinic.com/",
-        "checked_at": "2026-12-12T13:29:07+09:00",
+        "checked_at": "2026-12-12T23:26:19+09:00",
         "status": "checked",
-        "extra_navigation_checked": 36,
         "page_errors": [],
-        "pages_checked": 37,
-        "navigation_truncated": true,
-        "navigation_remaining": 5,
-        "navigation_new_pages": null,
+        "pages_checked": 5,
+        "navigation_truncated": false,
+        "navigation_remaining": 0,
+        "navigation_new_pages": 0,
         "page_diagnostics": [
           {
             "url": "https://hirai.tumsclinic.com/",
             "reason": "product_not_found",
+            "doses": [],
+            "conflicts": [],
+            "layout_issues": []
+          },
+          {
+            "url": "https://hirai.tumsclinic.com/news/latest/price-revision-mounjaro/",
+            "reason": "",
+            "doses": [
+              "10",
+              "2.5",
+              "5",
+              "7.5"
+            ],
+            "conflicts": [],
+            "layout_issues": []
+          },
+          {
+            "url": "https://hirai.tumsclinic.com/departments/medicaldiet/",
+            "reason": "price_not_found",
             "doses": [],
             "conflicts": [],
             "layout_issues": []
@@ -395969,254 +395930,14 @@
             "layout_issues": []
           },
           {
-            "url": "https://hirai.tumsclinic.com/departments/medicaldiet/",
-            "reason": "price_not_found",
-            "doses": [],
-            "conflicts": [],
-            "layout_issues": []
-          },
-          {
             "url": "https://hirai.tumsclinic.com/departments/",
-            "reason": "product_not_found",
-            "doses": [],
-            "conflicts": [],
-            "layout_issues": []
-          },
-          {
-            "url": "https://hirai.tumsclinic.com/news/latest/price-revision-mounjaro/",
-            "reason": "price_evidence_unresolved",
-            "doses": [],
-            "conflicts": [],
-            "layout_issues": []
-          },
-          {
-            "url": "https://hirai.tumsclinic.com/news/",
-            "reason": "price_not_found",
-            "doses": [],
-            "conflicts": [],
-            "layout_issues": []
-          },
-          {
-            "url": "https://hirai.tumsclinic.com/news/page/2/",
-            "reason": "product_not_found",
-            "doses": [],
-            "conflicts": [],
-            "layout_issues": []
-          },
-          {
-            "url": "https://hirai.tumsclinic.com/news/page/3/",
-            "reason": "product_not_found",
-            "doses": [],
-            "conflicts": [],
-            "layout_issues": []
-          },
-          {
-            "url": "https://hirai.tumsclinic.com/news/page/4/",
-            "reason": "product_not_found",
-            "doses": [],
-            "conflicts": [],
-            "layout_issues": []
-          },
-          {
-            "url": "https://hirai.tumsclinic.com/news/page/8/",
-            "reason": "product_not_found",
-            "doses": [],
-            "conflicts": [],
-            "layout_issues": []
-          },
-          {
-            "url": "https://hirai.tumsclinic.com/news/page/7/",
-            "reason": "product_not_found",
-            "doses": [],
-            "conflicts": [],
-            "layout_issues": []
-          },
-          {
-            "url": "https://hirai.tumsclinic.com/news/page/6/",
-            "reason": "product_not_found",
-            "doses": [],
-            "conflicts": [],
-            "layout_issues": []
-          },
-          {
-            "url": "https://hirai.tumsclinic.com/news/recipes/",
-            "reason": "product_not_found",
-            "doses": [],
-            "conflicts": [],
-            "layout_issues": []
-          },
-          {
-            "url": "https://hirai.tumsclinic.com/news/recipes/page/2/",
-            "reason": "product_not_found",
-            "doses": [],
-            "conflicts": [],
-            "layout_issues": []
-          },
-          {
-            "url": "https://hirai.tumsclinic.com/news/recipes/page/3/",
-            "reason": "product_not_found",
-            "doses": [],
-            "conflicts": [],
-            "layout_issues": []
-          },
-          {
-            "url": "https://hirai.tumsclinic.com/news/recipes/buri/",
-            "reason": "product_not_found",
-            "doses": [],
-            "conflicts": [],
-            "layout_issues": []
-          },
-          {
-            "url": "https://hirai.tumsclinic.com/news/latest/medical-dx/",
-            "reason": "product_not_found",
-            "doses": [],
-            "conflicts": [],
-            "layout_issues": []
-          },
-          {
-            "url": "https://hirai.tumsclinic.com/departments/hpv-for-men/",
-            "reason": "product_not_found",
-            "doses": [],
-            "conflicts": [],
-            "layout_issues": []
-          },
-          {
-            "url": "https://hirai.tumsclinic.com/news/latest/fever-clinic/",
-            "reason": "product_not_found",
-            "doses": [],
-            "conflicts": [],
-            "layout_issues": []
-          },
-          {
-            "url": "https://hirai.tumsclinic.com/news/latest/tumsful-vol20/",
-            "reason": "product_not_found",
-            "doses": [],
-            "conflicts": [],
-            "layout_issues": []
-          },
-          {
-            "url": "https://hirai.tumsclinic.com/news/recipes/choreg-salad/",
-            "reason": "product_not_found",
-            "doses": [],
-            "conflicts": [],
-            "layout_issues": []
-          },
-          {
-            "url": "https://hirai.tumsclinic.com/news/latest/shingles-vaccine/",
-            "reason": "product_not_found",
-            "doses": [],
-            "conflicts": [],
-            "layout_issues": []
-          },
-          {
-            "url": "https://hirai.tumsclinic.com/news/recipes/sardine-nuggets/",
-            "reason": "product_not_found",
-            "doses": [],
-            "conflicts": [],
-            "layout_issues": []
-          },
-          {
-            "url": "https://hirai.tumsclinic.com/news/recipes/mixed-rice-of-taro/",
-            "reason": "product_not_found",
-            "doses": [],
-            "conflicts": [],
-            "layout_issues": []
-          },
-          {
-            "url": "https://hirai.tumsclinic.com/news/latest/appointment-priority/",
-            "reason": "product_not_found",
-            "doses": [],
-            "conflicts": [],
-            "layout_issues": []
-          },
-          {
-            "url": "https://hirai.tumsclinic.com/news/latest/pneumococcal-vaccine/",
-            "reason": "product_not_found",
-            "doses": [],
-            "conflicts": [],
-            "layout_issues": []
-          },
-          {
-            "url": "https://hirai.tumsclinic.com/news/recipes/spring-cabbage-salad/",
-            "reason": "product_not_found",
-            "doses": [],
-            "conflicts": [],
-            "layout_issues": []
-          },
-          {
-            "url": "https://hirai.tumsclinic.com/news/latest/under40-health-checkup/",
-            "reason": "product_not_found",
-            "doses": [],
-            "conflicts": [],
-            "layout_issues": []
-          },
-          {
-            "url": "https://hirai.tumsclinic.com/news/recipes/bok-choy-and-egg-soup/",
-            "reason": "product_not_found",
-            "doses": [],
-            "conflicts": [],
-            "layout_issues": []
-          },
-          {
-            "url": "https://hirai.tumsclinic.com/news/recipes/raw-cauliflower-salad/",
-            "reason": "product_not_found",
-            "doses": [],
-            "conflicts": [],
-            "layout_issues": []
-          },
-          {
-            "url": "https://hirai.tumsclinic.com/news/latest/smoking-cessation-reopen/",
-            "reason": "product_not_found",
-            "doses": [],
-            "conflicts": [],
-            "layout_issues": []
-          },
-          {
-            "url": "https://hirai.tumsclinic.com/news/recipes/ginger-grilled-eggplant/",
-            "reason": "product_not_found",
-            "doses": [],
-            "conflicts": [],
-            "layout_issues": []
-          },
-          {
-            "url": "https://hirai.tumsclinic.com/news/recipes/soup-recipes-for-winter/",
-            "reason": "product_not_found",
-            "doses": [],
-            "conflicts": [],
-            "layout_issues": []
-          },
-          {
-            "url": "https://hirai.tumsclinic.com/news/recipes/yurinchi-style-friedcod/",
-            "reason": "product_not_found",
-            "doses": [],
-            "conflicts": [],
-            "layout_issues": []
-          },
-          {
-            "url": "https://hirai.tumsclinic.com/news/latest/introducing-recipe-search/",
-            "reason": "product_not_found",
-            "doses": [],
-            "conflicts": [],
-            "layout_issues": []
-          },
-          {
-            "url": "https://hirai.tumsclinic.com/news/recipes/chinese-chive-and-egg-soup/",
-            "reason": "product_not_found",
-            "doses": [],
-            "conflicts": [],
-            "layout_issues": []
-          },
-          {
-            "url": "https://hirai.tumsclinic.com/news/recipes/keema-curry-of-bitter-gourd/",
             "reason": "product_not_found",
             "doses": [],
             "conflicts": [],
             "layout_issues": []
           }
         ],
-        "image_candidates": [],
-        "image_candidates_truncated": false,
-        "price_review_code": "table_format_unconfirmed"
+        "price_review_code": ""
       },
       "current_conditions": {
         "booking_url": {
@@ -396229,7 +395950,7 @@
               "channel": "website",
               "source_date": "",
               "checked_at": "2026-12-12T13:29:07+09:00",
-              "last_seen": "2026-12-12T13:29:07+09:00"
+              "last_seen": "2026-12-12T23:26:19+09:00"
             },
             {
               "field": "booking_url",
@@ -396239,7 +395960,7 @@
               "channel": "website",
               "source_date": "",
               "checked_at": "2026-12-12T13:29:07+09:00",
-              "last_seen": "2026-12-12T13:29:07+09:00"
+              "last_seen": "2026-12-12T23:26:19+09:00"
             },
             {
               "field": "booking_url",
@@ -396249,7 +395970,7 @@
               "channel": "website",
               "source_date": "",
               "checked_at": "2026-12-12T13:29:07+09:00",
-              "last_seen": "2026-12-12T13:29:07+09:00"
+              "last_seen": "2026-12-12T23:26:19+09:00"
             },
             {
               "field": "booking_url",
@@ -396259,7 +395980,7 @@
               "channel": "website",
               "source_date": "",
               "checked_at": "2026-12-12T13:29:07+09:00",
-              "last_seen": "2026-12-12T13:29:07+09:00"
+              "last_seen": "2026-12-12T23:26:19+09:00"
             },
             {
               "field": "booking_url",
@@ -396269,7 +395990,7 @@
               "channel": "website",
               "source_date": "",
               "checked_at": "2026-12-12T13:29:07+09:00",
-              "last_seen": "2026-12-12T13:29:07+09:00"
+              "last_seen": "2026-12-12T23:26:19+09:00"
             },
             {
               "field": "booking_url",
@@ -396279,7 +396000,7 @@
               "channel": "website",
               "source_date": "",
               "checked_at": "2026-12-12T13:29:07+09:00",
-              "last_seen": "2026-12-12T13:29:07+09:00"
+              "last_seen": "2026-12-12T23:26:19+09:00"
             },
             {
               "field": "booking_url",
@@ -396289,7 +396010,7 @@
               "channel": "website",
               "source_date": "",
               "checked_at": "2026-12-12T13:29:07+09:00",
-              "last_seen": "2026-12-12T13:29:07+09:00"
+              "last_seen": "2026-12-12T23:26:19+09:00"
             },
             {
               "field": "booking_url",
@@ -396299,7 +396020,7 @@
               "channel": "website",
               "source_date": "",
               "checked_at": "2026-12-12T13:29:07+09:00",
-              "last_seen": "2026-12-12T13:29:07+09:00"
+              "last_seen": "2026-12-12T23:26:19+09:00"
             },
             {
               "field": "booking_url",
@@ -396309,7 +396030,7 @@
               "channel": "website",
               "source_date": "",
               "checked_at": "2026-12-12T13:29:07+09:00",
-              "last_seen": "2026-12-12T13:29:07+09:00"
+              "last_seen": "2026-12-12T23:26:19+09:00"
             },
             {
               "field": "booking_url",
@@ -396319,7 +396040,7 @@
               "channel": "website",
               "source_date": "",
               "checked_at": "2026-12-12T13:29:07+09:00",
-              "last_seen": "2026-12-12T13:29:07+09:00"
+              "last_seen": "2026-12-12T23:26:19+09:00"
             },
             {
               "field": "booking_url",
@@ -396966,18 +396687,79 @@
           "value": "https://ssc8.doctorqube.com/hirai.towakai/"
         }
       },
-      "price_evidence": {},
+      "price_evidence": {
+        "2.5": {
+          "dose": "2.5",
+          "raw_yen": 12800,
+          "pens": 4,
+          "equivalent_12": 38400,
+          "quote": "■マンジャロ1ヵ月 新料金(税込) | 2.5mg | 変更後 | 12,800円",
+          "source_url": "https://hirai.tumsclinic.com/news/latest/price-revision-mounjaro/",
+          "source_type": "명시된 펜 단위",
+          "unit_label": "명시된 펜 단위",
+          "method": "개정 후 월 요금",
+          "tax": "세금 포함",
+          "review_note": "2026-09-01 적용 · 개정 후 월 요금",
+          "source_date": "2026-09-01",
+          "checked_at": "2026-12-12T23:26:19+09:00"
+        },
+        "5": {
+          "dose": "5",
+          "raw_yen": 23000,
+          "pens": 4,
+          "equivalent_12": 69000,
+          "quote": "■マンジャロ1ヵ月 新料金(税込) | 5.0mg | 変更後 | 23,000円",
+          "source_url": "https://hirai.tumsclinic.com/news/latest/price-revision-mounjaro/",
+          "source_type": "명시된 펜 단위",
+          "unit_label": "명시된 펜 단위",
+          "method": "개정 후 월 요금",
+          "tax": "세금 포함",
+          "review_note": "2026-09-01 적용 · 개정 후 월 요금",
+          "source_date": "2026-09-01",
+          "checked_at": "2026-12-12T23:26:19+09:00"
+        },
+        "7.5": {
+          "dose": "7.5",
+          "raw_yen": 36000,
+          "pens": 4,
+          "equivalent_12": 108000,
+          "quote": "■マンジャロ1ヵ月 新料金(税込) | 7.5mg | 変更後 | 36,000円",
+          "source_url": "https://hirai.tumsclinic.com/news/latest/price-revision-mounjaro/",
+          "source_type": "명시된 펜 단위",
+          "unit_label": "명시된 펜 단위",
+          "method": "개정 후 월 요금",
+          "tax": "세금 포함",
+          "review_note": "2026-09-01 적용 · 개정 후 월 요금",
+          "source_date": "2026-09-01",
+          "checked_at": "2026-12-12T23:26:19+09:00"
+        },
+        "10": {
+          "dose": "10",
+          "raw_yen": 46000,
+          "pens": 4,
+          "equivalent_12": 138000,
+          "quote": "■マンジャロ1ヵ月 新料金(税込) | 10.0mg | 変更後 | 46,000円",
+          "source_url": "https://hirai.tumsclinic.com/news/latest/price-revision-mounjaro/",
+          "source_type": "명시된 펜 단위",
+          "unit_label": "명시된 펜 단위",
+          "method": "개정 후 월 요금",
+          "tax": "세금 포함",
+          "review_note": "2026-09-01 적용 · 개정 후 월 요금",
+          "source_date": "2026-09-01",
+          "checked_at": "2026-12-12T23:26:19+09:00"
+        }
+      },
       "price_integrity": "strict_v2",
       "official_price_audit_status": "checked",
-      "price_review_pending": true,
+      "price_review_pending": false,
       "price_conflicts": {},
-      "price_review_attempted_at": "2026-12-12T13:29:07+09:00",
-      "official_price_audited_at": "2026-12-12T13:29:07+09:00",
+      "price_review_attempted_at": "2026-12-12T23:26:19+09:00",
+      "official_price_audited_at": "2026-12-12T23:26:19+09:00",
       "partial_price_verification": false,
       "price_source_kind": "official_website",
-      "price_source_verified_url": "https://hirai.tumsclinic.com/",
-      "price_review_code": "table_format_unconfirmed",
-      "price_review_reason": "과거·조건부 가격 포함",
+      "price_source_verified_url": "https://hirai.tumsclinic.com/news/latest/price-revision-mounjaro/",
+      "price_review_code": "",
+      "price_review_reason": "",
       "site_relocation": {
         "previous": "https://hirai-clinic.tums.jp/",
         "current": "https://hirai.tumsclinic.com/",
@@ -396986,10 +396768,10 @@
       },
       "official_domain": "hirai.tumsclinic.com",
       "website_name_matched": true,
-      "identity_checked_at": "2026-12-12T13:31:16+09:00",
+      "identity_checked_at": "2026-12-12T23:26:40+09:00",
       "identity_verified": true,
       "verified_source_host": "hirai.tumsclinic.com",
-      "source_identity_checked_at": "2026-12-12T13:29:07+09:00",
+      "source_identity_checked_at": "2026-12-12T23:26:19+09:00",
       "notices": [
         {
           "date": "",
@@ -397024,7 +396806,7 @@
           "review": "원문 확인 필요"
         }
       ],
-      "notice_checked_at": "2026-12-12T13:29:07+09:00",
+      "notice_checked_at": "2026-12-12T23:26:19+09:00",
       "condition_observations": [
         {
           "field": "booking_url",
@@ -397034,7 +396816,7 @@
           "channel": "website",
           "source_date": "",
           "checked_at": "2026-12-12T13:29:07+09:00",
-          "last_seen": "2026-12-12T13:29:07+09:00"
+          "last_seen": "2026-12-12T23:26:19+09:00"
         },
         {
           "field": "booking_url",
@@ -397044,7 +396826,7 @@
           "channel": "website",
           "source_date": "",
           "checked_at": "2026-12-12T13:29:07+09:00",
-          "last_seen": "2026-12-12T13:29:07+09:00"
+          "last_seen": "2026-12-12T23:26:19+09:00"
         },
         {
           "field": "booking_url",
@@ -397054,7 +396836,7 @@
           "channel": "website",
           "source_date": "",
           "checked_at": "2026-12-12T13:29:07+09:00",
-          "last_seen": "2026-12-12T13:29:07+09:00"
+          "last_seen": "2026-12-12T23:26:19+09:00"
         },
         {
           "field": "booking_url",
@@ -397064,7 +396846,7 @@
           "channel": "website",
           "source_date": "",
           "checked_at": "2026-12-12T13:29:07+09:00",
-          "last_seen": "2026-12-12T13:29:07+09:00"
+          "last_seen": "2026-12-12T23:26:19+09:00"
         },
         {
           "field": "booking_url",
@@ -397074,7 +396856,7 @@
           "channel": "website",
           "source_date": "",
           "checked_at": "2026-12-12T13:29:07+09:00",
-          "last_seen": "2026-12-12T13:29:07+09:00"
+          "last_seen": "2026-12-12T23:26:19+09:00"
         },
         {
           "field": "booking_url",
@@ -397084,7 +396866,7 @@
           "channel": "website",
           "source_date": "",
           "checked_at": "2026-12-12T13:29:07+09:00",
-          "last_seen": "2026-12-12T13:29:07+09:00"
+          "last_seen": "2026-12-12T23:26:19+09:00"
         },
         {
           "field": "booking_url",
@@ -397094,7 +396876,7 @@
           "channel": "website",
           "source_date": "",
           "checked_at": "2026-12-12T13:29:07+09:00",
-          "last_seen": "2026-12-12T13:29:07+09:00"
+          "last_seen": "2026-12-12T23:26:19+09:00"
         },
         {
           "field": "booking_url",
@@ -397104,7 +396886,7 @@
           "channel": "website",
           "source_date": "",
           "checked_at": "2026-12-12T13:29:07+09:00",
-          "last_seen": "2026-12-12T13:29:07+09:00"
+          "last_seen": "2026-12-12T23:26:19+09:00"
         },
         {
           "field": "booking_url",
@@ -397114,7 +396896,7 @@
           "channel": "website",
           "source_date": "",
           "checked_at": "2026-12-12T13:29:07+09:00",
-          "last_seen": "2026-12-12T13:29:07+09:00"
+          "last_seen": "2026-12-12T23:26:19+09:00"
         },
         {
           "field": "booking_url",
@@ -397124,7 +396906,7 @@
           "channel": "website",
           "source_date": "",
           "checked_at": "2026-12-12T13:29:07+09:00",
-          "last_seen": "2026-12-12T13:29:07+09:00"
+          "last_seen": "2026-12-12T23:26:19+09:00"
         },
         {
           "field": "booking_url",
@@ -397769,7 +397551,29 @@
       ],
       "legacy_conditions": {
         "booking_url": ""
-      }
+      },
+      "price_history": [
+        {
+          "observed_at": "2026-12-12T13:29:07+09:00",
+          "archived_at": "2026-12-12T23:26:19+09:00",
+          "source_url": "https://hirai.tumsclinic.com/",
+          "fields": {
+            "prices": {
+              "2.5": null,
+              "5": null,
+              "7.5": null,
+              "10": null,
+              "12.5": null,
+              "15": null
+            },
+            "price_evidence": {},
+            "price_conflicts": {},
+            "basis": "공식 가격 재확인 필요",
+            "price_source_verified_url": "https://hirai.tumsclinic.com/"
+          }
+        }
+      ],
+      "last_checked_prices": {}
     },
     {
       "id": "national-a3f5cd4a442f00",
@@ -506618,14 +506422,14 @@
       "online": "unknown",
       "ship": "unknown",
       "prices": {
-        "2.5": null,
-        "5": null,
-        "7.5": null,
-        "10": null,
-        "12.5": null,
-        "15": null
+        "2.5": 59400,
+        "5": 104400,
+        "7.5": 149400,
+        "10": 179400,
+        "12.5": 224400,
+        "15": 254400
       },
-      "basis": "공식 가격 재확인 필요",
+      "basis": "공식 원문 용량별 판매 단위의 12펜 환산",
       "url": "https://sayaka-biyou-clinic.com/mounjaro/oita/",
       "official_url_hint": "https://f-clinic-oita.com/",
       "notes": "후생노동성 등록 기관/공개 비교 사이트 공식 URL 단서. 마운자로 취급과 가격·방문 조건은 검증 전.",
@@ -506633,9 +506437,9 @@
       "status": "candidate",
       "address": "大分県大分市金池町２丁目１番１９号大分駅前ビル５Ｆ",
       "channel": "후생노동성 공식 DB + 공개 비교 사이트",
-      "updated": "2026-11-21",
+      "updated": "2026-12-12",
       "discovery": "national",
-      "price_verified": false,
+      "price_verified": true,
       "identity_conflict": false,
       "mhlw_id": "4422049400000",
       "mhlw_identity_matched": true,
@@ -506673,19 +506477,19 @@
         "https://f-clinic-oita.com/price/",
         "https://f-clinic-oita.com/published-in-kirei-report/",
         "https://f-clinic-oita.com/treatment-category/acne/",
+        "https://f-clinic-oita.com/treatment-category/artmake/",
         "https://f-clinic-oita.com/treatment-category/calf/",
         "https://f-clinic-oita.com/treatment-category/eyes/",
+        "https://f-clinic-oita.com/treatment-category/mouth/",
         "https://f-clinic-oita.com/treatment-category/neck/",
         "https://f-clinic-oita.com/treatment-category/nose/",
-        "https://f-clinic-oita.com/treatment/",
-        "https://f-clinic-oita.com/treatments/",
-        "https://f-clinic-oita.com/treatments/aga/",
-        "https://f-clinic-oita.com/treatments/aminoindex/"
+        "https://f-clinic-oita.com/treatment-category/pores/",
+        "https://f-clinic-oita.com/treatment/"
       ],
       "candidate_review_reason": "공식 기관 확인 완료; 가격 원문 및 판매 단위 별도 검증 대기",
       "official_domain": "f-clinic-oita.com",
       "identity_verified": true,
-      "identity_checked_at": "2026-12-12T10:25:39+09:00",
+      "identity_checked_at": "2026-12-12T23:26:41+09:00",
       "current_conditions": {
         "fees": {
           "sources": [
@@ -506697,16 +506501,16 @@
               "channel": "website",
               "source_date": "",
               "checked_at": "2026-12-10T21:09:08+09:00",
-              "last_seen": "2026-12-12T09:58:23+09:00"
+              "last_seen": "2026-12-12T23:26:19+09:00"
             }
           ],
           "conflict": false,
           "value": "マンジャロ ※1本から購入可能 ※1本あたりの金額になります。 ※予告無く終了する可能性があります、余裕を持って購入お願いします。 マンジャロ年間定期便 ・1年間の継続で特別価格 ・3ヶ月ごとに12本をお届け ・途中でmg変更OK ・医師の診察により、次回配送分の容量を変更可能 ・お支払いは3ヶ月ごとだから、一括払いは不要 マンジャロ年間定期特典 ・クール便送料無料 ・診察料無料 ・容量変更OK ・3ヶ月ごとの医師フォロー"
         }
       },
-      "website_attempted_at": "2026-12-12T09:58:23+09:00",
+      "website_attempted_at": "2026-12-12T23:26:19+09:00",
       "website_name_matched": true,
-      "notice_checked_at": "2026-12-12T09:58:23+09:00",
+      "notice_checked_at": "2026-12-12T23:26:19+09:00",
       "condition_observations": [
         {
           "field": "fees",
@@ -506716,404 +506520,292 @@
           "channel": "website",
           "source_date": "",
           "checked_at": "2026-12-10T21:09:08+09:00",
-          "last_seen": "2026-12-12T09:58:23+09:00"
+          "last_seen": "2026-12-12T23:26:19+09:00"
         }
       ],
       "legacy_conditions": {
         "fees": "미확인"
       },
-      "price_evidence": {},
+      "price_evidence": {
+        "2.5": {
+          "dose": "2.5",
+          "raw_yen": 19800,
+          "pens": 4,
+          "equivalent_12": 59400,
+          "quote": "マンジャロ | 2.5mg | 4本セット | 19,800 円(税込)",
+          "source_url": "https://f-clinic-oita.com/price/",
+          "source_type": "명시된 펜 단위",
+          "unit_label": "명시된 펜 단위",
+          "method": "일반 세트 · 연간 정기배송 제외",
+          "tax": "세금 포함",
+          "review_note": "일반 세트 · 연간 정기배송 제외",
+          "checked_at": "2026-12-12T23:26:19+09:00"
+        },
+        "5": {
+          "dose": "5",
+          "raw_yen": 34800,
+          "pens": 4,
+          "equivalent_12": 104400,
+          "quote": "マンジャロ | 5mg | 4本セット | 34,800 円(税込)",
+          "source_url": "https://f-clinic-oita.com/price/",
+          "source_type": "명시된 펜 단위",
+          "unit_label": "명시된 펜 단위",
+          "method": "일반 세트 · 연간 정기배송 제외",
+          "tax": "세금 포함",
+          "review_note": "일반 세트 · 연간 정기배송 제외",
+          "checked_at": "2026-12-12T23:26:19+09:00"
+        },
+        "7.5": {
+          "dose": "7.5",
+          "raw_yen": 49800,
+          "pens": 4,
+          "equivalent_12": 149400,
+          "quote": "マンジャロ | 7.5mg | 4本セット | 49,800 円(税込)",
+          "source_url": "https://f-clinic-oita.com/price/",
+          "source_type": "명시된 펜 단위",
+          "unit_label": "명시된 펜 단위",
+          "method": "일반 세트 · 연간 정기배송 제외",
+          "tax": "세금 포함",
+          "review_note": "일반 세트 · 연간 정기배송 제외",
+          "checked_at": "2026-12-12T23:26:19+09:00"
+        },
+        "10": {
+          "dose": "10",
+          "raw_yen": 59800,
+          "pens": 4,
+          "equivalent_12": 179400,
+          "quote": "マンジャロ | 10mg | 4本セット | 59,800 円(税込)",
+          "source_url": "https://f-clinic-oita.com/price/",
+          "source_type": "명시된 펜 단위",
+          "unit_label": "명시된 펜 단위",
+          "method": "일반 세트 · 연간 정기배송 제외",
+          "tax": "세금 포함",
+          "review_note": "일반 세트 · 연간 정기배송 제외",
+          "checked_at": "2026-12-12T23:26:19+09:00"
+        },
+        "12.5": {
+          "dose": "12.5",
+          "raw_yen": 74800,
+          "pens": 4,
+          "equivalent_12": 224400,
+          "quote": "マンジャロ | 12.5mg | 4本セット | 74,800 円(税込)",
+          "source_url": "https://f-clinic-oita.com/price/",
+          "source_type": "명시된 펜 단위",
+          "unit_label": "명시된 펜 단위",
+          "method": "일반 세트 · 연간 정기배송 제외",
+          "tax": "세금 포함",
+          "review_note": "일반 세트 · 연간 정기배송 제외",
+          "checked_at": "2026-12-12T23:26:19+09:00"
+        },
+        "15": {
+          "dose": "15",
+          "raw_yen": 84800,
+          "pens": 4,
+          "equivalent_12": 254400,
+          "quote": "マンジャロ | 15mg | 4本セット | 84,800 円(税込)",
+          "source_url": "https://f-clinic-oita.com/price/",
+          "source_type": "명시된 펜 단위",
+          "unit_label": "명시된 펜 단위",
+          "method": "일반 세트 · 연간 정기배송 제외",
+          "tax": "세금 포함",
+          "review_note": "일반 세트 · 연간 정기배송 제외",
+          "checked_at": "2026-12-12T23:26:19+09:00"
+        }
+      },
       "price_integrity": "strict_v2",
       "official_price_audit_status": "checked",
-      "price_review_pending": true,
+      "price_review_pending": false,
       "price_conflicts": {},
-      "price_review_attempted_at": "2026-12-12T09:58:23+09:00",
-      "official_price_audited_at": "2026-12-12T09:58:23+09:00",
+      "price_review_attempted_at": "2026-12-12T23:26:19+09:00",
+      "official_price_audited_at": "2026-12-12T23:26:19+09:00",
       "partial_price_verification": false,
       "price_source_kind": "official_website",
-      "price_source_verified_url": "https://f-clinic-oita.com/",
-      "price_review_code": "table_format_unconfirmed",
-      "price_review_reason": "약명·용량·금액 단서는 있으나 가격/판매 단위 연결 미확인",
+      "price_source_verified_url": "https://f-clinic-oita.com/price/",
+      "price_review_code": "",
+      "price_review_reason": "",
       "website_collection": {
         "url": "https://f-clinic-oita.com/",
-        "checked_at": "2026-12-12T09:58:23+09:00",
+        "checked_at": "2026-12-12T23:26:19+09:00",
         "status": "checked",
-        "extra_navigation_checked": 36,
         "page_errors": [
           {
             "url": "https://f-clinic-oita.com/treatment-category/crows-feet/",
             "error": "404 Client Error: Not Found for url: https://f-clinic-oita.com/treatment-category/crows-feet/"
           }
         ],
-        "pages_checked": 57,
+        "pages_checked": 19,
         "navigation_truncated": true,
+        "navigation_remaining": 197,
+        "navigation_new_pages": 17,
         "page_diagnostics": [
           {
             "url": "https://f-clinic-oita.com/",
             "reason": "product_not_found",
             "doses": [],
-            "conflicts": []
+            "conflicts": [],
+            "layout_issues": []
           },
           {
             "url": "https://f-clinic-oita.com/price/",
-            "reason": "price_evidence_unresolved",
-            "doses": [],
-            "conflicts": []
+            "reason": "",
+            "doses": [
+              "10",
+              "12.5",
+              "15",
+              "2.5",
+              "5",
+              "7.5"
+            ],
+            "conflicts": [],
+            "layout_issues": []
           },
           {
-            "url": "https://f-clinic-oita.com/treatment/",
+            "url": "https://f-clinic-oita.com/treatment-category/mouth/",
             "reason": "product_not_found",
             "doses": [],
-            "conflicts": []
+            "conflicts": [],
+            "layout_issues": []
           },
           {
-            "url": "https://f-clinic-oita.com/treatments/aga/",
+            "url": "https://f-clinic-oita.com/treatments/potenza-01/",
             "reason": "product_not_found",
             "doses": [],
-            "conflicts": []
+            "conflicts": [],
+            "layout_issues": []
           },
           {
-            "url": "https://f-clinic-oita.com/treatments/body/",
+            "url": "https://f-clinic-oita.com/treatment-category/pores/",
             "reason": "product_not_found",
             "doses": [],
-            "conflicts": []
+            "conflicts": [],
+            "layout_issues": []
           },
           {
-            "url": "https://f-clinic-oita.com/treatments/lift/",
+            "url": "https://f-clinic-oita.com/treatments/hydra-gentle/",
             "reason": "product_not_found",
             "doses": [],
-            "conflicts": []
+            "conflicts": [],
+            "layout_issues": []
           },
           {
-            "url": "https://f-clinic-oita.com/treatments/oral/",
+            "url": "https://f-clinic-oita.com/treatments/fat-injection/",
             "reason": "product_not_found",
             "doses": [],
-            "conflicts": []
+            "conflicts": [],
+            "layout_issues": []
           },
           {
-            "url": "https://f-clinic-oita.com/treatments/botox/",
+            "url": "https://f-clinic-oita.com/treatments/xerf-treatment/",
             "reason": "product_not_found",
             "doses": [],
-            "conflicts": []
+            "conflicts": [],
+            "layout_issues": []
           },
           {
-            "url": "https://f-clinic-oita.com/treatments/eye03/",
+            "url": "https://f-clinic-oita.com/treatment-category/artmake/",
             "reason": "product_not_found",
             "doses": [],
-            "conflicts": []
+            "conflicts": [],
+            "layout_issues": []
           },
           {
-            "url": "https://f-clinic-oita.com/treatments/double/",
+            "url": "https://f-clinic-oita.com/treatments/hyaluronic-acid/",
             "reason": "product_not_found",
             "doses": [],
-            "conflicts": []
+            "conflicts": [],
+            "layout_issues": []
           },
           {
-            "url": "https://f-clinic-oita.com/treatments/eyes02/",
+            "url": "https://f-clinic-oita.com/treatments/artmake-01/",
             "reason": "product_not_found",
             "doses": [],
-            "conflicts": []
+            "conflicts": [],
+            "layout_issues": []
           },
           {
-            "url": "https://f-clinic-oita.com/treatments/artmake/",
+            "url": "https://f-clinic-oita.com/treatments/artmake-02/",
             "reason": "product_not_found",
             "doses": [],
-            "conflicts": []
+            "conflicts": [],
+            "layout_issues": []
           },
           {
-            "url": "https://f-clinic-oita.com/treatments/exosome/",
+            "url": "https://f-clinic-oita.com/treatments/pico-laser/",
             "reason": "product_not_found",
             "doses": [],
-            "conflicts": []
+            "conflicts": [],
+            "layout_issues": []
           },
           {
-            "url": "https://f-clinic-oita.com/treatments/peeling/",
+            "url": "https://f-clinic-oita.com/treatments/quantum-rf/",
             "reason": "product_not_found",
             "doses": [],
-            "conflicts": []
+            "conflicts": [],
+            "layout_issues": []
           },
           {
-            "url": "https://f-clinic-oita.com/treatments/potenza/",
+            "url": "https://f-clinic-oita.com/treatments/subscision/",
             "reason": "product_not_found",
             "doses": [],
-            "conflicts": []
+            "conflicts": [],
+            "layout_issues": []
           },
           {
-            "url": "https://f-clinic-oita.com/treatments/dermapen/",
+            "url": "https://f-clinic-oita.com/treatments/trifil-pro/",
             "reason": "product_not_found",
             "doses": [],
-            "conflicts": []
+            "conflicts": [],
+            "layout_issues": []
           },
           {
-            "url": "https://f-clinic-oita.com/treatments/tcacross/",
+            "url": "https://f-clinic-oita.com/treatments/rhinoplasty/",
             "reason": "product_not_found",
             "doses": [],
-            "conflicts": []
+            "conflicts": [],
+            "layout_issues": []
           },
           {
-            "url": "https://f-clinic-oita.com/treatments/injection/",
+            "url": "https://f-clinic-oita.com/treatments/morpheus-eye/",
             "reason": "product_not_found",
             "doses": [],
-            "conflicts": []
+            "conflicts": [],
+            "layout_issues": []
           },
           {
-            "url": "https://f-clinic-oita.com/treatments/volite-xc/",
+            "url": "https://f-clinic-oita.com/treatments/rejuvenation/",
             "reason": "product_not_found",
             "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://f-clinic-oita.com/treatments/photofacial/",
-            "reason": "product_not_found",
-            "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://f-clinic-oita.com/treatment-category/acne/",
-            "reason": "product_not_found",
-            "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://f-clinic-oita.com/treatment-category/calf/",
-            "reason": "product_not_found",
-            "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://f-clinic-oita.com/treatment-category/eyes/",
-            "reason": "product_not_found",
-            "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://f-clinic-oita.com/treatment-category/neck/",
-            "reason": "product_not_found",
-            "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://f-clinic-oita.com/treatment-category/nose/",
-            "reason": "product_not_found",
-            "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://f-clinic-oita.com/mounjarocampaign/",
-            "reason": "product_not_found",
-            "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://f-clinic-oita.com/new/",
-            "reason": "product_not_found",
-            "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://f-clinic-oita.com/column/mole-removal-price/",
-            "reason": "product_not_found",
-            "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://f-clinic-oita.com/column/facial-liposuction-price/",
-            "reason": "product_not_found",
-            "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://f-clinic-oita.com/nmn-info/",
-            "reason": "product_not_found",
-            "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://f-clinic-oita.com/onlinestore/",
-            "reason": "product_not_found",
-            "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://f-clinic-oita.com/cancel-policy/",
-            "reason": "product_not_found",
-            "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://f-clinic-oita.com/published-in-kirei-report/",
-            "reason": "product_not_found",
-            "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://f-clinic-oita.com/column/gbc-3912af77275f4f55bbd2bfdf555d6f60/",
-            "reason": "product_not_found",
-            "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://f-clinic-oita.com/column/gbc-e1b405eb2be9408393d76d5e20120bf9/",
-            "reason": "product_not_found",
-            "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://f-clinic-oita.com/column/fat-dissolving-injection-disadvantages/",
-            "reason": "product_not_found",
-            "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://f-clinic-oita.com/column/",
-            "reason": "product_not_found",
-            "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://f-clinic-oita.com/wp-content/uploads/2022/04/%E6%9C%AA%E6%88%90%E5%B9%B4%E8%80%85%E6%B2%BB%E7%99%82%E5%90%8C%E6%84%8F%E6%9B%B8.pdf",
-            "reason": "product_not_found",
-            "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://f-clinic-oita.com/column/gbc-04102c8892724a51936f59ff4443f38a/",
-            "reason": "product_not_found",
-            "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://f-clinic-oita.com/column/gbc-09a9ef6680f147a3b0fd87346a8e06d1/",
-            "reason": "product_not_found",
-            "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://f-clinic-oita.com/column/gbc-c656dd87c4ce420791c61bf72e6eaa8b/",
-            "reason": "product_not_found",
-            "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://f-clinic-oita.com/column/gbc-d6fa979b258841e79ab552fa492d522b/",
-            "reason": "product_not_found",
-            "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://f-clinic-oita.com/column/gbc-f7699fcce3ef4b7db1f0fe89bec9c957/",
-            "reason": "product_not_found",
-            "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://f-clinic-oita.com/treatments/",
-            "reason": "product_not_found",
-            "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://f-clinic-oita.com/treatments/prp-collagen/",
-            "reason": "product_not_found",
-            "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://f-clinic-oita.com/treatments/hifu/",
-            "reason": "product_not_found",
-            "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://f-clinic-oita.com/treatments/bunaju/",
-            "reason": "product_not_found",
-            "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://f-clinic-oita.com/treatments/jalupro/",
-            "reason": "product_not_found",
-            "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://f-clinic-oita.com/treatments/lenisna/",
-            "reason": "product_not_found",
-            "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://f-clinic-oita.com/treatments/borneuma/",
-            "reason": "product_not_found",
-            "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://f-clinic-oita.com/treatments/co2laser/",
-            "reason": "product_not_found",
-            "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://f-clinic-oita.com/treatments/eye03-01/",
-            "reason": "product_not_found",
-            "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://f-clinic-oita.com/treatments/juvelook/",
-            "reason": "product_not_found",
-            "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://f-clinic-oita.com/treatments/double-01/",
-            "reason": "product_not_found",
-            "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://f-clinic-oita.com/treatments/eyes02-01/",
-            "reason": "product_not_found",
-            "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://f-clinic-oita.com/treatments/plasmapen/",
-            "reason": "product_not_found",
-            "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://f-clinic-oita.com/treatments/aminoindex/",
-            "reason": "product_not_found",
-            "doses": [],
-            "conflicts": []
+            "conflicts": [],
+            "layout_issues": []
           }
         ],
-        "image_candidates": [
-          {
-            "url": "https://f-clinic-oita.com/wp-content/uploads/2026/09/マンジャロ大分-1024x1024.png",
-            "status": "no_consistent_price_text",
-            "excerpts": []
-          },
-          {
-            "url": "https://f-clinic-oita.com/wp-content/uploads/2026/10/12-1-1024x536.png",
-            "status": "no_consistent_price_text",
-            "excerpts": []
-          },
-          {
-            "url": "https://f-clinic-oita.com/wp-content/uploads/2026/10/14-2-1024x536.png",
-            "status": "no_consistent_price_text",
-            "excerpts": []
-          }
-        ],
-        "image_candidates_truncated": false,
-        "price_review_code": "table_format_unconfirmed"
+        "price_review_code": ""
       },
       "verified_source_host": "f-clinic-oita.com",
-      "source_identity_checked_at": "2026-12-12T09:58:23+09:00",
-      "notices": []
+      "source_identity_checked_at": "2026-12-12T23:26:19+09:00",
+      "notices": [],
+      "price_history": [
+        {
+          "observed_at": "2026-12-12T09:58:23+09:00",
+          "archived_at": "2026-12-12T23:26:19+09:00",
+          "source_url": "https://f-clinic-oita.com/",
+          "fields": {
+            "prices": {
+              "2.5": null,
+              "5": null,
+              "7.5": null,
+              "10": null,
+              "12.5": null,
+              "15": null
+            },
+            "price_evidence": {},
+            "price_conflicts": {},
+            "basis": "공식 가격 재확인 필요",
+            "price_source_verified_url": "https://f-clinic-oita.com/"
+          }
+        }
+      ],
+      "last_checked_prices": {}
     },
     {
       "id": "national-1b50dd07aa991d",
@@ -518185,23 +517877,23 @@
       "online": "unknown",
       "ship": "unknown",
       "prices": {
-        "2.5": null,
-        "5": null,
-        "7.5": null,
+        "2.5": 96000,
+        "5": 117000,
+        "7.5": 165000,
         "10": null,
         "12.5": null,
         "15": null
       },
-      "basis": "공식 가격 재확인 필요",
+      "basis": "공식 원문 용량별 판매 단위의 12펜 환산",
       "url": "https://sayaka-biyou-clinic.com/mounjaro/tokyo/",
       "notes": "후생노동성 등록 기관/공개 비교 사이트 공식 URL 단서. 마운자로 취급과 가격·방문 조건은 검증 전.",
       "fees": "미확인",
       "status": "candidate",
       "address": "東京都中央区銀座１－６－１６　銀座１６１６ビル５階",
       "channel": "후생노동성 공식 DB + 공개 비교 사이트",
-      "updated": "2026-11-21",
+      "updated": "2026-12-12",
       "discovery": "national",
-      "price_verified": false,
+      "price_verified": true,
       "identity_conflict": false,
       "mhlw_id": "1321310238519",
       "mhlw_identity_matched": true,
@@ -518232,97 +517924,112 @@
       "identity_verified": true,
       "identity_checked_at": "2026-12-11T11:52:19+09:00",
       "current_conditions": {},
-      "website_attempted_at": "2026-12-12T09:58:23+09:00",
+      "website_attempted_at": "2026-12-12T23:26:19+09:00",
       "website_name_matched": true,
-      "notice_checked_at": "2026-12-12T09:58:23+09:00",
+      "notice_checked_at": "2026-12-12T23:26:19+09:00",
       "condition_observations": [],
-      "price_evidence": {},
+      "price_evidence": {
+        "2.5": {
+          "dose": "2.5",
+          "raw_yen": 8000,
+          "pens": 1,
+          "equivalent_12": 96000,
+          "quote": "マンジャロ2.5mg | 1本 8,000 円 (税込)",
+          "source_url": "https://dr-iryoubody-clinic.com/price/",
+          "source_type": "명시된 펜 단위",
+          "unit_label": "명시된 펜 단위",
+          "method": "일반 단가 · 초회 4펜 행사 제외",
+          "tax": "세금 포함",
+          "review_note": "일반 단가 · 초회 4펜 행사 제외",
+          "checked_at": "2026-12-12T23:26:19+09:00"
+        },
+        "5": {
+          "dose": "5",
+          "raw_yen": 39000,
+          "pens": 4,
+          "equivalent_12": 117000,
+          "quote": "マンジャロ5mg | 4本 39,000 円 (税込)",
+          "source_url": "https://dr-iryoubody-clinic.com/price/",
+          "source_type": "명시된 펜 단위",
+          "unit_label": "명시된 펜 단위",
+          "method": "일반 4펜 세트",
+          "tax": "세금 포함",
+          "review_note": "일반 4펜 세트",
+          "checked_at": "2026-12-12T23:26:19+09:00"
+        },
+        "7.5": {
+          "dose": "7.5",
+          "raw_yen": 55000,
+          "pens": 4,
+          "equivalent_12": 165000,
+          "quote": "マンジャロ7.5mg | 4本 55,000 円 (税込)",
+          "source_url": "https://dr-iryoubody-clinic.com/price/",
+          "source_type": "명시된 펜 단위",
+          "unit_label": "명시된 펜 단위",
+          "method": "일반 4펜 세트",
+          "tax": "세금 포함",
+          "review_note": "일반 4펜 세트",
+          "checked_at": "2026-12-12T23:26:19+09:00"
+        }
+      },
       "price_integrity": "strict_v2",
       "official_price_audit_status": "checked",
-      "price_review_pending": true,
+      "price_review_pending": false,
       "price_conflicts": {},
-      "price_review_attempted_at": "2026-12-12T09:58:23+09:00",
-      "official_price_audited_at": "2026-12-12T09:58:23+09:00",
+      "price_review_attempted_at": "2026-12-12T23:26:19+09:00",
+      "official_price_audited_at": "2026-12-12T23:26:19+09:00",
       "partial_price_verification": false,
       "price_source_kind": "official_website",
-      "price_source_verified_url": "https://dr-iryoubody-clinic.com/",
-      "price_review_code": "table_format_unconfirmed",
-      "price_review_reason": "약명·용량·금액 단서는 있으나 가격/판매 단위 연결 미확인",
+      "price_source_verified_url": "https://dr-iryoubody-clinic.com/price/",
+      "price_review_code": "",
+      "price_review_reason": "",
       "website_collection": {
         "url": "https://dr-iryoubody-clinic.com/",
-        "checked_at": "2026-12-12T09:58:23+09:00",
+        "checked_at": "2026-12-12T23:26:19+09:00",
         "status": "checked",
-        "extra_navigation_checked": 4,
         "page_errors": [],
-        "pages_checked": 8,
+        "pages_checked": 4,
         "navigation_truncated": false,
+        "navigation_remaining": 0,
+        "navigation_new_pages": null,
         "page_diagnostics": [
           {
             "url": "https://dr-iryoubody-clinic.com/",
             "reason": "product_not_found",
             "doses": [],
-            "conflicts": []
+            "conflicts": [],
+            "layout_issues": []
           },
           {
             "url": "https://dr-iryoubody-clinic.com/price/",
-            "reason": "price_evidence_unresolved",
-            "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://dr-iryoubody-clinic.com/menu/",
-            "reason": "product_not_found",
-            "doses": [],
-            "conflicts": []
+            "reason": "",
+            "doses": [
+              "2.5",
+              "5",
+              "7.5"
+            ],
+            "conflicts": [],
+            "layout_issues": []
           },
           {
             "url": "https://dr-iryoubody-clinic.com/wp-content/uploads/2026/06/Group238.pdf",
             "reason": "product_not_found",
             "doses": [],
-            "conflicts": []
+            "conflicts": [],
+            "layout_issues": []
           },
           {
-            "url": "https://dr-iryoubody-clinic.com/2024/04/23/%E6%96%99%E9%87%91%E6%94%B9%E5%AE%9A%E3%81%AE%E3%81%94%E6%A1%88%E5%86%85/",
+            "url": "https://dr-iryoubody-clinic.com/menu/",
             "reason": "product_not_found",
             "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://dr-iryoubody-clinic.com/2023/10/26/%E4%BE%A1%E6%A0%BC%E3%81%AE%E6%94%B9%E5%AE%9A%E3%81%AB%E3%81%A4%E3%81%8D%E3%81%BE%E3%81%97%E3%81%A6/",
-            "reason": "product_not_found",
-            "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://dr-iryoubody-clinic.com/information/",
-            "reason": "product_not_found",
-            "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://dr-iryoubody-clinic.com/information/2/",
-            "reason": "product_not_found",
-            "doses": [],
-            "conflicts": []
+            "conflicts": [],
+            "layout_issues": []
           }
         ],
-        "image_candidates": [
-          {
-            "url": "https://dr-iryoubody-clinic.com/wp-content/uploads/2025/09/price_glp1.png",
-            "status": "no_consistent_price_text",
-            "excerpts": []
-          },
-          {
-            "url": "https://dr-iryoubody-clinic.com/wp-content/uploads/2024/06/price_fotter_202406.png",
-            "status": "no_consistent_price_text",
-            "excerpts": []
-          }
-        ],
-        "image_candidates_truncated": false,
-        "price_review_code": "table_format_unconfirmed"
+        "price_review_code": ""
       },
       "verified_source_host": "dr-iryoubody-clinic.com",
-      "source_identity_checked_at": "2026-12-12T09:58:23+09:00",
+      "source_identity_checked_at": "2026-12-12T23:26:19+09:00",
       "official_identity_audit": {
         "registry": {
           "id": "1321310238519",
@@ -518338,7 +518045,29 @@
       },
       "official_url_hint": "https://dr-iryoubody-clinic.com/",
       "official_domain": "dr-iryoubody-clinic.com",
-      "notices": []
+      "notices": [],
+      "price_history": [
+        {
+          "observed_at": "2026-12-12T09:58:23+09:00",
+          "archived_at": "2026-12-12T23:26:19+09:00",
+          "source_url": "https://dr-iryoubody-clinic.com/",
+          "fields": {
+            "prices": {
+              "2.5": null,
+              "5": null,
+              "7.5": null,
+              "10": null,
+              "12.5": null,
+              "15": null
+            },
+            "price_evidence": {},
+            "price_conflicts": {},
+            "basis": "공식 가격 재확인 필요",
+            "price_source_verified_url": "https://dr-iryoubody-clinic.com/"
+          }
+        }
+      ],
+      "last_checked_prices": {}
     },
     {
       "id": "national-bc39c46aff3977",
@@ -528239,23 +527968,23 @@
       "online": "unknown",
       "ship": "unknown",
       "prices": {
-        "2.5": null,
-        "5": null,
+        "2.5": 49800,
+        "5": 83400,
         "7.5": null,
         "10": null,
         "12.5": null,
         "15": null
       },
-      "basis": "공식 가격 재확인 필요",
+      "basis": "공식 원문 용량별 판매 단위의 12펜 환산",
       "url": "https://sayaka-biyou-clinic.com/mounjaro/tokyo/",
       "notes": "후생노동성 등록 기관/공개 비교 사이트 공식 URL 단서. 마운자로 취급과 가격·방문 조건은 검증 전.",
       "fees": "미확인",
       "status": "candidate",
       "address": "東京都港区赤坂６−１３−１３エストグランディールＣＡＲＯ３０３号室",
       "channel": "후생노동성 공식 DB + 공개 비교 사이트",
-      "updated": "2026-11-21",
+      "updated": "2026-12-12",
       "discovery": "national",
-      "price_verified": false,
+      "price_verified": true,
       "identity_conflict": false,
       "mhlw_id": "1325139901470",
       "mhlw_identity_matched": true,
@@ -528281,72 +528010,100 @@
       "identity_checked_at": "2026-12-11T11:51:15+09:00",
       "candidate_review_reason": "공식 기관 확인 완료; 가격 원문 및 판매 단위 별도 검증 대기",
       "current_conditions": {},
-      "website_attempted_at": "2026-12-12T09:58:23+09:00",
+      "website_attempted_at": "2026-12-12T23:26:19+09:00",
       "website_name_matched": true,
       "official_x_accounts": {
         "qbclinic_online": {
           "source_url": "https://qb-clinic.com/price/",
-          "checked_at": "2026-12-12T09:58:23+09:00"
+          "checked_at": "2026-12-12T23:26:19+09:00"
         }
       },
-      "notice_checked_at": "2026-12-12T09:58:23+09:00",
+      "notice_checked_at": "2026-12-12T23:26:19+09:00",
       "condition_observations": [],
-      "price_evidence": {},
+      "price_evidence": {
+        "2.5": {
+          "dose": "2.5",
+          "raw_yen": 16600,
+          "pens": 4,
+          "equivalent_12": 49800,
+          "quote": "マンジャロ2.5mg | 1ヵ月(4本) | 16,600円",
+          "source_url": "https://qb-clinic.com/online/diet/",
+          "source_type": "명시된 펜 단위",
+          "unit_label": "명시된 펜 단위",
+          "method": "단회 구매 · 펜당 금액 대조",
+          "tax": "원문 확인",
+          "review_note": "단회 구매 · 펜당 금액 대조",
+          "checked_at": "2026-12-12T23:26:19+09:00"
+        },
+        "5": {
+          "dose": "5",
+          "raw_yen": 27800,
+          "pens": 4,
+          "equivalent_12": 83400,
+          "quote": "マンジャロ5.0mg | 1ヵ月(4本) | 27,800円",
+          "source_url": "https://qb-clinic.com/online/diet/",
+          "source_type": "명시된 펜 단위",
+          "unit_label": "명시된 펜 단위",
+          "method": "단회 구매 · 펜당 금액 대조",
+          "tax": "원문 확인",
+          "review_note": "단회 구매 · 펜당 금액 대조",
+          "checked_at": "2026-12-12T23:26:19+09:00"
+        }
+      },
       "price_integrity": "strict_v2",
       "official_price_audit_status": "checked",
-      "price_review_pending": true,
+      "price_review_pending": false,
       "price_conflicts": {},
-      "price_review_attempted_at": "2026-12-12T09:58:23+09:00",
-      "official_price_audited_at": "2026-12-12T09:58:23+09:00",
+      "price_review_attempted_at": "2026-12-12T23:26:19+09:00",
+      "official_price_audited_at": "2026-12-12T23:26:19+09:00",
       "partial_price_verification": false,
       "price_source_kind": "official_website",
-      "price_source_verified_url": "https://qb-clinic.com/",
-      "price_review_code": "table_format_unconfirmed",
-      "price_review_reason": "약명·용량·금액 단서는 있으나 가격/판매 단위 연결 미확인",
+      "price_source_verified_url": "https://qb-clinic.com/online/diet/",
+      "price_review_code": "",
+      "price_review_reason": "",
       "website_collection": {
         "url": "https://qb-clinic.com/",
-        "checked_at": "2026-12-12T09:58:23+09:00",
+        "checked_at": "2026-12-12T23:26:19+09:00",
         "status": "checked",
-        "extra_navigation_checked": 0,
         "page_errors": [],
         "pages_checked": 3,
         "navigation_truncated": false,
+        "navigation_remaining": 0,
+        "navigation_new_pages": null,
         "page_diagnostics": [
           {
             "url": "https://qb-clinic.com/",
             "reason": "product_not_found",
             "doses": [],
-            "conflicts": []
+            "conflicts": [],
+            "layout_issues": []
           },
           {
             "url": "https://qb-clinic.com/online/diet/",
-            "reason": "price_evidence_unresolved",
-            "doses": [],
-            "conflicts": []
+            "reason": "",
+            "doses": [
+              "2.5",
+              "5"
+            ],
+            "conflicts": [],
+            "layout_issues": []
           },
           {
             "url": "https://qb-clinic.com/price/",
             "reason": "price_evidence_unresolved",
             "doses": [],
-            "conflicts": []
+            "conflicts": [],
+            "layout_issues": []
           }
         ],
-        "image_candidates": [
-          {
-            "url": "https://qb-clinic.com/wp-content/themes/my-theme/assets/images/online/diet/service-mounjaro.png",
-            "status": "no_consistent_price_text",
-            "excerpts": []
-          }
-        ],
-        "image_candidates_truncated": false,
-        "price_review_code": "table_format_unconfirmed"
+        "price_review_code": ""
       },
       "sns_notice_checked_at": "2026-12-11T12:41:47+09:00",
       "sns_notice_error": "",
       "sns_posts_seen": 0,
       "sns_collection_state": "empty",
       "verified_source_host": "qb-clinic.com",
-      "source_identity_checked_at": "2026-12-12T09:58:23+09:00",
+      "source_identity_checked_at": "2026-12-12T23:26:19+09:00",
       "official_identity_audit": {
         "registry": {
           "id": "1325139901470",
@@ -528362,7 +528119,29 @@
       },
       "official_url_hint": "https://qb-clinic.com/",
       "official_domain": "qb-clinic.com",
-      "notices": []
+      "notices": [],
+      "price_history": [
+        {
+          "observed_at": "2026-12-12T09:58:23+09:00",
+          "archived_at": "2026-12-12T23:26:19+09:00",
+          "source_url": "https://qb-clinic.com/",
+          "fields": {
+            "prices": {
+              "2.5": null,
+              "5": null,
+              "7.5": null,
+              "10": null,
+              "12.5": null,
+              "15": null
+            },
+            "price_evidence": {},
+            "price_conflicts": {},
+            "basis": "공식 가격 재확인 필요",
+            "price_source_verified_url": "https://qb-clinic.com/"
+          }
+        }
+      ],
+      "last_checked_prices": {}
     },
     {
       "id": "national-db6f97197eb3ab",
@@ -562436,14 +562215,14 @@
       "online": "unknown",
       "ship": "unknown",
       "prices": {
-        "2.5": null,
-        "5": null,
+        "2.5": 39600,
+        "5": 75900,
         "7.5": null,
         "10": null,
         "12.5": null,
         "15": null
       },
-      "basis": "공식 가격 재확인 필요",
+      "basis": "공식 원문 용량별 판매 단위의 12펜 환산",
       "url": "https://sayaka-biyou-clinic.com/mounjaro/gifu/",
       "official_url_hint": "https://frontier-im.com/",
       "notes": "후생노동성 등록 기관/공개 비교 사이트 공식 URL 단서. 마운자로 취급과 가격·방문 조건은 검증 전.",
@@ -562451,9 +562230,9 @@
       "status": "candidate",
       "address": "",
       "channel": "공개 비교 사이트 공식 사이트 링크",
-      "updated": "2026-11-21",
+      "updated": "2026-12-12",
       "discovery": "national",
-      "price_verified": false,
+      "price_verified": true,
       "identity_conflict": false,
       "mhlw_id": "",
       "mhlw_identity_matched": false,
@@ -562487,7 +562266,7 @@
       ],
       "official_domain": "frontier-im.com",
       "identity_verified": true,
-      "identity_checked_at": "2026-12-12T10:55:13+09:00",
+      "identity_checked_at": "2026-12-12T23:26:59+09:00",
       "candidate_review_reason": "공식 기관 확인 완료; 가격 원문 및 판매 단위 별도 검증 대기",
       "current_conditions": {
         "fees": {
@@ -562500,7 +562279,7 @@
               "channel": "website",
               "source_date": "2026-09-15",
               "checked_at": "2026-12-11T00:12:50+09:00",
-              "last_seen": "2026-12-12T09:58:23+09:00"
+              "last_seen": "2026-12-12T23:26:19+09:00"
             }
           ],
           "conflict": false,
@@ -562516,16 +562295,16 @@
               "channel": "website",
               "source_date": "2026-07-09",
               "checked_at": "2026-12-11T00:12:50+09:00",
-              "last_seen": "2026-12-12T09:58:23+09:00"
+              "last_seen": "2026-12-12T23:26:19+09:00"
             }
           ],
           "conflict": false,
           "value": "マンジャロの適正使用に関する当院の対応について | 2026.07.09 お知らせ マイシグナルのご案内 当院では尿だけで複数のがんのリスクを調べる「マイシグナル検査」を実施しております。 マイシグナルは、尿を採取するだけで、複数のがんのリスクを調べることができる検査です。採血が不要で、体への負担が少ないことが特徴です。 予約不要 で受けていただけます。 検査費用:66,000円(税込) ご希望の方は、お気軽にスタッフまでお声がけください。 ▼詳細はインスタグラムにて紹介しております。ぜひご覧ください。 (@frontier.gifu.yorozu)"
         }
       },
-      "website_attempted_at": "2026-12-12T09:58:23+09:00",
+      "website_attempted_at": "2026-12-12T23:26:19+09:00",
       "website_name_matched": true,
-      "notice_checked_at": "2026-12-12T09:58:23+09:00",
+      "notice_checked_at": "2026-12-12T23:26:19+09:00",
       "condition_observations": [
         {
           "field": "fees",
@@ -562535,7 +562314,7 @@
           "channel": "website",
           "source_date": "2026-09-15",
           "checked_at": "2026-12-11T00:12:50+09:00",
-          "last_seen": "2026-12-12T09:58:23+09:00"
+          "last_seen": "2026-12-12T23:26:19+09:00"
         },
         {
           "field": "fees",
@@ -562545,7 +562324,7 @@
           "channel": "website",
           "source_date": "2026-05-26",
           "checked_at": "2026-12-11T00:12:50+09:00",
-          "last_seen": "2026-12-12T09:58:23+09:00"
+          "last_seen": "2026-12-12T23:26:19+09:00"
         },
         {
           "field": "reservation_status",
@@ -562555,88 +562334,130 @@
           "channel": "website",
           "source_date": "2026-07-09",
           "checked_at": "2026-12-11T00:12:50+09:00",
-          "last_seen": "2026-12-12T09:58:23+09:00"
+          "last_seen": "2026-12-12T23:26:19+09:00"
         }
       ],
-      "price_evidence": {},
+      "price_evidence": {
+        "2.5": {
+          "dose": "2.5",
+          "raw_yen": 13200,
+          "pens": 4,
+          "equivalent_12": 39600,
+          "quote": "【新料金】(2026年9月21日~) | マンジャロ2.5mg | 4本 13,200円(税込)",
+          "source_url": "https://frontier-im.com/news/",
+          "source_type": "명시된 펜 단위",
+          "unit_label": "명시된 펜 단위",
+          "method": "개정 후 4펜 요금",
+          "tax": "세금 포함",
+          "review_note": "2026-09-21 적용 · 개정 후 4펜 요금",
+          "source_date": "2026-09-21",
+          "checked_at": "2026-12-12T23:26:19+09:00"
+        },
+        "5": {
+          "dose": "5",
+          "raw_yen": 25300,
+          "pens": 4,
+          "equivalent_12": 75900,
+          "quote": "【新料金】(2026年9月21日~) | マンジャロ5mg | 4本 25,300円(税込)",
+          "source_url": "https://frontier-im.com/news/",
+          "source_type": "명시된 펜 단위",
+          "unit_label": "명시된 펜 단위",
+          "method": "개정 후 4펜 요금",
+          "tax": "세금 포함",
+          "review_note": "2026-09-21 적용 · 개정 후 4펜 요금",
+          "source_date": "2026-09-21",
+          "checked_at": "2026-12-12T23:26:19+09:00"
+        }
+      },
       "price_integrity": "strict_v2",
       "official_price_audit_status": "checked",
-      "price_review_pending": true,
+      "price_review_pending": false,
       "price_conflicts": {},
-      "price_review_attempted_at": "2026-12-12T09:58:23+09:00",
-      "official_price_audited_at": "2026-12-12T09:58:23+09:00",
+      "price_review_attempted_at": "2026-12-12T23:26:19+09:00",
+      "official_price_audited_at": "2026-12-12T23:26:19+09:00",
       "partial_price_verification": false,
       "price_source_kind": "official_website",
-      "price_source_verified_url": "https://frontier-im.com/",
-      "price_review_code": "table_format_unconfirmed",
-      "price_review_reason": "약명·용량·금액 단서는 있으나 가격/판매 단위 연결 미확인",
+      "price_source_verified_url": "https://frontier-im.com/news/",
+      "price_review_code": "",
+      "price_review_reason": "",
       "website_collection": {
         "url": "https://frontier-im.com/",
-        "checked_at": "2026-12-12T09:58:23+09:00",
+        "checked_at": "2026-12-12T23:26:19+09:00",
         "status": "checked",
-        "extra_navigation_checked": 1,
         "page_errors": [],
         "pages_checked": 9,
         "navigation_truncated": false,
+        "navigation_remaining": 0,
+        "navigation_new_pages": null,
         "page_diagnostics": [
           {
             "url": "https://frontier-im.com/",
             "reason": "product_not_found",
             "doses": [],
-            "conflicts": []
+            "conflicts": [],
+            "layout_issues": []
           },
           {
             "url": "https://frontier-im.com/news/",
-            "reason": "price_evidence_unresolved",
-            "doses": [],
-            "conflicts": []
+            "reason": "",
+            "doses": [
+              "2.5",
+              "5"
+            ],
+            "conflicts": [],
+            "layout_issues": []
           },
           {
             "url": "https://frontier-im.com/medical/",
             "reason": "product_not_found",
             "doses": [],
-            "conflicts": []
+            "conflicts": [],
+            "layout_issues": []
           },
           {
             "url": "https://frontier-im.com/menu/medical07/",
             "reason": "product_not_found",
             "doses": [],
-            "conflicts": []
+            "conflicts": [],
+            "layout_issues": []
           },
           {
             "url": "https://frontier-im.com/menu/medical01/",
             "reason": "product_not_found",
             "doses": [],
-            "conflicts": []
+            "conflicts": [],
+            "layout_issues": []
           },
           {
             "url": "https://frontier-im.com/menu/medical02/",
             "reason": "product_not_found",
             "doses": [],
-            "conflicts": []
+            "conflicts": [],
+            "layout_issues": []
           },
           {
             "url": "https://frontier-im.com/menu/medical05/",
             "reason": "product_not_found",
             "doses": [],
-            "conflicts": []
+            "conflicts": [],
+            "layout_issues": []
           },
           {
             "url": "https://frontier-im.com/menu/medical06/",
             "reason": "product_not_found",
             "doses": [],
-            "conflicts": []
+            "conflicts": [],
+            "layout_issues": []
           },
           {
             "url": "https://frontier-im.com/menu/%E3%83%9E%E3%82%A4%E3%82%B7%E3%82%B0%E3%83%8A%E3%83%AB/",
             "reason": "product_not_found",
             "doses": [],
-            "conflicts": []
+            "conflicts": [],
+            "layout_issues": []
           }
         ],
-        "image_candidates": [],
-        "image_candidates_truncated": false,
-        "price_review_code": "table_format_unconfirmed"
+        "price_review_code": ""
       },
       "notices": [
         {
@@ -562668,7 +562489,29 @@
       },
       "reservation_status": "マンジャロの適正使用に関する当院の対応について | 2026.07.09 お知らせ マイシグナルのご案内 当院では尿だけで複数のがんのリスクを調べる「マイシグナル検査」を実施しております。 マイシグナルは、尿を採取するだけで、複数のがんのリスクを調べることができる検査です。採血が不要で、体への負担が少ないことが特徴です。 予約不要 で受けていただけます。 検査費用:66,000円(税込) ご希望の方は、お気軽にスタッフまでお声がけください。 ▼詳細はインスタグラムにて紹介しております。ぜひご覧ください。 (@frontier.gifu.yorozu)",
       "verified_source_host": "frontier-im.com",
-      "source_identity_checked_at": "2026-12-12T09:58:23+09:00"
+      "source_identity_checked_at": "2026-12-12T23:26:19+09:00",
+      "price_history": [
+        {
+          "observed_at": "2026-12-12T09:58:23+09:00",
+          "archived_at": "2026-12-12T23:26:19+09:00",
+          "source_url": "https://frontier-im.com/",
+          "fields": {
+            "prices": {
+              "2.5": null,
+              "5": null,
+              "7.5": null,
+              "10": null,
+              "12.5": null,
+              "15": null
+            },
+            "price_evidence": {},
+            "price_conflicts": {},
+            "basis": "공식 가격 재확인 필요",
+            "price_source_verified_url": "https://frontier-im.com/"
+          }
+        }
+      ],
+      "last_checked_prices": {}
     },
     {
       "id": "national-1243550257222b",
