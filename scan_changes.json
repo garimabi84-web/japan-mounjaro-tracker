@@ -1,27 +1,183 @@
 {
   "schema": 2,
   "latest": {
-    "at": "2026-12-12T18:47:39.854444+09:00",
-    "total": 9,
+    "at": "2026-12-12T19:14:15.451481+09:00",
+    "total": 127,
     "counts": {
       "new": 0,
       "verified": 0,
-      "price": 5,
+      "price": 59,
       "evidence": 0,
       "promotion": 0,
-      "info": 4,
+      "info": 68,
       "status": 0,
       "source": 0
     },
     "clinic_ids": [
-      "found-caad2686bd60"
+      "national-3234d7a6f529d3",
+      "national-9cadd35ea25e6b",
+      "national-25b715304e939d",
+      "national-dfe66da90aef8c",
+      "national-94d23e393a63bc",
+      "national-0f76c32adf787d",
+      "national-d20213a81a3004",
+      "national-be07ca94b3702c",
+      "national-cc01d994ce8b9f",
+      "national-9d33a499d82ba9",
+      "national-d3a94eef4908b4",
+      "national-8276fc80b4151e",
+      "national-8c97232a262d39",
+      "national-8f744e0ac87a1a",
+      "national-fd494795067f0c",
+      "national-e2370a4a55b038",
+      "national-499b5faec753c8"
     ],
     "by_clinic": {
-      "found-caad2686bd60": [
+      "national-3234d7a6f529d3": [
         {
           "type": "price",
-          "clinic_id": "found-caad2686bd60",
-          "clinic": "ONE CLINIC 梅田",
+          "clinic_id": "national-3234d7a6f529d3",
+          "clinic": "うかい医院",
+          "dose": "2.5",
+          "before": null,
+          "after": 71280,
+          "label": "2.5mg 12펜 비교가 변경"
+        },
+        {
+          "type": "price",
+          "clinic_id": "national-3234d7a6f529d3",
+          "clinic": "うかい医院",
+          "dose": "5",
+          "before": null,
+          "after": 95040,
+          "label": "5mg 12펜 비교가 변경"
+        },
+        {
+          "type": "price",
+          "clinic_id": "national-3234d7a6f529d3",
+          "clinic": "うかい医院",
+          "dose": "7.5",
+          "before": null,
+          "after": 117480,
+          "label": "7.5mg 12펜 비교가 변경"
+        },
+        {
+          "type": "info",
+          "clinic_id": "national-3234d7a6f529d3",
+          "clinic": "うかい医院",
+          "label": "가격 검증 상태 변경",
+          "before": false,
+          "after": true
+        },
+        {
+          "type": "info",
+          "clinic_id": "national-3234d7a6f529d3",
+          "clinic": "うかい医院",
+          "label": "가격 산정 근거 변경",
+          "before": "공식 가격 재확인 필요",
+          "after": "공식 원문 용량별 판매 단위의 12펜 환산"
+        },
+        {
+          "type": "info",
+          "clinic_id": "national-3234d7a6f529d3",
+          "clinic": "うかい医院",
+          "label": "가격 재검증 보류 상태 변경",
+          "before": true,
+          "after": false
+        },
+        {
+          "type": "info",
+          "clinic_id": "national-3234d7a6f529d3",
+          "clinic": "うかい医院",
+          "label": "가격 검증 사유 변경",
+          "before": "table_format_unconfirmed",
+          "after": ""
+        }
+      ],
+      "national-9cadd35ea25e6b": [
+        {
+          "type": "price",
+          "clinic_id": "national-9cadd35ea25e6b",
+          "clinic": "さくら通り整形外科クリニック",
+          "dose": "2.5",
+          "before": null,
+          "after": 60000,
+          "label": "2.5mg 12펜 비교가 변경"
+        },
+        {
+          "type": "price",
+          "clinic_id": "national-9cadd35ea25e6b",
+          "clinic": "さくら通り整形外科クリニック",
+          "dose": "5",
+          "before": null,
+          "after": 75000,
+          "label": "5mg 12펜 비교가 변경"
+        },
+        {
+          "type": "price",
+          "clinic_id": "national-9cadd35ea25e6b",
+          "clinic": "さくら通り整形外科クリニック",
+          "dose": "7.5",
+          "before": null,
+          "after": 132000,
+          "label": "7.5mg 12펜 비교가 변경"
+        },
+        {
+          "type": "price",
+          "clinic_id": "national-9cadd35ea25e6b",
+          "clinic": "さくら通り整形外科クリニック",
+          "dose": "10",
+          "before": null,
+          "after": 198000,
+          "label": "10mg 12펜 비교가 변경"
+        },
+        {
+          "type": "price",
+          "clinic_id": "national-9cadd35ea25e6b",
+          "clinic": "さくら通り整形外科クリニック",
+          "dose": "12.5",
+          "before": null,
+          "after": 273000,
+          "label": "12.5mg 12펜 비교가 변경"
+        },
+        {
+          "type": "info",
+          "clinic_id": "national-9cadd35ea25e6b",
+          "clinic": "さくら通り整形外科クリニック",
+          "label": "가격 검증 상태 변경",
+          "before": false,
+          "after": true
+        },
+        {
+          "type": "info",
+          "clinic_id": "national-9cadd35ea25e6b",
+          "clinic": "さくら通り整形外科クリニック",
+          "label": "가격 산정 근거 변경",
+          "before": "공식 가격 재확인 필요",
+          "after": "공식 원문 용량별 판매 단위의 12펜 환산"
+        },
+        {
+          "type": "info",
+          "clinic_id": "national-9cadd35ea25e6b",
+          "clinic": "さくら通り整形外科クリニック",
+          "label": "가격 재검증 보류 상태 변경",
+          "before": true,
+          "after": false
+        },
+        {
+          "type": "info",
+          "clinic_id": "national-9cadd35ea25e6b",
+          "clinic": "さくら通り整形外科クリニック",
+          "label": "가격 검증 사유 변경",
+          "before": "table_format_unconfirmed",
+          "after": ""
+        }
+      ],
+      "national-25b715304e939d": [
+        {
+          "type": "price",
+          "clinic_id": "national-25b715304e939d",
+          "clinic": "五十嵐内科",
           "dose": "2.5",
           "before": null,
           "after": 48000,
@@ -29,68 +185,958 @@
         },
         {
           "type": "price",
-          "clinic_id": "found-caad2686bd60",
-          "clinic": "ONE CLINIC 梅田",
+          "clinic_id": "national-25b715304e939d",
+          "clinic": "五十嵐内科",
           "dose": "5",
           "before": null,
-          "after": 84000,
+          "after": 78000,
           "label": "5mg 12펜 비교가 변경"
         },
         {
           "type": "price",
-          "clinic_id": "found-caad2686bd60",
-          "clinic": "ONE CLINIC 梅田",
+          "clinic_id": "national-25b715304e939d",
+          "clinic": "五十嵐内科",
           "dose": "7.5",
           "before": null,
-          "after": 120000,
+          "after": 102000,
           "label": "7.5mg 12펜 비교가 변경"
         },
         {
           "type": "price",
-          "clinic_id": "found-caad2686bd60",
-          "clinic": "ONE CLINIC 梅田",
+          "clinic_id": "national-25b715304e939d",
+          "clinic": "五十嵐内科",
           "dose": "10",
           "before": null,
-          "after": 156000,
+          "after": 126000,
           "label": "10mg 12펜 비교가 변경"
         },
         {
-          "type": "price",
-          "clinic_id": "found-caad2686bd60",
-          "clinic": "ONE CLINIC 梅田",
-          "dose": "12.5",
-          "before": null,
-          "after": 192000,
-          "label": "12.5mg 12펜 비교가 변경"
-        },
-        {
           "type": "info",
-          "clinic_id": "found-caad2686bd60",
-          "clinic": "ONE CLINIC 梅田",
+          "clinic_id": "national-25b715304e939d",
+          "clinic": "五十嵐内科",
           "label": "가격 검증 상태 변경",
           "before": false,
           "after": true
         },
         {
           "type": "info",
-          "clinic_id": "found-caad2686bd60",
-          "clinic": "ONE CLINIC 梅田",
+          "clinic_id": "national-25b715304e939d",
+          "clinic": "五十嵐内科",
           "label": "가격 산정 근거 변경",
           "before": "공식 가격 재확인 필요",
           "after": "공식 원문 용량별 판매 단위의 12펜 환산"
         },
         {
           "type": "info",
-          "clinic_id": "found-caad2686bd60",
-          "clinic": "ONE CLINIC 梅田",
+          "clinic_id": "national-25b715304e939d",
+          "clinic": "五十嵐内科",
           "label": "가격 재검증 보류 상태 변경",
           "before": true,
           "after": false
         },
         {
           "type": "info",
-          "clinic_id": "found-caad2686bd60",
-          "clinic": "ONE CLINIC 梅田",
+          "clinic_id": "national-25b715304e939d",
+          "clinic": "五十嵐内科",
+          "label": "가격 검증 사유 변경",
+          "before": "table_format_unconfirmed",
+          "after": ""
+        }
+      ],
+      "national-dfe66da90aef8c": [
+        {
+          "type": "price",
+          "clinic_id": "national-dfe66da90aef8c",
+          "clinic": "医療法人社団生栄会　浜松町メディカルクリニック",
+          "dose": "2.5",
+          "before": null,
+          "after": 66000,
+          "label": "2.5mg 12펜 비교가 변경"
+        },
+        {
+          "type": "price",
+          "clinic_id": "national-dfe66da90aef8c",
+          "clinic": "医療法人社団生栄会　浜松町メディカルクリニック",
+          "dose": "5",
+          "before": null,
+          "after": 132000,
+          "label": "5mg 12펜 비교가 변경"
+        },
+        {
+          "type": "price",
+          "clinic_id": "national-dfe66da90aef8c",
+          "clinic": "医療法人社団生栄会　浜松町メディカルクリニック",
+          "dose": "7.5",
+          "before": null,
+          "after": 165000,
+          "label": "7.5mg 12펜 비교가 변경"
+        },
+        {
+          "type": "info",
+          "clinic_id": "national-dfe66da90aef8c",
+          "clinic": "医療法人社団生栄会　浜松町メディカルクリニック",
+          "label": "가격 검증 상태 변경",
+          "before": false,
+          "after": true
+        },
+        {
+          "type": "info",
+          "clinic_id": "national-dfe66da90aef8c",
+          "clinic": "医療法人社団生栄会　浜松町メディカルクリニック",
+          "label": "가격 산정 근거 변경",
+          "before": "공식 가격 재확인 필요",
+          "after": "공식 원문 용량별 판매 단위의 12펜 환산"
+        },
+        {
+          "type": "info",
+          "clinic_id": "national-dfe66da90aef8c",
+          "clinic": "医療法人社団生栄会　浜松町メディカルクリニック",
+          "label": "가격 재검증 보류 상태 변경",
+          "before": true,
+          "after": false
+        },
+        {
+          "type": "info",
+          "clinic_id": "national-dfe66da90aef8c",
+          "clinic": "医療法人社団生栄会　浜松町メディカルクリニック",
+          "label": "가격 검증 사유 변경",
+          "before": "table_format_unconfirmed",
+          "after": ""
+        }
+      ],
+      "national-94d23e393a63bc": [
+        {
+          "type": "price",
+          "clinic_id": "national-94d23e393a63bc",
+          "clinic": "医療法人社団知慎会　ＪＴＫクリニック",
+          "dose": "2.5",
+          "before": null,
+          "after": 53400,
+          "label": "2.5mg 12펜 비교가 변경"
+        },
+        {
+          "type": "price",
+          "clinic_id": "national-94d23e393a63bc",
+          "clinic": "医療法人社団知慎会　ＪＴＫクリニック",
+          "dose": "5",
+          "before": null,
+          "after": 99000,
+          "label": "5mg 12펜 비교가 변경"
+        },
+        {
+          "type": "price",
+          "clinic_id": "national-94d23e393a63bc",
+          "clinic": "医療法人社団知慎会　ＪＴＫクリニック",
+          "dose": "7.5",
+          "before": null,
+          "after": 132000,
+          "label": "7.5mg 12펜 비교가 변경"
+        },
+        {
+          "type": "price",
+          "clinic_id": "national-94d23e393a63bc",
+          "clinic": "医療法人社団知慎会　ＪＴＫクリニック",
+          "dose": "10",
+          "before": null,
+          "after": 165000,
+          "label": "10mg 12펜 비교가 변경"
+        },
+        {
+          "type": "price",
+          "clinic_id": "national-94d23e393a63bc",
+          "clinic": "医療法人社団知慎会　ＪＴＫクリニック",
+          "dose": "12.5",
+          "before": null,
+          "after": 198000,
+          "label": "12.5mg 12펜 비교가 변경"
+        },
+        {
+          "type": "price",
+          "clinic_id": "national-94d23e393a63bc",
+          "clinic": "医療法人社団知慎会　ＪＴＫクリニック",
+          "dose": "15",
+          "before": null,
+          "after": 231000,
+          "label": "15mg 12펜 비교가 변경"
+        },
+        {
+          "type": "info",
+          "clinic_id": "national-94d23e393a63bc",
+          "clinic": "医療法人社団知慎会　ＪＴＫクリニック",
+          "label": "가격 검증 상태 변경",
+          "before": false,
+          "after": true
+        },
+        {
+          "type": "info",
+          "clinic_id": "national-94d23e393a63bc",
+          "clinic": "医療法人社団知慎会　ＪＴＫクリニック",
+          "label": "가격 산정 근거 변경",
+          "before": "공식 가격 재확인 필요",
+          "after": "공식 원문 용량별 판매 단위의 12펜 환산"
+        },
+        {
+          "type": "info",
+          "clinic_id": "national-94d23e393a63bc",
+          "clinic": "医療法人社団知慎会　ＪＴＫクリニック",
+          "label": "가격 재검증 보류 상태 변경",
+          "before": true,
+          "after": false
+        },
+        {
+          "type": "info",
+          "clinic_id": "national-94d23e393a63bc",
+          "clinic": "医療法人社団知慎会　ＪＴＫクリニック",
+          "label": "가격 검증 사유 변경",
+          "before": "table_format_unconfirmed",
+          "after": ""
+        }
+      ],
+      "national-0f76c32adf787d": [
+        {
+          "type": "price",
+          "clinic_id": "national-0f76c32adf787d",
+          "clinic": "医療法人社団ＤＥＮ　みいクリニック代々木",
+          "dose": "2.5",
+          "before": null,
+          "after": 63000,
+          "label": "2.5mg 12펜 비교가 변경"
+        },
+        {
+          "type": "price",
+          "clinic_id": "national-0f76c32adf787d",
+          "clinic": "医療法人社団ＤＥＮ　みいクリニック代々木",
+          "dose": "5",
+          "before": null,
+          "after": 120000,
+          "label": "5mg 12펜 비교가 변경"
+        },
+        {
+          "type": "info",
+          "clinic_id": "national-0f76c32adf787d",
+          "clinic": "医療法人社団ＤＥＮ　みいクリニック代々木",
+          "label": "가격 검증 상태 변경",
+          "before": false,
+          "after": true
+        },
+        {
+          "type": "info",
+          "clinic_id": "national-0f76c32adf787d",
+          "clinic": "医療法人社団ＤＥＮ　みいクリニック代々木",
+          "label": "가격 산정 근거 변경",
+          "before": "공식 가격 재확인 필요",
+          "after": "공식 원문 용량별 판매 단위의 12펜 환산"
+        },
+        {
+          "type": "info",
+          "clinic_id": "national-0f76c32adf787d",
+          "clinic": "医療法人社団ＤＥＮ　みいクリニック代々木",
+          "label": "가격 재검증 보류 상태 변경",
+          "before": true,
+          "after": false
+        },
+        {
+          "type": "info",
+          "clinic_id": "national-0f76c32adf787d",
+          "clinic": "医療法人社団ＤＥＮ　みいクリニック代々木",
+          "label": "가격 검증 사유 변경",
+          "before": "table_format_unconfirmed",
+          "after": ""
+        }
+      ],
+      "national-d20213a81a3004": [
+        {
+          "type": "price",
+          "clinic_id": "national-d20213a81a3004",
+          "clinic": "大石内科循環器科医院",
+          "dose": "2.5",
+          "before": null,
+          "after": 60000,
+          "label": "2.5mg 12펜 비교가 변경"
+        },
+        {
+          "type": "price",
+          "clinic_id": "national-d20213a81a3004",
+          "clinic": "大石内科循環器科医院",
+          "dose": "5",
+          "before": null,
+          "after": 108000,
+          "label": "5mg 12펜 비교가 변경"
+        },
+        {
+          "type": "price",
+          "clinic_id": "national-d20213a81a3004",
+          "clinic": "大石内科循環器科医院",
+          "dose": "12.5",
+          "before": null,
+          "after": 252000,
+          "label": "12.5mg 12펜 비교가 변경"
+        },
+        {
+          "type": "price",
+          "clinic_id": "national-d20213a81a3004",
+          "clinic": "大石内科循環器科医院",
+          "dose": "15",
+          "before": null,
+          "after": 300000,
+          "label": "15mg 12펜 비교가 변경"
+        },
+        {
+          "type": "info",
+          "clinic_id": "national-d20213a81a3004",
+          "clinic": "大石内科循環器科医院",
+          "label": "가격 검증 상태 변경",
+          "before": false,
+          "after": true
+        },
+        {
+          "type": "info",
+          "clinic_id": "national-d20213a81a3004",
+          "clinic": "大石内科循環器科医院",
+          "label": "가격 산정 근거 변경",
+          "before": "공식 가격 재확인 필요",
+          "after": "공식 원문 용량별 판매 단위의 12펜 환산"
+        },
+        {
+          "type": "info",
+          "clinic_id": "national-d20213a81a3004",
+          "clinic": "大石内科循環器科医院",
+          "label": "가격 재검증 보류 상태 변경",
+          "before": true,
+          "after": false
+        },
+        {
+          "type": "info",
+          "clinic_id": "national-d20213a81a3004",
+          "clinic": "大石内科循環器科医院",
+          "label": "가격 검증 사유 변경",
+          "before": "table_format_unconfirmed",
+          "after": ""
+        }
+      ],
+      "national-be07ca94b3702c": [
+        {
+          "type": "price",
+          "clinic_id": "national-be07ca94b3702c",
+          "clinic": "天神警固ＡＫＩ美容クリニック",
+          "dose": "2.5",
+          "before": null,
+          "after": 108000,
+          "label": "2.5mg 12펜 비교가 변경"
+        },
+        {
+          "type": "price",
+          "clinic_id": "national-be07ca94b3702c",
+          "clinic": "天神警固ＡＫＩ美容クリニック",
+          "dose": "5",
+          "before": null,
+          "after": 168000,
+          "label": "5mg 12펜 비교가 변경"
+        },
+        {
+          "type": "price",
+          "clinic_id": "national-be07ca94b3702c",
+          "clinic": "天神警固ＡＫＩ美容クリニック",
+          "dose": "7.5",
+          "before": null,
+          "after": 228000,
+          "label": "7.5mg 12펜 비교가 변경"
+        },
+        {
+          "type": "price",
+          "clinic_id": "national-be07ca94b3702c",
+          "clinic": "天神警固ＡＫＩ美容クリニック",
+          "dose": "10",
+          "before": null,
+          "after": 288000,
+          "label": "10mg 12펜 비교가 변경"
+        },
+        {
+          "type": "price",
+          "clinic_id": "national-be07ca94b3702c",
+          "clinic": "天神警固ＡＫＩ美容クリニック",
+          "dose": "12.5",
+          "before": null,
+          "after": 348000,
+          "label": "12.5mg 12펜 비교가 변경"
+        },
+        {
+          "type": "price",
+          "clinic_id": "national-be07ca94b3702c",
+          "clinic": "天神警固ＡＫＩ美容クリニック",
+          "dose": "15",
+          "before": null,
+          "after": 408000,
+          "label": "15mg 12펜 비교가 변경"
+        },
+        {
+          "type": "info",
+          "clinic_id": "national-be07ca94b3702c",
+          "clinic": "天神警固ＡＫＩ美容クリニック",
+          "label": "가격 검증 상태 변경",
+          "before": false,
+          "after": true
+        },
+        {
+          "type": "info",
+          "clinic_id": "national-be07ca94b3702c",
+          "clinic": "天神警固ＡＫＩ美容クリニック",
+          "label": "가격 산정 근거 변경",
+          "before": "공식 가격 재확인 필요",
+          "after": "공식 원문 용량별 판매 단위의 12펜 환산"
+        },
+        {
+          "type": "info",
+          "clinic_id": "national-be07ca94b3702c",
+          "clinic": "天神警固ＡＫＩ美容クリニック",
+          "label": "가격 재검증 보류 상태 변경",
+          "before": true,
+          "after": false
+        },
+        {
+          "type": "info",
+          "clinic_id": "national-be07ca94b3702c",
+          "clinic": "天神警固ＡＫＩ美容クリニック",
+          "label": "가격 검증 사유 변경",
+          "before": "table_format_unconfirmed",
+          "after": ""
+        }
+      ],
+      "national-cc01d994ce8b9f": [
+        {
+          "type": "price",
+          "clinic_id": "national-cc01d994ce8b9f",
+          "clinic": "寺倉クリニック",
+          "dose": "2.5",
+          "before": null,
+          "after": 52800,
+          "label": "2.5mg 12펜 비교가 변경"
+        },
+        {
+          "type": "price",
+          "clinic_id": "national-cc01d994ce8b9f",
+          "clinic": "寺倉クリニック",
+          "dose": "5",
+          "before": null,
+          "after": 82500,
+          "label": "5mg 12펜 비교가 변경"
+        },
+        {
+          "type": "info",
+          "clinic_id": "national-cc01d994ce8b9f",
+          "clinic": "寺倉クリニック",
+          "label": "가격 검증 상태 변경",
+          "before": false,
+          "after": true
+        },
+        {
+          "type": "info",
+          "clinic_id": "national-cc01d994ce8b9f",
+          "clinic": "寺倉クリニック",
+          "label": "가격 산정 근거 변경",
+          "before": "공식 가격 재확인 필요",
+          "after": "공식 원문 용량별 판매 단위의 12펜 환산"
+        },
+        {
+          "type": "info",
+          "clinic_id": "national-cc01d994ce8b9f",
+          "clinic": "寺倉クリニック",
+          "label": "가격 재검증 보류 상태 변경",
+          "before": true,
+          "after": false
+        },
+        {
+          "type": "info",
+          "clinic_id": "national-cc01d994ce8b9f",
+          "clinic": "寺倉クリニック",
+          "label": "가격 검증 사유 변경",
+          "before": "table_format_unconfirmed",
+          "after": ""
+        }
+      ],
+      "national-9d33a499d82ba9": [
+        {
+          "type": "price",
+          "clinic_id": "national-9d33a499d82ba9",
+          "clinic": "整形外科　ぐんまの森クリニック",
+          "dose": "2.5",
+          "before": null,
+          "after": 36000,
+          "label": "2.5mg 12펜 비교가 변경"
+        },
+        {
+          "type": "price",
+          "clinic_id": "national-9d33a499d82ba9",
+          "clinic": "整形外科　ぐんまの森クリニック",
+          "dose": "5",
+          "before": null,
+          "after": 72000,
+          "label": "5mg 12펜 비교가 변경"
+        },
+        {
+          "type": "info",
+          "clinic_id": "national-9d33a499d82ba9",
+          "clinic": "整形外科　ぐんまの森クリニック",
+          "label": "가격 검증 상태 변경",
+          "before": false,
+          "after": true
+        },
+        {
+          "type": "info",
+          "clinic_id": "national-9d33a499d82ba9",
+          "clinic": "整形外科　ぐんまの森クリニック",
+          "label": "가격 산정 근거 변경",
+          "before": "공식 가격 재확인 필요",
+          "after": "공식 원문 용량별 판매 단위의 12펜 환산"
+        },
+        {
+          "type": "info",
+          "clinic_id": "national-9d33a499d82ba9",
+          "clinic": "整形外科　ぐんまの森クリニック",
+          "label": "가격 재검증 보류 상태 변경",
+          "before": true,
+          "after": false
+        },
+        {
+          "type": "info",
+          "clinic_id": "national-9d33a499d82ba9",
+          "clinic": "整形外科　ぐんまの森クリニック",
+          "label": "가격 검증 사유 변경",
+          "before": "table_format_unconfirmed",
+          "after": ""
+        }
+      ],
+      "national-d3a94eef4908b4": [
+        {
+          "type": "price",
+          "clinic_id": "national-d3a94eef4908b4",
+          "clinic": "東京プライベートクリニック",
+          "dose": "2.5",
+          "before": null,
+          "after": 41760,
+          "label": "2.5mg 12펜 비교가 변경"
+        },
+        {
+          "type": "price",
+          "clinic_id": "national-d3a94eef4908b4",
+          "clinic": "東京プライベートクリニック",
+          "dose": "5",
+          "before": null,
+          "after": 71760,
+          "label": "5mg 12펜 비교가 변경"
+        },
+        {
+          "type": "price",
+          "clinic_id": "national-d3a94eef4908b4",
+          "clinic": "東京プライベートクリニック",
+          "dose": "7.5",
+          "before": null,
+          "after": 107760,
+          "label": "7.5mg 12펜 비교가 변경"
+        },
+        {
+          "type": "price",
+          "clinic_id": "national-d3a94eef4908b4",
+          "clinic": "東京プライベートクリニック",
+          "dose": "10",
+          "before": null,
+          "after": 161760,
+          "label": "10mg 12펜 비교가 변경"
+        },
+        {
+          "type": "info",
+          "clinic_id": "national-d3a94eef4908b4",
+          "clinic": "東京プライベートクリニック",
+          "label": "가격 검증 상태 변경",
+          "before": false,
+          "after": true
+        },
+        {
+          "type": "info",
+          "clinic_id": "national-d3a94eef4908b4",
+          "clinic": "東京プライベートクリニック",
+          "label": "가격 산정 근거 변경",
+          "before": "공식 가격 재확인 필요",
+          "after": "공식 원문 용량별 판매 단위의 12펜 환산"
+        },
+        {
+          "type": "info",
+          "clinic_id": "national-d3a94eef4908b4",
+          "clinic": "東京プライベートクリニック",
+          "label": "가격 재검증 보류 상태 변경",
+          "before": true,
+          "after": false
+        },
+        {
+          "type": "info",
+          "clinic_id": "national-d3a94eef4908b4",
+          "clinic": "東京プライベートクリニック",
+          "label": "가격 검증 사유 변경",
+          "before": "table_format_unconfirmed",
+          "after": ""
+        }
+      ],
+      "national-8276fc80b4151e": [
+        {
+          "type": "price",
+          "clinic_id": "national-8276fc80b4151e",
+          "clinic": "池川内科・神経内科",
+          "dose": "2.5",
+          "before": null,
+          "after": 37500,
+          "label": "2.5mg 12펜 비교가 변경"
+        },
+        {
+          "type": "price",
+          "clinic_id": "national-8276fc80b4151e",
+          "clinic": "池川内科・神経内科",
+          "dose": "5",
+          "before": null,
+          "after": 73500,
+          "label": "5mg 12펜 비교가 변경"
+        },
+        {
+          "type": "price",
+          "clinic_id": "national-8276fc80b4151e",
+          "clinic": "池川内科・神経内科",
+          "dose": "7.5",
+          "before": null,
+          "after": 112500,
+          "label": "7.5mg 12펜 비교가 변경"
+        },
+        {
+          "type": "price",
+          "clinic_id": "national-8276fc80b4151e",
+          "clinic": "池川内科・神経内科",
+          "dose": "10",
+          "before": null,
+          "after": 126000,
+          "label": "10mg 12펜 비교가 변경"
+        },
+        {
+          "type": "price",
+          "clinic_id": "national-8276fc80b4151e",
+          "clinic": "池川内科・神経内科",
+          "dose": "12.5",
+          "before": null,
+          "after": 165000,
+          "label": "12.5mg 12펜 비교가 변경"
+        },
+        {
+          "type": "price",
+          "clinic_id": "national-8276fc80b4151e",
+          "clinic": "池川内科・神経内科",
+          "dose": "15",
+          "before": null,
+          "after": 240000,
+          "label": "15mg 12펜 비교가 변경"
+        },
+        {
+          "type": "info",
+          "clinic_id": "national-8276fc80b4151e",
+          "clinic": "池川内科・神経内科",
+          "label": "가격 검증 상태 변경",
+          "before": false,
+          "after": true
+        },
+        {
+          "type": "info",
+          "clinic_id": "national-8276fc80b4151e",
+          "clinic": "池川内科・神経内科",
+          "label": "가격 산정 근거 변경",
+          "before": "공식 가격 재확인 필요",
+          "after": "공식 원문 용량별 판매 단위의 12펜 환산"
+        },
+        {
+          "type": "info",
+          "clinic_id": "national-8276fc80b4151e",
+          "clinic": "池川内科・神経内科",
+          "label": "가격 재검증 보류 상태 변경",
+          "before": true,
+          "after": false
+        },
+        {
+          "type": "info",
+          "clinic_id": "national-8276fc80b4151e",
+          "clinic": "池川内科・神経内科",
+          "label": "가격 검증 사유 변경",
+          "before": "table_format_unconfirmed",
+          "after": ""
+        }
+      ],
+      "national-8c97232a262d39": [
+        {
+          "type": "price",
+          "clinic_id": "national-8c97232a262d39",
+          "clinic": "熊本かよこクリニック",
+          "dose": "2.5",
+          "before": null,
+          "after": 79200,
+          "label": "2.5mg 12펜 비교가 변경"
+        },
+        {
+          "type": "info",
+          "clinic_id": "national-8c97232a262d39",
+          "clinic": "熊本かよこクリニック",
+          "label": "가격 검증 상태 변경",
+          "before": false,
+          "after": true
+        },
+        {
+          "type": "info",
+          "clinic_id": "national-8c97232a262d39",
+          "clinic": "熊本かよこクリニック",
+          "label": "가격 산정 근거 변경",
+          "before": "공식 가격 재확인 필요",
+          "after": "공식 원문 용량별 판매 단위의 12펜 환산"
+        },
+        {
+          "type": "info",
+          "clinic_id": "national-8c97232a262d39",
+          "clinic": "熊本かよこクリニック",
+          "label": "가격 재검증 보류 상태 변경",
+          "before": true,
+          "after": false
+        },
+        {
+          "type": "info",
+          "clinic_id": "national-8c97232a262d39",
+          "clinic": "熊本かよこクリニック",
+          "label": "가격 검증 사유 변경",
+          "before": "table_format_unconfirmed",
+          "after": ""
+        }
+      ],
+      "national-8f744e0ac87a1a": [
+        {
+          "type": "price",
+          "clinic_id": "national-8f744e0ac87a1a",
+          "clinic": "表参道ウィズ・クリニック",
+          "dose": "2.5",
+          "before": null,
+          "after": 66000,
+          "label": "2.5mg 12펜 비교가 변경"
+        },
+        {
+          "type": "price",
+          "clinic_id": "national-8f744e0ac87a1a",
+          "clinic": "表参道ウィズ・クリニック",
+          "dose": "5",
+          "before": null,
+          "after": 132000,
+          "label": "5mg 12펜 비교가 변경"
+        },
+        {
+          "type": "info",
+          "clinic_id": "national-8f744e0ac87a1a",
+          "clinic": "表参道ウィズ・クリニック",
+          "label": "가격 검증 상태 변경",
+          "before": false,
+          "after": true
+        },
+        {
+          "type": "info",
+          "clinic_id": "national-8f744e0ac87a1a",
+          "clinic": "表参道ウィズ・クリニック",
+          "label": "가격 산정 근거 변경",
+          "before": "공식 가격 재확인 필요",
+          "after": "공식 원문 용량별 판매 단위의 12펜 환산"
+        },
+        {
+          "type": "info",
+          "clinic_id": "national-8f744e0ac87a1a",
+          "clinic": "表参道ウィズ・クリニック",
+          "label": "가격 재검증 보류 상태 변경",
+          "before": true,
+          "after": false
+        },
+        {
+          "type": "info",
+          "clinic_id": "national-8f744e0ac87a1a",
+          "clinic": "表参道ウィズ・クリニック",
+          "label": "가격 검증 사유 변경",
+          "before": "table_format_unconfirmed",
+          "after": ""
+        }
+      ],
+      "national-fd494795067f0c": [
+        {
+          "type": "price",
+          "clinic_id": "national-fd494795067f0c",
+          "clinic": "近藤内科医院",
+          "dose": "2.5",
+          "before": null,
+          "after": 52800,
+          "label": "2.5mg 12펜 비교가 변경"
+        },
+        {
+          "type": "price",
+          "clinic_id": "national-fd494795067f0c",
+          "clinic": "近藤内科医院",
+          "dose": "5",
+          "before": null,
+          "after": 92400,
+          "label": "5mg 12펜 비교가 변경"
+        },
+        {
+          "type": "price",
+          "clinic_id": "national-fd494795067f0c",
+          "clinic": "近藤内科医院",
+          "dose": "7.5",
+          "before": null,
+          "after": 118800,
+          "label": "7.5mg 12펜 비교가 변경"
+        },
+        {
+          "type": "price",
+          "clinic_id": "national-fd494795067f0c",
+          "clinic": "近藤内科医院",
+          "dose": "10",
+          "before": null,
+          "after": 145200,
+          "label": "10mg 12펜 비교가 변경"
+        },
+        {
+          "type": "info",
+          "clinic_id": "national-fd494795067f0c",
+          "clinic": "近藤内科医院",
+          "label": "가격 검증 상태 변경",
+          "before": false,
+          "after": true
+        },
+        {
+          "type": "info",
+          "clinic_id": "national-fd494795067f0c",
+          "clinic": "近藤内科医院",
+          "label": "가격 산정 근거 변경",
+          "before": "공식 가격 재확인 필요",
+          "after": "공식 원문 용량별 판매 단위의 12펜 환산"
+        },
+        {
+          "type": "info",
+          "clinic_id": "national-fd494795067f0c",
+          "clinic": "近藤内科医院",
+          "label": "가격 재검증 보류 상태 변경",
+          "before": true,
+          "after": false
+        },
+        {
+          "type": "info",
+          "clinic_id": "national-fd494795067f0c",
+          "clinic": "近藤内科医院",
+          "label": "가격 검증 사유 변경",
+          "before": "table_format_unconfirmed",
+          "after": ""
+        }
+      ],
+      "national-e2370a4a55b038": [
+        {
+          "type": "price",
+          "clinic_id": "national-e2370a4a55b038",
+          "clinic": "遠藤内科クリニック",
+          "dose": "2.5",
+          "before": null,
+          "after": 45000,
+          "label": "2.5mg 12펜 비교가 변경"
+        },
+        {
+          "type": "price",
+          "clinic_id": "national-e2370a4a55b038",
+          "clinic": "遠藤内科クリニック",
+          "dose": "5",
+          "before": null,
+          "after": 93000,
+          "label": "5mg 12펜 비교가 변경"
+        },
+        {
+          "type": "price",
+          "clinic_id": "national-e2370a4a55b038",
+          "clinic": "遠藤内科クリニック",
+          "dose": "7.5",
+          "before": null,
+          "after": 141000,
+          "label": "7.5mg 12펜 비교가 변경"
+        },
+        {
+          "type": "info",
+          "clinic_id": "national-e2370a4a55b038",
+          "clinic": "遠藤内科クリニック",
+          "label": "가격 검증 상태 변경",
+          "before": false,
+          "after": true
+        },
+        {
+          "type": "info",
+          "clinic_id": "national-e2370a4a55b038",
+          "clinic": "遠藤内科クリニック",
+          "label": "가격 산정 근거 변경",
+          "before": "공식 가격 재확인 필요",
+          "after": "공식 원문 용량별 판매 단위의 12펜 환산"
+        },
+        {
+          "type": "info",
+          "clinic_id": "national-e2370a4a55b038",
+          "clinic": "遠藤内科クリニック",
+          "label": "가격 재검증 보류 상태 변경",
+          "before": true,
+          "after": false
+        },
+        {
+          "type": "info",
+          "clinic_id": "national-e2370a4a55b038",
+          "clinic": "遠藤内科クリニック",
+          "label": "가격 검증 사유 변경",
+          "before": "table_format_unconfirmed",
+          "after": ""
+        }
+      ],
+      "national-499b5faec753c8": [
+        {
+          "type": "price",
+          "clinic_id": "national-499b5faec753c8",
+          "clinic": "銀座ｆｏｒ　ｙｏｕクリニック",
+          "dose": "2.5",
+          "before": null,
+          "after": 57000,
+          "label": "2.5mg 12펜 비교가 변경"
+        },
+        {
+          "type": "price",
+          "clinic_id": "national-499b5faec753c8",
+          "clinic": "銀座ｆｏｒ　ｙｏｕクリニック",
+          "dose": "5",
+          "before": null,
+          "after": 96000,
+          "label": "5mg 12펜 비교가 변경"
+        },
+        {
+          "type": "info",
+          "clinic_id": "national-499b5faec753c8",
+          "clinic": "銀座ｆｏｒ　ｙｏｕクリニック",
+          "label": "가격 검증 상태 변경",
+          "before": false,
+          "after": true
+        },
+        {
+          "type": "info",
+          "clinic_id": "national-499b5faec753c8",
+          "clinic": "銀座ｆｏｒ　ｙｏｕクリニック",
+          "label": "가격 산정 근거 변경",
+          "before": "공식 가격 재확인 필요",
+          "after": "공식 원문 용량별 판매 단위의 12펜 환산"
+        },
+        {
+          "type": "info",
+          "clinic_id": "national-499b5faec753c8",
+          "clinic": "銀座ｆｏｒ　ｙｏｕクリニック",
+          "label": "가격 재검증 보류 상태 변경",
+          "before": true,
+          "after": false
+        },
+        {
+          "type": "info",
+          "clinic_id": "national-499b5faec753c8",
+          "clinic": "銀座ｆｏｒ　ｙｏｕクリニック",
           "label": "가격 검증 사유 변경",
           "before": "table_format_unconfirmed",
           "after": ""
@@ -100,8 +1146,144 @@
     "items": [
       {
         "type": "price",
-        "clinic_id": "found-caad2686bd60",
-        "clinic": "ONE CLINIC 梅田",
+        "clinic_id": "national-3234d7a6f529d3",
+        "clinic": "うかい医院",
+        "dose": "2.5",
+        "before": null,
+        "after": 71280,
+        "label": "2.5mg 12펜 비교가 변경"
+      },
+      {
+        "type": "price",
+        "clinic_id": "national-3234d7a6f529d3",
+        "clinic": "うかい医院",
+        "dose": "5",
+        "before": null,
+        "after": 95040,
+        "label": "5mg 12펜 비교가 변경"
+      },
+      {
+        "type": "price",
+        "clinic_id": "national-3234d7a6f529d3",
+        "clinic": "うかい医院",
+        "dose": "7.5",
+        "before": null,
+        "after": 117480,
+        "label": "7.5mg 12펜 비교가 변경"
+      },
+      {
+        "type": "info",
+        "clinic_id": "national-3234d7a6f529d3",
+        "clinic": "うかい医院",
+        "label": "가격 검증 상태 변경",
+        "before": false,
+        "after": true
+      },
+      {
+        "type": "info",
+        "clinic_id": "national-3234d7a6f529d3",
+        "clinic": "うかい医院",
+        "label": "가격 산정 근거 변경",
+        "before": "공식 가격 재확인 필요",
+        "after": "공식 원문 용량별 판매 단위의 12펜 환산"
+      },
+      {
+        "type": "info",
+        "clinic_id": "national-3234d7a6f529d3",
+        "clinic": "うかい医院",
+        "label": "가격 재검증 보류 상태 변경",
+        "before": true,
+        "after": false
+      },
+      {
+        "type": "info",
+        "clinic_id": "national-3234d7a6f529d3",
+        "clinic": "うかい医院",
+        "label": "가격 검증 사유 변경",
+        "before": "table_format_unconfirmed",
+        "after": ""
+      },
+      {
+        "type": "price",
+        "clinic_id": "national-9cadd35ea25e6b",
+        "clinic": "さくら通り整形外科クリニック",
+        "dose": "2.5",
+        "before": null,
+        "after": 60000,
+        "label": "2.5mg 12펜 비교가 변경"
+      },
+      {
+        "type": "price",
+        "clinic_id": "national-9cadd35ea25e6b",
+        "clinic": "さくら通り整形外科クリニック",
+        "dose": "5",
+        "before": null,
+        "after": 75000,
+        "label": "5mg 12펜 비교가 변경"
+      },
+      {
+        "type": "price",
+        "clinic_id": "national-9cadd35ea25e6b",
+        "clinic": "さくら通り整形外科クリニック",
+        "dose": "7.5",
+        "before": null,
+        "after": 132000,
+        "label": "7.5mg 12펜 비교가 변경"
+      },
+      {
+        "type": "price",
+        "clinic_id": "national-9cadd35ea25e6b",
+        "clinic": "さくら通り整形外科クリニック",
+        "dose": "10",
+        "before": null,
+        "after": 198000,
+        "label": "10mg 12펜 비교가 변경"
+      },
+      {
+        "type": "price",
+        "clinic_id": "national-9cadd35ea25e6b",
+        "clinic": "さくら通り整形外科クリニック",
+        "dose": "12.5",
+        "before": null,
+        "after": 273000,
+        "label": "12.5mg 12펜 비교가 변경"
+      },
+      {
+        "type": "info",
+        "clinic_id": "national-9cadd35ea25e6b",
+        "clinic": "さくら通り整形外科クリニック",
+        "label": "가격 검증 상태 변경",
+        "before": false,
+        "after": true
+      },
+      {
+        "type": "info",
+        "clinic_id": "national-9cadd35ea25e6b",
+        "clinic": "さくら通り整形外科クリニック",
+        "label": "가격 산정 근거 변경",
+        "before": "공식 가격 재확인 필요",
+        "after": "공식 원문 용량별 판매 단위의 12펜 환산"
+      },
+      {
+        "type": "info",
+        "clinic_id": "national-9cadd35ea25e6b",
+        "clinic": "さくら通り整形外科クリニック",
+        "label": "가격 재검증 보류 상태 변경",
+        "before": true,
+        "after": false
+      },
+      {
+        "type": "info",
+        "clinic_id": "national-9cadd35ea25e6b",
+        "clinic": "さくら通り整形外科クリニック",
+        "label": "가격 검증 사유 변경",
+        "before": "table_format_unconfirmed",
+        "after": ""
+      },
+      {
+        "type": "price",
+        "clinic_id": "national-25b715304e939d",
+        "clinic": "五十嵐内科",
         "dose": "2.5",
         "before": null,
         "after": 48000,
@@ -109,68 +1291,930 @@
       },
       {
         "type": "price",
-        "clinic_id": "found-caad2686bd60",
-        "clinic": "ONE CLINIC 梅田",
+        "clinic_id": "national-25b715304e939d",
+        "clinic": "五十嵐内科",
         "dose": "5",
         "before": null,
-        "after": 84000,
+        "after": 78000,
         "label": "5mg 12펜 비교가 변경"
       },
       {
         "type": "price",
-        "clinic_id": "found-caad2686bd60",
-        "clinic": "ONE CLINIC 梅田",
+        "clinic_id": "national-25b715304e939d",
+        "clinic": "五十嵐内科",
         "dose": "7.5",
         "before": null,
-        "after": 120000,
+        "after": 102000,
         "label": "7.5mg 12펜 비교가 변경"
       },
       {
         "type": "price",
-        "clinic_id": "found-caad2686bd60",
-        "clinic": "ONE CLINIC 梅田",
+        "clinic_id": "national-25b715304e939d",
+        "clinic": "五十嵐内科",
         "dose": "10",
         "before": null,
-        "after": 156000,
+        "after": 126000,
         "label": "10mg 12펜 비교가 변경"
       },
       {
-        "type": "price",
-        "clinic_id": "found-caad2686bd60",
-        "clinic": "ONE CLINIC 梅田",
-        "dose": "12.5",
-        "before": null,
-        "after": 192000,
-        "label": "12.5mg 12펜 비교가 변경"
-      },
-      {
         "type": "info",
-        "clinic_id": "found-caad2686bd60",
-        "clinic": "ONE CLINIC 梅田",
+        "clinic_id": "national-25b715304e939d",
+        "clinic": "五十嵐内科",
         "label": "가격 검증 상태 변경",
         "before": false,
         "after": true
       },
       {
         "type": "info",
-        "clinic_id": "found-caad2686bd60",
-        "clinic": "ONE CLINIC 梅田",
+        "clinic_id": "national-25b715304e939d",
+        "clinic": "五十嵐内科",
         "label": "가격 산정 근거 변경",
         "before": "공식 가격 재확인 필요",
         "after": "공식 원문 용량별 판매 단위의 12펜 환산"
       },
       {
         "type": "info",
-        "clinic_id": "found-caad2686bd60",
-        "clinic": "ONE CLINIC 梅田",
+        "clinic_id": "national-25b715304e939d",
+        "clinic": "五十嵐内科",
         "label": "가격 재검증 보류 상태 변경",
         "before": true,
         "after": false
       },
       {
         "type": "info",
-        "clinic_id": "found-caad2686bd60",
-        "clinic": "ONE CLINIC 梅田",
+        "clinic_id": "national-25b715304e939d",
+        "clinic": "五十嵐内科",
+        "label": "가격 검증 사유 변경",
+        "before": "table_format_unconfirmed",
+        "after": ""
+      },
+      {
+        "type": "price",
+        "clinic_id": "national-dfe66da90aef8c",
+        "clinic": "医療法人社団生栄会　浜松町メディカルクリニック",
+        "dose": "2.5",
+        "before": null,
+        "after": 66000,
+        "label": "2.5mg 12펜 비교가 변경"
+      },
+      {
+        "type": "price",
+        "clinic_id": "national-dfe66da90aef8c",
+        "clinic": "医療法人社団生栄会　浜松町メディカルクリニック",
+        "dose": "5",
+        "before": null,
+        "after": 132000,
+        "label": "5mg 12펜 비교가 변경"
+      },
+      {
+        "type": "price",
+        "clinic_id": "national-dfe66da90aef8c",
+        "clinic": "医療法人社団生栄会　浜松町メディカルクリニック",
+        "dose": "7.5",
+        "before": null,
+        "after": 165000,
+        "label": "7.5mg 12펜 비교가 변경"
+      },
+      {
+        "type": "info",
+        "clinic_id": "national-dfe66da90aef8c",
+        "clinic": "医療法人社団生栄会　浜松町メディカルクリニック",
+        "label": "가격 검증 상태 변경",
+        "before": false,
+        "after": true
+      },
+      {
+        "type": "info",
+        "clinic_id": "national-dfe66da90aef8c",
+        "clinic": "医療法人社団生栄会　浜松町メディカルクリニック",
+        "label": "가격 산정 근거 변경",
+        "before": "공식 가격 재확인 필요",
+        "after": "공식 원문 용량별 판매 단위의 12펜 환산"
+      },
+      {
+        "type": "info",
+        "clinic_id": "national-dfe66da90aef8c",
+        "clinic": "医療法人社団生栄会　浜松町メディカルクリニック",
+        "label": "가격 재검증 보류 상태 변경",
+        "before": true,
+        "after": false
+      },
+      {
+        "type": "info",
+        "clinic_id": "national-dfe66da90aef8c",
+        "clinic": "医療法人社団生栄会　浜松町メディカルクリニック",
+        "label": "가격 검증 사유 변경",
+        "before": "table_format_unconfirmed",
+        "after": ""
+      },
+      {
+        "type": "price",
+        "clinic_id": "national-94d23e393a63bc",
+        "clinic": "医療法人社団知慎会　ＪＴＫクリニック",
+        "dose": "2.5",
+        "before": null,
+        "after": 53400,
+        "label": "2.5mg 12펜 비교가 변경"
+      },
+      {
+        "type": "price",
+        "clinic_id": "national-94d23e393a63bc",
+        "clinic": "医療法人社団知慎会　ＪＴＫクリニック",
+        "dose": "5",
+        "before": null,
+        "after": 99000,
+        "label": "5mg 12펜 비교가 변경"
+      },
+      {
+        "type": "price",
+        "clinic_id": "national-94d23e393a63bc",
+        "clinic": "医療法人社団知慎会　ＪＴＫクリニック",
+        "dose": "7.5",
+        "before": null,
+        "after": 132000,
+        "label": "7.5mg 12펜 비교가 변경"
+      },
+      {
+        "type": "price",
+        "clinic_id": "national-94d23e393a63bc",
+        "clinic": "医療法人社団知慎会　ＪＴＫクリニック",
+        "dose": "10",
+        "before": null,
+        "after": 165000,
+        "label": "10mg 12펜 비교가 변경"
+      },
+      {
+        "type": "price",
+        "clinic_id": "national-94d23e393a63bc",
+        "clinic": "医療法人社団知慎会　ＪＴＫクリニック",
+        "dose": "12.5",
+        "before": null,
+        "after": 198000,
+        "label": "12.5mg 12펜 비교가 변경"
+      },
+      {
+        "type": "price",
+        "clinic_id": "national-94d23e393a63bc",
+        "clinic": "医療法人社団知慎会　ＪＴＫクリニック",
+        "dose": "15",
+        "before": null,
+        "after": 231000,
+        "label": "15mg 12펜 비교가 변경"
+      },
+      {
+        "type": "info",
+        "clinic_id": "national-94d23e393a63bc",
+        "clinic": "医療法人社団知慎会　ＪＴＫクリニック",
+        "label": "가격 검증 상태 변경",
+        "before": false,
+        "after": true
+      },
+      {
+        "type": "info",
+        "clinic_id": "national-94d23e393a63bc",
+        "clinic": "医療法人社団知慎会　ＪＴＫクリニック",
+        "label": "가격 산정 근거 변경",
+        "before": "공식 가격 재확인 필요",
+        "after": "공식 원문 용량별 판매 단위의 12펜 환산"
+      },
+      {
+        "type": "info",
+        "clinic_id": "national-94d23e393a63bc",
+        "clinic": "医療法人社団知慎会　ＪＴＫクリニック",
+        "label": "가격 재검증 보류 상태 변경",
+        "before": true,
+        "after": false
+      },
+      {
+        "type": "info",
+        "clinic_id": "national-94d23e393a63bc",
+        "clinic": "医療法人社団知慎会　ＪＴＫクリニック",
+        "label": "가격 검증 사유 변경",
+        "before": "table_format_unconfirmed",
+        "after": ""
+      },
+      {
+        "type": "price",
+        "clinic_id": "national-0f76c32adf787d",
+        "clinic": "医療法人社団ＤＥＮ　みいクリニック代々木",
+        "dose": "2.5",
+        "before": null,
+        "after": 63000,
+        "label": "2.5mg 12펜 비교가 변경"
+      },
+      {
+        "type": "price",
+        "clinic_id": "national-0f76c32adf787d",
+        "clinic": "医療法人社団ＤＥＮ　みいクリニック代々木",
+        "dose": "5",
+        "before": null,
+        "after": 120000,
+        "label": "5mg 12펜 비교가 변경"
+      },
+      {
+        "type": "info",
+        "clinic_id": "national-0f76c32adf787d",
+        "clinic": "医療法人社団ＤＥＮ　みいクリニック代々木",
+        "label": "가격 검증 상태 변경",
+        "before": false,
+        "after": true
+      },
+      {
+        "type": "info",
+        "clinic_id": "national-0f76c32adf787d",
+        "clinic": "医療法人社団ＤＥＮ　みいクリニック代々木",
+        "label": "가격 산정 근거 변경",
+        "before": "공식 가격 재확인 필요",
+        "after": "공식 원문 용량별 판매 단위의 12펜 환산"
+      },
+      {
+        "type": "info",
+        "clinic_id": "national-0f76c32adf787d",
+        "clinic": "医療法人社団ＤＥＮ　みいクリニック代々木",
+        "label": "가격 재검증 보류 상태 변경",
+        "before": true,
+        "after": false
+      },
+      {
+        "type": "info",
+        "clinic_id": "national-0f76c32adf787d",
+        "clinic": "医療法人社団ＤＥＮ　みいクリニック代々木",
+        "label": "가격 검증 사유 변경",
+        "before": "table_format_unconfirmed",
+        "after": ""
+      },
+      {
+        "type": "price",
+        "clinic_id": "national-d20213a81a3004",
+        "clinic": "大石内科循環器科医院",
+        "dose": "2.5",
+        "before": null,
+        "after": 60000,
+        "label": "2.5mg 12펜 비교가 변경"
+      },
+      {
+        "type": "price",
+        "clinic_id": "national-d20213a81a3004",
+        "clinic": "大石内科循環器科医院",
+        "dose": "5",
+        "before": null,
+        "after": 108000,
+        "label": "5mg 12펜 비교가 변경"
+      },
+      {
+        "type": "price",
+        "clinic_id": "national-d20213a81a3004",
+        "clinic": "大石内科循環器科医院",
+        "dose": "12.5",
+        "before": null,
+        "after": 252000,
+        "label": "12.5mg 12펜 비교가 변경"
+      },
+      {
+        "type": "price",
+        "clinic_id": "national-d20213a81a3004",
+        "clinic": "大石内科循環器科医院",
+        "dose": "15",
+        "before": null,
+        "after": 300000,
+        "label": "15mg 12펜 비교가 변경"
+      },
+      {
+        "type": "info",
+        "clinic_id": "national-d20213a81a3004",
+        "clinic": "大石内科循環器科医院",
+        "label": "가격 검증 상태 변경",
+        "before": false,
+        "after": true
+      },
+      {
+        "type": "info",
+        "clinic_id": "national-d20213a81a3004",
+        "clinic": "大石内科循環器科医院",
+        "label": "가격 산정 근거 변경",
+        "before": "공식 가격 재확인 필요",
+        "after": "공식 원문 용량별 판매 단위의 12펜 환산"
+      },
+      {
+        "type": "info",
+        "clinic_id": "national-d20213a81a3004",
+        "clinic": "大石内科循環器科医院",
+        "label": "가격 재검증 보류 상태 변경",
+        "before": true,
+        "after": false
+      },
+      {
+        "type": "info",
+        "clinic_id": "national-d20213a81a3004",
+        "clinic": "大石内科循環器科医院",
+        "label": "가격 검증 사유 변경",
+        "before": "table_format_unconfirmed",
+        "after": ""
+      },
+      {
+        "type": "price",
+        "clinic_id": "national-be07ca94b3702c",
+        "clinic": "天神警固ＡＫＩ美容クリニック",
+        "dose": "2.5",
+        "before": null,
+        "after": 108000,
+        "label": "2.5mg 12펜 비교가 변경"
+      },
+      {
+        "type": "price",
+        "clinic_id": "national-be07ca94b3702c",
+        "clinic": "天神警固ＡＫＩ美容クリニック",
+        "dose": "5",
+        "before": null,
+        "after": 168000,
+        "label": "5mg 12펜 비교가 변경"
+      },
+      {
+        "type": "price",
+        "clinic_id": "national-be07ca94b3702c",
+        "clinic": "天神警固ＡＫＩ美容クリニック",
+        "dose": "7.5",
+        "before": null,
+        "after": 228000,
+        "label": "7.5mg 12펜 비교가 변경"
+      },
+      {
+        "type": "price",
+        "clinic_id": "national-be07ca94b3702c",
+        "clinic": "天神警固ＡＫＩ美容クリニック",
+        "dose": "10",
+        "before": null,
+        "after": 288000,
+        "label": "10mg 12펜 비교가 변경"
+      },
+      {
+        "type": "price",
+        "clinic_id": "national-be07ca94b3702c",
+        "clinic": "天神警固ＡＫＩ美容クリニック",
+        "dose": "12.5",
+        "before": null,
+        "after": 348000,
+        "label": "12.5mg 12펜 비교가 변경"
+      },
+      {
+        "type": "price",
+        "clinic_id": "national-be07ca94b3702c",
+        "clinic": "天神警固ＡＫＩ美容クリニック",
+        "dose": "15",
+        "before": null,
+        "after": 408000,
+        "label": "15mg 12펜 비교가 변경"
+      },
+      {
+        "type": "info",
+        "clinic_id": "national-be07ca94b3702c",
+        "clinic": "天神警固ＡＫＩ美容クリニック",
+        "label": "가격 검증 상태 변경",
+        "before": false,
+        "after": true
+      },
+      {
+        "type": "info",
+        "clinic_id": "national-be07ca94b3702c",
+        "clinic": "天神警固ＡＫＩ美容クリニック",
+        "label": "가격 산정 근거 변경",
+        "before": "공식 가격 재확인 필요",
+        "after": "공식 원문 용량별 판매 단위의 12펜 환산"
+      },
+      {
+        "type": "info",
+        "clinic_id": "national-be07ca94b3702c",
+        "clinic": "天神警固ＡＫＩ美容クリニック",
+        "label": "가격 재검증 보류 상태 변경",
+        "before": true,
+        "after": false
+      },
+      {
+        "type": "info",
+        "clinic_id": "national-be07ca94b3702c",
+        "clinic": "天神警固ＡＫＩ美容クリニック",
+        "label": "가격 검증 사유 변경",
+        "before": "table_format_unconfirmed",
+        "after": ""
+      },
+      {
+        "type": "price",
+        "clinic_id": "national-cc01d994ce8b9f",
+        "clinic": "寺倉クリニック",
+        "dose": "2.5",
+        "before": null,
+        "after": 52800,
+        "label": "2.5mg 12펜 비교가 변경"
+      },
+      {
+        "type": "price",
+        "clinic_id": "national-cc01d994ce8b9f",
+        "clinic": "寺倉クリニック",
+        "dose": "5",
+        "before": null,
+        "after": 82500,
+        "label": "5mg 12펜 비교가 변경"
+      },
+      {
+        "type": "info",
+        "clinic_id": "national-cc01d994ce8b9f",
+        "clinic": "寺倉クリニック",
+        "label": "가격 검증 상태 변경",
+        "before": false,
+        "after": true
+      },
+      {
+        "type": "info",
+        "clinic_id": "national-cc01d994ce8b9f",
+        "clinic": "寺倉クリニック",
+        "label": "가격 산정 근거 변경",
+        "before": "공식 가격 재확인 필요",
+        "after": "공식 원문 용량별 판매 단위의 12펜 환산"
+      },
+      {
+        "type": "info",
+        "clinic_id": "national-cc01d994ce8b9f",
+        "clinic": "寺倉クリニック",
+        "label": "가격 재검증 보류 상태 변경",
+        "before": true,
+        "after": false
+      },
+      {
+        "type": "info",
+        "clinic_id": "national-cc01d994ce8b9f",
+        "clinic": "寺倉クリニック",
+        "label": "가격 검증 사유 변경",
+        "before": "table_format_unconfirmed",
+        "after": ""
+      },
+      {
+        "type": "price",
+        "clinic_id": "national-9d33a499d82ba9",
+        "clinic": "整形外科　ぐんまの森クリニック",
+        "dose": "2.5",
+        "before": null,
+        "after": 36000,
+        "label": "2.5mg 12펜 비교가 변경"
+      },
+      {
+        "type": "price",
+        "clinic_id": "national-9d33a499d82ba9",
+        "clinic": "整形外科　ぐんまの森クリニック",
+        "dose": "5",
+        "before": null,
+        "after": 72000,
+        "label": "5mg 12펜 비교가 변경"
+      },
+      {
+        "type": "info",
+        "clinic_id": "national-9d33a499d82ba9",
+        "clinic": "整形外科　ぐんまの森クリニック",
+        "label": "가격 검증 상태 변경",
+        "before": false,
+        "after": true
+      },
+      {
+        "type": "info",
+        "clinic_id": "national-9d33a499d82ba9",
+        "clinic": "整形外科　ぐんまの森クリニック",
+        "label": "가격 산정 근거 변경",
+        "before": "공식 가격 재확인 필요",
+        "after": "공식 원문 용량별 판매 단위의 12펜 환산"
+      },
+      {
+        "type": "info",
+        "clinic_id": "national-9d33a499d82ba9",
+        "clinic": "整形外科　ぐんまの森クリニック",
+        "label": "가격 재검증 보류 상태 변경",
+        "before": true,
+        "after": false
+      },
+      {
+        "type": "info",
+        "clinic_id": "national-9d33a499d82ba9",
+        "clinic": "整形外科　ぐんまの森クリニック",
+        "label": "가격 검증 사유 변경",
+        "before": "table_format_unconfirmed",
+        "after": ""
+      },
+      {
+        "type": "price",
+        "clinic_id": "national-d3a94eef4908b4",
+        "clinic": "東京プライベートクリニック",
+        "dose": "2.5",
+        "before": null,
+        "after": 41760,
+        "label": "2.5mg 12펜 비교가 변경"
+      },
+      {
+        "type": "price",
+        "clinic_id": "national-d3a94eef4908b4",
+        "clinic": "東京プライベートクリニック",
+        "dose": "5",
+        "before": null,
+        "after": 71760,
+        "label": "5mg 12펜 비교가 변경"
+      },
+      {
+        "type": "price",
+        "clinic_id": "national-d3a94eef4908b4",
+        "clinic": "東京プライベートクリニック",
+        "dose": "7.5",
+        "before": null,
+        "after": 107760,
+        "label": "7.5mg 12펜 비교가 변경"
+      },
+      {
+        "type": "price",
+        "clinic_id": "national-d3a94eef4908b4",
+        "clinic": "東京プライベートクリニック",
+        "dose": "10",
+        "before": null,
+        "after": 161760,
+        "label": "10mg 12펜 비교가 변경"
+      },
+      {
+        "type": "info",
+        "clinic_id": "national-d3a94eef4908b4",
+        "clinic": "東京プライベートクリニック",
+        "label": "가격 검증 상태 변경",
+        "before": false,
+        "after": true
+      },
+      {
+        "type": "info",
+        "clinic_id": "national-d3a94eef4908b4",
+        "clinic": "東京プライベートクリニック",
+        "label": "가격 산정 근거 변경",
+        "before": "공식 가격 재확인 필요",
+        "after": "공식 원문 용량별 판매 단위의 12펜 환산"
+      },
+      {
+        "type": "info",
+        "clinic_id": "national-d3a94eef4908b4",
+        "clinic": "東京プライベートクリニック",
+        "label": "가격 재검증 보류 상태 변경",
+        "before": true,
+        "after": false
+      },
+      {
+        "type": "info",
+        "clinic_id": "national-d3a94eef4908b4",
+        "clinic": "東京プライベートクリニック",
+        "label": "가격 검증 사유 변경",
+        "before": "table_format_unconfirmed",
+        "after": ""
+      },
+      {
+        "type": "price",
+        "clinic_id": "national-8276fc80b4151e",
+        "clinic": "池川内科・神経内科",
+        "dose": "2.5",
+        "before": null,
+        "after": 37500,
+        "label": "2.5mg 12펜 비교가 변경"
+      },
+      {
+        "type": "price",
+        "clinic_id": "national-8276fc80b4151e",
+        "clinic": "池川内科・神経内科",
+        "dose": "5",
+        "before": null,
+        "after": 73500,
+        "label": "5mg 12펜 비교가 변경"
+      },
+      {
+        "type": "price",
+        "clinic_id": "national-8276fc80b4151e",
+        "clinic": "池川内科・神経内科",
+        "dose": "7.5",
+        "before": null,
+        "after": 112500,
+        "label": "7.5mg 12펜 비교가 변경"
+      },
+      {
+        "type": "price",
+        "clinic_id": "national-8276fc80b4151e",
+        "clinic": "池川内科・神経内科",
+        "dose": "10",
+        "before": null,
+        "after": 126000,
+        "label": "10mg 12펜 비교가 변경"
+      },
+      {
+        "type": "price",
+        "clinic_id": "national-8276fc80b4151e",
+        "clinic": "池川内科・神経内科",
+        "dose": "12.5",
+        "before": null,
+        "after": 165000,
+        "label": "12.5mg 12펜 비교가 변경"
+      },
+      {
+        "type": "price",
+        "clinic_id": "national-8276fc80b4151e",
+        "clinic": "池川内科・神経内科",
+        "dose": "15",
+        "before": null,
+        "after": 240000,
+        "label": "15mg 12펜 비교가 변경"
+      },
+      {
+        "type": "info",
+        "clinic_id": "national-8276fc80b4151e",
+        "clinic": "池川内科・神経内科",
+        "label": "가격 검증 상태 변경",
+        "before": false,
+        "after": true
+      },
+      {
+        "type": "info",
+        "clinic_id": "national-8276fc80b4151e",
+        "clinic": "池川内科・神経内科",
+        "label": "가격 산정 근거 변경",
+        "before": "공식 가격 재확인 필요",
+        "after": "공식 원문 용량별 판매 단위의 12펜 환산"
+      },
+      {
+        "type": "info",
+        "clinic_id": "national-8276fc80b4151e",
+        "clinic": "池川内科・神経内科",
+        "label": "가격 재검증 보류 상태 변경",
+        "before": true,
+        "after": false
+      },
+      {
+        "type": "info",
+        "clinic_id": "national-8276fc80b4151e",
+        "clinic": "池川内科・神経内科",
+        "label": "가격 검증 사유 변경",
+        "before": "table_format_unconfirmed",
+        "after": ""
+      },
+      {
+        "type": "price",
+        "clinic_id": "national-8c97232a262d39",
+        "clinic": "熊本かよこクリニック",
+        "dose": "2.5",
+        "before": null,
+        "after": 79200,
+        "label": "2.5mg 12펜 비교가 변경"
+      },
+      {
+        "type": "info",
+        "clinic_id": "national-8c97232a262d39",
+        "clinic": "熊本かよこクリニック",
+        "label": "가격 검증 상태 변경",
+        "before": false,
+        "after": true
+      },
+      {
+        "type": "info",
+        "clinic_id": "national-8c97232a262d39",
+        "clinic": "熊本かよこクリニック",
+        "label": "가격 산정 근거 변경",
+        "before": "공식 가격 재확인 필요",
+        "after": "공식 원문 용량별 판매 단위의 12펜 환산"
+      },
+      {
+        "type": "info",
+        "clinic_id": "national-8c97232a262d39",
+        "clinic": "熊本かよこクリニック",
+        "label": "가격 재검증 보류 상태 변경",
+        "before": true,
+        "after": false
+      },
+      {
+        "type": "info",
+        "clinic_id": "national-8c97232a262d39",
+        "clinic": "熊本かよこクリニック",
+        "label": "가격 검증 사유 변경",
+        "before": "table_format_unconfirmed",
+        "after": ""
+      },
+      {
+        "type": "price",
+        "clinic_id": "national-8f744e0ac87a1a",
+        "clinic": "表参道ウィズ・クリニック",
+        "dose": "2.5",
+        "before": null,
+        "after": 66000,
+        "label": "2.5mg 12펜 비교가 변경"
+      },
+      {
+        "type": "price",
+        "clinic_id": "national-8f744e0ac87a1a",
+        "clinic": "表参道ウィズ・クリニック",
+        "dose": "5",
+        "before": null,
+        "after": 132000,
+        "label": "5mg 12펜 비교가 변경"
+      },
+      {
+        "type": "info",
+        "clinic_id": "national-8f744e0ac87a1a",
+        "clinic": "表参道ウィズ・クリニック",
+        "label": "가격 검증 상태 변경",
+        "before": false,
+        "after": true
+      },
+      {
+        "type": "info",
+        "clinic_id": "national-8f744e0ac87a1a",
+        "clinic": "表参道ウィズ・クリニック",
+        "label": "가격 산정 근거 변경",
+        "before": "공식 가격 재확인 필요",
+        "after": "공식 원문 용량별 판매 단위의 12펜 환산"
+      },
+      {
+        "type": "info",
+        "clinic_id": "national-8f744e0ac87a1a",
+        "clinic": "表参道ウィズ・クリニック",
+        "label": "가격 재검증 보류 상태 변경",
+        "before": true,
+        "after": false
+      },
+      {
+        "type": "info",
+        "clinic_id": "national-8f744e0ac87a1a",
+        "clinic": "表参道ウィズ・クリニック",
+        "label": "가격 검증 사유 변경",
+        "before": "table_format_unconfirmed",
+        "after": ""
+      },
+      {
+        "type": "price",
+        "clinic_id": "national-fd494795067f0c",
+        "clinic": "近藤内科医院",
+        "dose": "2.5",
+        "before": null,
+        "after": 52800,
+        "label": "2.5mg 12펜 비교가 변경"
+      },
+      {
+        "type": "price",
+        "clinic_id": "national-fd494795067f0c",
+        "clinic": "近藤内科医院",
+        "dose": "5",
+        "before": null,
+        "after": 92400,
+        "label": "5mg 12펜 비교가 변경"
+      },
+      {
+        "type": "price",
+        "clinic_id": "national-fd494795067f0c",
+        "clinic": "近藤内科医院",
+        "dose": "7.5",
+        "before": null,
+        "after": 118800,
+        "label": "7.5mg 12펜 비교가 변경"
+      },
+      {
+        "type": "price",
+        "clinic_id": "national-fd494795067f0c",
+        "clinic": "近藤内科医院",
+        "dose": "10",
+        "before": null,
+        "after": 145200,
+        "label": "10mg 12펜 비교가 변경"
+      },
+      {
+        "type": "info",
+        "clinic_id": "national-fd494795067f0c",
+        "clinic": "近藤内科医院",
+        "label": "가격 검증 상태 변경",
+        "before": false,
+        "after": true
+      },
+      {
+        "type": "info",
+        "clinic_id": "national-fd494795067f0c",
+        "clinic": "近藤内科医院",
+        "label": "가격 산정 근거 변경",
+        "before": "공식 가격 재확인 필요",
+        "after": "공식 원문 용량별 판매 단위의 12펜 환산"
+      },
+      {
+        "type": "info",
+        "clinic_id": "national-fd494795067f0c",
+        "clinic": "近藤内科医院",
+        "label": "가격 재검증 보류 상태 변경",
+        "before": true,
+        "after": false
+      },
+      {
+        "type": "info",
+        "clinic_id": "national-fd494795067f0c",
+        "clinic": "近藤内科医院",
+        "label": "가격 검증 사유 변경",
+        "before": "table_format_unconfirmed",
+        "after": ""
+      },
+      {
+        "type": "price",
+        "clinic_id": "national-e2370a4a55b038",
+        "clinic": "遠藤内科クリニック",
+        "dose": "2.5",
+        "before": null,
+        "after": 45000,
+        "label": "2.5mg 12펜 비교가 변경"
+      },
+      {
+        "type": "price",
+        "clinic_id": "national-e2370a4a55b038",
+        "clinic": "遠藤内科クリニック",
+        "dose": "5",
+        "before": null,
+        "after": 93000,
+        "label": "5mg 12펜 비교가 변경"
+      },
+      {
+        "type": "price",
+        "clinic_id": "national-e2370a4a55b038",
+        "clinic": "遠藤内科クリニック",
+        "dose": "7.5",
+        "before": null,
+        "after": 141000,
+        "label": "7.5mg 12펜 비교가 변경"
+      },
+      {
+        "type": "info",
+        "clinic_id": "national-e2370a4a55b038",
+        "clinic": "遠藤内科クリニック",
+        "label": "가격 검증 상태 변경",
+        "before": false,
+        "after": true
+      },
+      {
+        "type": "info",
+        "clinic_id": "national-e2370a4a55b038",
+        "clinic": "遠藤内科クリニック",
+        "label": "가격 산정 근거 변경",
+        "before": "공식 가격 재확인 필요",
+        "after": "공식 원문 용량별 판매 단위의 12펜 환산"
+      },
+      {
+        "type": "info",
+        "clinic_id": "national-e2370a4a55b038",
+        "clinic": "遠藤内科クリニック",
+        "label": "가격 재검증 보류 상태 변경",
+        "before": true,
+        "after": false
+      },
+      {
+        "type": "info",
+        "clinic_id": "national-e2370a4a55b038",
+        "clinic": "遠藤内科クリニック",
+        "label": "가격 검증 사유 변경",
+        "before": "table_format_unconfirmed",
+        "after": ""
+      },
+      {
+        "type": "price",
+        "clinic_id": "national-499b5faec753c8",
+        "clinic": "銀座ｆｏｒ　ｙｏｕクリニック",
+        "dose": "2.5",
+        "before": null,
+        "after": 57000,
+        "label": "2.5mg 12펜 비교가 변경"
+      },
+      {
+        "type": "price",
+        "clinic_id": "national-499b5faec753c8",
+        "clinic": "銀座ｆｏｒ　ｙｏｕクリニック",
+        "dose": "5",
+        "before": null,
+        "after": 96000,
+        "label": "5mg 12펜 비교가 변경"
+      },
+      {
+        "type": "info",
+        "clinic_id": "national-499b5faec753c8",
+        "clinic": "銀座ｆｏｒ　ｙｏｕクリニック",
+        "label": "가격 검증 상태 변경",
+        "before": false,
+        "after": true
+      },
+      {
+        "type": "info",
+        "clinic_id": "national-499b5faec753c8",
+        "clinic": "銀座ｆｏｒ　ｙｏｕクリニック",
+        "label": "가격 산정 근거 변경",
+        "before": "공식 가격 재확인 필요",
+        "after": "공식 원문 용량별 판매 단위의 12펜 환산"
+      },
+      {
+        "type": "info",
+        "clinic_id": "national-499b5faec753c8",
+        "clinic": "銀座ｆｏｒ　ｙｏｕクリニック",
+        "label": "가격 재검증 보류 상태 변경",
+        "before": true,
+        "after": false
+      },
+      {
+        "type": "info",
+        "clinic_id": "national-499b5faec753c8",
+        "clinic": "銀座ｆｏｒ　ｙｏｕクリニック",
         "label": "가격 검증 사유 변경",
         "before": "table_format_unconfirmed",
         "after": ""
@@ -178,6 +2222,2227 @@
     ]
   },
   "runs": [
+    {
+      "at": "2026-12-12T19:14:15.451481+09:00",
+      "total": 127,
+      "counts": {
+        "new": 0,
+        "verified": 0,
+        "price": 59,
+        "evidence": 0,
+        "promotion": 0,
+        "info": 68,
+        "status": 0,
+        "source": 0
+      },
+      "clinic_ids": [
+        "national-3234d7a6f529d3",
+        "national-9cadd35ea25e6b",
+        "national-25b715304e939d",
+        "national-dfe66da90aef8c",
+        "national-94d23e393a63bc",
+        "national-0f76c32adf787d",
+        "national-d20213a81a3004",
+        "national-be07ca94b3702c",
+        "national-cc01d994ce8b9f",
+        "national-9d33a499d82ba9",
+        "national-d3a94eef4908b4",
+        "national-8276fc80b4151e",
+        "national-8c97232a262d39",
+        "national-8f744e0ac87a1a",
+        "national-fd494795067f0c",
+        "national-e2370a4a55b038",
+        "national-499b5faec753c8"
+      ],
+      "by_clinic": {
+        "national-3234d7a6f529d3": [
+          {
+            "type": "price",
+            "clinic_id": "national-3234d7a6f529d3",
+            "clinic": "うかい医院",
+            "dose": "2.5",
+            "before": null,
+            "after": 71280,
+            "label": "2.5mg 12펜 비교가 변경"
+          },
+          {
+            "type": "price",
+            "clinic_id": "national-3234d7a6f529d3",
+            "clinic": "うかい医院",
+            "dose": "5",
+            "before": null,
+            "after": 95040,
+            "label": "5mg 12펜 비교가 변경"
+          },
+          {
+            "type": "price",
+            "clinic_id": "national-3234d7a6f529d3",
+            "clinic": "うかい医院",
+            "dose": "7.5",
+            "before": null,
+            "after": 117480,
+            "label": "7.5mg 12펜 비교가 변경"
+          },
+          {
+            "type": "info",
+            "clinic_id": "national-3234d7a6f529d3",
+            "clinic": "うかい医院",
+            "label": "가격 검증 상태 변경",
+            "before": false,
+            "after": true
+          },
+          {
+            "type": "info",
+            "clinic_id": "national-3234d7a6f529d3",
+            "clinic": "うかい医院",
+            "label": "가격 산정 근거 변경",
+            "before": "공식 가격 재확인 필요",
+            "after": "공식 원문 용량별 판매 단위의 12펜 환산"
+          },
+          {
+            "type": "info",
+            "clinic_id": "national-3234d7a6f529d3",
+            "clinic": "うかい医院",
+            "label": "가격 재검증 보류 상태 변경",
+            "before": true,
+            "after": false
+          },
+          {
+            "type": "info",
+            "clinic_id": "national-3234d7a6f529d3",
+            "clinic": "うかい医院",
+            "label": "가격 검증 사유 변경",
+            "before": "table_format_unconfirmed",
+            "after": ""
+          }
+        ],
+        "national-9cadd35ea25e6b": [
+          {
+            "type": "price",
+            "clinic_id": "national-9cadd35ea25e6b",
+            "clinic": "さくら通り整形外科クリニック",
+            "dose": "2.5",
+            "before": null,
+            "after": 60000,
+            "label": "2.5mg 12펜 비교가 변경"
+          },
+          {
+            "type": "price",
+            "clinic_id": "national-9cadd35ea25e6b",
+            "clinic": "さくら通り整形外科クリニック",
+            "dose": "5",
+            "before": null,
+            "after": 75000,
+            "label": "5mg 12펜 비교가 변경"
+          },
+          {
+            "type": "price",
+            "clinic_id": "national-9cadd35ea25e6b",
+            "clinic": "さくら通り整形外科クリニック",
+            "dose": "7.5",
+            "before": null,
+            "after": 132000,
+            "label": "7.5mg 12펜 비교가 변경"
+          },
+          {
+            "type": "price",
+            "clinic_id": "national-9cadd35ea25e6b",
+            "clinic": "さくら通り整形外科クリニック",
+            "dose": "10",
+            "before": null,
+            "after": 198000,
+            "label": "10mg 12펜 비교가 변경"
+          },
+          {
+            "type": "price",
+            "clinic_id": "national-9cadd35ea25e6b",
+            "clinic": "さくら通り整形外科クリニック",
+            "dose": "12.5",
+            "before": null,
+            "after": 273000,
+            "label": "12.5mg 12펜 비교가 변경"
+          },
+          {
+            "type": "info",
+            "clinic_id": "national-9cadd35ea25e6b",
+            "clinic": "さくら通り整形外科クリニック",
+            "label": "가격 검증 상태 변경",
+            "before": false,
+            "after": true
+          },
+          {
+            "type": "info",
+            "clinic_id": "national-9cadd35ea25e6b",
+            "clinic": "さくら通り整形外科クリニック",
+            "label": "가격 산정 근거 변경",
+            "before": "공식 가격 재확인 필요",
+            "after": "공식 원문 용량별 판매 단위의 12펜 환산"
+          },
+          {
+            "type": "info",
+            "clinic_id": "national-9cadd35ea25e6b",
+            "clinic": "さくら通り整形外科クリニック",
+            "label": "가격 재검증 보류 상태 변경",
+            "before": true,
+            "after": false
+          },
+          {
+            "type": "info",
+            "clinic_id": "national-9cadd35ea25e6b",
+            "clinic": "さくら通り整形外科クリニック",
+            "label": "가격 검증 사유 변경",
+            "before": "table_format_unconfirmed",
+            "after": ""
+          }
+        ],
+        "national-25b715304e939d": [
+          {
+            "type": "price",
+            "clinic_id": "national-25b715304e939d",
+            "clinic": "五十嵐内科",
+            "dose": "2.5",
+            "before": null,
+            "after": 48000,
+            "label": "2.5mg 12펜 비교가 변경"
+          },
+          {
+            "type": "price",
+            "clinic_id": "national-25b715304e939d",
+            "clinic": "五十嵐内科",
+            "dose": "5",
+            "before": null,
+            "after": 78000,
+            "label": "5mg 12펜 비교가 변경"
+          },
+          {
+            "type": "price",
+            "clinic_id": "national-25b715304e939d",
+            "clinic": "五十嵐内科",
+            "dose": "7.5",
+            "before": null,
+            "after": 102000,
+            "label": "7.5mg 12펜 비교가 변경"
+          },
+          {
+            "type": "price",
+            "clinic_id": "national-25b715304e939d",
+            "clinic": "五十嵐内科",
+            "dose": "10",
+            "before": null,
+            "after": 126000,
+            "label": "10mg 12펜 비교가 변경"
+          },
+          {
+            "type": "info",
+            "clinic_id": "national-25b715304e939d",
+            "clinic": "五十嵐内科",
+            "label": "가격 검증 상태 변경",
+            "before": false,
+            "after": true
+          },
+          {
+            "type": "info",
+            "clinic_id": "national-25b715304e939d",
+            "clinic": "五十嵐内科",
+            "label": "가격 산정 근거 변경",
+            "before": "공식 가격 재확인 필요",
+            "after": "공식 원문 용량별 판매 단위의 12펜 환산"
+          },
+          {
+            "type": "info",
+            "clinic_id": "national-25b715304e939d",
+            "clinic": "五十嵐内科",
+            "label": "가격 재검증 보류 상태 변경",
+            "before": true,
+            "after": false
+          },
+          {
+            "type": "info",
+            "clinic_id": "national-25b715304e939d",
+            "clinic": "五十嵐内科",
+            "label": "가격 검증 사유 변경",
+            "before": "table_format_unconfirmed",
+            "after": ""
+          }
+        ],
+        "national-dfe66da90aef8c": [
+          {
+            "type": "price",
+            "clinic_id": "national-dfe66da90aef8c",
+            "clinic": "医療法人社団生栄会　浜松町メディカルクリニック",
+            "dose": "2.5",
+            "before": null,
+            "after": 66000,
+            "label": "2.5mg 12펜 비교가 변경"
+          },
+          {
+            "type": "price",
+            "clinic_id": "national-dfe66da90aef8c",
+            "clinic": "医療法人社団生栄会　浜松町メディカルクリニック",
+            "dose": "5",
+            "before": null,
+            "after": 132000,
+            "label": "5mg 12펜 비교가 변경"
+          },
+          {
+            "type": "price",
+            "clinic_id": "national-dfe66da90aef8c",
+            "clinic": "医療法人社団生栄会　浜松町メディカルクリニック",
+            "dose": "7.5",
+            "before": null,
+            "after": 165000,
+            "label": "7.5mg 12펜 비교가 변경"
+          },
+          {
+            "type": "info",
+            "clinic_id": "national-dfe66da90aef8c",
+            "clinic": "医療法人社団生栄会　浜松町メディカルクリニック",
+            "label": "가격 검증 상태 변경",
+            "before": false,
+            "after": true
+          },
+          {
+            "type": "info",
+            "clinic_id": "national-dfe66da90aef8c",
+            "clinic": "医療法人社団生栄会　浜松町メディカルクリニック",
+            "label": "가격 산정 근거 변경",
+            "before": "공식 가격 재확인 필요",
+            "after": "공식 원문 용량별 판매 단위의 12펜 환산"
+          },
+          {
+            "type": "info",
+            "clinic_id": "national-dfe66da90aef8c",
+            "clinic": "医療法人社団生栄会　浜松町メディカルクリニック",
+            "label": "가격 재검증 보류 상태 변경",
+            "before": true,
+            "after": false
+          },
+          {
+            "type": "info",
+            "clinic_id": "national-dfe66da90aef8c",
+            "clinic": "医療法人社団生栄会　浜松町メディカルクリニック",
+            "label": "가격 검증 사유 변경",
+            "before": "table_format_unconfirmed",
+            "after": ""
+          }
+        ],
+        "national-94d23e393a63bc": [
+          {
+            "type": "price",
+            "clinic_id": "national-94d23e393a63bc",
+            "clinic": "医療法人社団知慎会　ＪＴＫクリニック",
+            "dose": "2.5",
+            "before": null,
+            "after": 53400,
+            "label": "2.5mg 12펜 비교가 변경"
+          },
+          {
+            "type": "price",
+            "clinic_id": "national-94d23e393a63bc",
+            "clinic": "医療法人社団知慎会　ＪＴＫクリニック",
+            "dose": "5",
+            "before": null,
+            "after": 99000,
+            "label": "5mg 12펜 비교가 변경"
+          },
+          {
+            "type": "price",
+            "clinic_id": "national-94d23e393a63bc",
+            "clinic": "医療法人社団知慎会　ＪＴＫクリニック",
+            "dose": "7.5",
+            "before": null,
+            "after": 132000,
+            "label": "7.5mg 12펜 비교가 변경"
+          },
+          {
+            "type": "price",
+            "clinic_id": "national-94d23e393a63bc",
+            "clinic": "医療法人社団知慎会　ＪＴＫクリニック",
+            "dose": "10",
+            "before": null,
+            "after": 165000,
+            "label": "10mg 12펜 비교가 변경"
+          },
+          {
+            "type": "price",
+            "clinic_id": "national-94d23e393a63bc",
+            "clinic": "医療法人社団知慎会　ＪＴＫクリニック",
+            "dose": "12.5",
+            "before": null,
+            "after": 198000,
+            "label": "12.5mg 12펜 비교가 변경"
+          },
+          {
+            "type": "price",
+            "clinic_id": "national-94d23e393a63bc",
+            "clinic": "医療法人社団知慎会　ＪＴＫクリニック",
+            "dose": "15",
+            "before": null,
+            "after": 231000,
+            "label": "15mg 12펜 비교가 변경"
+          },
+          {
+            "type": "info",
+            "clinic_id": "national-94d23e393a63bc",
+            "clinic": "医療法人社団知慎会　ＪＴＫクリニック",
+            "label": "가격 검증 상태 변경",
+            "before": false,
+            "after": true
+          },
+          {
+            "type": "info",
+            "clinic_id": "national-94d23e393a63bc",
+            "clinic": "医療法人社団知慎会　ＪＴＫクリニック",
+            "label": "가격 산정 근거 변경",
+            "before": "공식 가격 재확인 필요",
+            "after": "공식 원문 용량별 판매 단위의 12펜 환산"
+          },
+          {
+            "type": "info",
+            "clinic_id": "national-94d23e393a63bc",
+            "clinic": "医療法人社団知慎会　ＪＴＫクリニック",
+            "label": "가격 재검증 보류 상태 변경",
+            "before": true,
+            "after": false
+          },
+          {
+            "type": "info",
+            "clinic_id": "national-94d23e393a63bc",
+            "clinic": "医療法人社団知慎会　ＪＴＫクリニック",
+            "label": "가격 검증 사유 변경",
+            "before": "table_format_unconfirmed",
+            "after": ""
+          }
+        ],
+        "national-0f76c32adf787d": [
+          {
+            "type": "price",
+            "clinic_id": "national-0f76c32adf787d",
+            "clinic": "医療法人社団ＤＥＮ　みいクリニック代々木",
+            "dose": "2.5",
+            "before": null,
+            "after": 63000,
+            "label": "2.5mg 12펜 비교가 변경"
+          },
+          {
+            "type": "price",
+            "clinic_id": "national-0f76c32adf787d",
+            "clinic": "医療法人社団ＤＥＮ　みいクリニック代々木",
+            "dose": "5",
+            "before": null,
+            "after": 120000,
+            "label": "5mg 12펜 비교가 변경"
+          },
+          {
+            "type": "info",
+            "clinic_id": "national-0f76c32adf787d",
+            "clinic": "医療法人社団ＤＥＮ　みいクリニック代々木",
+            "label": "가격 검증 상태 변경",
+            "before": false,
+            "after": true
+          },
+          {
+            "type": "info",
+            "clinic_id": "national-0f76c32adf787d",
+            "clinic": "医療法人社団ＤＥＮ　みいクリニック代々木",
+            "label": "가격 산정 근거 변경",
+            "before": "공식 가격 재확인 필요",
+            "after": "공식 원문 용량별 판매 단위의 12펜 환산"
+          },
+          {
+            "type": "info",
+            "clinic_id": "national-0f76c32adf787d",
+            "clinic": "医療法人社団ＤＥＮ　みいクリニック代々木",
+            "label": "가격 재검증 보류 상태 변경",
+            "before": true,
+            "after": false
+          },
+          {
+            "type": "info",
+            "clinic_id": "national-0f76c32adf787d",
+            "clinic": "医療法人社団ＤＥＮ　みいクリニック代々木",
+            "label": "가격 검증 사유 변경",
+            "before": "table_format_unconfirmed",
+            "after": ""
+          }
+        ],
+        "national-d20213a81a3004": [
+          {
+            "type": "price",
+            "clinic_id": "national-d20213a81a3004",
+            "clinic": "大石内科循環器科医院",
+            "dose": "2.5",
+            "before": null,
+            "after": 60000,
+            "label": "2.5mg 12펜 비교가 변경"
+          },
+          {
+            "type": "price",
+            "clinic_id": "national-d20213a81a3004",
+            "clinic": "大石内科循環器科医院",
+            "dose": "5",
+            "before": null,
+            "after": 108000,
+            "label": "5mg 12펜 비교가 변경"
+          },
+          {
+            "type": "price",
+            "clinic_id": "national-d20213a81a3004",
+            "clinic": "大石内科循環器科医院",
+            "dose": "12.5",
+            "before": null,
+            "after": 252000,
+            "label": "12.5mg 12펜 비교가 변경"
+          },
+          {
+            "type": "price",
+            "clinic_id": "national-d20213a81a3004",
+            "clinic": "大石内科循環器科医院",
+            "dose": "15",
+            "before": null,
+            "after": 300000,
+            "label": "15mg 12펜 비교가 변경"
+          },
+          {
+            "type": "info",
+            "clinic_id": "national-d20213a81a3004",
+            "clinic": "大石内科循環器科医院",
+            "label": "가격 검증 상태 변경",
+            "before": false,
+            "after": true
+          },
+          {
+            "type": "info",
+            "clinic_id": "national-d20213a81a3004",
+            "clinic": "大石内科循環器科医院",
+            "label": "가격 산정 근거 변경",
+            "before": "공식 가격 재확인 필요",
+            "after": "공식 원문 용량별 판매 단위의 12펜 환산"
+          },
+          {
+            "type": "info",
+            "clinic_id": "national-d20213a81a3004",
+            "clinic": "大石内科循環器科医院",
+            "label": "가격 재검증 보류 상태 변경",
+            "before": true,
+            "after": false
+          },
+          {
+            "type": "info",
+            "clinic_id": "national-d20213a81a3004",
+            "clinic": "大石内科循環器科医院",
+            "label": "가격 검증 사유 변경",
+            "before": "table_format_unconfirmed",
+            "after": ""
+          }
+        ],
+        "national-be07ca94b3702c": [
+          {
+            "type": "price",
+            "clinic_id": "national-be07ca94b3702c",
+            "clinic": "天神警固ＡＫＩ美容クリニック",
+            "dose": "2.5",
+            "before": null,
+            "after": 108000,
+            "label": "2.5mg 12펜 비교가 변경"
+          },
+          {
+            "type": "price",
+            "clinic_id": "national-be07ca94b3702c",
+            "clinic": "天神警固ＡＫＩ美容クリニック",
+            "dose": "5",
+            "before": null,
+            "after": 168000,
+            "label": "5mg 12펜 비교가 변경"
+          },
+          {
+            "type": "price",
+            "clinic_id": "national-be07ca94b3702c",
+            "clinic": "天神警固ＡＫＩ美容クリニック",
+            "dose": "7.5",
+            "before": null,
+            "after": 228000,
+            "label": "7.5mg 12펜 비교가 변경"
+          },
+          {
+            "type": "price",
+            "clinic_id": "national-be07ca94b3702c",
+            "clinic": "天神警固ＡＫＩ美容クリニック",
+            "dose": "10",
+            "before": null,
+            "after": 288000,
+            "label": "10mg 12펜 비교가 변경"
+          },
+          {
+            "type": "price",
+            "clinic_id": "national-be07ca94b3702c",
+            "clinic": "天神警固ＡＫＩ美容クリニック",
+            "dose": "12.5",
+            "before": null,
+            "after": 348000,
+            "label": "12.5mg 12펜 비교가 변경"
+          },
+          {
+            "type": "price",
+            "clinic_id": "national-be07ca94b3702c",
+            "clinic": "天神警固ＡＫＩ美容クリニック",
+            "dose": "15",
+            "before": null,
+            "after": 408000,
+            "label": "15mg 12펜 비교가 변경"
+          },
+          {
+            "type": "info",
+            "clinic_id": "national-be07ca94b3702c",
+            "clinic": "天神警固ＡＫＩ美容クリニック",
+            "label": "가격 검증 상태 변경",
+            "before": false,
+            "after": true
+          },
+          {
+            "type": "info",
+            "clinic_id": "national-be07ca94b3702c",
+            "clinic": "天神警固ＡＫＩ美容クリニック",
+            "label": "가격 산정 근거 변경",
+            "before": "공식 가격 재확인 필요",
+            "after": "공식 원문 용량별 판매 단위의 12펜 환산"
+          },
+          {
+            "type": "info",
+            "clinic_id": "national-be07ca94b3702c",
+            "clinic": "天神警固ＡＫＩ美容クリニック",
+            "label": "가격 재검증 보류 상태 변경",
+            "before": true,
+            "after": false
+          },
+          {
+            "type": "info",
+            "clinic_id": "national-be07ca94b3702c",
+            "clinic": "天神警固ＡＫＩ美容クリニック",
+            "label": "가격 검증 사유 변경",
+            "before": "table_format_unconfirmed",
+            "after": ""
+          }
+        ],
+        "national-cc01d994ce8b9f": [
+          {
+            "type": "price",
+            "clinic_id": "national-cc01d994ce8b9f",
+            "clinic": "寺倉クリニック",
+            "dose": "2.5",
+            "before": null,
+            "after": 52800,
+            "label": "2.5mg 12펜 비교가 변경"
+          },
+          {
+            "type": "price",
+            "clinic_id": "national-cc01d994ce8b9f",
+            "clinic": "寺倉クリニック",
+            "dose": "5",
+            "before": null,
+            "after": 82500,
+            "label": "5mg 12펜 비교가 변경"
+          },
+          {
+            "type": "info",
+            "clinic_id": "national-cc01d994ce8b9f",
+            "clinic": "寺倉クリニック",
+            "label": "가격 검증 상태 변경",
+            "before": false,
+            "after": true
+          },
+          {
+            "type": "info",
+            "clinic_id": "national-cc01d994ce8b9f",
+            "clinic": "寺倉クリニック",
+            "label": "가격 산정 근거 변경",
+            "before": "공식 가격 재확인 필요",
+            "after": "공식 원문 용량별 판매 단위의 12펜 환산"
+          },
+          {
+            "type": "info",
+            "clinic_id": "national-cc01d994ce8b9f",
+            "clinic": "寺倉クリニック",
+            "label": "가격 재검증 보류 상태 변경",
+            "before": true,
+            "after": false
+          },
+          {
+            "type": "info",
+            "clinic_id": "national-cc01d994ce8b9f",
+            "clinic": "寺倉クリニック",
+            "label": "가격 검증 사유 변경",
+            "before": "table_format_unconfirmed",
+            "after": ""
+          }
+        ],
+        "national-9d33a499d82ba9": [
+          {
+            "type": "price",
+            "clinic_id": "national-9d33a499d82ba9",
+            "clinic": "整形外科　ぐんまの森クリニック",
+            "dose": "2.5",
+            "before": null,
+            "after": 36000,
+            "label": "2.5mg 12펜 비교가 변경"
+          },
+          {
+            "type": "price",
+            "clinic_id": "national-9d33a499d82ba9",
+            "clinic": "整形外科　ぐんまの森クリニック",
+            "dose": "5",
+            "before": null,
+            "after": 72000,
+            "label": "5mg 12펜 비교가 변경"
+          },
+          {
+            "type": "info",
+            "clinic_id": "national-9d33a499d82ba9",
+            "clinic": "整形外科　ぐんまの森クリニック",
+            "label": "가격 검증 상태 변경",
+            "before": false,
+            "after": true
+          },
+          {
+            "type": "info",
+            "clinic_id": "national-9d33a499d82ba9",
+            "clinic": "整形外科　ぐんまの森クリニック",
+            "label": "가격 산정 근거 변경",
+            "before": "공식 가격 재확인 필요",
+            "after": "공식 원문 용량별 판매 단위의 12펜 환산"
+          },
+          {
+            "type": "info",
+            "clinic_id": "national-9d33a499d82ba9",
+            "clinic": "整形外科　ぐんまの森クリニック",
+            "label": "가격 재검증 보류 상태 변경",
+            "before": true,
+            "after": false
+          },
+          {
+            "type": "info",
+            "clinic_id": "national-9d33a499d82ba9",
+            "clinic": "整形外科　ぐんまの森クリニック",
+            "label": "가격 검증 사유 변경",
+            "before": "table_format_unconfirmed",
+            "after": ""
+          }
+        ],
+        "national-d3a94eef4908b4": [
+          {
+            "type": "price",
+            "clinic_id": "national-d3a94eef4908b4",
+            "clinic": "東京プライベートクリニック",
+            "dose": "2.5",
+            "before": null,
+            "after": 41760,
+            "label": "2.5mg 12펜 비교가 변경"
+          },
+          {
+            "type": "price",
+            "clinic_id": "national-d3a94eef4908b4",
+            "clinic": "東京プライベートクリニック",
+            "dose": "5",
+            "before": null,
+            "after": 71760,
+            "label": "5mg 12펜 비교가 변경"
+          },
+          {
+            "type": "price",
+            "clinic_id": "national-d3a94eef4908b4",
+            "clinic": "東京プライベートクリニック",
+            "dose": "7.5",
+            "before": null,
+            "after": 107760,
+            "label": "7.5mg 12펜 비교가 변경"
+          },
+          {
+            "type": "price",
+            "clinic_id": "national-d3a94eef4908b4",
+            "clinic": "東京プライベートクリニック",
+            "dose": "10",
+            "before": null,
+            "after": 161760,
+            "label": "10mg 12펜 비교가 변경"
+          },
+          {
+            "type": "info",
+            "clinic_id": "national-d3a94eef4908b4",
+            "clinic": "東京プライベートクリニック",
+            "label": "가격 검증 상태 변경",
+            "before": false,
+            "after": true
+          },
+          {
+            "type": "info",
+            "clinic_id": "national-d3a94eef4908b4",
+            "clinic": "東京プライベートクリニック",
+            "label": "가격 산정 근거 변경",
+            "before": "공식 가격 재확인 필요",
+            "after": "공식 원문 용량별 판매 단위의 12펜 환산"
+          },
+          {
+            "type": "info",
+            "clinic_id": "national-d3a94eef4908b4",
+            "clinic": "東京プライベートクリニック",
+            "label": "가격 재검증 보류 상태 변경",
+            "before": true,
+            "after": false
+          },
+          {
+            "type": "info",
+            "clinic_id": "national-d3a94eef4908b4",
+            "clinic": "東京プライベートクリニック",
+            "label": "가격 검증 사유 변경",
+            "before": "table_format_unconfirmed",
+            "after": ""
+          }
+        ],
+        "national-8276fc80b4151e": [
+          {
+            "type": "price",
+            "clinic_id": "national-8276fc80b4151e",
+            "clinic": "池川内科・神経内科",
+            "dose": "2.5",
+            "before": null,
+            "after": 37500,
+            "label": "2.5mg 12펜 비교가 변경"
+          },
+          {
+            "type": "price",
+            "clinic_id": "national-8276fc80b4151e",
+            "clinic": "池川内科・神経内科",
+            "dose": "5",
+            "before": null,
+            "after": 73500,
+            "label": "5mg 12펜 비교가 변경"
+          },
+          {
+            "type": "price",
+            "clinic_id": "national-8276fc80b4151e",
+            "clinic": "池川内科・神経内科",
+            "dose": "7.5",
+            "before": null,
+            "after": 112500,
+            "label": "7.5mg 12펜 비교가 변경"
+          },
+          {
+            "type": "price",
+            "clinic_id": "national-8276fc80b4151e",
+            "clinic": "池川内科・神経内科",
+            "dose": "10",
+            "before": null,
+            "after": 126000,
+            "label": "10mg 12펜 비교가 변경"
+          },
+          {
+            "type": "price",
+            "clinic_id": "national-8276fc80b4151e",
+            "clinic": "池川内科・神経内科",
+            "dose": "12.5",
+            "before": null,
+            "after": 165000,
+            "label": "12.5mg 12펜 비교가 변경"
+          },
+          {
+            "type": "price",
+            "clinic_id": "national-8276fc80b4151e",
+            "clinic": "池川内科・神経内科",
+            "dose": "15",
+            "before": null,
+            "after": 240000,
+            "label": "15mg 12펜 비교가 변경"
+          },
+          {
+            "type": "info",
+            "clinic_id": "national-8276fc80b4151e",
+            "clinic": "池川内科・神経内科",
+            "label": "가격 검증 상태 변경",
+            "before": false,
+            "after": true
+          },
+          {
+            "type": "info",
+            "clinic_id": "national-8276fc80b4151e",
+            "clinic": "池川内科・神経内科",
+            "label": "가격 산정 근거 변경",
+            "before": "공식 가격 재확인 필요",
+            "after": "공식 원문 용량별 판매 단위의 12펜 환산"
+          },
+          {
+            "type": "info",
+            "clinic_id": "national-8276fc80b4151e",
+            "clinic": "池川内科・神経内科",
+            "label": "가격 재검증 보류 상태 변경",
+            "before": true,
+            "after": false
+          },
+          {
+            "type": "info",
+            "clinic_id": "national-8276fc80b4151e",
+            "clinic": "池川内科・神経内科",
+            "label": "가격 검증 사유 변경",
+            "before": "table_format_unconfirmed",
+            "after": ""
+          }
+        ],
+        "national-8c97232a262d39": [
+          {
+            "type": "price",
+            "clinic_id": "national-8c97232a262d39",
+            "clinic": "熊本かよこクリニック",
+            "dose": "2.5",
+            "before": null,
+            "after": 79200,
+            "label": "2.5mg 12펜 비교가 변경"
+          },
+          {
+            "type": "info",
+            "clinic_id": "national-8c97232a262d39",
+            "clinic": "熊本かよこクリニック",
+            "label": "가격 검증 상태 변경",
+            "before": false,
+            "after": true
+          },
+          {
+            "type": "info",
+            "clinic_id": "national-8c97232a262d39",
+            "clinic": "熊本かよこクリニック",
+            "label": "가격 산정 근거 변경",
+            "before": "공식 가격 재확인 필요",
+            "after": "공식 원문 용량별 판매 단위의 12펜 환산"
+          },
+          {
+            "type": "info",
+            "clinic_id": "national-8c97232a262d39",
+            "clinic": "熊本かよこクリニック",
+            "label": "가격 재검증 보류 상태 변경",
+            "before": true,
+            "after": false
+          },
+          {
+            "type": "info",
+            "clinic_id": "national-8c97232a262d39",
+            "clinic": "熊本かよこクリニック",
+            "label": "가격 검증 사유 변경",
+            "before": "table_format_unconfirmed",
+            "after": ""
+          }
+        ],
+        "national-8f744e0ac87a1a": [
+          {
+            "type": "price",
+            "clinic_id": "national-8f744e0ac87a1a",
+            "clinic": "表参道ウィズ・クリニック",
+            "dose": "2.5",
+            "before": null,
+            "after": 66000,
+            "label": "2.5mg 12펜 비교가 변경"
+          },
+          {
+            "type": "price",
+            "clinic_id": "national-8f744e0ac87a1a",
+            "clinic": "表参道ウィズ・クリニック",
+            "dose": "5",
+            "before": null,
+            "after": 132000,
+            "label": "5mg 12펜 비교가 변경"
+          },
+          {
+            "type": "info",
+            "clinic_id": "national-8f744e0ac87a1a",
+            "clinic": "表参道ウィズ・クリニック",
+            "label": "가격 검증 상태 변경",
+            "before": false,
+            "after": true
+          },
+          {
+            "type": "info",
+            "clinic_id": "national-8f744e0ac87a1a",
+            "clinic": "表参道ウィズ・クリニック",
+            "label": "가격 산정 근거 변경",
+            "before": "공식 가격 재확인 필요",
+            "after": "공식 원문 용량별 판매 단위의 12펜 환산"
+          },
+          {
+            "type": "info",
+            "clinic_id": "national-8f744e0ac87a1a",
+            "clinic": "表参道ウィズ・クリニック",
+            "label": "가격 재검증 보류 상태 변경",
+            "before": true,
+            "after": false
+          },
+          {
+            "type": "info",
+            "clinic_id": "national-8f744e0ac87a1a",
+            "clinic": "表参道ウィズ・クリニック",
+            "label": "가격 검증 사유 변경",
+            "before": "table_format_unconfirmed",
+            "after": ""
+          }
+        ],
+        "national-fd494795067f0c": [
+          {
+            "type": "price",
+            "clinic_id": "national-fd494795067f0c",
+            "clinic": "近藤内科医院",
+            "dose": "2.5",
+            "before": null,
+            "after": 52800,
+            "label": "2.5mg 12펜 비교가 변경"
+          },
+          {
+            "type": "price",
+            "clinic_id": "national-fd494795067f0c",
+            "clinic": "近藤内科医院",
+            "dose": "5",
+            "before": null,
+            "after": 92400,
+            "label": "5mg 12펜 비교가 변경"
+          },
+          {
+            "type": "price",
+            "clinic_id": "national-fd494795067f0c",
+            "clinic": "近藤内科医院",
+            "dose": "7.5",
+            "before": null,
+            "after": 118800,
+            "label": "7.5mg 12펜 비교가 변경"
+          },
+          {
+            "type": "price",
+            "clinic_id": "national-fd494795067f0c",
+            "clinic": "近藤内科医院",
+            "dose": "10",
+            "before": null,
+            "after": 145200,
+            "label": "10mg 12펜 비교가 변경"
+          },
+          {
+            "type": "info",
+            "clinic_id": "national-fd494795067f0c",
+            "clinic": "近藤内科医院",
+            "label": "가격 검증 상태 변경",
+            "before": false,
+            "after": true
+          },
+          {
+            "type": "info",
+            "clinic_id": "national-fd494795067f0c",
+            "clinic": "近藤内科医院",
+            "label": "가격 산정 근거 변경",
+            "before": "공식 가격 재확인 필요",
+            "after": "공식 원문 용량별 판매 단위의 12펜 환산"
+          },
+          {
+            "type": "info",
+            "clinic_id": "national-fd494795067f0c",
+            "clinic": "近藤内科医院",
+            "label": "가격 재검증 보류 상태 변경",
+            "before": true,
+            "after": false
+          },
+          {
+            "type": "info",
+            "clinic_id": "national-fd494795067f0c",
+            "clinic": "近藤内科医院",
+            "label": "가격 검증 사유 변경",
+            "before": "table_format_unconfirmed",
+            "after": ""
+          }
+        ],
+        "national-e2370a4a55b038": [
+          {
+            "type": "price",
+            "clinic_id": "national-e2370a4a55b038",
+            "clinic": "遠藤内科クリニック",
+            "dose": "2.5",
+            "before": null,
+            "after": 45000,
+            "label": "2.5mg 12펜 비교가 변경"
+          },
+          {
+            "type": "price",
+            "clinic_id": "national-e2370a4a55b038",
+            "clinic": "遠藤内科クリニック",
+            "dose": "5",
+            "before": null,
+            "after": 93000,
+            "label": "5mg 12펜 비교가 변경"
+          },
+          {
+            "type": "price",
+            "clinic_id": "national-e2370a4a55b038",
+            "clinic": "遠藤内科クリニック",
+            "dose": "7.5",
+            "before": null,
+            "after": 141000,
+            "label": "7.5mg 12펜 비교가 변경"
+          },
+          {
+            "type": "info",
+            "clinic_id": "national-e2370a4a55b038",
+            "clinic": "遠藤内科クリニック",
+            "label": "가격 검증 상태 변경",
+            "before": false,
+            "after": true
+          },
+          {
+            "type": "info",
+            "clinic_id": "national-e2370a4a55b038",
+            "clinic": "遠藤内科クリニック",
+            "label": "가격 산정 근거 변경",
+            "before": "공식 가격 재확인 필요",
+            "after": "공식 원문 용량별 판매 단위의 12펜 환산"
+          },
+          {
+            "type": "info",
+            "clinic_id": "national-e2370a4a55b038",
+            "clinic": "遠藤内科クリニック",
+            "label": "가격 재검증 보류 상태 변경",
+            "before": true,
+            "after": false
+          },
+          {
+            "type": "info",
+            "clinic_id": "national-e2370a4a55b038",
+            "clinic": "遠藤内科クリニック",
+            "label": "가격 검증 사유 변경",
+            "before": "table_format_unconfirmed",
+            "after": ""
+          }
+        ],
+        "national-499b5faec753c8": [
+          {
+            "type": "price",
+            "clinic_id": "national-499b5faec753c8",
+            "clinic": "銀座ｆｏｒ　ｙｏｕクリニック",
+            "dose": "2.5",
+            "before": null,
+            "after": 57000,
+            "label": "2.5mg 12펜 비교가 변경"
+          },
+          {
+            "type": "price",
+            "clinic_id": "national-499b5faec753c8",
+            "clinic": "銀座ｆｏｒ　ｙｏｕクリニック",
+            "dose": "5",
+            "before": null,
+            "after": 96000,
+            "label": "5mg 12펜 비교가 변경"
+          },
+          {
+            "type": "info",
+            "clinic_id": "national-499b5faec753c8",
+            "clinic": "銀座ｆｏｒ　ｙｏｕクリニック",
+            "label": "가격 검증 상태 변경",
+            "before": false,
+            "after": true
+          },
+          {
+            "type": "info",
+            "clinic_id": "national-499b5faec753c8",
+            "clinic": "銀座ｆｏｒ　ｙｏｕクリニック",
+            "label": "가격 산정 근거 변경",
+            "before": "공식 가격 재확인 필요",
+            "after": "공식 원문 용량별 판매 단위의 12펜 환산"
+          },
+          {
+            "type": "info",
+            "clinic_id": "national-499b5faec753c8",
+            "clinic": "銀座ｆｏｒ　ｙｏｕクリニック",
+            "label": "가격 재검증 보류 상태 변경",
+            "before": true,
+            "after": false
+          },
+          {
+            "type": "info",
+            "clinic_id": "national-499b5faec753c8",
+            "clinic": "銀座ｆｏｒ　ｙｏｕクリニック",
+            "label": "가격 검증 사유 변경",
+            "before": "table_format_unconfirmed",
+            "after": ""
+          }
+        ]
+      },
+      "items": [
+        {
+          "type": "price",
+          "clinic_id": "national-3234d7a6f529d3",
+          "clinic": "うかい医院",
+          "dose": "2.5",
+          "before": null,
+          "after": 71280,
+          "label": "2.5mg 12펜 비교가 변경"
+        },
+        {
+          "type": "price",
+          "clinic_id": "national-3234d7a6f529d3",
+          "clinic": "うかい医院",
+          "dose": "5",
+          "before": null,
+          "after": 95040,
+          "label": "5mg 12펜 비교가 변경"
+        },
+        {
+          "type": "price",
+          "clinic_id": "national-3234d7a6f529d3",
+          "clinic": "うかい医院",
+          "dose": "7.5",
+          "before": null,
+          "after": 117480,
+          "label": "7.5mg 12펜 비교가 변경"
+        },
+        {
+          "type": "info",
+          "clinic_id": "national-3234d7a6f529d3",
+          "clinic": "うかい医院",
+          "label": "가격 검증 상태 변경",
+          "before": false,
+          "after": true
+        },
+        {
+          "type": "info",
+          "clinic_id": "national-3234d7a6f529d3",
+          "clinic": "うかい医院",
+          "label": "가격 산정 근거 변경",
+          "before": "공식 가격 재확인 필요",
+          "after": "공식 원문 용량별 판매 단위의 12펜 환산"
+        },
+        {
+          "type": "info",
+          "clinic_id": "national-3234d7a6f529d3",
+          "clinic": "うかい医院",
+          "label": "가격 재검증 보류 상태 변경",
+          "before": true,
+          "after": false
+        },
+        {
+          "type": "info",
+          "clinic_id": "national-3234d7a6f529d3",
+          "clinic": "うかい医院",
+          "label": "가격 검증 사유 변경",
+          "before": "table_format_unconfirmed",
+          "after": ""
+        },
+        {
+          "type": "price",
+          "clinic_id": "national-9cadd35ea25e6b",
+          "clinic": "さくら通り整形外科クリニック",
+          "dose": "2.5",
+          "before": null,
+          "after": 60000,
+          "label": "2.5mg 12펜 비교가 변경"
+        },
+        {
+          "type": "price",
+          "clinic_id": "national-9cadd35ea25e6b",
+          "clinic": "さくら通り整形外科クリニック",
+          "dose": "5",
+          "before": null,
+          "after": 75000,
+          "label": "5mg 12펜 비교가 변경"
+        },
+        {
+          "type": "price",
+          "clinic_id": "national-9cadd35ea25e6b",
+          "clinic": "さくら通り整形外科クリニック",
+          "dose": "7.5",
+          "before": null,
+          "after": 132000,
+          "label": "7.5mg 12펜 비교가 변경"
+        },
+        {
+          "type": "price",
+          "clinic_id": "national-9cadd35ea25e6b",
+          "clinic": "さくら通り整形外科クリニック",
+          "dose": "10",
+          "before": null,
+          "after": 198000,
+          "label": "10mg 12펜 비교가 변경"
+        },
+        {
+          "type": "price",
+          "clinic_id": "national-9cadd35ea25e6b",
+          "clinic": "さくら通り整形外科クリニック",
+          "dose": "12.5",
+          "before": null,
+          "after": 273000,
+          "label": "12.5mg 12펜 비교가 변경"
+        },
+        {
+          "type": "info",
+          "clinic_id": "national-9cadd35ea25e6b",
+          "clinic": "さくら通り整形外科クリニック",
+          "label": "가격 검증 상태 변경",
+          "before": false,
+          "after": true
+        },
+        {
+          "type": "info",
+          "clinic_id": "national-9cadd35ea25e6b",
+          "clinic": "さくら通り整形外科クリニック",
+          "label": "가격 산정 근거 변경",
+          "before": "공식 가격 재확인 필요",
+          "after": "공식 원문 용량별 판매 단위의 12펜 환산"
+        },
+        {
+          "type": "info",
+          "clinic_id": "national-9cadd35ea25e6b",
+          "clinic": "さくら通り整形外科クリニック",
+          "label": "가격 재검증 보류 상태 변경",
+          "before": true,
+          "after": false
+        },
+        {
+          "type": "info",
+          "clinic_id": "national-9cadd35ea25e6b",
+          "clinic": "さくら通り整形外科クリニック",
+          "label": "가격 검증 사유 변경",
+          "before": "table_format_unconfirmed",
+          "after": ""
+        },
+        {
+          "type": "price",
+          "clinic_id": "national-25b715304e939d",
+          "clinic": "五十嵐内科",
+          "dose": "2.5",
+          "before": null,
+          "after": 48000,
+          "label": "2.5mg 12펜 비교가 변경"
+        },
+        {
+          "type": "price",
+          "clinic_id": "national-25b715304e939d",
+          "clinic": "五十嵐内科",
+          "dose": "5",
+          "before": null,
+          "after": 78000,
+          "label": "5mg 12펜 비교가 변경"
+        },
+        {
+          "type": "price",
+          "clinic_id": "national-25b715304e939d",
+          "clinic": "五十嵐内科",
+          "dose": "7.5",
+          "before": null,
+          "after": 102000,
+          "label": "7.5mg 12펜 비교가 변경"
+        },
+        {
+          "type": "price",
+          "clinic_id": "national-25b715304e939d",
+          "clinic": "五十嵐内科",
+          "dose": "10",
+          "before": null,
+          "after": 126000,
+          "label": "10mg 12펜 비교가 변경"
+        },
+        {
+          "type": "info",
+          "clinic_id": "national-25b715304e939d",
+          "clinic": "五十嵐内科",
+          "label": "가격 검증 상태 변경",
+          "before": false,
+          "after": true
+        },
+        {
+          "type": "info",
+          "clinic_id": "national-25b715304e939d",
+          "clinic": "五十嵐内科",
+          "label": "가격 산정 근거 변경",
+          "before": "공식 가격 재확인 필요",
+          "after": "공식 원문 용량별 판매 단위의 12펜 환산"
+        },
+        {
+          "type": "info",
+          "clinic_id": "national-25b715304e939d",
+          "clinic": "五十嵐内科",
+          "label": "가격 재검증 보류 상태 변경",
+          "before": true,
+          "after": false
+        },
+        {
+          "type": "info",
+          "clinic_id": "national-25b715304e939d",
+          "clinic": "五十嵐内科",
+          "label": "가격 검증 사유 변경",
+          "before": "table_format_unconfirmed",
+          "after": ""
+        },
+        {
+          "type": "price",
+          "clinic_id": "national-dfe66da90aef8c",
+          "clinic": "医療法人社団生栄会　浜松町メディカルクリニック",
+          "dose": "2.5",
+          "before": null,
+          "after": 66000,
+          "label": "2.5mg 12펜 비교가 변경"
+        },
+        {
+          "type": "price",
+          "clinic_id": "national-dfe66da90aef8c",
+          "clinic": "医療法人社団生栄会　浜松町メディカルクリニック",
+          "dose": "5",
+          "before": null,
+          "after": 132000,
+          "label": "5mg 12펜 비교가 변경"
+        },
+        {
+          "type": "price",
+          "clinic_id": "national-dfe66da90aef8c",
+          "clinic": "医療法人社団生栄会　浜松町メディカルクリニック",
+          "dose": "7.5",
+          "before": null,
+          "after": 165000,
+          "label": "7.5mg 12펜 비교가 변경"
+        },
+        {
+          "type": "info",
+          "clinic_id": "national-dfe66da90aef8c",
+          "clinic": "医療法人社団生栄会　浜松町メディカルクリニック",
+          "label": "가격 검증 상태 변경",
+          "before": false,
+          "after": true
+        },
+        {
+          "type": "info",
+          "clinic_id": "national-dfe66da90aef8c",
+          "clinic": "医療法人社団生栄会　浜松町メディカルクリニック",
+          "label": "가격 산정 근거 변경",
+          "before": "공식 가격 재확인 필요",
+          "after": "공식 원문 용량별 판매 단위의 12펜 환산"
+        },
+        {
+          "type": "info",
+          "clinic_id": "national-dfe66da90aef8c",
+          "clinic": "医療法人社団生栄会　浜松町メディカルクリニック",
+          "label": "가격 재검증 보류 상태 변경",
+          "before": true,
+          "after": false
+        },
+        {
+          "type": "info",
+          "clinic_id": "national-dfe66da90aef8c",
+          "clinic": "医療法人社団生栄会　浜松町メディカルクリニック",
+          "label": "가격 검증 사유 변경",
+          "before": "table_format_unconfirmed",
+          "after": ""
+        },
+        {
+          "type": "price",
+          "clinic_id": "national-94d23e393a63bc",
+          "clinic": "医療法人社団知慎会　ＪＴＫクリニック",
+          "dose": "2.5",
+          "before": null,
+          "after": 53400,
+          "label": "2.5mg 12펜 비교가 변경"
+        },
+        {
+          "type": "price",
+          "clinic_id": "national-94d23e393a63bc",
+          "clinic": "医療法人社団知慎会　ＪＴＫクリニック",
+          "dose": "5",
+          "before": null,
+          "after": 99000,
+          "label": "5mg 12펜 비교가 변경"
+        },
+        {
+          "type": "price",
+          "clinic_id": "national-94d23e393a63bc",
+          "clinic": "医療法人社団知慎会　ＪＴＫクリニック",
+          "dose": "7.5",
+          "before": null,
+          "after": 132000,
+          "label": "7.5mg 12펜 비교가 변경"
+        },
+        {
+          "type": "price",
+          "clinic_id": "national-94d23e393a63bc",
+          "clinic": "医療法人社団知慎会　ＪＴＫクリニック",
+          "dose": "10",
+          "before": null,
+          "after": 165000,
+          "label": "10mg 12펜 비교가 변경"
+        },
+        {
+          "type": "price",
+          "clinic_id": "national-94d23e393a63bc",
+          "clinic": "医療法人社団知慎会　ＪＴＫクリニック",
+          "dose": "12.5",
+          "before": null,
+          "after": 198000,
+          "label": "12.5mg 12펜 비교가 변경"
+        },
+        {
+          "type": "price",
+          "clinic_id": "national-94d23e393a63bc",
+          "clinic": "医療法人社団知慎会　ＪＴＫクリニック",
+          "dose": "15",
+          "before": null,
+          "after": 231000,
+          "label": "15mg 12펜 비교가 변경"
+        },
+        {
+          "type": "info",
+          "clinic_id": "national-94d23e393a63bc",
+          "clinic": "医療法人社団知慎会　ＪＴＫクリニック",
+          "label": "가격 검증 상태 변경",
+          "before": false,
+          "after": true
+        },
+        {
+          "type": "info",
+          "clinic_id": "national-94d23e393a63bc",
+          "clinic": "医療法人社団知慎会　ＪＴＫクリニック",
+          "label": "가격 산정 근거 변경",
+          "before": "공식 가격 재확인 필요",
+          "after": "공식 원문 용량별 판매 단위의 12펜 환산"
+        },
+        {
+          "type": "info",
+          "clinic_id": "national-94d23e393a63bc",
+          "clinic": "医療法人社団知慎会　ＪＴＫクリニック",
+          "label": "가격 재검증 보류 상태 변경",
+          "before": true,
+          "after": false
+        },
+        {
+          "type": "info",
+          "clinic_id": "national-94d23e393a63bc",
+          "clinic": "医療法人社団知慎会　ＪＴＫクリニック",
+          "label": "가격 검증 사유 변경",
+          "before": "table_format_unconfirmed",
+          "after": ""
+        },
+        {
+          "type": "price",
+          "clinic_id": "national-0f76c32adf787d",
+          "clinic": "医療法人社団ＤＥＮ　みいクリニック代々木",
+          "dose": "2.5",
+          "before": null,
+          "after": 63000,
+          "label": "2.5mg 12펜 비교가 변경"
+        },
+        {
+          "type": "price",
+          "clinic_id": "national-0f76c32adf787d",
+          "clinic": "医療法人社団ＤＥＮ　みいクリニック代々木",
+          "dose": "5",
+          "before": null,
+          "after": 120000,
+          "label": "5mg 12펜 비교가 변경"
+        },
+        {
+          "type": "info",
+          "clinic_id": "national-0f76c32adf787d",
+          "clinic": "医療法人社団ＤＥＮ　みいクリニック代々木",
+          "label": "가격 검증 상태 변경",
+          "before": false,
+          "after": true
+        },
+        {
+          "type": "info",
+          "clinic_id": "national-0f76c32adf787d",
+          "clinic": "医療法人社団ＤＥＮ　みいクリニック代々木",
+          "label": "가격 산정 근거 변경",
+          "before": "공식 가격 재확인 필요",
+          "after": "공식 원문 용량별 판매 단위의 12펜 환산"
+        },
+        {
+          "type": "info",
+          "clinic_id": "national-0f76c32adf787d",
+          "clinic": "医療法人社団ＤＥＮ　みいクリニック代々木",
+          "label": "가격 재검증 보류 상태 변경",
+          "before": true,
+          "after": false
+        },
+        {
+          "type": "info",
+          "clinic_id": "national-0f76c32adf787d",
+          "clinic": "医療法人社団ＤＥＮ　みいクリニック代々木",
+          "label": "가격 검증 사유 변경",
+          "before": "table_format_unconfirmed",
+          "after": ""
+        },
+        {
+          "type": "price",
+          "clinic_id": "national-d20213a81a3004",
+          "clinic": "大石内科循環器科医院",
+          "dose": "2.5",
+          "before": null,
+          "after": 60000,
+          "label": "2.5mg 12펜 비교가 변경"
+        },
+        {
+          "type": "price",
+          "clinic_id": "national-d20213a81a3004",
+          "clinic": "大石内科循環器科医院",
+          "dose": "5",
+          "before": null,
+          "after": 108000,
+          "label": "5mg 12펜 비교가 변경"
+        },
+        {
+          "type": "price",
+          "clinic_id": "national-d20213a81a3004",
+          "clinic": "大石内科循環器科医院",
+          "dose": "12.5",
+          "before": null,
+          "after": 252000,
+          "label": "12.5mg 12펜 비교가 변경"
+        },
+        {
+          "type": "price",
+          "clinic_id": "national-d20213a81a3004",
+          "clinic": "大石内科循環器科医院",
+          "dose": "15",
+          "before": null,
+          "after": 300000,
+          "label": "15mg 12펜 비교가 변경"
+        },
+        {
+          "type": "info",
+          "clinic_id": "national-d20213a81a3004",
+          "clinic": "大石内科循環器科医院",
+          "label": "가격 검증 상태 변경",
+          "before": false,
+          "after": true
+        },
+        {
+          "type": "info",
+          "clinic_id": "national-d20213a81a3004",
+          "clinic": "大石内科循環器科医院",
+          "label": "가격 산정 근거 변경",
+          "before": "공식 가격 재확인 필요",
+          "after": "공식 원문 용량별 판매 단위의 12펜 환산"
+        },
+        {
+          "type": "info",
+          "clinic_id": "national-d20213a81a3004",
+          "clinic": "大石内科循環器科医院",
+          "label": "가격 재검증 보류 상태 변경",
+          "before": true,
+          "after": false
+        },
+        {
+          "type": "info",
+          "clinic_id": "national-d20213a81a3004",
+          "clinic": "大石内科循環器科医院",
+          "label": "가격 검증 사유 변경",
+          "before": "table_format_unconfirmed",
+          "after": ""
+        },
+        {
+          "type": "price",
+          "clinic_id": "national-be07ca94b3702c",
+          "clinic": "天神警固ＡＫＩ美容クリニック",
+          "dose": "2.5",
+          "before": null,
+          "after": 108000,
+          "label": "2.5mg 12펜 비교가 변경"
+        },
+        {
+          "type": "price",
+          "clinic_id": "national-be07ca94b3702c",
+          "clinic": "天神警固ＡＫＩ美容クリニック",
+          "dose": "5",
+          "before": null,
+          "after": 168000,
+          "label": "5mg 12펜 비교가 변경"
+        },
+        {
+          "type": "price",
+          "clinic_id": "national-be07ca94b3702c",
+          "clinic": "天神警固ＡＫＩ美容クリニック",
+          "dose": "7.5",
+          "before": null,
+          "after": 228000,
+          "label": "7.5mg 12펜 비교가 변경"
+        },
+        {
+          "type": "price",
+          "clinic_id": "national-be07ca94b3702c",
+          "clinic": "天神警固ＡＫＩ美容クリニック",
+          "dose": "10",
+          "before": null,
+          "after": 288000,
+          "label": "10mg 12펜 비교가 변경"
+        },
+        {
+          "type": "price",
+          "clinic_id": "national-be07ca94b3702c",
+          "clinic": "天神警固ＡＫＩ美容クリニック",
+          "dose": "12.5",
+          "before": null,
+          "after": 348000,
+          "label": "12.5mg 12펜 비교가 변경"
+        },
+        {
+          "type": "price",
+          "clinic_id": "national-be07ca94b3702c",
+          "clinic": "天神警固ＡＫＩ美容クリニック",
+          "dose": "15",
+          "before": null,
+          "after": 408000,
+          "label": "15mg 12펜 비교가 변경"
+        },
+        {
+          "type": "info",
+          "clinic_id": "national-be07ca94b3702c",
+          "clinic": "天神警固ＡＫＩ美容クリニック",
+          "label": "가격 검증 상태 변경",
+          "before": false,
+          "after": true
+        },
+        {
+          "type": "info",
+          "clinic_id": "national-be07ca94b3702c",
+          "clinic": "天神警固ＡＫＩ美容クリニック",
+          "label": "가격 산정 근거 변경",
+          "before": "공식 가격 재확인 필요",
+          "after": "공식 원문 용량별 판매 단위의 12펜 환산"
+        },
+        {
+          "type": "info",
+          "clinic_id": "national-be07ca94b3702c",
+          "clinic": "天神警固ＡＫＩ美容クリニック",
+          "label": "가격 재검증 보류 상태 변경",
+          "before": true,
+          "after": false
+        },
+        {
+          "type": "info",
+          "clinic_id": "national-be07ca94b3702c",
+          "clinic": "天神警固ＡＫＩ美容クリニック",
+          "label": "가격 검증 사유 변경",
+          "before": "table_format_unconfirmed",
+          "after": ""
+        },
+        {
+          "type": "price",
+          "clinic_id": "national-cc01d994ce8b9f",
+          "clinic": "寺倉クリニック",
+          "dose": "2.5",
+          "before": null,
+          "after": 52800,
+          "label": "2.5mg 12펜 비교가 변경"
+        },
+        {
+          "type": "price",
+          "clinic_id": "national-cc01d994ce8b9f",
+          "clinic": "寺倉クリニック",
+          "dose": "5",
+          "before": null,
+          "after": 82500,
+          "label": "5mg 12펜 비교가 변경"
+        },
+        {
+          "type": "info",
+          "clinic_id": "national-cc01d994ce8b9f",
+          "clinic": "寺倉クリニック",
+          "label": "가격 검증 상태 변경",
+          "before": false,
+          "after": true
+        },
+        {
+          "type": "info",
+          "clinic_id": "national-cc01d994ce8b9f",
+          "clinic": "寺倉クリニック",
+          "label": "가격 산정 근거 변경",
+          "before": "공식 가격 재확인 필요",
+          "after": "공식 원문 용량별 판매 단위의 12펜 환산"
+        },
+        {
+          "type": "info",
+          "clinic_id": "national-cc01d994ce8b9f",
+          "clinic": "寺倉クリニック",
+          "label": "가격 재검증 보류 상태 변경",
+          "before": true,
+          "after": false
+        },
+        {
+          "type": "info",
+          "clinic_id": "national-cc01d994ce8b9f",
+          "clinic": "寺倉クリニック",
+          "label": "가격 검증 사유 변경",
+          "before": "table_format_unconfirmed",
+          "after": ""
+        },
+        {
+          "type": "price",
+          "clinic_id": "national-9d33a499d82ba9",
+          "clinic": "整形外科　ぐんまの森クリニック",
+          "dose": "2.5",
+          "before": null,
+          "after": 36000,
+          "label": "2.5mg 12펜 비교가 변경"
+        },
+        {
+          "type": "price",
+          "clinic_id": "national-9d33a499d82ba9",
+          "clinic": "整形外科　ぐんまの森クリニック",
+          "dose": "5",
+          "before": null,
+          "after": 72000,
+          "label": "5mg 12펜 비교가 변경"
+        },
+        {
+          "type": "info",
+          "clinic_id": "national-9d33a499d82ba9",
+          "clinic": "整形外科　ぐんまの森クリニック",
+          "label": "가격 검증 상태 변경",
+          "before": false,
+          "after": true
+        },
+        {
+          "type": "info",
+          "clinic_id": "national-9d33a499d82ba9",
+          "clinic": "整形外科　ぐんまの森クリニック",
+          "label": "가격 산정 근거 변경",
+          "before": "공식 가격 재확인 필요",
+          "after": "공식 원문 용량별 판매 단위의 12펜 환산"
+        },
+        {
+          "type": "info",
+          "clinic_id": "national-9d33a499d82ba9",
+          "clinic": "整形外科　ぐんまの森クリニック",
+          "label": "가격 재검증 보류 상태 변경",
+          "before": true,
+          "after": false
+        },
+        {
+          "type": "info",
+          "clinic_id": "national-9d33a499d82ba9",
+          "clinic": "整形外科　ぐんまの森クリニック",
+          "label": "가격 검증 사유 변경",
+          "before": "table_format_unconfirmed",
+          "after": ""
+        },
+        {
+          "type": "price",
+          "clinic_id": "national-d3a94eef4908b4",
+          "clinic": "東京プライベートクリニック",
+          "dose": "2.5",
+          "before": null,
+          "after": 41760,
+          "label": "2.5mg 12펜 비교가 변경"
+        },
+        {
+          "type": "price",
+          "clinic_id": "national-d3a94eef4908b4",
+          "clinic": "東京プライベートクリニック",
+          "dose": "5",
+          "before": null,
+          "after": 71760,
+          "label": "5mg 12펜 비교가 변경"
+        },
+        {
+          "type": "price",
+          "clinic_id": "national-d3a94eef4908b4",
+          "clinic": "東京プライベートクリニック",
+          "dose": "7.5",
+          "before": null,
+          "after": 107760,
+          "label": "7.5mg 12펜 비교가 변경"
+        },
+        {
+          "type": "price",
+          "clinic_id": "national-d3a94eef4908b4",
+          "clinic": "東京プライベートクリニック",
+          "dose": "10",
+          "before": null,
+          "after": 161760,
+          "label": "10mg 12펜 비교가 변경"
+        },
+        {
+          "type": "info",
+          "clinic_id": "national-d3a94eef4908b4",
+          "clinic": "東京プライベートクリニック",
+          "label": "가격 검증 상태 변경",
+          "before": false,
+          "after": true
+        },
+        {
+          "type": "info",
+          "clinic_id": "national-d3a94eef4908b4",
+          "clinic": "東京プライベートクリニック",
+          "label": "가격 산정 근거 변경",
+          "before": "공식 가격 재확인 필요",
+          "after": "공식 원문 용량별 판매 단위의 12펜 환산"
+        },
+        {
+          "type": "info",
+          "clinic_id": "national-d3a94eef4908b4",
+          "clinic": "東京プライベートクリニック",
+          "label": "가격 재검증 보류 상태 변경",
+          "before": true,
+          "after": false
+        },
+        {
+          "type": "info",
+          "clinic_id": "national-d3a94eef4908b4",
+          "clinic": "東京プライベートクリニック",
+          "label": "가격 검증 사유 변경",
+          "before": "table_format_unconfirmed",
+          "after": ""
+        },
+        {
+          "type": "price",
+          "clinic_id": "national-8276fc80b4151e",
+          "clinic": "池川内科・神経内科",
+          "dose": "2.5",
+          "before": null,
+          "after": 37500,
+          "label": "2.5mg 12펜 비교가 변경"
+        },
+        {
+          "type": "price",
+          "clinic_id": "national-8276fc80b4151e",
+          "clinic": "池川内科・神経内科",
+          "dose": "5",
+          "before": null,
+          "after": 73500,
+          "label": "5mg 12펜 비교가 변경"
+        },
+        {
+          "type": "price",
+          "clinic_id": "national-8276fc80b4151e",
+          "clinic": "池川内科・神経内科",
+          "dose": "7.5",
+          "before": null,
+          "after": 112500,
+          "label": "7.5mg 12펜 비교가 변경"
+        },
+        {
+          "type": "price",
+          "clinic_id": "national-8276fc80b4151e",
+          "clinic": "池川内科・神経内科",
+          "dose": "10",
+          "before": null,
+          "after": 126000,
+          "label": "10mg 12펜 비교가 변경"
+        },
+        {
+          "type": "price",
+          "clinic_id": "national-8276fc80b4151e",
+          "clinic": "池川内科・神経内科",
+          "dose": "12.5",
+          "before": null,
+          "after": 165000,
+          "label": "12.5mg 12펜 비교가 변경"
+        },
+        {
+          "type": "price",
+          "clinic_id": "national-8276fc80b4151e",
+          "clinic": "池川内科・神経内科",
+          "dose": "15",
+          "before": null,
+          "after": 240000,
+          "label": "15mg 12펜 비교가 변경"
+        },
+        {
+          "type": "info",
+          "clinic_id": "national-8276fc80b4151e",
+          "clinic": "池川内科・神経内科",
+          "label": "가격 검증 상태 변경",
+          "before": false,
+          "after": true
+        },
+        {
+          "type": "info",
+          "clinic_id": "national-8276fc80b4151e",
+          "clinic": "池川内科・神経内科",
+          "label": "가격 산정 근거 변경",
+          "before": "공식 가격 재확인 필요",
+          "after": "공식 원문 용량별 판매 단위의 12펜 환산"
+        },
+        {
+          "type": "info",
+          "clinic_id": "national-8276fc80b4151e",
+          "clinic": "池川内科・神経内科",
+          "label": "가격 재검증 보류 상태 변경",
+          "before": true,
+          "after": false
+        },
+        {
+          "type": "info",
+          "clinic_id": "national-8276fc80b4151e",
+          "clinic": "池川内科・神経内科",
+          "label": "가격 검증 사유 변경",
+          "before": "table_format_unconfirmed",
+          "after": ""
+        },
+        {
+          "type": "price",
+          "clinic_id": "national-8c97232a262d39",
+          "clinic": "熊本かよこクリニック",
+          "dose": "2.5",
+          "before": null,
+          "after": 79200,
+          "label": "2.5mg 12펜 비교가 변경"
+        },
+        {
+          "type": "info",
+          "clinic_id": "national-8c97232a262d39",
+          "clinic": "熊本かよこクリニック",
+          "label": "가격 검증 상태 변경",
+          "before": false,
+          "after": true
+        },
+        {
+          "type": "info",
+          "clinic_id": "national-8c97232a262d39",
+          "clinic": "熊本かよこクリニック",
+          "label": "가격 산정 근거 변경",
+          "before": "공식 가격 재확인 필요",
+          "after": "공식 원문 용량별 판매 단위의 12펜 환산"
+        },
+        {
+          "type": "info",
+          "clinic_id": "national-8c97232a262d39",
+          "clinic": "熊本かよこクリニック",
+          "label": "가격 재검증 보류 상태 변경",
+          "before": true,
+          "after": false
+        },
+        {
+          "type": "info",
+          "clinic_id": "national-8c97232a262d39",
+          "clinic": "熊本かよこクリニック",
+          "label": "가격 검증 사유 변경",
+          "before": "table_format_unconfirmed",
+          "after": ""
+        },
+        {
+          "type": "price",
+          "clinic_id": "national-8f744e0ac87a1a",
+          "clinic": "表参道ウィズ・クリニック",
+          "dose": "2.5",
+          "before": null,
+          "after": 66000,
+          "label": "2.5mg 12펜 비교가 변경"
+        },
+        {
+          "type": "price",
+          "clinic_id": "national-8f744e0ac87a1a",
+          "clinic": "表参道ウィズ・クリニック",
+          "dose": "5",
+          "before": null,
+          "after": 132000,
+          "label": "5mg 12펜 비교가 변경"
+        },
+        {
+          "type": "info",
+          "clinic_id": "national-8f744e0ac87a1a",
+          "clinic": "表参道ウィズ・クリニック",
+          "label": "가격 검증 상태 변경",
+          "before": false,
+          "after": true
+        },
+        {
+          "type": "info",
+          "clinic_id": "national-8f744e0ac87a1a",
+          "clinic": "表参道ウィズ・クリニック",
+          "label": "가격 산정 근거 변경",
+          "before": "공식 가격 재확인 필요",
+          "after": "공식 원문 용량별 판매 단위의 12펜 환산"
+        },
+        {
+          "type": "info",
+          "clinic_id": "national-8f744e0ac87a1a",
+          "clinic": "表参道ウィズ・クリニック",
+          "label": "가격 재검증 보류 상태 변경",
+          "before": true,
+          "after": false
+        },
+        {
+          "type": "info",
+          "clinic_id": "national-8f744e0ac87a1a",
+          "clinic": "表参道ウィズ・クリニック",
+          "label": "가격 검증 사유 변경",
+          "before": "table_format_unconfirmed",
+          "after": ""
+        },
+        {
+          "type": "price",
+          "clinic_id": "national-fd494795067f0c",
+          "clinic": "近藤内科医院",
+          "dose": "2.5",
+          "before": null,
+          "after": 52800,
+          "label": "2.5mg 12펜 비교가 변경"
+        },
+        {
+          "type": "price",
+          "clinic_id": "national-fd494795067f0c",
+          "clinic": "近藤内科医院",
+          "dose": "5",
+          "before": null,
+          "after": 92400,
+          "label": "5mg 12펜 비교가 변경"
+        },
+        {
+          "type": "price",
+          "clinic_id": "national-fd494795067f0c",
+          "clinic": "近藤内科医院",
+          "dose": "7.5",
+          "before": null,
+          "after": 118800,
+          "label": "7.5mg 12펜 비교가 변경"
+        },
+        {
+          "type": "price",
+          "clinic_id": "national-fd494795067f0c",
+          "clinic": "近藤内科医院",
+          "dose": "10",
+          "before": null,
+          "after": 145200,
+          "label": "10mg 12펜 비교가 변경"
+        },
+        {
+          "type": "info",
+          "clinic_id": "national-fd494795067f0c",
+          "clinic": "近藤内科医院",
+          "label": "가격 검증 상태 변경",
+          "before": false,
+          "after": true
+        },
+        {
+          "type": "info",
+          "clinic_id": "national-fd494795067f0c",
+          "clinic": "近藤内科医院",
+          "label": "가격 산정 근거 변경",
+          "before": "공식 가격 재확인 필요",
+          "after": "공식 원문 용량별 판매 단위의 12펜 환산"
+        },
+        {
+          "type": "info",
+          "clinic_id": "national-fd494795067f0c",
+          "clinic": "近藤内科医院",
+          "label": "가격 재검증 보류 상태 변경",
+          "before": true,
+          "after": false
+        },
+        {
+          "type": "info",
+          "clinic_id": "national-fd494795067f0c",
+          "clinic": "近藤内科医院",
+          "label": "가격 검증 사유 변경",
+          "before": "table_format_unconfirmed",
+          "after": ""
+        },
+        {
+          "type": "price",
+          "clinic_id": "national-e2370a4a55b038",
+          "clinic": "遠藤内科クリニック",
+          "dose": "2.5",
+          "before": null,
+          "after": 45000,
+          "label": "2.5mg 12펜 비교가 변경"
+        },
+        {
+          "type": "price",
+          "clinic_id": "national-e2370a4a55b038",
+          "clinic": "遠藤内科クリニック",
+          "dose": "5",
+          "before": null,
+          "after": 93000,
+          "label": "5mg 12펜 비교가 변경"
+        },
+        {
+          "type": "price",
+          "clinic_id": "national-e2370a4a55b038",
+          "clinic": "遠藤内科クリニック",
+          "dose": "7.5",
+          "before": null,
+          "after": 141000,
+          "label": "7.5mg 12펜 비교가 변경"
+        },
+        {
+          "type": "info",
+          "clinic_id": "national-e2370a4a55b038",
+          "clinic": "遠藤内科クリニック",
+          "label": "가격 검증 상태 변경",
+          "before": false,
+          "after": true
+        },
+        {
+          "type": "info",
+          "clinic_id": "national-e2370a4a55b038",
+          "clinic": "遠藤内科クリニック",
+          "label": "가격 산정 근거 변경",
+          "before": "공식 가격 재확인 필요",
+          "after": "공식 원문 용량별 판매 단위의 12펜 환산"
+        },
+        {
+          "type": "info",
+          "clinic_id": "national-e2370a4a55b038",
+          "clinic": "遠藤内科クリニック",
+          "label": "가격 재검증 보류 상태 변경",
+          "before": true,
+          "after": false
+        },
+        {
+          "type": "info",
+          "clinic_id": "national-e2370a4a55b038",
+          "clinic": "遠藤内科クリニック",
+          "label": "가격 검증 사유 변경",
+          "before": "table_format_unconfirmed",
+          "after": ""
+        },
+        {
+          "type": "price",
+          "clinic_id": "national-499b5faec753c8",
+          "clinic": "銀座ｆｏｒ　ｙｏｕクリニック",
+          "dose": "2.5",
+          "before": null,
+          "after": 57000,
+          "label": "2.5mg 12펜 비교가 변경"
+        },
+        {
+          "type": "price",
+          "clinic_id": "national-499b5faec753c8",
+          "clinic": "銀座ｆｏｒ　ｙｏｕクリニック",
+          "dose": "5",
+          "before": null,
+          "after": 96000,
+          "label": "5mg 12펜 비교가 변경"
+        },
+        {
+          "type": "info",
+          "clinic_id": "national-499b5faec753c8",
+          "clinic": "銀座ｆｏｒ　ｙｏｕクリニック",
+          "label": "가격 검증 상태 변경",
+          "before": false,
+          "after": true
+        },
+        {
+          "type": "info",
+          "clinic_id": "national-499b5faec753c8",
+          "clinic": "銀座ｆｏｒ　ｙｏｕクリニック",
+          "label": "가격 산정 근거 변경",
+          "before": "공식 가격 재확인 필요",
+          "after": "공식 원문 용량별 판매 단위의 12펜 환산"
+        },
+        {
+          "type": "info",
+          "clinic_id": "national-499b5faec753c8",
+          "clinic": "銀座ｆｏｒ　ｙｏｕクリニック",
+          "label": "가격 재검증 보류 상태 변경",
+          "before": true,
+          "after": false
+        },
+        {
+          "type": "info",
+          "clinic_id": "national-499b5faec753c8",
+          "clinic": "銀座ｆｏｒ　ｙｏｕクリニック",
+          "label": "가격 검증 사유 변경",
+          "before": "table_format_unconfirmed",
+          "after": ""
+        }
+      ]
+    },
     {
       "at": "2026-12-12T18:47:39.854444+09:00",
       "total": 9,
