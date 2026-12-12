@@ -117,7 +117,9 @@ def table_rows(table,url):
             second=list(pairs(SINGLE.match(label)[0]+' '+r[1],'',url))
             if len(first)==len(second)==1 and first[0]['equivalent_12']==second[0]['equivalent_12']:
                 yield from first
-                yield from second
+                for entry in second:
+                    yield dict(entry,method='같은 행의 포장별 환산액 일치',
+                               matched_pack_quote=first[0]['quote'])
         if near and strength and not risky(' '.join(r)) and not any(units(c) for c in head) and not bad(' '.join(head)):
             yield from pairs(' '.join(r),near,url)
         # Explicit suffixes, e.g. amount/2 pens and amount/4 pens.
@@ -274,3 +276,28 @@ def linked_offers(doc,url):
         if key not in seen:
             seen.add(key)
             yield ev
+
+
+def isolate_verified_packs(doc,url,prices,proof):
+    # The general reader can capture both packs in one quote. Only narrow
+    # evidence for an identical price, dose and pack within that same quote.
+    from price_integrity import trusted
+    def valid(d,e):
+        return trusted(dict(prices=prices,price_evidence={d:e},price_integrity='strict_v2'),d)
+    pending={d for d,e in proof.items() if not valid(d,e)}
+    if not pending:return
+    compact=lambda s:re.sub(r'[\s|]+','',clean(s))
+    for table in doc.select('table'):
+        for entry in table_rows(table,url):
+            d=entry['dose']
+            if d not in pending or not entry.get('matched_pack_quote'):continue
+            old=proof[d]
+            if any(old.get(k)!=entry[k] for k in ('raw_yen','pens','equivalent_12','source_url')):continue
+            original=compact(old.get('quote',''))
+            if compact(entry['matched_pack_quote']) not in original:continue
+            if not all(compact(part) in original for part in entry['quote'].split('|')):continue
+            narrow=dict(old,quote=entry['quote'],method=entry['method'],
+                        matched_pack_quote=entry['matched_pack_quote'])
+            if valid(d,narrow):
+                proof[d]=narrow
+                pending.remove(d)

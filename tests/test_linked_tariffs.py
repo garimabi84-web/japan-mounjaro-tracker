@@ -88,3 +88,16 @@ class LinkedTariffs(unittest.TestCase):
         self.assertFalse(parse('<p>初回価格<br>'+row+'</p>'))
         self.assertFalse(parse('<p hidden>'+row+'</p>'))
         self.assertFalse(parse('<p>マンジャロ 5mg 9,800円〜</p>'))
+
+    def test_reconcile_combined_quote_only_when_both_packs_agree(self):
+        from linked_tariffs import isolate_verified_packs
+        html=table(['マンジャロ5mg 13,400円/2本','1ヶ月4本 26,800円'])
+        raw={'dose':'5','pens':4,'raw_yen':26800,'equivalent_12':80400,
+             'source_url':URL,'quote':'マンジャロ5mg 13,400円/2本 | 1ヶ月4本 26,800円'}
+        for changed in [html.replace('13,400','12,400'),html.replace('5mg','10mg'),html]:
+            proof={'5':raw.copy()}
+            isolate_verified_packs(BeautifulSoup(changed,'html.parser'),URL,{'5':80400},proof)
+            self.assertEqual('2本' in proof['5']['quote'],changed!=html)
+        prices,proof,_=read_prices(html,URL,'2026-12-12')
+        self.assertEqual(prices,{'5':80400})
+        self.assertTrue(trusted(dict(prices=prices,price_evidence=proof,price_integrity='strict_v2'),'5'))

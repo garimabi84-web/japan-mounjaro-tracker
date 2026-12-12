@@ -132,8 +132,11 @@ def main():
         from price_integrity import public_catalog
         public=public_catalog(cat)['clinics']
         backlog=current_layout_targets(public)
+        # Revisit extracted but unpublished packs first.
+        pending=[r for r in public if r['id'] in backlog]
+        pending.sort(key=lambda r:not any(p.get('doses') for p in r.get('website_collection',{}).get('page_diagnostics',[])))
         with ThreadPoolExecutor(max_workers=8) as pool:
-            probes=list(pool.map(probe,[r for r in public if r['id'] in backlog]))
+            probes=list(pool.map(probe,pending))
         wanted={p['id'] for p in probes if p['match']}
         print('Screened',len(probes),'layouts, matched',len(wanted),flush=True)
     else:

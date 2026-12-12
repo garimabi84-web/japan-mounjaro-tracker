@@ -13,7 +13,7 @@ from pack_layouts import explicit_rows, prepare
 from price_explicit_recovery import recover_explicit
 from multilingual_pack_tables import multilingual_pack_offers, structured_offers
 from scoped_tariffs import tariff_offers
-from linked_tariffs import linked_offers
+from linked_tariffs import linked_offers, isolate_verified_packs
 from dynamic_tariffs import eligible, inspect_rates
 
 def table_offers(soup, url, at):
@@ -174,4 +174,7 @@ def read_prices(html, url, at, mode='', shared=False):
     if not prices and not diag.get('conflicts'):
         diag.setdefault('reason','price_evidence_unresolved' if has_dose and has_yen else 'price_not_found')
     from price_review_rules import reconcile
-    return reconcile(prices,proof,diag,soup,at)
+    prices,proof,diag=reconcile(prices,proof,diag,soup,at)
+    if proof and not diag.get('conflicts'):
+        isolate_verified_packs(soup,url,prices,proof)
+    return prices,proof,diag
