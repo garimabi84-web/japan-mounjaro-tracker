@@ -1,23 +1,30 @@
 {
-  "ran_at": "2026-12-12T12:10:27+09:00",
+  "ran_at": "2026-12-12T12:14:11+09:00",
   "phase": "price_layouts",
-  "original_targets": 12,
-  "active_targets": 12,
-  "attempted": 12,
+  "original_targets": 8,
+  "recovered_clinic_ids": [
+    "national-29375f0d3701da",
+    "national-53303da513b170",
+    "national-6bf8fca00c8e12",
+    "national-95b2e4a7ebdd3a"
+  ],
+  "added_dose_count": 9,
+  "active_targets": 8,
+  "attempted": 8,
   "verified": 4,
   "by_dose": {
     "2.5": 4,
     "5": 4,
-    "7.5": 4,
-    "10": 4,
-    "12.5": 3,
-    "15": 2
+    "7.5": 1,
+    "10": 0,
+    "12.5": 0,
+    "15": 0
   },
-  "before_price_count": 797,
-  "after_price_count": 818,
+  "before_price_count": 818,
+  "after_price_count": 827,
   "existing_prices_preserved": true,
   "failures": {
-    "table_format_unconfirmed": 8
+    "table_format_unconfirmed": 4
   },
   "results": [
     {
@@ -26,7 +33,7 @@
       ],
       "name": "우치다 내시경·내과 클리닉",
       "url": "https://www.uchida-naishikyo.com/news/2813/",
-      "checked_at": "2026-12-12T12:10:27+09:00",
+      "checked_at": "2026-12-12T12:14:11+09:00",
       "status": "checked",
       "extra_navigation_checked": 36,
       "page_errors": [
@@ -263,431 +270,14 @@
     },
     {
       "clinic_ids": [
-        "yamamoto"
-      ],
-      "name": "야마모토 클리닉 (요나고)",
-      "url": "https://yamamotoclinic.or.jp/beauty/m-diet/",
-      "checked_at": "2026-12-12T12:10:27+09:00",
-      "status": "checked",
-      "page_errors": [],
-      "pages_checked": 5,
-      "navigation_truncated": false,
-      "page_diagnostics": [
-        {
-          "url": "https://yamamotoclinic.or.jp/beauty/m-diet/",
-          "reason": "",
-          "doses": [
-            "10",
-            "12.5",
-            "15",
-            "2.5",
-            "5",
-            "7.5"
-          ],
-          "conflicts": []
-        },
-        {
-          "url": "https://yamamotoclinic.or.jp/beauty/doctor-treatment/",
-          "reason": "product_not_found",
-          "doses": [],
-          "conflicts": []
-        },
-        {
-          "url": "https://yamamotoclinic.or.jp/",
-          "reason": "product_not_found",
-          "doses": [],
-          "conflicts": []
-        },
-        {
-          "url": "https://yamamotoclinic.or.jp/news/2026/01/23/%E3%80%90%E9%87%8D%E8%A6%81%E3%80%91%E6%96%B0%E9%96%8B%E5%B1%B1%E6%9C%AC%E3%82%AF%E3%83%AA%E3%83%8B%E3%83%83%E3%82%AF%E3%81%A7%E8%87%AA%E7%94%B1%E8%A8%BA%E7%99%82%E3%81%AE%E8%96%AC%E3%82%92%E5%8F%97/",
-          "reason": "product_not_found",
-          "doses": [],
-          "conflicts": []
-        },
-        {
-          "url": "https://yamamotoclinic.or.jp/news/2026/11/28/%E3%80%90%E5%80%A4%E4%B8%8B%E3%81%92%E3%80%91%E3%83%9D%E3%83%86%E3%83%B3%E3%83%84%E3%82%A1%E3%81%AE%E6%96%99%E9%87%91%E3%81%8C%E6%96%B0%E3%81%97%E3%81%8F%E3%81%AA%E3%82%8A%E3%81%BE%E3%81%97%E3%81%9F/",
-          "reason": "product_not_found",
-          "doses": [],
-          "conflicts": []
-        }
-      ],
-      "price_review_code": "",
-      "price_refresh": "verified",
-      "verified_doses": [
-        "2.5",
-        "5",
-        "7.5",
-        "10",
-        "12.5",
-        "15"
-      ]
-    },
-    {
-      "clinic_ids": [
-        "japan-web-clinic"
-      ],
-      "name": "JAPAN WEB CLINIC · 리츠 미용외과 오사카",
-      "url": "https://care.bw-med.clinic/ko/blogs/news/mounjaro-price-in-japan",
-      "checked_at": "2026-12-12T12:10:27+09:00",
-      "status": "checked",
-      "page_errors": [],
-      "pages_checked": 15,
-      "navigation_truncated": false,
-      "page_diagnostics": [
-        {
-          "url": "https://care.bw-med.clinic/ko/blogs/news/mounjaro-price-in-japan",
-          "reason": "",
-          "doses": [
-            "10",
-            "12.5",
-            "15",
-            "2.5",
-            "5",
-            "7.5"
-          ],
-          "conflicts": []
-        },
-        {
-          "url": "https://care.bw-med.clinic/ko/products/mounjaro",
-          "reason": "price_evidence_unresolved",
-          "doses": [],
-          "conflicts": []
-        },
-        {
-          "url": "https://care.bw-med.clinic/ko/collections/medical-diet",
-          "reason": "price_not_found",
-          "doses": [],
-          "conflicts": []
-        },
-        {
-          "url": "https://care.bw-med.clinic/ko/blogs/news/korea-mounjaro-carry-in-2026-11",
-          "reason": "price_not_found",
-          "doses": [],
-          "conflicts": []
-        },
-        {
-          "url": "https://care.bw-med.clinic/ko/blogs/news/mounjaro-next-day-same-day-pickup-in-japan",
-          "reason": "price_not_found",
-          "doses": [],
-          "conflicts": []
-        },
-        {
-          "url": "https://care.bw-med.clinic/ko/blogs/news/mounjaro-prescription-in-japan-for-travelers",
-          "reason": "price_not_found",
-          "doses": [],
-          "conflicts": []
-        },
-        {
-          "url": "https://care.bw-med.clinic/ko/blogs/news/mounjaro-direct-purchase-vs-prescription-in-japan",
-          "reason": "price_not_found",
-          "doses": [],
-          "conflicts": []
-        },
-        {
-          "url": "https://care.bw-med.clinic/",
-          "reason": "price_not_found",
-          "doses": [],
-          "conflicts": []
-        },
-        {
-          "url": "https://care.bw-med.clinic/ko/blogs/news/mounjaro-japan-day-trip-pickup-point",
-          "reason": "price_not_found",
-          "doses": [],
-          "conflicts": []
-        },
-        {
-          "url": "https://care.bw-med.clinic/ko/blogs/news/genuine-mounjaro-japan",
-          "reason": "price_not_found",
-          "doses": [],
-          "conflicts": []
-        },
-        {
-          "url": "https://care.bw-med.clinic/ko/blogs/news/mounjaro-japan-by-city",
-          "reason": "price_not_found",
-          "doses": [],
-          "conflicts": []
-        },
-        {
-          "url": "https://care.bw-med.clinic/ko/blogs/news/mounjaro-japan-faq-korea",
-          "reason": "price_evidence_unresolved",
-          "doses": [],
-          "conflicts": []
-        },
-        {
-          "url": "https://care.bw-med.clinic/ko/blogs/news/mounjaro-bmi-height-weight-japan",
-          "reason": "price_not_found",
-          "doses": [],
-          "conflicts": []
-        },
-        {
-          "url": "https://care.bw-med.clinic/products/mounjaro",
-          "reason": "price_evidence_unresolved",
-          "doses": [],
-          "conflicts": []
-        },
-        {
-          "url": "https://care.bw-med.clinic/collections/medical-diet",
-          "reason": "price_not_found",
-          "doses": [],
-          "conflicts": []
-        }
-      ],
-      "price_review_code": "",
-      "price_refresh": "verified",
-      "verified_doses": [
-        "2.5",
-        "5",
-        "7.5",
-        "10",
-        "12.5",
-        "15"
-      ]
-    },
-    {
-      "clinic_ids": [
-        "mirai-medical"
-      ],
-      "name": "미라이 메디컬 클리닉 (MiRAI)",
-      "url": "https://miraimedical.com/treatment/online/diet/kr/",
-      "checked_at": "2026-12-12T12:10:27+09:00",
-      "status": "checked",
-      "page_errors": [],
-      "pages_checked": 14,
-      "navigation_truncated": false,
-      "page_diagnostics": [
-        {
-          "url": "https://miraimedical.com/treatment/online/diet/kr/",
-          "reason": "",
-          "doses": [
-            "10",
-            "12.5",
-            "2.5",
-            "5",
-            "7.5"
-          ],
-          "conflicts": []
-        },
-        {
-          "url": "https://miraimedical.com/price_list/",
-          "reason": "price_not_found",
-          "doses": [],
-          "conflicts": []
-        },
-        {
-          "url": "https://miraimedical.com/treatment/",
-          "reason": "product_not_found",
-          "doses": [],
-          "conflicts": []
-        },
-        {
-          "url": "https://miraimedical.com/treatment/online/",
-          "reason": "product_not_found",
-          "doses": [],
-          "conflicts": []
-        },
-        {
-          "url": "https://miraimedical.com/treatment/fatigue/",
-          "reason": "product_not_found",
-          "doses": [],
-          "conflicts": []
-        },
-        {
-          "url": "https://miraimedical.com/treatment/insurance/",
-          "reason": "product_not_found",
-          "doses": [],
-          "conflicts": []
-        },
-        {
-          "url": "https://miraimedical.com/treatment/examination/",
-          "reason": "product_not_found",
-          "doses": [],
-          "conflicts": []
-        },
-        {
-          "url": "https://miraimedical.com/treatment/reverse_aging/",
-          "reason": "product_not_found",
-          "doses": [],
-          "conflicts": []
-        },
-        {
-          "url": "https://miraimedical.com/treatment/beautiful_skin/",
-          "reason": "product_not_found",
-          "doses": [],
-          "conflicts": []
-        },
-        {
-          "url": "https://miraimedical.com/",
-          "reason": "product_not_found",
-          "doses": [],
-          "conflicts": []
-        },
-        {
-          "url": "https://miraimedical.com/wp-content/uploads/2025/06/%E3%82%A4%E3%83%B3%E3%83%90%E3%82%A6%E3%83%B3%E3%83%89%E4%BE%A1%E6%A0%BC-202504.pdf",
-          "reason": "product_not_found",
-          "doses": [],
-          "conflicts": []
-        },
-        {
-          "url": "https://miraimedical.com/treatment/online/diet/",
-          "reason": "",
-          "doses": [
-            "10",
-            "12.5",
-            "2.5",
-            "5",
-            "7.5"
-          ],
-          "conflicts": []
-        },
-        {
-          "url": "https://miraimedical.com/treatment/online/supplement/",
-          "reason": "product_not_found",
-          "doses": [],
-          "conflicts": []
-        },
-        {
-          "url": "https://miraimedical.com/treatment/online/online-insurance/",
-          "reason": "product_not_found",
-          "doses": [],
-          "conflicts": []
-        }
-      ],
-      "price_review_code": "",
-      "price_refresh": "verified",
-      "verified_doses": [
-        "2.5",
-        "5",
-        "7.5",
-        "10",
-        "12.5"
-      ]
-    },
-    {
-      "clinic_ids": [
-        "lapis-tenjin"
-      ],
-      "name": "LPC 라피스 클리닉 텐진",
-      "url": "https://tenjin.lapis-clinic.com/news/medical-diet-price-revision-2026-09/",
-      "checked_at": "2026-12-12T12:10:27+09:00",
-      "status": "checked",
-      "page_errors": [],
-      "pages_checked": 14,
-      "navigation_truncated": false,
-      "page_diagnostics": [
-        {
-          "url": "https://tenjin.lapis-clinic.com/news/medical-diet-price-revision-2026-09/",
-          "reason": "",
-          "doses": [
-            "10",
-            "2.5",
-            "5",
-            "7.5"
-          ],
-          "conflicts": []
-        },
-        {
-          "url": "https://tenjin.lapis-clinic.com/aesthetic/medical-weight-loss/",
-          "reason": "price_evidence_unresolved",
-          "doses": [],
-          "conflicts": []
-        },
-        {
-          "url": "https://tenjin.lapis-clinic.com/en/news/medical-diet-price-revision-2026-09/",
-          "reason": "price_evidence_unresolved",
-          "doses": [],
-          "conflicts": []
-        },
-        {
-          "url": "https://tenjin.lapis-clinic.com/ko/news/medical-diet-price-revision-2026-09/",
-          "reason": "price_evidence_unresolved",
-          "doses": [],
-          "conflicts": []
-        },
-        {
-          "url": "https://tenjin.lapis-clinic.com/zh-tw/news/medical-diet-price-revision-2026-09/",
-          "reason": "price_not_found",
-          "doses": [],
-          "conflicts": []
-        },
-        {
-          "url": "https://tenjin.lapis-clinic.com/aesthetic/",
-          "reason": "price_not_found",
-          "doses": [],
-          "conflicts": []
-        },
-        {
-          "url": "https://tenjin.lapis-clinic.com/",
-          "reason": "price_not_found",
-          "doses": [],
-          "conflicts": []
-        },
-        {
-          "url": "https://tenjin.lapis-clinic.com/en/aesthetic/medical-weight-loss/",
-          "reason": "price_evidence_unresolved",
-          "doses": [],
-          "conflicts": []
-        },
-        {
-          "url": "https://tenjin.lapis-clinic.com/zh-tw/aesthetic/",
-          "reason": "product_not_found",
-          "doses": [],
-          "conflicts": []
-        },
-        {
-          "url": "https://tenjin.lapis-clinic.com/zh-tw/aesthetic/medical-weight-loss/",
-          "reason": "product_not_found",
-          "doses": [],
-          "conflicts": []
-        },
-        {
-          "url": "https://tenjin.lapis-clinic.com/iv-therapy/",
-          "reason": "product_not_found",
-          "doses": [],
-          "conflicts": []
-        },
-        {
-          "url": "https://tenjin.lapis-clinic.com/aesthetic/sti-testing/",
-          "reason": "product_not_found",
-          "doses": [],
-          "conflicts": []
-        },
-        {
-          "url": "https://tenjin.lapis-clinic.com/news/medical-diet-drug-price-response/",
-          "reason": "price_evidence_unresolved",
-          "doses": [],
-          "conflicts": []
-        },
-        {
-          "url": "https://tenjin.lapis-clinic.com/column/tirzepatide-news-consultation-policy/",
-          "reason": "price_evidence_unresolved",
-          "doses": [],
-          "conflicts": []
-        }
-      ],
-      "price_review_code": "",
-      "price_refresh": "verified",
-      "verified_doses": [
-        "2.5",
-        "5",
-        "7.5",
-        "10"
-      ]
-    },
-    {
-      "clinic_ids": [
         "national-bdc2a47d397df3"
       ],
       "name": "上野皮膚科ゆうスキンクリニック上野院",
       "url": "https://yubt.net/ueno",
-      "checked_at": "2026-12-12T12:10:27+09:00",
+      "checked_at": "2026-12-12T12:14:11+09:00",
       "status": "checked",
       "extra_navigation_checked": 36,
-      "page_errors": [
-        {
-          "url": "https://yubt.net/news/4924.html",
-          "error": "404 Client Error: Not Found for url: https://yubt.net/news/4933.html"
-        }
-      ],
+      "page_errors": [],
       "pages_checked": 39,
       "navigation_truncated": true,
       "page_diagnostics": [
@@ -758,7 +348,13 @@
           "conflicts": []
         },
         {
-          "url": "https://yubt.net/news/3335.html",
+          "url": "https://yubt.net/bihada2020",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": []
+        },
+        {
+          "url": "https://yubt.net/news/8066.html",
           "reason": "price_not_found",
           "doses": [],
           "conflicts": []
@@ -776,127 +372,13 @@
           "conflicts": []
         },
         {
-          "url": "https://yubt.net/news/21558.html",
-          "reason": "price_not_found",
-          "doses": [],
-          "conflicts": []
-        },
-        {
-          "url": "https://yubt.net/news/21562.html",
-          "reason": "price_not_found",
-          "doses": [],
-          "conflicts": []
-        },
-        {
-          "url": "https://yubt.net/news/21704.html",
-          "reason": "price_not_found",
-          "doses": [],
-          "conflicts": []
-        },
-        {
-          "url": "https://yubt.net/news/21710.html",
-          "reason": "price_not_found",
-          "doses": [],
-          "conflicts": []
-        },
-        {
-          "url": "https://yubt.net/news/21811.html",
-          "reason": "price_not_found",
-          "doses": [],
-          "conflicts": []
-        },
-        {
-          "url": "https://yubt.net/news/23610.html",
-          "reason": "price_not_found",
-          "doses": [],
-          "conflicts": []
-        },
-        {
-          "url": "https://yubt.net/news/25160.html",
-          "reason": "price_not_found",
-          "doses": [],
-          "conflicts": []
-        },
-        {
-          "url": "https://yubt.net/news/26348.html",
-          "reason": "price_not_found",
-          "doses": [],
-          "conflicts": []
-        },
-        {
-          "url": "https://yubt.net/news/2557.html",
-          "reason": "price_not_found",
-          "doses": [],
-          "conflicts": []
-        },
-        {
-          "url": "https://yubt.net/news/3025.html",
-          "reason": "price_not_found",
-          "doses": [],
-          "conflicts": []
-        },
-        {
-          "url": "https://yubt.net/news/5056.html",
-          "reason": "price_not_found",
-          "doses": [],
-          "conflicts": []
-        },
-        {
-          "url": "https://yubt.net/bihada2020",
-          "reason": "product_not_found",
-          "doses": [],
-          "conflicts": []
-        },
-        {
-          "url": "https://yubt.net/news/9950.html",
-          "reason": "price_not_found",
-          "doses": [],
-          "conflicts": []
-        },
-        {
-          "url": "https://yubt.net/news/19131.html",
-          "reason": "price_not_found",
-          "doses": [],
-          "conflicts": []
-        },
-        {
-          "url": "https://yubt.net/news/21255.html",
-          "reason": "price_not_found",
-          "doses": [],
-          "conflicts": []
-        },
-        {
           "url": "https://yubt.net/news/21256.html",
           "reason": "price_not_found",
           "doses": [],
           "conflicts": []
         },
         {
-          "url": "https://yubt.net/news/21262.html",
-          "reason": "price_not_found",
-          "doses": [],
-          "conflicts": []
-        },
-        {
-          "url": "https://yubt.net/news/21263.html",
-          "reason": "price_not_found",
-          "doses": [],
-          "conflicts": []
-        },
-        {
-          "url": "https://yubt.net/news/21264.html",
-          "reason": "price_not_found",
-          "doses": [],
-          "conflicts": []
-        },
-        {
-          "url": "https://yubt.net/news/21553.html",
-          "reason": "price_not_found",
-          "doses": [],
-          "conflicts": []
-        },
-        {
-          "url": "https://yubt.net/news/21555.html",
+          "url": "https://yubt.net/news/21259.html",
           "reason": "price_not_found",
           "doses": [],
           "conflicts": []
@@ -914,13 +396,121 @@
           "conflicts": []
         },
         {
-          "url": "https://yubt.net/news/21702.html",
+          "url": "https://yubt.net/news/21708.html",
+          "reason": "price_not_found",
+          "doses": [],
+          "conflicts": []
+        },
+        {
+          "url": "https://yubt.net/news/25895.html",
+          "reason": "price_not_found",
+          "doses": [],
+          "conflicts": []
+        },
+        {
+          "url": "https://yubt.net/news/3025.html",
+          "reason": "price_not_found",
+          "doses": [],
+          "conflicts": []
+        },
+        {
+          "url": "https://yubt.net/news/3335.html",
+          "reason": "price_not_found",
+          "doses": [],
+          "conflicts": []
+        },
+        {
+          "url": "https://yubt.net/news/5056.html",
+          "reason": "price_not_found",
+          "doses": [],
+          "conflicts": []
+        },
+        {
+          "url": "https://yubt.net/news/10845.html",
+          "reason": "price_not_found",
+          "doses": [],
+          "conflicts": []
+        },
+        {
+          "url": "https://yubt.net/news/19151.html",
+          "reason": "price_not_found",
+          "doses": [],
+          "conflicts": []
+        },
+        {
+          "url": "https://yubt.net/news/21255.html",
+          "reason": "price_not_found",
+          "doses": [],
+          "conflicts": []
+        },
+        {
+          "url": "https://yubt.net/news/21257.html",
+          "reason": "price_not_found",
+          "doses": [],
+          "conflicts": []
+        },
+        {
+          "url": "https://yubt.net/news/21258.html",
+          "reason": "price_not_found",
+          "doses": [],
+          "conflicts": []
+        },
+        {
+          "url": "https://yubt.net/news/21261.html",
+          "reason": "price_not_found",
+          "doses": [],
+          "conflicts": []
+        },
+        {
+          "url": "https://yubt.net/news/21262.html",
+          "reason": "price_not_found",
+          "doses": [],
+          "conflicts": []
+        },
+        {
+          "url": "https://yubt.net/news/21553.html",
+          "reason": "price_not_found",
+          "doses": [],
+          "conflicts": []
+        },
+        {
+          "url": "https://yubt.net/news/21556.html",
+          "reason": "price_not_found",
+          "doses": [],
+          "conflicts": []
+        },
+        {
+          "url": "https://yubt.net/news/21562.html",
           "reason": "price_not_found",
           "doses": [],
           "conflicts": []
         },
         {
           "url": "https://yubt.net/news/21703.html",
+          "reason": "price_not_found",
+          "doses": [],
+          "conflicts": []
+        },
+        {
+          "url": "https://yubt.net/news/21705.html",
+          "reason": "price_not_found",
+          "doses": [],
+          "conflicts": []
+        },
+        {
+          "url": "https://yubt.net/news/21707.html",
+          "reason": "price_not_found",
+          "doses": [],
+          "conflicts": []
+        },
+        {
+          "url": "https://yubt.net/news/21709.html",
+          "reason": "price_not_found",
+          "doses": [],
+          "conflicts": []
+        },
+        {
+          "url": "https://yubt.net/news/21710.html",
           "reason": "price_not_found",
           "doses": [],
           "conflicts": []
@@ -949,7 +539,7 @@
       ],
       "name": "久我山駅前メディカルクリニック",
       "url": "https://kugayama-medical.clinic/private.html",
-      "checked_at": "2026-12-12T12:10:27+09:00",
+      "checked_at": "2026-12-12T12:14:11+09:00",
       "status": "checked",
       "extra_navigation_checked": 0,
       "page_errors": [],
@@ -981,9 +571,8 @@
       ],
       "name": "たくま ファミリー クリニック",
       "url": "https://gutliverclinic.com/",
-      "checked_at": "2026-12-12T12:10:27+09:00",
+      "checked_at": "2026-12-12T12:14:11+09:00",
       "status": "checked",
-      "extra_navigation_checked": 0,
       "page_errors": [],
       "pages_checked": 4,
       "navigation_truncated": false,
@@ -1002,8 +591,12 @@
         },
         {
           "url": "https://gutliverclinic.com/private-practice/",
-          "reason": "price_evidence_unresolved",
-          "doses": [],
+          "reason": "",
+          "doses": [
+            "2.5",
+            "5",
+            "7.5"
+          ],
           "conflicts": []
         },
         {
@@ -1013,11 +606,13 @@
           "conflicts": []
         }
       ],
-      "image_candidates": [],
-      "image_candidates_truncated": false,
-      "price_review_code": "table_format_unconfirmed",
-      "price_refresh": "pending",
-      "verified_doses": []
+      "price_review_code": "",
+      "price_refresh": "verified",
+      "verified_doses": [
+        "2.5",
+        "5",
+        "7.5"
+      ]
     },
     {
       "clinic_ids": [
@@ -1025,11 +620,10 @@
       ],
       "name": "広尾皮フ科クリニック",
       "url": "https://www.hiroodc.com/",
-      "checked_at": "2026-12-12T12:10:27+09:00",
+      "checked_at": "2026-12-12T12:14:11+09:00",
       "status": "checked",
-      "extra_navigation_checked": 4,
       "page_errors": [],
-      "pages_checked": 9,
+      "pages_checked": 5,
       "navigation_truncated": false,
       "page_diagnostics": [
         {
@@ -1040,8 +634,11 @@
         },
         {
           "url": "https://www.hiroodc.com/shibou/",
-          "reason": "price_evidence_unresolved",
-          "doses": [],
+          "reason": "",
+          "doses": [
+            "2.5",
+            "5"
+          ],
           "conflicts": []
         },
         {
@@ -1061,43 +658,14 @@
           "reason": "price_evidence_unresolved",
           "doses": [],
           "conflicts": []
-        },
-        {
-          "url": "https://www.hiroodc.com/%E6%96%BD%E8%A1%93%E3%83%BB%E6%96%99%E9%87%91%E3%81%AE%E4%B8%80%E9%83%A8%E6%94%B9%E8%A8%82/",
-          "reason": "product_not_found",
-          "doses": [],
-          "conflicts": []
-        },
-        {
-          "url": "https://www.hiroodc.com/category/newscat/",
-          "reason": "price_not_found",
-          "doses": [],
-          "conflicts": []
-        },
-        {
-          "url": "https://www.hiroodc.com/category/newscat/news/",
-          "reason": "price_not_found",
-          "doses": [],
-          "conflicts": []
-        },
-        {
-          "url": "https://www.hiroodc.com/%E2%98%85-%E5%B9%B4%E6%9C%AB%E5%B9%B4%E5%A7%8B%E4%BC%91%E8%A8%BA%E3%81%AE%E3%81%8A%E7%9F%A5%E3%82%89%E3%81%9B%EF%BC%8812-29%EF%BD%9E1-4%EF%BC%89-%E2%98%85/",
-          "reason": "product_not_found",
-          "doses": [],
-          "conflicts": []
         }
       ],
-      "image_candidates": [
-        {
-          "url": "https://www.hiroodc.com/site/wp-content/themes/hiroo-theme/img/img_bnr04.png",
-          "status": "no_consistent_price_text",
-          "excerpts": []
-        }
-      ],
-      "image_candidates_truncated": false,
-      "price_review_code": "table_format_unconfirmed",
-      "price_refresh": "pending",
-      "verified_doses": []
+      "price_review_code": "",
+      "price_refresh": "verified",
+      "verified_doses": [
+        "2.5",
+        "5"
+      ]
     },
     {
       "clinic_ids": [
@@ -1105,7 +673,7 @@
       ],
       "name": "表参道ウィズ・クリニック",
       "url": "https://wizclinic.jp/price/",
-      "checked_at": "2026-12-12T12:10:27+09:00",
+      "checked_at": "2026-12-12T12:14:11+09:00",
       "status": "checked",
       "extra_navigation_checked": 36,
       "page_errors": [
@@ -1483,17 +1051,19 @@
       ],
       "name": "ｅクリニック富山院",
       "url": "https://eclinic-toyama.jp/price/",
-      "checked_at": "2026-12-12T12:10:27+09:00",
+      "checked_at": "2026-12-12T12:14:11+09:00",
       "status": "checked",
-      "extra_navigation_checked": 36,
       "page_errors": [],
-      "pages_checked": 61,
+      "pages_checked": 25,
       "navigation_truncated": true,
       "page_diagnostics": [
         {
           "url": "https://eclinic-toyama.jp/price/",
-          "reason": "price_evidence_unresolved",
-          "doses": [],
+          "reason": "",
+          "doses": [
+            "2.5",
+            "5"
+          ],
           "conflicts": []
         },
         {
@@ -1639,229 +1209,14 @@
           "reason": "product_not_found",
           "doses": [],
           "conflicts": []
-        },
-        {
-          "url": "https://eclinic-toyama.jp/menu/nose/costal-cartilage/",
-          "reason": "product_not_found",
-          "doses": [],
-          "conflicts": []
-        },
-        {
-          "url": "https://eclinic-toyama.jp/menu/eye/ham/",
-          "reason": "product_not_found",
-          "doses": [],
-          "conflicts": []
-        },
-        {
-          "url": "https://eclinic-toyama.jp/menu/juvelook/",
-          "reason": "product_not_found",
-          "doses": [],
-          "conflicts": []
-        },
-        {
-          "url": "https://eclinic-toyama.jp/menu/skin/prp/",
-          "reason": "product_not_found",
-          "doses": [],
-          "conflicts": []
-        },
-        {
-          "url": "https://eclinic-toyama.jp/menu/skin/kemi/",
-          "reason": "product_not_found",
-          "doses": [],
-          "conflicts": []
-        },
-        {
-          "url": "https://eclinic-toyama.jp/menu/skin/pdrn/",
-          "reason": "product_not_found",
-          "doses": [],
-          "conflicts": []
-        },
-        {
-          "url": "https://eclinic-toyama.jp/menu/liposuction/buccal-fat/",
-          "reason": "product_not_found",
-          "doses": [],
-          "conflicts": []
-        },
-        {
-          "url": "https://eclinic-toyama.jp/menu/eye/burial/",
-          "reason": "product_not_found",
-          "doses": [],
-          "conflicts": []
-        },
-        {
-          "url": "https://eclinic-toyama.jp/menu/eye/ptosis/",
-          "reason": "product_not_found",
-          "doses": [],
-          "conflicts": []
-        },
-        {
-          "url": "https://eclinic-toyama.jp/menu/gynecology/",
-          "reason": "product_not_found",
-          "doses": [],
-          "conflicts": []
-        },
-        {
-          "url": "https://eclinic-toyama.jp/menu/hyalu/chin/",
-          "reason": "product_not_found",
-          "doses": [],
-          "conflicts": []
-        },
-        {
-          "url": "https://eclinic-toyama.jp/menu/pore/hydro/",
-          "reason": "product_not_found",
-          "doses": [],
-          "conflicts": []
-        },
-        {
-          "url": "https://eclinic-toyama.jp/menu/aging/visia/",
-          "reason": "product_not_found",
-          "doses": [],
-          "conflicts": []
-        },
-        {
-          "url": "https://eclinic-toyama.jp/menu/artmake/lip/",
-          "reason": "product_not_found",
-          "doses": [],
-          "conflicts": []
-        },
-        {
-          "url": "https://eclinic-toyama.jp/menu/eye/taileye/",
-          "reason": "product_not_found",
-          "doses": [],
-          "conflicts": []
-        },
-        {
-          "url": "https://eclinic-toyama.jp/menu/hyalu/cheek/",
-          "reason": "product_not_found",
-          "doses": [],
-          "conflicts": []
-        },
-        {
-          "url": "https://eclinic-toyama.jp/menu/hyalu/golgo/",
-          "reason": "product_not_found",
-          "doses": [],
-          "conflicts": []
-        },
-        {
-          "url": "https://eclinic-toyama.jp/menu/hyalu/volux/",
-          "reason": "product_not_found",
-          "doses": [],
-          "conflicts": []
-        },
-        {
-          "url": "https://eclinic-toyama.jp/menu/liposuction/",
-          "reason": "product_not_found",
-          "doses": [],
-          "conflicts": []
-        },
-        {
-          "url": "https://eclinic-toyama.jp/menu/hyalu/volift/",
-          "reason": "product_not_found",
-          "doses": [],
-          "conflicts": []
-        },
-        {
-          "url": "https://eclinic-toyama.jp/menu/hyalu/volite/",
-          "reason": "product_not_found",
-          "doses": [],
-          "conflicts": []
-        },
-        {
-          "url": "https://eclinic-toyama.jp/menu/hyalu/voluma/",
-          "reason": "product_not_found",
-          "doses": [],
-          "conflicts": []
-        },
-        {
-          "url": "https://eclinic-toyama.jp/menu/hyalu/yvoire/",
-          "reason": "product_not_found",
-          "doses": [],
-          "conflicts": []
-        },
-        {
-          "url": "https://eclinic-toyama.jp/menu/lift_up/hifu/",
-          "reason": "product_not_found",
-          "doses": [],
-          "conflicts": []
-        },
-        {
-          "url": "https://eclinic-toyama.jp/menu/nikibi/derma/",
-          "reason": "product_not_found",
-          "doses": [],
-          "conflicts": []
-        },
-        {
-          "url": "https://eclinic-toyama.jp/menu/skin/calecim/",
-          "reason": "product_not_found",
-          "doses": [],
-          "conflicts": []
-        },
-        {
-          "url": "https://eclinic-toyama.jp/menu/skin/massage/",
-          "reason": "product_not_found",
-          "doses": [],
-          "conflicts": []
-        },
-        {
-          "url": "https://eclinic-toyama.jp/menu/breast/fluffy/",
-          "reason": "product_not_found",
-          "doses": [],
-          "conflicts": []
-        },
-        {
-          "url": "https://eclinic-toyama.jp/menu/hyalu/temples/",
-          "reason": "product_not_found",
-          "doses": [],
-          "conflicts": []
-        },
-        {
-          "url": "https://eclinic-toyama.jp/menu/nikibi/velvet/",
-          "reason": "product_not_found",
-          "doses": [],
-          "conflicts": []
-        },
-        {
-          "url": "https://eclinic-toyama.jp/menu/skin/accutane/",
-          "reason": "product_not_found",
-          "doses": [],
-          "conflicts": []
-        },
-        {
-          "url": "https://eclinic-toyama.jp/menu/aging/rigenera/",
-          "reason": "product_not_found",
-          "doses": [],
-          "conflicts": []
-        },
-        {
-          "url": "https://eclinic-toyama.jp/menu/hyalu/forehead/",
-          "reason": "product_not_found",
-          "doses": [],
-          "conflicts": []
-        },
-        {
-          "url": "https://eclinic-toyama.jp/menu/hyalu/tear-bag/",
-          "reason": "product_not_found",
-          "doses": [],
-          "conflicts": []
-        },
-        {
-          "url": "https://eclinic-toyama.jp/menu/hyalu/volbella/",
-          "reason": "product_not_found",
-          "doses": [],
-          "conflicts": []
-        },
-        {
-          "url": "https://eclinic-toyama.jp/menu/mens/minoxidil/",
-          "reason": "product_not_found",
-          "doses": [],
-          "conflicts": []
         }
       ],
-      "image_candidates": [],
-      "image_candidates_truncated": false,
-      "price_review_code": "table_format_unconfirmed",
-      "price_refresh": "pending",
-      "verified_doses": []
+      "price_review_code": "",
+      "price_refresh": "verified",
+      "verified_doses": [
+        "2.5",
+        "5"
+      ]
     },
     {
       "clinic_ids": [
@@ -1869,17 +1224,19 @@
       ],
       "name": "ｅクリニック金沢本院",
       "url": "https://eclinic-kanazawa.jp/price/",
-      "checked_at": "2026-12-12T12:10:27+09:00",
+      "checked_at": "2026-12-12T12:14:11+09:00",
       "status": "checked",
-      "extra_navigation_checked": 36,
       "page_errors": [],
-      "pages_checked": 61,
+      "pages_checked": 25,
       "navigation_truncated": true,
       "page_diagnostics": [
         {
           "url": "https://eclinic-kanazawa.jp/price/",
-          "reason": "price_evidence_unresolved",
-          "doses": [],
+          "reason": "",
+          "doses": [
+            "2.5",
+            "5"
+          ],
           "conflicts": []
         },
         {
@@ -2025,235 +1382,14 @@
           "reason": "product_not_found",
           "doses": [],
           "conflicts": []
-        },
-        {
-          "url": "https://eclinic-kanazawa.jp/menu/mounjaro/",
-          "reason": "price_evidence_unresolved",
-          "doses": [],
-          "conflicts": []
-        },
-        {
-          "url": "https://eclinic-kanazawa.jp/price/iida/",
-          "reason": "product_not_found",
-          "doses": [],
-          "conflicts": []
-        },
-        {
-          "url": "https://eclinic-kanazawa.jp/menu/nose/costal-cartilage/",
-          "reason": "product_not_found",
-          "doses": [],
-          "conflicts": []
-        },
-        {
-          "url": "https://eclinic-kanazawa.jp/menu/eye/double-plastic-surgery/price/",
-          "reason": "product_not_found",
-          "doses": [],
-          "conflicts": []
-        },
-        {
-          "url": "https://eclinic-kanazawa.jp/menu/eye/",
-          "reason": "product_not_found",
-          "doses": [],
-          "conflicts": []
-        },
-        {
-          "url": "https://eclinic-kanazawa.jp/menu/dimples/",
-          "reason": "product_not_found",
-          "doses": [],
-          "conflicts": []
-        },
-        {
-          "url": "https://eclinic-kanazawa.jp/menu/rybelsus/",
-          "reason": "product_not_found",
-          "doses": [],
-          "conflicts": []
-        },
-        {
-          "url": "https://eclinic-kanazawa.jp/menu/diet_pill/",
-          "reason": "product_not_found",
-          "doses": [],
-          "conflicts": []
-        },
-        {
-          "url": "https://eclinic-kanazawa.jp/menu/liposuction/",
-          "reason": "product_not_found",
-          "doses": [],
-          "conflicts": []
-        },
-        {
-          "url": "https://eclinic-kanazawa.jp/menu/mouth/m-lip/",
-          "reason": "product_not_found",
-          "doses": [],
-          "conflicts": []
-        },
-        {
-          "url": "https://eclinic-kanazawa.jp/menu/nose/repair/",
-          "reason": "product_not_found",
-          "doses": [],
-          "conflicts": []
-        },
-        {
-          "url": "https://eclinic-kanazawa.jp/menu/aging/thread-lift/",
-          "reason": "product_not_found",
-          "doses": [],
-          "conflicts": []
-        },
-        {
-          "url": "https://eclinic-kanazawa.jp/menu/dark-circles/",
-          "reason": "product_not_found",
-          "doses": [],
-          "conflicts": []
-        },
-        {
-          "url": "https://eclinic-kanazawa.jp/menu/mouth/repair/",
-          "reason": "product_not_found",
-          "doses": [],
-          "conflicts": []
-        },
-        {
-          "url": "https://eclinic-kanazawa.jp/menu/nose/danbana/",
-          "reason": "product_not_found",
-          "doses": [],
-          "conflicts": []
-        },
-        {
-          "url": "https://eclinic-kanazawa.jp/menu/nose/descent/",
-          "reason": "product_not_found",
-          "doses": [],
-          "conflicts": []
-        },
-        {
-          "url": "https://eclinic-kanazawa.jp/menu/aging/exosome/",
-          "reason": "product_not_found",
-          "doses": [],
-          "conflicts": []
-        },
-        {
-          "url": "https://eclinic-kanazawa.jp/menu/bust/condence/",
-          "reason": "product_not_found",
-          "doses": [],
-          "conflicts": []
-        },
-        {
-          "url": "https://eclinic-kanazawa.jp/menu/fat/kabelline/",
-          "reason": "product_not_found",
-          "doses": [],
-          "conflicts": []
-        },
-        {
-          "url": "https://eclinic-kanazawa.jp/menu/mouth/tucking/",
-          "reason": "product_not_found",
-          "doses": [],
-          "conflicts": []
-        },
-        {
-          "url": "https://eclinic-kanazawa.jp/menu/nose/nobility/",
-          "reason": "product_not_found",
-          "doses": [],
-          "conflicts": []
-        },
-        {
-          "url": "https://eclinic-kanazawa.jp/menu/aging/facelift/",
-          "reason": "product_not_found",
-          "doses": [],
-          "conflicts": []
-        },
-        {
-          "url": "https://eclinic-kanazawa.jp/menu/aging/rigenera/",
-          "reason": "product_not_found",
-          "doses": [],
-          "conflicts": []
-        },
-        {
-          "url": "https://eclinic-kanazawa.jp/menu/aging/ultracol/",
-          "reason": "product_not_found",
-          "doses": [],
-          "conflicts": []
-        },
-        {
-          "url": "https://eclinic-kanazawa.jp/menu/bust/puregraft/",
-          "reason": "product_not_found",
-          "doses": [],
-          "conflicts": []
-        },
-        {
-          "url": "https://eclinic-kanazawa.jp/menu/hyaluronan/lip/",
-          "reason": "product_not_found",
-          "doses": [],
-          "conflicts": []
-        },
-        {
-          "url": "https://eclinic-kanazawa.jp/menu/mouth/lip-lift/",
-          "reason": "product_not_found",
-          "doses": [],
-          "conflicts": []
-        },
-        {
-          "url": "https://eclinic-kanazawa.jp/menu/mouth/philtrum/",
-          "reason": "product_not_found",
-          "doses": [],
-          "conflicts": []
-        },
-        {
-          "url": "https://eclinic-kanazawa.jp/menu/nose/osteotomy/",
-          "reason": "product_not_found",
-          "doses": [],
-          "conflicts": []
-        },
-        {
-          "url": "https://eclinic-kanazawa.jp/menu/nose/pcl_plate/",
-          "reason": "product_not_found",
-          "doses": [],
-          "conflicts": []
-        },
-        {
-          "url": "https://eclinic-kanazawa.jp/menu/others/mitigate/",
-          "reason": "product_not_found",
-          "doses": [],
-          "conflicts": []
-        },
-        {
-          "url": "https://eclinic-kanazawa.jp/menu/salivary-gland/",
-          "reason": "product_not_found",
-          "doses": [],
-          "conflicts": []
-        },
-        {
-          "url": "https://eclinic-kanazawa.jp/menu/aging/neck-lift/",
-          "reason": "product_not_found",
-          "doses": [],
-          "conflicts": []
-        },
-        {
-          "url": "https://eclinic-kanazawa.jp/menu/aging/shiratama/",
-          "reason": "product_not_found",
-          "doses": [],
-          "conflicts": []
-        },
-        {
-          "url": "https://eclinic-kanazawa.jp/menu/eye/sagging-eye/",
-          "reason": "product_not_found",
-          "doses": [],
-          "conflicts": []
-        },
-        {
-          "url": "https://eclinic-kanazawa.jp/menu/hyaluronan/chin/",
-          "reason": "product_not_found",
-          "doses": [],
-          "conflicts": []
         }
       ],
-      "image_candidates": [
-        {
-          "url": "https://eclinic-kanazawa.jp/wp2025/wp-content/themes/eclinic-kanazawa2025/assets/img/kv/kv-price.jpg",
-          "status": "no_consistent_price_text",
-          "excerpts": []
-        }
-      ],
-      "image_candidates_truncated": false,
-      "price_review_code": "table_format_unconfirmed",
-      "price_refresh": "pending",
-      "verified_doses": []
+      "price_review_code": "",
+      "price_refresh": "verified",
+      "verified_doses": [
+        "2.5",
+        "5"
+      ]
     }
   ]
 }
