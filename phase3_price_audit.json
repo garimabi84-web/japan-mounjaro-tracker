@@ -1,1338 +1,1366 @@
 {
-  "ran_at": "2026-12-12T18:26:36+09:00",
-  "phase": "dynamic_tariffs",
-  "original_targets": 72,
+  "ran_at": "2026-12-12T18:40:55+09:00",
+  "phase": "price_layouts",
+  "original_targets": 157,
   "probes": [
     {
-      "id": "found-0b32a6912ec2",
-      "attempted": 18,
-      "failed": 0,
-      "match": false,
-      "url": null,
-      "checks": [
-        {
-          "url": "https://hirotsu.clinic/blog/levothyroxine-tirzepatide-hypothyroidism/",
-          "status": "no_supported_selector"
-        },
-        {
-          "url": "https://hirotsu.clinic/blog/glp-1%E4%BD%9C%E5%8B%95%E8%96%AC%EF%BC%88%E3%83%9E%E3%83%B3%E3%82%B8%E3%83%A3%E3%83%AD%E3%83%BB%E3%82%AA%E3%82%BC%E3%83%B3%E3%83%94%E3%83%83%E3%82%AF%E7%AD%89%EF%BC%89%E3%81%AF%E3%82%A2%E3%83%88%E3%83%94%E3%83%BC%E3%82%84%E5%96%98%E6%81%AF%E3%81%AB%E5%8A%B9%E3%81%8F%E3%81%AE%E3%81%8B%EF%BC%9F%E6%9C%80%E6%96%B0%E3%82%A8%E3%83%93%E3%83%87%E3%83%B3%E3%82%B9%E3%82%92%E5%8C%BB%E5%B8%AB%E3%81%8C%E6%B7%B1%E6%8E%98%E3%82%8A%E8%A7%A3%E8%AA%AC/",
-          "status": "no_supported_selector"
-        },
-        {
-          "url": "https://hirotsu.clinic/blog/%E3%83%9E%E3%83%B3%E3%82%B8%E3%83%A3%E3%83%AD%EF%BC%88%E3%83%81%E3%83%AB%E3%82%BC%E3%83%91%E3%83%81%E3%83%89%EF%BC%89%E3%81%AE%E5%89%AF%E4%BD%9C%E7%94%A8%E3%81%A8%E3%81%AF%EF%BC%9F/",
-          "status": "no_supported_selector"
-        },
-        {
-          "url": "https://hirotsu.clinic/blog/%E3%83%9E%E3%83%B3%E3%82%B8%E3%83%A3%E3%83%AD%E3%81%A7%E6%AD%BB%E4%BA%A1%E3%81%99%E3%82%8B%E3%81%93%E3%81%A8%E3%81%AF%E3%81%82%E3%82%8B%EF%BC%9F%E3%80%9C%E6%9C%80%E6%96%B0%E3%81%AE%E6%AD%BB%E4%BA%A1/",
-          "status": "no_supported_selector"
-        },
-        {
-          "url": "https://hirotsu.clinic/blog/%E3%83%9E%E3%83%B3%E3%82%B8%E3%83%A3%E3%83%AD%E3%81%A3%E3%81%A6%E3%81%A9%E3%82%93%E3%81%AA%E8%96%AC%EF%BC%9F%E9%95%B7%E3%81%8F%E4%BD%BF%E3%81%A3%E3%81%9F%E3%81%A8%E3%81%8D%E3%81%AE%E5%8A%B9%E6%9E%9C/",
-          "status": "no_supported_selector"
-        },
-        {
-          "url": "https://hirotsu.clinic/blog/%E3%83%9E%E3%83%B3%E3%82%B8%E3%83%A3%E3%83%AD%E3%81%A7%E7%90%86%E6%83%B3%E4%BD%93%E9%87%8D%E3%81%AB%E5%88%B0%E9%81%94%E3%81%97%E3%81%9F%E5%BE%8C%E3%81%AE%E8%90%BD%E3%81%A8%E3%81%97%E7%A9%B4/",
-          "status": "no_supported_selector"
-        },
-        {
-          "url": "https://hirotsu.clinic/blog/%E3%83%9E%E3%83%B3%E3%82%B8%E3%83%A3%E3%83%AD%E3%81%A8%E3%82%AA%E3%82%BC%E3%83%B3%E3%83%94%E3%83%83%E3%82%AF%E3%81%AE%E9%81%95%E3%81%84%E3%81%A8%E4%BD%BF%E3%81%84%E5%88%86%E3%81%91%E3%80%80%E3%80%9C/",
-          "status": "no_supported_selector"
-        },
-        {
-          "url": "https://hirotsu.clinic/blog/%E3%83%9E%E3%83%B3%E3%82%B8%E3%83%A3%E3%83%AD%EF%BC%88%E3%83%81%E3%83%AB%E3%82%BC%E3%83%91%E3%83%81%E3%83%89%EF%BC%89%E3%81%AE%E5%89%AF%E4%BD%9C%E7%94%A8%E3%81%BE%E3%81%A8%E3%82%81%EF%BC%9A%E5%AE%89/",
-          "status": "no_supported_selector"
-        },
-        {
-          "url": "https://hirotsu.clinic/blog/%E3%80%90%E6%9C%80%E6%96%B0%E7%A0%94%E7%A9%B6%E3%80%91%E3%83%9E%E3%83%B3%E3%82%B8%E3%83%A3%E3%83%AD%E3%81%AA%E3%81%A9glp-1%E5%8F%97%E5%AE%B9%E4%BD%93%E4%BD%9C%E5%8B%95%E8%96%AC%E3%81%AF%E3%80%81/",
-          "status": "no_supported_selector"
-        },
-        {
-          "url": "https://hirotsu.clinic/blog/%E3%83%9E%E3%83%B3%E3%82%B8%E3%83%A3%E3%83%AD%E3%81%A8%E4%BE%BF%E7%A7%98%E3%83%BB%E4%B8%8B%E7%97%A2%E3%81%AE%E8%A9%B1%EF%BC%9Aglp-1%E3%81%A7%E8%85%B8%E5%86%85%E7%92%B0%E5%A2%83%E3%81%AF%E3%81%A9/",
-          "status": "no_supported_selector"
-        },
-        {
-          "url": "https://hirotsu.clinic/blog/%E3%80%90%E6%9C%80%E6%96%B0%E7%A0%94%E7%A9%B6%E3%80%91%E3%83%9E%E3%83%B3%E3%82%B8%E3%83%A3%E3%83%AD%E3%81%AFpcos%EF%BC%88%E5%A4%9A%E5%9A%A2%E8%83%9E%E6%80%A7%E5%8D%B5%E5%B7%A3%E7%97%87%E5%80%99/",
-          "status": "no_supported_selector"
-        },
-        {
-          "url": "https://hirotsu.clinic/blog/%E3%80%902025%E5%B9%B4%E6%9C%80%E6%96%B0%E7%89%88%E3%80%91%E3%82%AA%E3%82%BC%E3%83%B3%E3%83%94%E3%83%83%E3%82%AF%E3%81%A8%E3%83%9E%E3%83%B3%E3%82%B8%E3%83%A3%E3%83%AD%E3%80%81%E5%90%90%E3%81%8D/",
-          "status": "no_supported_selector"
-        },
-        {
-          "url": "https://hirotsu.clinic/blog/%E3%80%8C%E3%83%9D%E3%82%B9%E3%83%88%E3%83%BB%E3%83%9E%E3%83%B3%E3%82%B8%E3%83%A3%E3%83%AD%E6%99%82%E4%BB%A3%E3%81%AE%E6%8A%97%E8%82%A5%E6%BA%80%E8%96%AC%EF%BC%9A%E6%AC%A1%E4%B8%96%E4%BB%A3%E3%82%A4/",
-          "status": "no_supported_selector"
-        },
-        {
-          "url": "https://hirotsu.clinic/blog/%E3%83%9E%E3%83%B3%E3%82%B8%E3%83%A3%E3%83%AD%E4%BD%BF%E7%94%A8%E3%81%A7%E5%A5%87%E5%BD%A2%E5%85%90%E3%81%AF%E5%A2%97%E3%81%88%E3%82%8B%E3%81%AE%E3%81%8B%EF%BC%9F%E7%8F%BE%E6%99%82%E7%82%B9%E3%81%AE/",
-          "status": "no_supported_selector"
-        },
-        {
-          "url": "https://hirotsu.clinic/blog/%E9%98%B2%E9%A2%A8%E9%80%9A%E8%81%96%E6%95%A3%E3%81%A3%E3%81%A6%E3%80%81%E6%9C%AC%E5%BD%93%E3%81%AB%E3%83%80%E3%82%A4%E3%82%A8%E3%83%83%E3%83%88%E3%81%AB%E5%8A%B9%E3%81%8F%E3%81%AE%EF%BC%9F/",
-          "status": "no_supported_selector"
-        },
-        {
-          "url": "https://hirotsu.clinic/blog/%E9%98%B2%E9%A2%A8%E9%80%9A%E8%81%96%E6%95%A3%E3%81%AF%E3%81%AA%E3%81%9C%E3%83%80%E3%82%A4%E3%82%A8%E3%83%83%E3%83%88%E3%81%AB%E5%8A%B9%E3%81%8F%E3%81%AE%E3%81%8B%EF%BC%9F%E3%80%80%E8%A8%BC/",
-          "status": "no_supported_selector"
-        },
-        {
-          "url": "https://hirotsu.clinic/blog/%E3%83%80%E3%82%A4%E3%82%A8%E3%83%83%E3%83%88%E3%81%A7%E3%80%8C%E3%82%A4%E3%83%B3%E3%82%B9%E3%83%AA%E3%83%B3%EF%BC%88iri%EF%BC%89%E3%80%8D%E3%82%92%E6%B8%AC%E3%82%8B%E6%84%8F%E5%91%B3%E3%81%A8/",
-          "status": "no_supported_selector"
-        },
-        {
-          "url": "https://hirotsu.clinic/blog/%E3%80%902026%E5%B9%B4%E6%9C%80%E6%96%B0%E3%80%91%E3%82%84%E3%81%9B%E3%82%8B%E6%B3%A8%E5%B0%84%EF%BC%88glp-1%E9%96%A2%E9%80%A3%E8%96%AC%EF%BC%89%E3%82%92%E4%B8%AD%E6%AD%A2%E3%81%99%E3%82%8B%E3%81%A8/",
-          "status": "no_supported_selector"
-        }
-      ]
-    },
-    {
-      "id": "found-c985dfced3fa",
-      "attempted": 18,
-      "failed": 0,
-      "match": false,
-      "url": null,
-      "checks": [
-        {
-          "url": "https://wakamatsukawada-clinic.jp/",
-          "status": "no_supported_selector"
-        },
-        {
-          "url": "https://wakamatsukawada-clinic.jp/2026/12/07/%E3%83%9E%E3%83%B3%E3%82%B8%E3%83%A3%E3%83%AD%E3%81%AE%E5%87%A6%E6%96%B9%E4%B8%AD%E6%AD%A2%E3%81%AE%E3%81%8A%E7%9F%A5%E3%82%89%E3%81%9B/",
-          "status": "no_supported_selector"
-        },
-        {
-          "url": "https://wakamatsukawada-clinic.jp/2026/10/19/11%E6%9C%88%E3%81%AE%E4%BA%88%E5%AE%9A%E8%A1%A8%E3%81%AB%E3%81%AA%E3%82%8A%E3%81%BE%E3%81%99/",
-          "status": "no_supported_selector"
-        },
-        {
-          "url": "https://wakamatsukawada-clinic.jp/2026/11/20/%E6%B3%8C%E5%B0%BF%E5%99%A8%E7%A7%91%E3%81%AE%E8%A8%AA%E5%95%8F%E8%A8%BA%E7%99%82%E3%83%BB%E5%BE%80%E8%A8%BA%E3%82%92%E5%A7%8B%E3%82%81%E3%81%BE%E3%81%97%E3%81%9F/",
-          "status": "no_supported_selector"
-        },
-        {
-          "url": "https://wakamatsukawada-clinic.jp/category/%E3%81%8A%E7%9F%A5%E3%82%89%E3%81%9B/",
-          "status": "no_supported_selector"
-        },
-        {
-          "url": "https://wakamatsukawada-clinic.jp/2025/11/18/12%E6%9C%88%E3%81%AE%E4%BA%88%E5%AE%9A%E8%A1%A8/",
-          "status": "no_supported_selector"
-        },
-        {
-          "url": "https://wakamatsukawada-clinic.jp/2026/08/24/9%E6%9C%88%E3%81%AE%E4%BA%88%E5%AE%9A%E8%A1%A8%E3%81%AB%E3%81%AA%E3%82%8A%E3%81%BE%E3%81%99/",
-          "status": "no_supported_selector"
-        },
-        {
-          "url": "https://wakamatsukawada-clinic.jp/2026/09/24/%EF%BC%91%EF%BC%90%E6%9C%88%E3%81%AE%E4%BA%88%E5%AE%9A%E8%A1%A8%E3%81%AB%E3%81%AA%E3%82%8A%E3%81%BE%E3%81%99/",
-          "status": "no_supported_selector"
-        },
-        {
-          "url": "https://wakamatsukawada-clinic.jp/2025/05/22/%E3%82%A8%E3%83%8A%E3%83%AB%E3%83%A2%E3%83%B3%E3%83%87%E3%83%9D%E5%85%A5%E8%8D%B7%E3%81%97%E3%81%BE%E3%81%97%E3%81%9F/",
-          "status": "no_supported_selector"
-        },
-        {
-          "url": "https://wakamatsukawada-clinic.jp/2025/12/01/%E3%82%AA%E3%83%B3%E3%83%A9%E3%82%A4%E3%83%B3%E5%8C%BB%E7%99%82%E4%BA%8B%E5%89%8D%E7%9B%B8%E8%AB%87%E3%82%92%E9%96%8B%E5%A7%8B%E3%81%97%E3%81%BE%E3%81%97%E3%81%9F%E3%80%82/",
-          "status": "no_supported_selector"
-        },
-        {
-          "url": "https://wakamatsukawada-clinic.jp/2026/09/15/%E4%BB%A4%E5%92%8C%EF%BC%98%E5%B9%B4%E3%82%A4%E3%83%B3%E3%83%95%E3%83%AB%E3%82%A8%E3%83%B3%E3%82%B6%E3%83%AF%E3%82%AF%E3%83%81%E3%83%B3%E9%96%8B%E5%A7%8B%E3%81%97%E3%81%BE%E3%81%97%E3%81%9F/",
-          "status": "no_supported_selector"
-        },
-        {
-          "url": "https://wakamatsukawada-clinic.jp/2025/06/14/%E3%80%906%E6%9C%88%E3%81%AE%E3%81%82%E3%82%8B%E6%97%A5%E3%80%91%E3%82%AF%E3%83%AA%E3%83%8B%E3%83%83%E3%82%AF%E3%81%AB%E8%88%9E%E3%81%84%E8%BE%BC%E3%82%93%E3%81%A0%E5%B0%8F%E3%81%95%E3%81%AA%E3%81%8A/",
-          "status": "no_supported_selector"
-        },
-        {
-          "url": "https://wakamatsukawada-clinic.jp/2024/11/07/%E9%99%A2%E9%95%B7%E4%BA%A4%E4%BB%A3%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6/",
-          "status": "no_supported_selector"
-        },
-        {
-          "url": "https://wakamatsukawada-clinic.jp/2024/08/01/8%E6%9C%8810%E6%97%A5%E5%81%A5%E5%BA%B7%E8%AC%9B%E5%BA%A7/",
-          "status": "no_supported_selector"
-        },
-        {
-          "url": "https://wakamatsukawada-clinic.jp/2024/05/16/%E3%82%AA%E3%83%B3%E3%83%A9%E3%82%A4%E3%83%B3%E8%A8%BA%E7%99%82%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6/",
-          "status": "no_supported_selector"
-        },
-        {
-          "url": "https://wakamatsukawada-clinic.jp/2024/08/11/%E3%81%8A%E7%9B%86%E3%81%AE%E6%9C%9F%E9%96%93%E3%81%AE%E8%A8%BA%E7%99%82%E6%99%82%E9%96%93%E5%85%88%E6%97%A5%E3%81%AE%E8%AC%9B%E6%BC%94%E4%BC%9A%E3%81%AE%E6%A7%98%E5%AD%90/",
-          "status": "no_supported_selector"
-        },
-        {
-          "url": "https://wakamatsukawada-clinic.jp/2024/10/01/2024%E5%B9%B4%E3%82%A4%E3%83%B3%E3%83%95%E3%83%AB%E3%82%A8%E3%83%B3%E3%82%B6%E3%83%AF%E3%82%AF%E3%83%81%E3%83%B3%E3%83%BB%E3%82%B3%E3%83%AD%E3%83%8A%E3%83%AF%E3%82%AF%E3%83%81%E3%83%B3/",
-          "status": "no_supported_selector"
-        },
-        {
-          "url": "https://wakamatsukawada-clinic.jp/2024/09/22/10%E6%9C%8826%E6%97%A5%E3%81%AB%E8%AC%9B%E6%BC%94%E4%BC%9A%E3%80%8C%E5%B0%BF%E6%BC%8F%E3%82%8C%E3%83%BB%E9%A0%BB%E5%B0%BF%E3%83%BBed%E3%83%BB%E8%87%93%E5%99%A8%E8%84%B1%E3%80%80%E3%81%9D%E3%82%8C/",
-          "status": "no_supported_selector"
-        }
-      ]
-    },
-    {
-      "id": "national-738af7e6310601",
+      "id": "uchida",
       "attempted": 1,
       "failed": 0,
-      "match": false,
-      "url": null,
-      "checks": [
-        {
-          "url": "https://atamato-karada.com/mounjaro-weight-management/",
-          "status": "no_supported_selector"
-        }
-      ]
+      "match": false
     },
     {
-      "id": "national-66c9802544aee2",
+      "id": "found-32212bd46f31",
       "attempted": 1,
-      "failed": 0,
-      "match": false,
-      "url": null,
-      "checks": [
-        {
-          "url": "https://www.sakamoto-hifu.com/",
-          "status": "no_supported_selector"
-        }
-      ]
-    },
-    {
-      "id": "national-5f36be0ddb73c3",
-      "attempted": 1,
-      "failed": 0,
-      "match": false,
-      "url": null,
-      "checks": [
-        {
-          "url": "https://chitofuna-dm.com/obesity.html",
-          "status": "no_supported_selector"
-        }
-      ]
-    },
-    {
-      "id": "national-271e389016c4f5",
-      "attempted": 1,
-      "failed": 0,
-      "match": false,
-      "url": null,
-      "checks": [
-        {
-          "url": "https://minami-cl.net/",
-          "status": "no_supported_selector"
-        }
-      ]
-    },
-    {
-      "id": "national-d77cd8570f1e61",
-      "attempted": 1,
-      "failed": 0,
-      "match": false,
-      "url": null,
-      "checks": [
-        {
-          "url": "https://www.yukawa-naika.com/glp_1/",
-          "status": "no_supported_selector"
-        }
-      ]
-    },
-    {
-      "id": "national-4ac85aa8b67e32",
-      "attempted": 3,
-      "failed": 0,
-      "match": false,
-      "url": null,
-      "checks": [
-        {
-          "url": "https://flora-clinic.jp/price/price_body/body_diet/",
-          "status": "no_supported_selector"
-        },
-        {
-          "url": "https://flora-clinic.jp/price/",
-          "status": "no_supported_selector"
-        },
-        {
-          "url": "https://flora-clinic.jp/trouble/body/body_diet/5642/",
-          "status": "no_supported_selector"
-        }
-      ]
-    },
-    {
-      "id": "national-2d53276aa390c9",
-      "attempted": 1,
-      "failed": 0,
-      "match": false,
-      "url": null,
-      "checks": [
-        {
-          "url": "https://inoue-naika-iin.com/blog/post-91/",
-          "status": "no_supported_selector"
-        }
-      ]
-    },
-    {
-      "id": "national-3df13fd555da55",
-      "attempted": 10,
-      "failed": 0,
-      "match": false,
-      "url": null,
-      "checks": [
-        {
-          "url": "https://moriya-naika.com/",
-          "status": "no_supported_selector"
-        },
-        {
-          "url": "https://moriya-naika.com/category/%E3%83%9E%E3%83%B3%E3%82%B8%E3%83%A3%E3%83%AD/",
-          "status": "no_supported_selector"
-        },
-        {
-          "url": "https://moriya-naika.com/column/%E3%80%8C%E3%83%9E%E3%83%B3%E3%82%B8%E3%83%A3%E3%83%AD%E3%80%8D%E3%81%AE%E5%8A%9B%E3%82%92%E6%9C%80%E5%A4%A7%E9%99%90%E3%81%AB%E5%BC%95%E3%81%8D%E5%87%BA%E3%81%99%EF%BC%81%E3%80%80%EF%BD%9E%E7%9B%B8/",
-          "status": "no_supported_selector"
-        },
-        {
-          "url": "https://moriya-naika.com/price/",
-          "status": "no_supported_selector"
-        },
-        {
-          "url": "https://moriya-naika.com/colonoscopy/colonoscopy01/",
-          "status": "no_supported_selector"
-        },
-        {
-          "url": "https://moriya-naika.com/gastroscopy/gastroscopy01/",
-          "status": "no_supported_selector"
-        },
-        {
-          "url": "https://moriya-naika.com/medical/",
-          "status": "no_supported_selector"
-        },
-        {
-          "url": "https://moriya-naika.com/column/line%E4%BA%88%E7%B4%84%E3%83%BBweb%E4%BA%88%E7%B4%84%E3%83%BBweb%E5%95%8F%E8%A8%BA%E3%81%AE%E5%B0%8E%E5%85%A5%E3%81%B8%EF%BC%81/",
-          "status": "no_supported_selector"
-        },
-        {
-          "url": "https://moriya-naika.com/news/",
-          "status": "no_supported_selector"
-        },
-        {
-          "url": "https://moriya-naika.com/category/%E3%81%8A%E7%9F%A5%E3%82%89%E3%81%9B/",
-          "status": "no_supported_selector"
-        }
-      ]
-    },
-    {
-      "id": "national-16b4a96d56713f",
-      "attempted": 1,
-      "failed": 0,
-      "match": false,
-      "url": null,
-      "checks": [
-        {
-          "url": "https://sscbeauty.com/doctorsdiet/",
-          "status": "no_supported_selector"
-        }
-      ]
-    },
-    {
-      "id": "national-e9f0e7196e23d6",
-      "attempted": 1,
-      "failed": 0,
-      "match": false,
-      "url": null,
-      "checks": [
-        {
-          "url": "https://iwase-clinic.jp/%E8%82%A5%E6%BA%80%E7%97%87%E6%B2%BB%E7%99%82%E5%89%A4%E3%82%A6%E3%82%B4%E3%83%BC%E3%83%93%EF%B8%8E%EF%BC%88%E3%82%BB%E3%83%9E%E3%82%B0%E3%83%AB%E3%83%81%E3%83%89%EF%BC%89%E3%81%AB%E9%96%A2/",
-          "status": "no_supported_selector"
-        }
-      ]
-    },
-    {
-      "id": "national-4594f1f1cd7ae6",
-      "attempted": 3,
-      "failed": 0,
-      "match": false,
-      "url": null,
-      "checks": [
-        {
-          "url": "https://www.okamoto-diabetes-cl.com/glp-1/",
-          "status": "no_supported_selector"
-        },
-        {
-          "url": "https://www.okamoto-diabetes-cl.com/794-2/",
-          "status": "no_supported_selector"
-        },
-        {
-          "url": "https://www.okamoto-diabetes-cl.com/news/",
-          "status": "no_supported_selector"
-        }
-      ]
-    },
-    {
-      "id": "national-14ee369ef77bdd",
-      "attempted": 1,
-      "failed": 0,
-      "match": false,
-      "url": null,
-      "checks": [
-        {
-          "url": "https://www.ono-c.com/diet-counseling.html",
-          "status": "no_supported_selector"
-        }
-      ]
-    },
-    {
-      "id": "national-248e417f8ed52f",
-      "attempted": 1,
-      "failed": 0,
-      "match": false,
-      "url": null,
-      "checks": [
-        {
-          "url": "https://koike-dm-clinic.com/examination/",
-          "status": "no_supported_selector"
-        }
-      ]
-    },
-    {
-      "id": "national-a36b421e9618bd",
-      "attempted": 2,
-      "failed": 0,
-      "match": false,
-      "url": null,
-      "checks": [
-        {
-          "url": "https://saya-cl.com/dm_treatment.html",
-          "status": "no_supported_selector"
-        },
-        {
-          "url": "https://saya-cl.com/obesity.html",
-          "status": "no_supported_selector"
-        }
-      ]
-    },
-    {
-      "id": "national-c1e11f0dd92e84",
-      "attempted": 1,
-      "failed": 0,
-      "match": false,
-      "url": null,
-      "checks": [
-        {
-          "url": "https://suzuhiro-clinic.com/treatment/diabetes/",
-          "status": "no_supported_selector"
-        }
-      ]
-    },
-    {
-      "id": "national-9259fda0d299a4",
-      "attempted": 6,
-      "failed": 0,
-      "match": false,
-      "url": null,
-      "checks": [
-        {
-          "url": "https://www.deguchi-cl.com/",
-          "status": "no_supported_selector"
-        },
-        {
-          "url": "https://www.deguchi-cl.com/glp-1/",
-          "status": "no_supported_selector"
-        },
-        {
-          "url": "https://www.deguchi-cl.com/mounjaro/",
-          "status": "no_supported_selector"
-        },
-        {
-          "url": "https://www.deguchi-cl.com/news/",
-          "status": "no_supported_selector"
-        },
-        {
-          "url": "https://www.deguchi-cl.com/price/",
-          "status": "no_supported_selector"
-        },
-        {
-          "url": "https://www.deguchi-cl.com/obesity/",
-          "status": "no_supported_selector"
-        }
-      ]
-    },
-    {
-      "id": "national-3604243406b5b1",
-      "attempted": 1,
-      "failed": 0,
-      "match": false,
-      "url": null,
-      "checks": [
-        {
-          "url": "https://www.higu.org/",
-          "status": "no_supported_selector"
-        }
-      ]
-    },
-    {
-      "id": "national-7ba06126b7ec87",
-      "attempted": 1,
-      "failed": 0,
-      "match": false,
-      "url": null,
-      "checks": [
-        {
-          "url": "https://metaboweb.com/awiqli/",
-          "status": "no_supported_selector"
-        }
-      ]
-    },
-    {
-      "id": "national-494c49fbcb9c15",
-      "attempted": 1,
-      "failed": 0,
-      "match": false,
-      "url": null,
-      "checks": [
-        {
-          "url": "https://www.yasuharaclinic.com/menu-2/",
-          "status": "no_supported_selector"
-        }
-      ]
-    },
-    {
-      "id": "national-9da79f3728fae0",
-      "attempted": 2,
-      "failed": 0,
-      "match": false,
-      "url": null,
-      "checks": [
-        {
-          "url": "https://www.cl-yoshida.com/",
-          "status": "no_supported_selector"
-        },
-        {
-          "url": "https://www.cl-yoshida.com/himan.html",
-          "status": "no_supported_selector"
-        }
-      ]
-    },
-    {
-      "id": "national-9658aba6d72fdf",
-      "attempted": 1,
-      "failed": 0,
-      "match": false,
-      "url": null,
-      "checks": [
-        {
-          "url": "https://www.washizuka-clinic.com/menu/medicalguide.html",
-          "status": "no_supported_selector"
-        }
-      ]
-    },
-    {
-      "id": "national-7a671971027e8d",
-      "attempted": 1,
-      "failed": 0,
-      "match": false,
-      "url": null,
-      "checks": [
-        {
-          "url": "https://www.mz-gim-clinic.com/post/4-18%E7%99%BA%E5%A3%B2-%E7%B3%96%E5%B0%BF%E7%97%85%E6%96%B0%E8%96%AC%E3%83%9E%E3%83%B3%E3%82%B8%E3%83%A3%E3%83%AD",
-          "status": "no_supported_selector"
-        }
-      ]
-    },
-    {
-      "id": "national-3c894d6357ec42",
-      "attempted": 1,
-      "failed": 0,
-      "match": false,
-      "url": null,
-      "checks": [
-        {
-          "url": "https://www.sophia-pma.jp/pages/122/",
-          "status": "no_supported_selector"
-        }
-      ]
-    },
-    {
-      "id": "national-0c209507adde9a",
-      "attempted": 1,
-      "failed": 0,
-      "match": false,
-      "url": null,
-      "checks": [
-        {
-          "url": "https://www.hujii-naikaclinic.com/news",
-          "status": "no_supported_selector"
-        }
-      ]
-    },
-    {
-      "id": "national-764e0c6528382d",
-      "attempted": 2,
-      "failed": 0,
-      "match": false,
-      "url": null,
-      "checks": [
-        {
-          "url": "https://www.mihonaika-cl.com/medical/obesity/index.html",
-          "status": "no_supported_selector"
-        },
-        {
-          "url": "https://www.mihonaika-cl.com/news/l3/Vcms3_00000051.html",
-          "status": "no_supported_selector"
-        }
-      ]
-    },
-    {
-      "id": "national-95023026452e58",
-      "attempted": 1,
-      "failed": 0,
-      "match": false,
-      "url": null,
-      "checks": [
-        {
-          "url": "https://miebeauty.jp/%E3%83%9E%E3%83%B3%E3%82%B8%E3%83%A3%E3%83%AD/",
-          "status": "no_supported_selector"
-        }
-      ]
-    },
-    {
-      "id": "national-3a809bbbaac330",
-      "attempted": 1,
-      "failed": 0,
-      "match": false,
-      "url": null,
-      "checks": [
-        {
-          "url": "https://hikarigaokaclinic.com/obesity/",
-          "status": "no_supported_selector"
-        }
-      ]
-    },
-    {
-      "id": "national-9afd648951a59e",
-      "attempted": 3,
-      "failed": 0,
-      "match": false,
-      "url": null,
-      "checks": [
-        {
-          "url": "https://www.arakakikeisei.com/",
-          "status": "no_supported_selector"
-        },
-        {
-          "url": "https://www.arakakikeisei.com/topics/glp-1%E3%83%80%E3%82%A4%E3%82%A8%E3%83%83%E3%83%88%E9%96%8B%E5%A7%8B%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6/",
-          "status": "no_supported_selector"
-        },
-        {
-          "url": "https://www.arakakikeisei.com/menu/glp1/",
-          "status": "no_supported_selector"
-        }
-      ]
-    },
-    {
-      "id": "national-3b83ecfaa42472",
-      "attempted": 1,
-      "failed": 0,
-      "match": false,
-      "url": null,
-      "checks": [
-        {
-          "url": "https://kusunokiiin.com/treatment.html",
-          "status": "no_supported_selector"
-        }
-      ]
-    },
-    {
-      "id": "national-c0c0493ffbcb1b",
-      "attempted": 1,
-      "failed": 0,
-      "match": false,
-      "url": null,
-      "checks": [
-        {
-          "url": "https://yuwakai-tsunodaiin.com/diabetes-treatment/",
-          "status": "no_supported_selector"
-        }
-      ]
-    },
-    {
-      "id": "national-5312cbe27fd893",
-      "attempted": 1,
-      "failed": 0,
-      "match": false,
-      "url": null,
-      "checks": [
-        {
-          "url": "https://www.higashiiwaseclinic.jp/contents/",
-          "status": "no_supported_selector"
-        }
-      ]
-    },
-    {
-      "id": "national-0da55ec390e008",
-      "attempted": 1,
-      "failed": 0,
-      "match": false,
-      "url": null,
-      "checks": [
-        {
-          "url": "https://www.viola-skinclinic.com/fee/",
-          "status": "no_supported_selector"
-        }
-      ]
-    },
-    {
-      "id": "national-03df9058f92b4f",
-      "attempted": 3,
-      "failed": 0,
-      "match": false,
-      "url": null,
-      "checks": [
-        {
-          "url": "https://www.ono-clinic.com/20260213/1064/mounjaro-diabetes/",
-          "status": "no_supported_selector"
-        },
-        {
-          "url": "https://www.ono-clinic.com/news/page/3/",
-          "status": "no_supported_selector"
-        },
-        {
-          "url": "https://www.ono-clinic.com/news/%E8%87%AA%E8%B2%BB%E8%A8%BA%E7%99%82%E3%83%A1%E3%83%8B%E3%83%A5%E3%83%BC%E3%81%AE%E3%81%94%E6%A1%88%E5%86%85/",
-          "status": "no_supported_selector"
-        }
-      ]
-    },
-    {
-      "id": "national-5b6886cde5e75c",
-      "attempted": 2,
-      "failed": 0,
-      "match": false,
-      "url": null,
-      "checks": [
-        {
-          "url": "https://www.nishikasaidm.com/",
-          "status": "no_supported_selector"
-        },
-        {
-          "url": "https://www.nishikasaidm.com/blog/230911glucose.html",
-          "status": "no_supported_selector"
-        }
-      ]
-    },
-    {
-      "id": "national-75ff0abcc241e1",
-      "attempted": 2,
-      "failed": 0,
-      "match": false,
-      "url": null,
-      "checks": [
-        {
-          "url": "https://www.shirokanetakanawa-naika.com/glp-1/",
-          "status": "no_supported_selector"
-        },
-        {
-          "url": "https://www.shirokanetakanawa-naika.com/news/",
-          "status": "no_supported_selector"
-        }
-      ]
-    },
-    {
-      "id": "national-e1880aa1476348",
-      "attempted": 1,
-      "failed": 0,
-      "match": false,
-      "url": null,
-      "checks": [
-        {
-          "url": "https://www.kasai-clinic.com/news/1364/",
-          "status": "no_supported_selector"
-        }
-      ]
-    },
-    {
-      "id": "national-f93f828b6a3daf",
-      "attempted": 1,
-      "failed": 0,
-      "match": false,
-      "url": null,
-      "checks": [
-        {
-          "url": "https://fujimori.sms.gr.jp/service",
-          "status": "no_supported_selector"
-        }
-      ]
-    },
-    {
-      "id": "national-34f9997f9e3559",
-      "attempted": 1,
-      "failed": 0,
-      "match": false,
-      "url": null,
-      "checks": [
-        {
-          "url": "https://setagaya-ra.com/diet.html",
-          "status": "no_supported_selector"
-        }
-      ]
-    },
-    {
-      "id": "national-4fe1fdf184c6eb",
-      "attempted": 3,
-      "failed": 0,
-      "match": false,
-      "url": null,
-      "checks": [
-        {
-          "url": "https://snow-moon-flower.jp/",
-          "status": "no_supported_selector"
-        },
-        {
-          "url": "https://snow-moon-flower.jp/mounjaro/",
-          "status": "no_supported_selector"
-        },
-        {
-          "url": "https://snow-moon-flower.jp/information/page/2/",
-          "status": "no_supported_selector"
-        }
-      ]
-    },
-    {
-      "id": "national-d894a098b6e0d2",
-      "attempted": 1,
-      "failed": 0,
-      "match": false,
-      "url": null,
-      "checks": [
-        {
-          "url": "https://tokuyama-naika.jp/menu/%E7%B3%96%E5%B0%BF%E7%97%85%E5%A4%96%E6%9D%A5/",
-          "status": "no_supported_selector"
-        }
-      ]
-    },
-    {
-      "id": "national-d4126303d22d04",
-      "attempted": 1,
-      "failed": 0,
-      "match": false,
-      "url": null,
-      "checks": [
-        {
-          "url": "https://takata-dmcl.com/",
-          "status": "no_supported_selector"
-        }
-      ]
-    },
-    {
-      "id": "national-6a0bd492fe57ea",
-      "attempted": 2,
-      "failed": 0,
-      "match": false,
-      "url": null,
-      "checks": [
-        {
-          "url": "https://hakuyukai-med.or.jp/topics/",
-          "status": "no_supported_selector"
-        },
-        {
-          "url": "https://hakuyukai-med.or.jp/topics/news53.html",
-          "status": "no_supported_selector"
-        }
-      ]
-    },
-    {
-      "id": "national-f4fb2b906c75ef",
-      "attempted": 1,
-      "failed": 0,
-      "match": false,
-      "url": null,
-      "checks": [
-        {
-          "url": "https://hakata-mc.com/news/%E8%87%AA%E8%B2%BB%E8%A8%BA%E7%99%82%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6/",
-          "status": "no_supported_selector"
-        }
-      ]
-    },
-    {
-      "id": "national-f68bd185a28bb7",
-      "attempted": 1,
-      "failed": 0,
-      "match": false,
-      "url": null,
-      "checks": [
-        {
-          "url": "https://n-medical-clinic.com/obesity.html",
-          "status": "no_supported_selector"
-        }
-      ]
-    },
-    {
-      "id": "national-8aa1d9fc9ae476",
-      "attempted": 1,
-      "failed": 0,
-      "match": false,
-      "url": null,
-      "checks": [
-        {
-          "url": "https://okudaira-miyako.com/self-pay/others",
-          "status": "no_supported_selector"
-        }
-      ]
-    },
-    {
-      "id": "national-3c3c2eefe77439",
-      "attempted": 1,
-      "failed": 0,
-      "match": false,
-      "url": null,
-      "checks": [
-        {
-          "url": "https://www.ogawa-clinic.net/medical/diabetes/",
-          "status": "no_supported_selector"
-        }
-      ]
-    },
-    {
-      "id": "national-b3b6b1a679ff22",
-      "attempted": 1,
-      "failed": 0,
-      "match": false,
-      "url": null,
-      "checks": [
-        {
-          "url": "https://ginan-heart.com/menu/menu02/",
-          "status": "no_supported_selector"
-        }
-      ]
-    },
-    {
-      "id": "national-28590a87346e48",
-      "attempted": 5,
-      "failed": 0,
-      "match": false,
-      "url": null,
-      "checks": [
-        {
-          "url": "https://okamoto-dm-clinic.com/",
-          "status": "no_supported_selector"
-        },
-        {
-          "url": "https://okamoto-dm-clinic.com/2025/04/30/%E8%82%A5%E6%BA%80%E7%97%87%E3%81%AE%E6%96%B9%EF%BC%9Aglp-1%E5%8F%97%E5%AE%B9%E4%BD%93%E4%BD%9C%E5%8B%95%E8%96%AC%EF%BC%88%E9%81%A9%E7%94%A8%E5%86%85%E3%83%BB%E4%BF%9D%E9%99%BA%E5%A4%96%E4%BD%BF/",
-          "status": "no_supported_selector"
-        },
-        {
-          "url": "https://okamoto-dm-clinic.com/2023/05/15/glp-1%E8%A3%BD%E5%89%A4%E3%81%AE%E8%87%AA%E8%B2%BB%E5%87%A6%E6%96%B9%EF%BC%88%E9%80%9A%E7%A7%B0%E3%80%8Cglp-1%E3%83%80%E3%82%A4%E3%82%A8%E3%83%83%E3%83%88%E3%80%8D%EF%BC%89%E3%81%AB%E9%96%A2%E3%81%99/",
-          "status": "no_supported_selector"
-        },
-        {
-          "url": "https://okamoto-dm-clinic.com/2024/02/01/%E8%82%A5%E6%BA%80%E7%97%87%E6%B2%BB%E7%99%82%E8%96%AC%E3%80%8C%E3%82%A6%E3%82%B4%E3%83%BC%E3%83%93%E3%80%8D%EF%BC%88glp-1%E5%8F%97%E5%AE%B9%E4%BD%93%E4%BD%9C%E5%8B%95%E8%96%AC%EF%BC%89%E3%81%AB/",
-          "status": "no_supported_selector"
-        },
-        {
-          "url": "https://okamoto-dm-clinic.com/category/information/",
-          "status": "no_supported_selector"
-        }
-      ]
-    },
-    {
-      "id": "national-ede291bdc451f9",
-      "attempted": 2,
-      "failed": 0,
-      "match": false,
-      "url": null,
-      "checks": [
-        {
-          "url": "https://www.hiramine-c.com/",
-          "status": "no_supported_selector"
-        },
-        {
-          "url": "https://www.hiramine-c.com/column/2025/1532/",
-          "status": "no_supported_selector"
-        }
-      ]
-    },
-    {
-      "id": "national-1c2c919042ce17",
-      "attempted": 2,
-      "failed": 0,
-      "match": false,
-      "url": null,
-      "checks": [
-        {
-          "url": "https://www.kamikuma-clinic.com/",
-          "status": "no_supported_selector"
-        },
-        {
-          "url": "https://www.kamikuma-clinic.com/%E8%A8%BA%E7%99%82%E5%86%85%E5%AE%B9",
-          "status": "no_supported_selector"
-        }
-      ]
-    },
-    {
-      "id": "national-b4788f8e9543a6",
-      "attempted": 4,
-      "failed": 0,
-      "match": false,
-      "url": null,
-      "checks": [
-        {
-          "url": "https://peach-clinic.com/2026/05/28/%E8%82%A5%E6%BA%80%E6%B2%BB%E7%99%82%EF%BC%88%E8%87%AA%E7%94%B1%E8%A8%BA%E7%99%82%EF%BC%89%E9%96%8B%E5%A7%8B%E3%81%97%E3%81%BE%E3%81%97%E3%81%9F%E3%80%82%E3%83%9E%E3%83%B3%E3%82%B8%E3%83%A3%E3%83%AD/",
-          "status": "no_supported_selector"
-        },
-        {
-          "url": "https://peach-clinic.com/annai/",
-          "status": "no_supported_selector"
-        },
-        {
-          "url": "https://peach-clinic.com/news/",
-          "status": "no_supported_selector"
-        },
-        {
-          "url": "https://peach-clinic.com/category/%E3%81%8A%E7%9F%A5%E3%82%89%E3%81%9B/",
-          "status": "no_supported_selector"
-        }
-      ]
-    },
-    {
-      "id": "national-00290e7da3cd99",
-      "attempted": 1,
-      "failed": 0,
-      "match": false,
-      "url": null,
-      "checks": [
-        {
-          "url": "https://www.hattori-clinic.site/news",
-          "status": "no_supported_selector"
-        }
-      ]
-    },
-    {
-      "id": "national-b4880ae2396c2d",
-      "attempted": 1,
-      "failed": 0,
-      "match": false,
-      "url": null,
-      "checks": [
-        {
-          "url": "https://shibamoto-clinic.main.jp/",
-          "status": "no_supported_selector"
-        }
-      ]
-    },
-    {
-      "id": "national-f04946b0e2c6dd",
-      "attempted": 1,
-      "failed": 0,
-      "match": false,
-      "url": null,
-      "checks": [
-        {
-          "url": "https://www.izumiiin.com/private/",
-          "status": "no_supported_selector"
-        }
-      ]
-    },
-    {
-      "id": "national-a4a1d352c28eba",
-      "attempted": 1,
-      "failed": 0,
-      "match": false,
-      "url": null,
-      "checks": [
-        {
-          "url": "https://asada-heart.com/",
-          "status": "no_supported_selector"
-        }
-      ]
-    },
-    {
-      "id": "national-68ba07dc2cef01",
-      "attempted": 1,
-      "failed": 0,
-      "match": false,
-      "url": null,
-      "checks": [
-        {
-          "url": "https://www.ebinawestdm.com/glp-1/",
-          "status": "no_supported_selector"
-        }
-      ]
-    },
-    {
-      "id": "national-dbb7cdb87a37b6",
-      "attempted": 1,
-      "failed": 0,
-      "match": false,
-      "url": null,
-      "checks": [
-        {
-          "url": "https://ohmi-sebone.com/",
-          "status": "no_supported_selector"
-        }
-      ]
-    },
-    {
-      "id": "national-c9bd6c4a05e0db",
-      "attempted": 1,
-      "failed": 0,
-      "match": false,
-      "url": null,
-      "checks": [
-        {
-          "url": "https://denentoshi-clinic.com/",
-          "status": "no_supported_selector"
-        }
-      ]
-    },
-    {
-      "id": "national-bb966ec002460e",
-      "attempted": 2,
-      "failed": 0,
-      "match": false,
-      "url": null,
-      "checks": [
-        {
-          "url": "https://www.sanreikai.com/mounjaro/",
-          "status": "no_supported_selector"
-        },
-        {
-          "url": "https://www.sanreikai.com/wegovy/",
-          "status": "no_supported_selector"
-        }
-      ]
-    },
-    {
-      "id": "national-331c73f6a177ba",
-      "attempted": 1,
-      "failed": 0,
-      "match": false,
-      "url": null,
-      "checks": [
-        {
-          "url": "https://akihisaiin.jp/obesity.html",
-          "status": "no_supported_selector"
-        }
-      ]
-    },
-    {
-      "id": "national-a067b071aa3504",
-      "attempted": 1,
-      "failed": 0,
-      "match": false,
-      "url": null,
-      "checks": [
-        {
-          "url": "https://www.k-naishikyo.com/news/",
-          "status": "no_supported_selector"
-        }
-      ]
-    },
-    {
-      "id": "national-4c9f2329181d31",
-      "attempted": 1,
-      "failed": 0,
-      "match": false,
-      "url": null,
-      "checks": [
-        {
-          "url": "https://www.omotesando-amc.jp/price/",
-          "status": "no_supported_selector"
-        }
-      ]
-    },
-    {
-      "id": "national-6f178f23752dd8",
-      "attempted": 1,
-      "failed": 0,
-      "match": false,
-      "url": null,
-      "checks": [
-        {
-          "url": "https://k-matsudaclinic.com/category/news/page/3/",
-          "status": "no_supported_selector"
-        }
-      ]
-    },
-    {
-      "id": "national-ef790698fb3f55",
-      "attempted": 1,
-      "failed": 0,
-      "match": false,
-      "url": null,
-      "checks": [
-        {
-          "url": "https://ily-bc.com/treatment/glp1_diet.php",
-          "status": "no_supported_selector"
-        }
-      ]
-    },
-    {
-      "id": "national-aeb26bc220b0e3",
-      "attempted": 9,
-      "failed": 0,
-      "match": false,
-      "url": null,
-      "checks": [
-        {
-          "url": "https://ueta-clinic.jp/",
-          "status": "no_supported_selector"
-        },
-        {
-          "url": "https://ueta-clinic.jp/news/%E9%80%B11%E5%9B%9E%E3%81%AE%E3%83%80%E3%82%A4%E3%82%A8%E3%83%83%E3%83%88%E6%B3%A8%E5%B0%84%E3%80%8C%E3%83%9E%E3%83%B3%E3%82%B8%E3%83%A3%E3%83%AD%E3%80%8D%E3%81%AE%E6%8F%90%E4%BE%9B%E3%82%92%E9%96%8B/",
-          "status": "no_supported_selector"
-        },
-        {
-          "url": "https://ueta-clinic.jp/own-expense/",
-          "status": "no_supported_selector"
-        },
-        {
-          "url": "https://ueta-clinic.jp/news/",
-          "status": "no_supported_selector"
-        },
-        {
-          "url": "https://ueta-clinic.jp/news/innaikeiji/",
-          "status": "no_supported_selector"
-        },
-        {
-          "url": "https://ueta-clinic.jp/news/%E5%B9%B4%E6%9C%AB%E5%B9%B4%E5%A7%8B%E4%BC%91%E8%A8%BA%E3%81%AE%E3%81%8A%E7%9F%A5%E3%82%89%E3%81%9B/",
-          "status": "no_supported_selector"
-        },
-        {
-          "url": "https://ueta-clinic.jp/news/%E4%BA%88%E7%B4%84%E3%81%AA%E3%81%97%E3%81%A7%E5%8F%97%E8%A8%BA%E3%81%A7%E3%81%8D%E3%81%BE%E3%81%99%E3%80%82/",
-          "status": "no_supported_selector"
-        },
-        {
-          "url": "https://ueta-clinic.jp/news/%E9%9B%BB%E8%A9%B1%E3%81%8C%E3%81%A4%E3%81%AA%E3%81%8C%E3%82%8A%E3%81%AB%E3%81%8F%E3%81%84%E6%99%82%E9%96%93%E5%B8%AF%E3%81%8C%E3%81%94%E3%81%96%E3%81%84%E3%81%BE%E3%81%99/",
-          "status": "no_supported_selector"
-        },
-        {
-          "url": "https://ueta-clinic.jp/news/%E3%82%A4%E3%83%B3%E3%83%95%E3%83%AB%E3%82%A8%E3%83%B3%E3%82%B6%E3%83%BB%E6%96%B0%E5%9E%8B%E3%82%B3%E3%83%AD%E3%83%8A%E3%83%AF%E3%82%AF%E3%83%81%E3%83%B3%E6%8E%A5%E7%A8%AE%E3%81%8C10%E6%9C%88%E3%81%8B/",
-          "status": "no_supported_selector"
-        }
-      ]
-    },
-    {
-      "id": "national-63b7c41459a0ed",
-      "attempted": 1,
-      "failed": 0,
-      "match": false,
-      "url": null,
-      "checks": [
-        {
-          "url": "https://gifu-hashimotonaika.com/",
-          "status": "no_supported_selector"
-        }
-      ]
-    },
-    {
-      "id": "national-6dbe813a6d3af7",
-      "attempted": 1,
-      "failed": 0,
-      "match": false,
-      "url": null,
-      "checks": [
-        {
-          "url": "https://www.sanko-clinic.com/obesity-treatment",
-          "status": "no_supported_selector"
-        }
-      ]
-    },
-    {
-      "id": "national-2d6276ef2e6816",
-      "attempted": 2,
-      "failed": 0,
-      "match": false,
-      "url": null,
-      "checks": [
-        {
-          "url": "https://gifu-hashimotonaika.com/index.php",
-          "status": "no_supported_selector"
-        },
-        {
-          "url": "https://gifu-hashimotonaika.com/",
-          "status": "no_supported_selector"
-        }
-      ]
-    },
-    {
-      "id": "geunal-osaka",
-      "attempted": 3,
       "failed": 0,
       "match": true,
-      "url": "https://geunal-online.vercel.app/ko",
-      "checks": [
-        {
-          "url": "https://geunal-online.vercel.app/ko",
-          "dynamic_options": [
-            "온라인 진료",
-            "클리닉 내원 (대면 진료)",
-            "신사이바시에서 내원 (대면 진료)"
-          ],
-          "dynamic_status": "verified",
-          "status": "match"
-        },
-        {
-          "url": "https://geunal-online.vercel.app/en",
-          "status": "no_supported_selector"
-        },
-        {
-          "url": "https://geunal-online.vercel.app/zh",
-          "status": "no_supported_selector"
-        }
-      ]
+      "url": "https://n2clinic-chinzanso.com/price/"
     },
     {
-      "id": "national-bc5e9e07f53917",
+      "id": "found-caad2686bd60",
+      "attempted": 1,
+      "failed": 0,
+      "match": true,
+      "url": "https://one-clinic-umeda.com/manjaro/"
+    },
+    {
+      "id": "found-4d7e144e6e1c",
+      "attempted": 2,
+      "failed": 0,
+      "match": false
+    },
+    {
+      "id": "found-f2850edf430e",
+      "attempted": 3,
+      "failed": 0,
+      "match": false
+    },
+    {
+      "id": "found-fdfc579a9859",
+      "attempted": 1,
+      "failed": 0,
+      "match": true,
+      "url": "https://minnashiawase-clinic.com/post-2418/"
+    },
+    {
+      "id": "national-c27ba29bb97ccc",
+      "attempted": 1,
+      "failed": 0,
+      "match": false
+    },
+    {
+      "id": "national-5be17fc1f1261b",
+      "attempted": 1,
+      "failed": 0,
+      "match": false
+    },
+    {
+      "id": "national-e490363854177e",
+      "attempted": 1,
+      "failed": 0,
+      "match": false
+    },
+    {
+      "id": "national-d23f85707cad67",
+      "attempted": 1,
+      "failed": 0,
+      "match": false
+    },
+    {
+      "id": "national-275d4cb7f4edbd",
       "attempted": 6,
       "failed": 0,
-      "match": false,
-      "url": null,
-      "checks": [
-        {
-          "url": "https://toru-cl.com/",
-          "status": "no_supported_selector"
-        },
-        {
-          "url": "https://toru-cl.com/blog/%E7%BE%8E%E5%AE%B9%E7%9B%AE%E7%9A%84%E3%81%A7%E8%87%AA%E8%B2%BB%E8%B3%BC%E5%85%A5%E3%81%99%E3%82%8B%E3%83%9E%E3%83%B3%E3%82%B8%E3%83%A3%E3%83%AD%E3%81%AF%E6%9C%AC%E5%BD%93%E3%81%AB%E5%AE%89%E5%85%A8",
-          "status": "no_supported_selector"
-        },
-        {
-          "url": "https://toru-cl.com/blog/%E3%80%90%E9%87%8D%E8%A6%81%E3%81%AA%E3%81%8A%E7%9F%A5%E3%82%89%E3%81%9B%E3%80%914%E6%9C%88%E3%81%8B%E3%82%89%E3%81%AE%E8%A8%BA%E7%99%82%E4%BD%93%E5%88%B6%E5%A4%89%E6%9B%B4%E3%81%AB%E3%81%A4%E3%81%8D",
-          "status": "no_supported_selector"
-        },
-        {
-          "url": "https://toru-cl.com/blog/category/%E8%82%A5%E6%BA%80%E7%97%87",
-          "status": "no_supported_selector"
-        },
-        {
-          "url": "https://toru-cl.com/%E8%82%A5%E6%BA%80%E7%97%87%E3%83%BB%E8%84%82%E8%B3%AA%E7%95%B0%E5%B8%B8%E7%97%87",
-          "status": "no_supported_selector"
-        },
-        {
-          "url": "https://toru-cl.com/blog/%E3%80%8Cglp-1%E3%83%80%E3%82%A4%E3%82%A8%E3%83%83%E3%83%88%E3%80%8D%E3%81%AF%E5%AE%89%E5%85%A8%E3%81%AA%E3%81%AE",
-          "status": "no_supported_selector"
-        }
-      ]
+      "match": false
+    },
+    {
+      "id": "national-1ea71ba8ef264a",
+      "attempted": 2,
+      "failed": 0,
+      "match": false
+    },
+    {
+      "id": "national-3187f5f21b3314",
+      "attempted": 1,
+      "failed": 0,
+      "match": false
+    },
+    {
+      "id": "national-458ac68dd87aa5",
+      "attempted": 1,
+      "failed": 0,
+      "match": false
+    },
+    {
+      "id": "national-9957655c000ff7",
+      "attempted": 1,
+      "failed": 0,
+      "match": true,
+      "url": "https://idea-clinic.jp/menu/glp-1/"
+    },
+    {
+      "id": "national-5e2f4e1d7a3873",
+      "attempted": 1,
+      "failed": 0,
+      "match": false
+    },
+    {
+      "id": "national-f061c9d66f55b9",
+      "attempted": 1,
+      "failed": 0,
+      "match": false
+    },
+    {
+      "id": "national-1ac1c3faaad58c",
+      "attempted": 13,
+      "failed": 0,
+      "match": false
+    },
+    {
+      "id": "national-761c3c2311f7ca",
+      "attempted": 1,
+      "failed": 0,
+      "match": false
+    },
+    {
+      "id": "national-df3895aade0df9",
+      "attempted": 1,
+      "failed": 0,
+      "match": false
+    },
+    {
+      "id": "national-36bda79ee58ac6",
+      "attempted": 1,
+      "failed": 0,
+      "match": false
+    },
+    {
+      "id": "national-a1017d946a32e0",
+      "attempted": 1,
+      "failed": 0,
+      "match": false
+    },
+    {
+      "id": "national-7cbdccfa47a859",
+      "attempted": 1,
+      "failed": 0,
+      "match": false
+    },
+    {
+      "id": "national-53a5a672df73f0",
+      "attempted": 1,
+      "failed": 0,
+      "match": false
+    },
+    {
+      "id": "national-254bd530dd2730",
+      "attempted": 1,
+      "failed": 0,
+      "match": false
+    },
+    {
+      "id": "national-af1c31d0f63e16",
+      "attempted": 2,
+      "failed": 0,
+      "match": false
+    },
+    {
+      "id": "national-6891ee7fe87b21",
+      "attempted": 1,
+      "failed": 0,
+      "match": false
+    },
+    {
+      "id": "national-3234d7a6f529d3",
+      "attempted": 2,
+      "failed": 0,
+      "match": false
+    },
+    {
+      "id": "national-12ebfff8fbabd4",
+      "attempted": 2,
+      "failed": 0,
+      "match": false
+    },
+    {
+      "id": "national-f7e0d8f024a046",
+      "attempted": 1,
+      "failed": 0,
+      "match": true,
+      "url": "https://www.kang-raclinic.com/contents/%E5%8C%BB%E7%99%82%E3%83%80%E3%82%A4%E3%82%A8%E3%83%83%E3%83%88/"
+    },
+    {
+      "id": "national-3186bc131d9f68",
+      "attempted": 1,
+      "failed": 0,
+      "match": false
+    },
+    {
+      "id": "national-f5318871f060bd",
+      "attempted": 2,
+      "failed": 0,
+      "match": false
+    },
+    {
+      "id": "national-9cadd35ea25e6b",
+      "attempted": 1,
+      "failed": 0,
+      "match": false
+    },
+    {
+      "id": "national-1b939ced57c788",
+      "attempted": 1,
+      "failed": 0,
+      "match": false
+    },
+    {
+      "id": "national-5a6053d592d47b",
+      "attempted": 1,
+      "failed": 0,
+      "match": false
+    },
+    {
+      "id": "national-bedf6483bd6f0a",
+      "attempted": 1,
+      "failed": 0,
+      "match": true,
+      "url": "https://suzuki-ichounaika.com/obesitytreatment/"
+    },
+    {
+      "id": "national-85c210d52d78cb",
+      "attempted": 1,
+      "failed": 0,
+      "match": false
+    },
+    {
+      "id": "national-1af5b11c2bd0c0",
+      "attempted": 1,
+      "failed": 0,
+      "match": true,
+      "url": "https://tsuneda-clinic.com/menu/mounjaro/"
+    },
+    {
+      "id": "national-4e3f5cdb5fb763",
+      "attempted": 1,
+      "failed": 0,
+      "match": false
+    },
+    {
+      "id": "national-f55ff8bfd0c5bb",
+      "attempted": 1,
+      "failed": 0,
+      "match": false
+    },
+    {
+      "id": "national-b32855a97b5d58",
+      "attempted": 1,
+      "failed": 0,
+      "match": true,
+      "url": "https://hanamizukinaika.com/private-medical-care/medical-diet/"
+    },
+    {
+      "id": "national-fe52c3b6ff1d38",
+      "attempted": 1,
+      "failed": 0,
+      "match": true,
+      "url": "https://haru-naika.jp/"
+    },
+    {
+      "id": "national-0c6be8a48b90a9",
+      "attempted": 1,
+      "failed": 0,
+      "match": false
+    },
+    {
+      "id": "national-9ae2624cbcfa5a",
+      "attempted": 1,
+      "failed": 0,
+      "match": false
+    },
+    {
+      "id": "national-18227d195d6d05",
+      "attempted": 1,
+      "failed": 0,
+      "match": false
+    },
+    {
+      "id": "national-fea7085745f9ba",
+      "attempted": 1,
+      "failed": 0,
+      "match": false
+    },
+    {
+      "id": "national-56fa9167c163e3",
+      "attempted": 1,
+      "failed": 0,
+      "match": false
+    },
+    {
+      "id": "national-31b84f9054e7a1",
+      "attempted": 1,
+      "failed": 0,
+      "match": false
+    },
+    {
+      "id": "national-595ffa2e20b9fd",
+      "attempted": 2,
+      "failed": 0,
+      "match": false
+    },
+    {
+      "id": "national-25b715304e939d",
+      "attempted": 1,
+      "failed": 0,
+      "match": false
+    },
+    {
+      "id": "national-eba267ea5d0399",
+      "attempted": 1,
+      "failed": 0,
+      "match": false
+    },
+    {
+      "id": "national-43a4e771df72e7",
+      "attempted": 1,
+      "failed": 0,
+      "match": false
+    },
+    {
+      "id": "national-a1b89d81a7ae63",
+      "attempted": 1,
+      "failed": 0,
+      "match": false
+    },
+    {
+      "id": "national-26ff4966d2d073",
+      "attempted": 1,
+      "failed": 0,
+      "match": false
+    },
+    {
+      "id": "national-7f5dac8940221d",
+      "attempted": 1,
+      "failed": 0,
+      "match": false
+    },
+    {
+      "id": "national-7dede9a9189941",
+      "attempted": 1,
+      "failed": 0,
+      "match": false
+    },
+    {
+      "id": "national-f0cb16fb246c99",
+      "attempted": 1,
+      "failed": 0,
+      "match": false
+    },
+    {
+      "id": "national-0294cf5784a9e2",
+      "attempted": 1,
+      "failed": 0,
+      "match": false
+    },
+    {
+      "id": "national-fc253e5e066a65",
+      "attempted": 7,
+      "failed": 0,
+      "match": false
+    },
+    {
+      "id": "national-dda426455b6dc0",
+      "attempted": 1,
+      "failed": 0,
+      "match": false
+    },
+    {
+      "id": "national-0b63747fb23d96",
+      "attempted": 1,
+      "failed": 0,
+      "match": false
+    },
+    {
+      "id": "national-ebb84a618afc84",
+      "attempted": 1,
+      "failed": 0,
+      "match": false
+    },
+    {
+      "id": "national-d712be5d9a63e8",
+      "attempted": 1,
+      "failed": 0,
+      "match": false
+    },
+    {
+      "id": "national-74f33a4b0baa56",
+      "attempted": 1,
+      "failed": 0,
+      "match": true,
+      "url": "https://www.h-beautyclinic.com/price"
+    },
+    {
+      "id": "national-ef6b85708ad70a",
+      "attempted": 1,
+      "failed": 0,
+      "match": false
+    },
+    {
+      "id": "national-7e7968150b394d",
+      "attempted": 1,
+      "failed": 0,
+      "match": false
+    },
+    {
+      "id": "national-22f8d511cb0698",
+      "attempted": 1,
+      "failed": 0,
+      "match": false
+    },
+    {
+      "id": "national-03ca5a39e3b0ba",
+      "attempted": 1,
+      "failed": 0,
+      "match": false
+    },
+    {
+      "id": "national-60442dd967fb96",
+      "attempted": 1,
+      "failed": 0,
+      "match": false
+    },
+    {
+      "id": "national-1b84cf5afcfdee",
+      "attempted": 1,
+      "failed": 0,
+      "match": false
+    },
+    {
+      "id": "national-8085770c5ce3e6",
+      "attempted": 1,
+      "failed": 0,
+      "match": true,
+      "url": "https://arakiiin-ota.com/menu/item289"
+    },
+    {
+      "id": "national-d91d7e33c64fc9",
+      "attempted": 1,
+      "failed": 0,
+      "match": false
+    },
+    {
+      "id": "national-f33049dcfc973a",
+      "attempted": 1,
+      "failed": 0,
+      "match": false
+    },
+    {
+      "id": "national-b5518807dc0959",
+      "attempted": 1,
+      "failed": 0,
+      "match": false
+    },
+    {
+      "id": "national-e917b56eecb543",
+      "attempted": 2,
+      "failed": 0,
+      "match": false
+    },
+    {
+      "id": "national-461028b44c57e0",
+      "attempted": 1,
+      "failed": 0,
+      "match": false
+    },
+    {
+      "id": "national-a3f5cd4a442f00",
+      "attempted": 1,
+      "failed": 0,
+      "match": false
+    },
+    {
+      "id": "national-970b589b70c86b",
+      "attempted": 2,
+      "failed": 0,
+      "match": false
+    },
+    {
+      "id": "national-650c49512eb547",
+      "attempted": 1,
+      "failed": 0,
+      "match": false
+    },
+    {
+      "id": "national-7fbdccf7b4c8b2",
+      "attempted": 5,
+      "failed": 0,
+      "match": false
+    },
+    {
+      "id": "national-dfe66da90aef8c",
+      "attempted": 1,
+      "failed": 0,
+      "match": false
+    },
+    {
+      "id": "national-94d23e393a63bc",
+      "attempted": 1,
+      "failed": 0,
+      "match": false
+    },
+    {
+      "id": "national-f4d57a35782302",
+      "attempted": 5,
+      "failed": 0,
+      "match": false
+    },
+    {
+      "id": "national-0f76c32adf787d",
+      "attempted": 1,
+      "failed": 0,
+      "match": false
+    },
+    {
+      "id": "national-59edfdc2ceeb96",
+      "attempted": 1,
+      "failed": 0,
+      "match": false
+    },
+    {
+      "id": "national-eb92bc22fda75e",
+      "attempted": 1,
+      "failed": 0,
+      "match": true,
+      "url": "https://173clinic.jp/online_diet/"
+    },
+    {
+      "id": "national-b9ee04429625b2",
+      "attempted": 2,
+      "failed": 0,
+      "match": true,
+      "url": "https://www.sakurai-clinic.info/news"
+    },
+    {
+      "id": "national-1ddc3965195671",
+      "attempted": 1,
+      "failed": 0,
+      "match": false
+    },
+    {
+      "id": "national-e3d1cfc46274a7",
+      "attempted": 1,
+      "failed": 0,
+      "match": false
+    },
+    {
+      "id": "national-ef684cece10ba3",
+      "attempted": 1,
+      "failed": 0,
+      "match": false
+    },
+    {
+      "id": "national-8b5de89a9da54e",
+      "attempted": 1,
+      "failed": 0,
+      "match": false
+    },
+    {
+      "id": "national-153af6e7b4b24d",
+      "attempted": 1,
+      "failed": 0,
+      "match": true,
+      "url": "https://www.shinbijin.jp/price/lean_figure/"
+    },
+    {
+      "id": "national-d20213a81a3004",
+      "attempted": 2,
+      "failed": 0,
+      "match": false
+    },
+    {
+      "id": "national-be07ca94b3702c",
+      "attempted": 2,
+      "failed": 0,
+      "match": false
+    },
+    {
+      "id": "national-d665509ef6ba4a",
+      "attempted": 1,
+      "failed": 0,
+      "match": false
+    },
+    {
+      "id": "national-cc01d994ce8b9f",
+      "attempted": 1,
+      "failed": 0,
+      "match": false
+    },
+    {
+      "id": "national-17da96920087d9",
+      "attempted": 1,
+      "failed": 0,
+      "match": false
+    },
+    {
+      "id": "national-e2e8dc32069bc7",
+      "attempted": 1,
+      "failed": 0,
+      "match": false
+    },
+    {
+      "id": "national-ad970e110bc633",
+      "attempted": 2,
+      "failed": 0,
+      "match": false
+    },
+    {
+      "id": "national-38d3b8b0d12ab5",
+      "attempted": 1,
+      "failed": 0,
+      "match": false
+    },
+    {
+      "id": "national-9d33a499d82ba9",
+      "attempted": 1,
+      "failed": 0,
+      "match": false
+    },
+    {
+      "id": "national-22b59222685084",
+      "attempted": 2,
+      "failed": 0,
+      "match": false
+    },
+    {
+      "id": "national-e9b96d96f37b55",
+      "attempted": 1,
+      "failed": 0,
+      "match": true,
+      "url": "https://stg.shinbashi-suimin.com/private.html"
+    },
+    {
+      "id": "national-8c73f9f803caee",
+      "attempted": 1,
+      "failed": 0,
+      "match": false
+    },
+    {
+      "id": "national-e7a0ae3e360e7d",
+      "attempted": 2,
+      "failed": 0,
+      "match": false
+    },
+    {
+      "id": "national-74496af43d6b1b",
+      "attempted": 2,
+      "failed": 0,
+      "match": false
+    },
+    {
+      "id": "national-d3a94eef4908b4",
+      "attempted": 1,
+      "failed": 0,
+      "match": false
+    },
+    {
+      "id": "national-4c4d01b55b9250",
+      "attempted": 1,
+      "failed": 0,
+      "match": false
+    },
+    {
+      "id": "national-d1a629b7ff2653",
+      "attempted": 1,
+      "failed": 0,
+      "match": false
+    },
+    {
+      "id": "national-3ea82882877d86",
+      "attempted": 1,
+      "failed": 0,
+      "match": true,
+      "url": "https://takei-iin.com/private_care/"
+    },
+    {
+      "id": "national-21e57cab8ea1c8",
+      "attempted": 1,
+      "failed": 0,
+      "match": true,
+      "url": "https://eifuku-toc.info/medical-diet.html"
+    },
+    {
+      "id": "national-8276fc80b4151e",
+      "attempted": 22,
+      "failed": 0,
+      "match": false
+    },
+    {
+      "id": "national-861eefdc202e1f",
+      "attempted": 1,
+      "failed": 0,
+      "match": false
+    },
+    {
+      "id": "national-44fa48175c90fd",
+      "attempted": 1,
+      "failed": 0,
+      "match": false
+    },
+    {
+      "id": "national-46cba98973ca0b",
+      "attempted": 1,
+      "failed": 0,
+      "match": false
+    },
+    {
+      "id": "national-72a6bcf057dfa1",
+      "attempted": 1,
+      "failed": 0,
+      "match": false
+    },
+    {
+      "id": "national-f33fa856cda466",
+      "attempted": 2,
+      "failed": 0,
+      "match": false
+    },
+    {
+      "id": "national-514e46feb1fe70",
+      "attempted": 1,
+      "failed": 0,
+      "match": false
+    },
+    {
+      "id": "national-8c97232a262d39",
+      "attempted": 1,
+      "failed": 0,
+      "match": false
+    },
+    {
+      "id": "national-d6d254b350b2f2",
+      "attempted": 1,
+      "failed": 0,
+      "match": false
+    },
+    {
+      "id": "national-8724b58a96c0ea",
+      "attempted": 2,
+      "failed": 0,
+      "match": false
+    },
+    {
+      "id": "national-6757265967c929",
+      "attempted": 1,
+      "failed": 0,
+      "match": false
+    },
+    {
+      "id": "national-867d167d6cbc98",
+      "attempted": 1,
+      "failed": 0,
+      "match": false
+    },
+    {
+      "id": "national-9b9ab0e9526234",
+      "attempted": 1,
+      "failed": 0,
+      "match": false
+    },
+    {
+      "id": "national-dac573b83d9065",
+      "attempted": 1,
+      "failed": 0,
+      "match": true,
+      "url": "https://fujisawa-biyo.com/price/price-list.html"
+    },
+    {
+      "id": "national-8f744e0ac87a1a",
+      "attempted": 1,
+      "failed": 0,
+      "match": false
+    },
+    {
+      "id": "national-06f9d245b91859",
+      "attempted": 1,
+      "failed": 0,
+      "match": false
+    },
+    {
+      "id": "national-fd494795067f0c",
+      "attempted": 2,
+      "failed": 0,
+      "match": false
+    },
+    {
+      "id": "national-e2370a4a55b038",
+      "attempted": 1,
+      "failed": 0,
+      "match": false
+    },
+    {
+      "id": "national-16886f35649457",
+      "attempted": 1,
+      "failed": 0,
+      "match": false
+    },
+    {
+      "id": "national-499b5faec753c8",
+      "attempted": 1,
+      "failed": 0,
+      "match": false
+    },
+    {
+      "id": "national-07103de40720c3",
+      "attempted": 1,
+      "failed": 0,
+      "match": false
+    },
+    {
+      "id": "national-6c3b586db912ab",
+      "attempted": 2,
+      "failed": 0,
+      "match": false
+    },
+    {
+      "id": "national-19418662f92925",
+      "attempted": 1,
+      "failed": 0,
+      "match": true,
+      "url": "https://machinoma-naika.com/medical/mounjaro.html"
+    },
+    {
+      "id": "national-27492619b42906",
+      "attempted": 1,
+      "failed": 0,
+      "match": false
+    },
+    {
+      "id": "national-72532864223b07",
+      "attempted": 1,
+      "failed": 0,
+      "match": true,
+      "url": "https://mioskin-clinic.com/fee/"
+    },
+    {
+      "id": "national-1fb4b7de6edff2",
+      "attempted": 2,
+      "failed": 0,
+      "match": false
+    },
+    {
+      "id": "national-d7374ece197502",
+      "attempted": 1,
+      "failed": 0,
+      "match": true,
+      "url": "https://sk-clinic3.com/price/"
+    },
+    {
+      "id": "national-530f9234d60426",
+      "attempted": 2,
+      "failed": 0,
+      "match": false
+    },
+    {
+      "id": "national-04e9c19c2d26cd",
+      "attempted": 5,
+      "failed": 0,
+      "match": false
+    },
+    {
+      "id": "national-db7da05398feb3",
+      "attempted": 1,
+      "failed": 0,
+      "match": true,
+      "url": "https://www.asahi-biyou.or.jp/operation/glp.html"
+    },
+    {
+      "id": "national-aafbfdecdeaff5",
+      "attempted": 2,
+      "failed": 0,
+      "match": true,
+      "url": "https://kurozumi-naika.com/info/120/"
+    },
+    {
+      "id": "national-6ee8737bb18088",
+      "attempted": 8,
+      "failed": 0,
+      "match": false
+    },
+    {
+      "id": "national-11aef30667fd69",
+      "attempted": 1,
+      "failed": 0,
+      "match": false
+    },
+    {
+      "id": "national-b01b9647df2735",
+      "attempted": 5,
+      "failed": 0,
+      "match": false
+    },
+    {
+      "id": "national-741968cf2a1954",
+      "attempted": 1,
+      "failed": 0,
+      "match": false
+    },
+    {
+      "id": "national-93a1b575e9f763",
+      "attempted": 2,
+      "failed": 0,
+      "match": false
+    },
+    {
+      "id": "national-0f7772af4a5b35",
+      "attempted": 1,
+      "failed": 0,
+      "match": false
+    },
+    {
+      "id": "national-93dca8e56e14b9",
+      "attempted": 1,
+      "failed": 0,
+      "match": false
+    },
+    {
+      "id": "national-67ad450a3f50f4",
+      "attempted": 15,
+      "failed": 0,
+      "match": false
+    },
+    {
+      "id": "national-e0f7d76cfd5f8b",
+      "attempted": 1,
+      "failed": 0,
+      "match": true,
+      "url": "https://hattori-keisei.com/uninsured/diet/"
+    },
+    {
+      "id": "national-63c49f9f462bd8",
+      "attempted": 2,
+      "failed": 0,
+      "match": false
+    },
+    {
+      "id": "national-f7e48a03088d32",
+      "attempted": 1,
+      "failed": 0,
+      "match": true,
+      "url": "https://obayashi-clinic.net/medical-diet/"
+    },
+    {
+      "id": "national-8933381447c331",
+      "attempted": 1,
+      "failed": 0,
+      "match": false
+    },
+    {
+      "id": "found-3cb817d52812",
+      "attempted": 1,
+      "failed": 0,
+      "match": true,
+      "url": "https://ryogoku-yokozuna-clinic.jp/%E3%83%A1%E3%83%87%E3%82%A3%E3%82%AB%E3%83%AB%E3%83%80%E3%82%A4%E3%82%A8%E3%83%83%E3%83%88%E3%80%8C%E3%83%9E%E3%83%B3%E3%82%B8%E3%83%A3%E3%83%AD%EF%BC%88mounjaro%EF%BC%89%E3%80%8D"
+    },
+    {
+      "id": "found-92e31deb5f1d",
+      "attempted": 1,
+      "failed": 0,
+      "match": false
+    },
+    {
+      "id": "found-a983a9ef1cac",
+      "attempted": 1,
+      "failed": 0,
+      "match": true,
+      "url": "https://fujigaoka-mcl.com/menu/self_pay/"
     }
   ],
   "recovered_clinic_ids": [
-    "geunal-osaka"
+    "found-32212bd46f31",
+    "found-3cb817d52812",
+    "found-a983a9ef1cac",
+    "found-fdfc579a9859",
+    "national-153af6e7b4b24d",
+    "national-19418662f92925",
+    "national-1af5b11c2bd0c0",
+    "national-21e57cab8ea1c8",
+    "national-3ea82882877d86",
+    "national-72532864223b07",
+    "national-74f33a4b0baa56",
+    "national-8085770c5ce3e6",
+    "national-9957655c000ff7",
+    "national-aafbfdecdeaff5",
+    "national-b32855a97b5d58",
+    "national-b9ee04429625b2",
+    "national-bedf6483bd6f0a",
+    "national-d7374ece197502",
+    "national-dac573b83d9065",
+    "national-db7da05398feb3",
+    "national-e0f7d76cfd5f8b",
+    "national-e9b96d96f37b55",
+    "national-eb92bc22fda75e",
+    "national-f7e0d8f024a046",
+    "national-f7e48a03088d32",
+    "national-fe52c3b6ff1d38"
   ],
-  "added_dose_count": 4,
-  "active_targets": 1,
-  "attempted": 1,
-  "verified": 1,
+  "added_dose_count": 89,
+  "active_targets": 27,
+  "attempted": 27,
+  "verified": 26,
   "by_dose": {
-    "2.5": 1,
-    "5": 1,
-    "7.5": 1,
-    "10": 1,
-    "12.5": 0,
-    "15": 0
+    "2.5": 26,
+    "5": 26,
+    "7.5": 19,
+    "10": 10,
+    "12.5": 4,
+    "15": 4
   },
-  "before_price_count": 985,
-  "after_price_count": 989,
+  "before_price_count": 989,
+  "after_price_count": 1078,
   "existing_prices_preserved": true,
-  "failures": {},
+  "failures": {
+    "table_format_unconfirmed": 1
+  },
   "results": [
     {
       "clinic_ids": [
-        "geunal-osaka"
+        "found-32212bd46f31"
       ],
-      "name": "그날클리닉 (GEUNAL 美容外科) · 오사카 우메다",
-      "url": "https://geunal-online.vercel.app/ko",
-      "checked_at": "2026-12-12T18:26:36+09:00",
+      "name": "N2クリニック ホテル椿山荘東京院",
+      "url": "https://n2clinic-chinzanso.com/",
+      "checked_at": "2026-12-12T18:40:55+09:00",
+      "status": "checked",
+      "page_errors": [],
+      "pages_checked": 24,
+      "navigation_truncated": true,
+      "navigation_remaining": 28,
+      "navigation_new_pages": 18,
+      "page_diagnostics": [
+        {
+          "url": "https://n2clinic-chinzanso.com/",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://n2clinic-chinzanso.com/price/",
+          "reason": "",
+          "doses": [
+            "2.5",
+            "5",
+            "7.5"
+          ],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://n2clinic-chinzanso.com/en/price/",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://n2clinic-chinzanso.com/zh/price/",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://n2clinic-chinzanso.com/en/",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://n2clinic-chinzanso.com/en/other-treatment/",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://n2clinic-chinzanso.com/zh/",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://n2clinic-chinzanso.com/zh/other-treatment/",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://n2clinic-chinzanso.com/en/news/",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://n2clinic-chinzanso.com/en/plan/",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://n2clinic-chinzanso.com/zh/news/",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://n2clinic-chinzanso.com/zh/plan/",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://n2clinic-chinzanso.com/en/access/",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://n2clinic-chinzanso.com/en/clinic/",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://n2clinic-chinzanso.com/zh/access/",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://n2clinic-chinzanso.com/zh/clinic/",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://n2clinic-chinzanso.com/en/contact/",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://n2clinic-chinzanso.com/zh/contact/",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://n2clinic-chinzanso.com/en/news/1629/",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://n2clinic-chinzanso.com/en/news/1684/",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://n2clinic-chinzanso.com/en/news/1735/",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://n2clinic-chinzanso.com/zh/news/1628/",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://n2clinic-chinzanso.com/zh/news/1683/",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://n2clinic-chinzanso.com/zh/news/1734/",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        }
+      ],
+      "price_review_code": "",
+      "price_refresh": "verified",
+      "verified_doses": [
+        "2.5",
+        "5",
+        "7.5"
+      ]
+    },
+    {
+      "clinic_ids": [
+        "found-caad2686bd60"
+      ],
+      "name": "ONE CLINIC 梅田",
+      "url": "https://one-clinic-umeda.com/",
+      "checked_at": "2026-12-12T18:40:55+09:00",
+      "status": "checked",
+      "page_errors": [
+        {
+          "url": "https://one-clinic-umeda.com/acne-treatment-dermatology/",
+          "error": "404 Client Error: Not Found for url: https://one-clinic-umeda.com/acne-treatment-dermatology/"
+        }
+      ],
+      "pages_checked": 13,
+      "navigation_truncated": false,
+      "navigation_remaining": 0,
+      "navigation_new_pages": null,
+      "page_diagnostics": [
+        {
+          "url": "https://one-clinic-umeda.com/",
+          "reason": "price_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://one-clinic-umeda.com/manjaro/",
+          "reason": "",
+          "doses": [
+            "10",
+            "12.5",
+            "2.5",
+            "5",
+            "7.5"
+          ],
+          "conflicts": [],
+          "layout_issues": [
+            "ambiguous_amount"
+          ]
+        },
+        {
+          "url": "https://one-clinic-umeda.com/price-page/",
+          "reason": "",
+          "doses": [
+            "10",
+            "12.5",
+            "2.5",
+            "5",
+            "7.5"
+          ],
+          "conflicts": [],
+          "layout_issues": [
+            "ambiguous_amount"
+          ]
+        },
+        {
+          "url": "https://one-clinic-umeda.com/medical-diet/",
+          "reason": "",
+          "doses": [
+            "10",
+            "12.5",
+            "2.5",
+            "5",
+            "7.5"
+          ],
+          "conflicts": [],
+          "layout_issues": [
+            "ambiguous_amount"
+          ]
+        },
+        {
+          "url": "https://one-clinic-umeda.com/ed-treatment/",
+          "reason": "price_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://one-clinic-umeda.com/aga-treatment-drug/",
+          "reason": "price_evidence_unresolved",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://one-clinic-umeda.com/blackhead-treatment/",
+          "reason": "price_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://one-clinic-umeda.com/hay-fever-treatment/",
+          "reason": "price_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://one-clinic-umeda.com/acne-scar-and-crater-treatment/",
+          "reason": "price_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://one-clinic-umeda.com/to-provide-safe-and-secure-treatment/",
+          "reason": "price_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://one-clinic-umeda.com/flow-of-medical-treatment-and-treatment/",
+          "reason": "price_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://one-clinic-umeda.com/treatment-for-acne-scars-and-pitted-scars/",
+          "reason": "price_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://one-clinic-umeda.com/adipose-derived-stem-cells-culture-supernatant-treatment/",
+          "reason": "price_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        }
+      ],
+      "price_review_code": "table_format_unconfirmed",
+      "price_refresh": "pending",
+      "verified_doses": []
+    },
+    {
+      "clinic_ids": [
+        "found-fdfc579a9859"
+      ],
+      "name": "みんな幸せクリニック",
+      "url": "https://minnashiawase-clinic.com/post-2418/",
+      "checked_at": "2026-12-12T18:40:55+09:00",
       "status": "checked",
       "page_errors": [],
       "pages_checked": 4,
@@ -1341,7 +1369,7 @@
       "navigation_new_pages": null,
       "page_diagnostics": [
         {
-          "url": "https://geunal-online.vercel.app/ko",
+          "url": "https://minnashiawase-clinic.com/post-2418/",
           "reason": "",
           "doses": [
             "10",
@@ -1350,30 +1378,297 @@
             "7.5"
           ],
           "conflicts": [],
-          "layout_issues": [],
-          "dynamic_options": [
-            "온라인 진료",
-            "클리닉 내원 (대면 진료)",
-            "신사이바시에서 내원 (대면 진료)"
-          ],
-          "dynamic_status": "verified"
+          "layout_issues": []
         },
         {
-          "url": "https://geunal-online.vercel.app/",
+          "url": "https://minnashiawase-clinic.com/",
           "reason": "product_not_found",
           "doses": [],
           "conflicts": [],
           "layout_issues": []
         },
         {
-          "url": "https://geunal-online.vercel.app/en",
+          "url": "https://minnashiawase-clinic.com/diet/",
           "reason": "price_not_found",
           "doses": [],
           "conflicts": [],
           "layout_issues": []
         },
         {
-          "url": "https://geunal-online.vercel.app/zh",
+          "url": "https://minnashiawase-clinic.com/guide/",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        }
+      ],
+      "price_review_code": "",
+      "price_refresh": "verified",
+      "verified_doses": [
+        "2.5",
+        "5",
+        "7.5",
+        "10"
+      ]
+    },
+    {
+      "clinic_ids": [
+        "national-9957655c000ff7"
+      ],
+      "name": "イデア美容皮膚科クリニック",
+      "url": "https://idea-clinic.jp/",
+      "checked_at": "2026-12-12T18:40:55+09:00",
+      "status": "checked",
+      "page_errors": [],
+      "pages_checked": 26,
+      "navigation_truncated": true,
+      "navigation_remaining": 84,
+      "navigation_new_pages": 1,
+      "page_diagnostics": [
+        {
+          "url": "https://idea-clinic.jp/",
+          "reason": "price_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://idea-clinic.jp/menu/glp-1/",
+          "reason": "",
+          "doses": [
+            "2.5",
+            "5",
+            "7.5"
+          ],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://idea-clinic.jp/blog/diet012/",
+          "reason": "price_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://idea-clinic.jp/blog/diet013/",
+          "reason": "price_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://idea-clinic.jp/case/diet004/",
+          "reason": "price_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://idea-clinic.jp/blog/renewal2611/",
+          "reason": "price_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://idea-clinic.jp/price/",
+          "reason": "price_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://idea-clinic.jp/price/diet/",
+          "reason": "price_evidence_unresolved",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://idea-clinic.jp/price/aga/",
+          "reason": "price_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://idea-clinic.jp/price/aka/",
+          "reason": "price_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://idea-clinic.jp/price/keana/",
+          "reason": "price_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://idea-clinic.jp/price/kogao/",
+          "reason": "price_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://idea-clinic.jp/price/shimi/",
+          "reason": "price_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://idea-clinic.jp/price/shiwa/",
+          "reason": "price_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://idea-clinic.jp/price/bihaku/",
+          "reason": "price_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://idea-clinic.jp/price/formen/",
+          "reason": "price_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://idea-clinic.jp/price/nikibi/",
+          "reason": "price_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://idea-clinic.jp/price/pierce/",
+          "reason": "price_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://idea-clinic.jp/price/seikei/",
+          "reason": "price_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://idea-clinic.jp/price/wakiga/",
+          "reason": "price_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://idea-clinic.jp/price/artmake/",
+          "reason": "price_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://idea-clinic.jp/price/datsumo/",
+          "reason": "price_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://idea-clinic.jp/price/femcare/",
+          "reason": "price_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://idea-clinic.jp/price/hadaiku/",
+          "reason": "price_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://idea-clinic.jp/price/medicine/",
+          "reason": "price_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://idea-clinic.jp/price/insurance/",
+          "reason": "price_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        }
+      ],
+      "price_review_code": "",
+      "price_refresh": "verified",
+      "verified_doses": [
+        "2.5",
+        "5",
+        "7.5"
+      ]
+    },
+    {
+      "clinic_ids": [
+        "national-f7e0d8f024a046"
+      ],
+      "name": "かんクリニック　リウマチ・整形外科",
+      "url": "https://www.kang-raclinic.com/",
+      "checked_at": "2026-12-12T18:40:55+09:00",
+      "status": "checked",
+      "page_errors": [],
+      "pages_checked": 5,
+      "navigation_truncated": false,
+      "navigation_remaining": 0,
+      "navigation_new_pages": null,
+      "page_diagnostics": [
+        {
+          "url": "https://www.kang-raclinic.com/",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://www.kang-raclinic.com/contents/%E5%8C%BB%E7%99%82%E3%83%80%E3%82%A4%E3%82%A8%E3%83%83%E3%83%88/",
+          "reason": "",
+          "doses": [
+            "10",
+            "2.5",
+            "5",
+            "7.5"
+          ],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://www.kang-raclinic.com/%E3%82%AD%E3%83%A3%E3%83%B3%E3%82%BB%E3%83%AB%E3%83%9D%E3%83%AA%E3%82%B7%E3%83%BC/",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://www.kang-raclinic.com/re-cube/%E3%82%B3%E3%83%BC%E3%82%B9-%E6%96%99%E9%87%91/",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://www.kang-raclinic.com/re-cube/re-cube%E3%81%AE%E7%B4%B9%E4%BB%8B/%E6%A0%84%E9%A4%8A%E3%82%AB%E3%82%A6%E3%82%BB%E3%83%AA%E3%83%B3%E3%82%B0/glp-1-%E3%82%AA%E3%83%97%E3%82%B7%E3%83%A7%E3%83%B3%E3%82%B3%E3%83%BC%E3%82%B9/",
           "reason": "price_not_found",
           "doses": [],
           "conflicts": [],
@@ -1387,6 +1682,2279 @@
         "5",
         "7.5",
         "10"
+      ]
+    },
+    {
+      "clinic_ids": [
+        "national-bedf6483bd6f0a"
+      ],
+      "name": "すずき内科・胃腸内科クリニック",
+      "url": "https://suzuki-ichounaika.com/",
+      "checked_at": "2026-12-12T18:40:55+09:00",
+      "status": "checked",
+      "page_errors": [],
+      "pages_checked": 3,
+      "navigation_truncated": false,
+      "navigation_remaining": 0,
+      "navigation_new_pages": null,
+      "page_diagnostics": [
+        {
+          "url": "https://suzuki-ichounaika.com/",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://suzuki-ichounaika.com/obesitytreatment/",
+          "reason": "",
+          "doses": [
+            "10",
+            "2.5",
+            "5",
+            "7.5"
+          ],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://suzuki-ichounaika.com/medical/",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        }
+      ],
+      "price_review_code": "",
+      "price_refresh": "verified",
+      "verified_doses": [
+        "2.5",
+        "5",
+        "7.5",
+        "10"
+      ]
+    },
+    {
+      "clinic_ids": [
+        "national-1af5b11c2bd0c0"
+      ],
+      "name": "つねだクリニック",
+      "url": "https://tsuneda-clinic.com/",
+      "checked_at": "2026-12-12T18:40:55+09:00",
+      "status": "checked",
+      "page_errors": [],
+      "pages_checked": 13,
+      "navigation_truncated": false,
+      "navigation_remaining": 0,
+      "navigation_new_pages": null,
+      "page_diagnostics": [
+        {
+          "url": "https://tsuneda-clinic.com/",
+          "reason": "price_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://tsuneda-clinic.com/menu/mounjaro/",
+          "reason": "",
+          "doses": [
+            "2.5",
+            "5",
+            "7.5"
+          ],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://tsuneda-clinic.com/blog/mounjaro-2/",
+          "reason": "price_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://tsuneda-clinic.com/menu/%E8%87%AA%E8%B2%BB%E8%A8%BA%E7%99%82/",
+          "reason": "price_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://tsuneda-clinic.com/blog/glp1diet/",
+          "reason": "price_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://tsuneda-clinic.com/blog/medical-weight-loss/",
+          "reason": "price_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://tsuneda-clinic.com/medical/",
+          "reason": "price_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://tsuneda-clinic.com/menu/smokingcessation/",
+          "reason": "price_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://tsuneda-clinic.com/menu/%E7%B3%96%E5%B0%BF%E7%97%85/",
+          "reason": "price_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://tsuneda-clinic.com/menu/%E4%B8%80%E8%88%AC%E5%86%85%E7%A7%91/",
+          "reason": "price_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://tsuneda-clinic.com/menu/%E4%BA%88%E9%98%B2%E6%8E%A5%E7%A8%AE%E3%83%BB%E5%90%84%E7%A8%AE%E6%A4%9C%E8%A8%BA/",
+          "reason": "price_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://tsuneda-clinic.com/menu/%E7%94%B2%E7%8A%B6%E8%85%BA%E3%83%BB%E5%86%85%E5%88%86%E6%B3%8C%E7%96%BE%E6%82%A3/",
+          "reason": "price_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://tsuneda-clinic.com/menu/%E4%BF%9D%E9%99%BA%E5%8C%BB%E7%99%82%E6%A9%9F%E9%96%A2%E3%81%AB%E3%81%8A%E3%81%91%E3%82%8B%E6%9B%B8%E9%9D%A2%E6%8E%B2%E7%A4%BA/",
+          "reason": "price_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        }
+      ],
+      "price_review_code": "",
+      "price_refresh": "verified",
+      "verified_doses": [
+        "2.5",
+        "5",
+        "7.5"
+      ]
+    },
+    {
+      "clinic_ids": [
+        "national-b32855a97b5d58"
+      ],
+      "name": "はなみずき内科・内視鏡クリニック",
+      "url": "https://hanamizukinaika.com/",
+      "checked_at": "2026-12-12T18:40:55+09:00",
+      "status": "checked",
+      "page_errors": [],
+      "pages_checked": 11,
+      "navigation_truncated": false,
+      "navigation_remaining": 0,
+      "navigation_new_pages": null,
+      "page_diagnostics": [
+        {
+          "url": "https://hanamizukinaika.com/",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://hanamizukinaika.com/private-medical-care/medical-diet/",
+          "reason": "",
+          "doses": [
+            "2.5",
+            "5"
+          ],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://hanamizukinaika.com/private-medical-care/",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://hanamizukinaika.com/medical-treatment/",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://hanamizukinaika.com/medical-treatment/endoscope/",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://hanamizukinaika.com/medical-treatment/hepatology/",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://hanamizukinaika.com/medical-treatment/colonoscopy/",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://hanamizukinaika.com/medical-treatment/health-check/",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://hanamizukinaika.com/medical-treatment/gastroendoscopy/",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://hanamizukinaika.com/medical-treatment/gastroenterology/",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://hanamizukinaika.com/medical-treatment/internal-medicine/",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        }
+      ],
+      "price_review_code": "",
+      "price_refresh": "verified",
+      "verified_doses": [
+        "2.5",
+        "5"
+      ]
+    },
+    {
+      "clinic_ids": [
+        "national-fe52c3b6ff1d38"
+      ],
+      "name": "はる内科クリニック",
+      "url": "https://haru-naika.jp/",
+      "checked_at": "2026-12-12T18:40:55+09:00",
+      "status": "checked",
+      "page_errors": [],
+      "pages_checked": 2,
+      "navigation_truncated": false,
+      "navigation_remaining": 0,
+      "navigation_new_pages": null,
+      "page_diagnostics": [
+        {
+          "url": "https://haru-naika.jp/",
+          "reason": "",
+          "doses": [
+            "10",
+            "12.5",
+            "15",
+            "2.5",
+            "5",
+            "7.5"
+          ],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://haru-naika.jp/private.html",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        }
+      ],
+      "price_review_code": "",
+      "price_refresh": "verified",
+      "verified_doses": [
+        "2.5",
+        "5",
+        "7.5",
+        "10",
+        "12.5",
+        "15"
+      ]
+    },
+    {
+      "clinic_ids": [
+        "national-74f33a4b0baa56"
+      ],
+      "name": "医療法人司美会　Ｈ　Ｂｅａｕｔｙ　Ｃｌｉｎｉｃ",
+      "url": "https://www.h-beautyclinic.com/",
+      "checked_at": "2026-12-12T18:40:55+09:00",
+      "status": "checked",
+      "page_errors": [],
+      "pages_checked": 8,
+      "navigation_truncated": false,
+      "navigation_remaining": 0,
+      "navigation_new_pages": null,
+      "page_diagnostics": [
+        {
+          "url": "https://www.h-beautyclinic.com/",
+          "reason": "price_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://www.h-beautyclinic.com/price",
+          "reason": "",
+          "doses": [
+            "2.5",
+            "5"
+          ],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://www.h-beautyclinic.com/post/%E3%80%90%E9%99%A2%E9%95%B7%E3%83%96%E3%83%AD%E3%82%B0%E3%80%91%E3%83%9E%E3%83%B3%E3%82%B8%E3%83%A3%E3%83%AD%E3%81%A7%E3%81%AE%E6%80%A5%E6%BF%80%E3%81%AA%E4%BD%93%E9%87%8D%E6%B8%9B%E5%B0%91%E3%81%AB%E6%B3%A8%E6%84%8F%EF%BC%81%E3%80%9C%E5%81%A5%E5%BA%B7%E7%9A%84%E3%81%AB%E3%80%81%E7%AD%8B%E8%82%89%E3%82%92%E5%AE%88%E3%82%8A%E3%81%AA%E3%81%8C%E3%82%89%E7%BE%8E%E3%81%97%E3%81%8F%E7%97%A9%E3%81%9B%E3%82%8B%E3%81%9F%E3%82%81%E3%81%AB%E3%80%9C",
+          "reason": "price_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://www.h-beautyclinic.com/blog/tags/%E3%83%9E%E3%83%B3%E3%82%B8%E3%83%A3%E3%83%AD",
+          "reason": "price_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://www.h-beautyclinic.com/blog/tags/glp1%E3%83%80%E3%82%A4%E3%82%A8%E3%83%83%E3%83%88",
+          "reason": "price_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://www.h-beautyclinic.com/blog/tags/%E7%AD%8B%E8%82%89%E3%82%92%E5%AE%88%E3%82%8B%E3%83%80%E3%82%A4%E3%82%A8%E3%83%83%E3%83%88",
+          "reason": "price_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://www.h-beautyclinic.com/post/%E3%80%90%E9%99%A2%E9%95%B7%E3%83%96%E3%83%AD%E3%82%B0%E3%80%91%E3%83%80%E3%82%A4%E3%82%A8%E3%83%83%E3%83%88%E4%B8%AD%E3%81%93%E3%81%9D-%E3%83%93%E3%82%BF%E3%83%9F%E3%83%B3-%E3%81%8C%E5%91%BD%E3%80%82%E3%80%9C-%E9%A3%9F%E3%81%B9%E3%81%AA%E3%81%8C%E3%82%89%E3%81%8D%E3%82%8C%E3%81%84%E3%81%AB%E3%81%AA%E3%82%8B%E3%80%81%E7%BE%8E%E8%82%8C%E7%BF%92%E6%85%A3%E3%81%AE%E3%81%A4%E3%81%8F%E3%82%8A%E6%96%B9-%E3%80%9C",
+          "reason": "price_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://www.h-beautyclinic.com/blog/tags/%E3%83%80%E3%82%A4%E3%82%A8%E3%83%83%E3%83%88",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        }
+      ],
+      "price_review_code": "",
+      "price_refresh": "verified",
+      "verified_doses": [
+        "2.5",
+        "5"
+      ]
+    },
+    {
+      "clinic_ids": [
+        "national-8085770c5ce3e6"
+      ],
+      "name": "医療法人社団　荒木医院",
+      "url": "https://arakiiin-ota.com/",
+      "checked_at": "2026-12-12T18:40:55+09:00",
+      "status": "checked",
+      "page_errors": [],
+      "pages_checked": 7,
+      "navigation_truncated": false,
+      "navigation_remaining": 0,
+      "navigation_new_pages": null,
+      "page_diagnostics": [
+        {
+          "url": "https://arakiiin-ota.com/",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://arakiiin-ota.com/menu/item289",
+          "reason": "",
+          "doses": [
+            "10",
+            "2.5",
+            "5",
+            "7.5"
+          ],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://arakiiin-ota.com/menu/page1",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://arakiiin-ota.com/menu/page2",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://arakiiin-ota.com/menu/page3",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://arakiiin-ota.com/menu/page4",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://arakiiin-ota.com/menu/page5",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        }
+      ],
+      "price_review_code": "",
+      "price_refresh": "verified",
+      "verified_doses": [
+        "2.5",
+        "5",
+        "7.5",
+        "10"
+      ]
+    },
+    {
+      "clinic_ids": [
+        "national-eb92bc22fda75e"
+      ],
+      "name": "医療法人社団ＬＳ　１７３総合内科クリニック",
+      "url": "https://173clinic.jp/",
+      "checked_at": "2026-12-12T18:40:55+09:00",
+      "status": "checked",
+      "page_errors": [],
+      "pages_checked": 21,
+      "navigation_truncated": false,
+      "navigation_remaining": 0,
+      "navigation_new_pages": null,
+      "page_diagnostics": [
+        {
+          "url": "https://173clinic.jp/",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://173clinic.jp/online_diet/",
+          "reason": "",
+          "doses": [
+            "2.5",
+            "5"
+          ],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://173clinic.jp/2026/06/01/4210/",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://173clinic.jp/2026/06/08/4212/",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://173clinic.jp/2026/06/08/4219/",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://173clinic.jp/2026/06/18/4221/",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://173clinic.jp/category/column/%E3%83%80%E3%82%A4%E3%82%A8%E3%83%83%E3%83%88/",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://173clinic.jp/treatment/",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://173clinic.jp/treatment/visit/",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://173clinic.jp/treatment/kidney/",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://173clinic.jp/treatment/nervous/",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://173clinic.jp/recruit/",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://173clinic.jp/treatment/dementia/",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://173clinic.jp/interview/",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://173clinic.jp/treatment/lifestyle/",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://173clinic.jp/treatment/no-smoking/",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://173clinic.jp/treatment/examination/",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://173clinic.jp/treatment/respiratory/",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://173clinic.jp/treatment/vaccination/",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://173clinic.jp/treatment/cardiovascular/",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://173clinic.jp/gastroenterology/",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        }
+      ],
+      "price_review_code": "",
+      "price_refresh": "verified",
+      "verified_doses": [
+        "2.5",
+        "5"
+      ]
+    },
+    {
+      "clinic_ids": [
+        "national-b9ee04429625b2"
+      ],
+      "name": "医療法人道器　さくらいクリニック",
+      "url": "https://www.sakurai-clinic.info/",
+      "checked_at": "2026-12-12T18:40:55+09:00",
+      "status": "checked",
+      "page_errors": [],
+      "pages_checked": 3,
+      "navigation_truncated": false,
+      "navigation_remaining": 0,
+      "navigation_new_pages": null,
+      "page_diagnostics": [
+        {
+          "url": "https://www.sakurai-clinic.info/",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://www.sakurai-clinic.info/news",
+          "reason": "",
+          "doses": [
+            "10",
+            "2.5",
+            "5",
+            "7.5"
+          ],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://www.sakurai-clinic.info/nonInsurance.html",
+          "reason": "price_evidence_unresolved",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        }
+      ],
+      "price_review_code": "",
+      "price_refresh": "verified",
+      "verified_doses": [
+        "2.5",
+        "5",
+        "7.5",
+        "10"
+      ]
+    },
+    {
+      "clinic_ids": [
+        "national-153af6e7b4b24d"
+      ],
+      "name": "大宮中央クリニック",
+      "url": "https://www.shinbijin.jp/",
+      "checked_at": "2026-12-12T18:40:55+09:00",
+      "status": "checked",
+      "page_errors": [],
+      "pages_checked": 26,
+      "navigation_truncated": true,
+      "navigation_remaining": 48,
+      "navigation_new_pages": 8,
+      "page_diagnostics": [
+        {
+          "url": "https://www.shinbijin.jp/",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://www.shinbijin.jp/price/lean_figure/",
+          "reason": "",
+          "doses": [
+            "2.5",
+            "5",
+            "7.5"
+          ],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://www.shinbijin.jp/menu/lean_figure/lean_figure12/",
+          "reason": "price_evidence_unresolved",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://www.shinbijin.jp/price/lean_figure/medicine/",
+          "reason": "",
+          "doses": [
+            "2.5",
+            "5",
+            "7.5"
+          ],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://www.shinbijin.jp/price/lean_figure/lean_figure02/",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://www.shinbijin.jp/price/lean_figure/lean_figure03/",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://www.shinbijin.jp/price/lean_figure/lean_figure06/",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://www.shinbijin.jp/price/lean_figure/lean_figure10/",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://www.shinbijin.jp/price/lean_figure/lean_figure11/",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://www.shinbijin.jp/wp/wp-content/themes/shinbijin/images/pdf/doui.pdf",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://www.shinbijin.jp/price/",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://www.shinbijin.jp/price/ear/",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://www.shinbijin.jp/price/eye/",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://www.shinbijin.jp/price/sag/",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://www.shinbijin.jp/price/acne/",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://www.shinbijin.jp/price/bust/",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://www.shinbijin.jp/price/hair/",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://www.shinbijin.jp/price/mole/",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://www.shinbijin.jp/price/nose/",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://www.shinbijin.jp/price/scar/",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://www.shinbijin.jp/price/laser/",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://www.shinbijin.jp/price/mouth/",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://www.shinbijin.jp/price/skins/",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://www.shinbijin.jp/price/blotch/",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://www.shinbijin.jp/price/tattoo/",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://www.shinbijin.jp/price/contours/",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        }
+      ],
+      "price_review_code": "",
+      "price_refresh": "verified",
+      "verified_doses": [
+        "2.5",
+        "5",
+        "7.5"
+      ]
+    },
+    {
+      "clinic_ids": [
+        "national-e9b96d96f37b55"
+      ],
+      "name": "新橋睡眠・内科クリニック",
+      "url": "https://stg.shinbashi-suimin.com/",
+      "checked_at": "2026-12-12T18:40:55+09:00",
+      "status": "checked",
+      "page_errors": [],
+      "pages_checked": 3,
+      "navigation_truncated": false,
+      "navigation_remaining": 0,
+      "navigation_new_pages": null,
+      "page_diagnostics": [
+        {
+          "url": "https://stg.shinbashi-suimin.com/",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://stg.shinbashi-suimin.com/private.html",
+          "reason": "",
+          "doses": [
+            "2.5",
+            "5",
+            "7.5"
+          ],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://stg.shinbashi-suimin.com/treatments.html",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        }
+      ],
+      "price_review_code": "",
+      "price_refresh": "verified",
+      "verified_doses": [
+        "2.5",
+        "5",
+        "7.5"
+      ]
+    },
+    {
+      "clinic_ids": [
+        "national-3ea82882877d86"
+      ],
+      "name": "武井医院",
+      "url": "https://takei-iin.com/",
+      "checked_at": "2026-12-12T18:40:55+09:00",
+      "status": "checked",
+      "page_errors": [
+        {
+          "url": "https://takei-iin.com/menu/child-cough/",
+          "error": "404 Client Error: Not Found for url: https://takei-iin.com/menu/child-cough/"
+        },
+        {
+          "url": "https://takei-iin.com/menu/dementia/",
+          "error": "404 Client Error: Not Found for url: https://takei-iin.com/menu/dementia/"
+        }
+      ],
+      "pages_checked": 22,
+      "navigation_truncated": false,
+      "navigation_remaining": 0,
+      "navigation_new_pages": null,
+      "page_diagnostics": [
+        {
+          "url": "https://takei-iin.com/",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://takei-iin.com/private_care/",
+          "reason": "",
+          "doses": [
+            "10",
+            "2.5",
+            "5",
+            "7.5"
+          ],
+          "conflicts": [],
+          "layout_issues": [
+            "ambiguous_amount"
+          ]
+        },
+        {
+          "url": "https://takei-iin.com/menu/ckd/",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://takei-iin.com/menu/asthma/",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://takei-iin.com/menu/allergy/",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://takei-iin.com/menu/diabetes/",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://takei-iin.com/menu/pediatrics/",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://takei-iin.com/menu/child-fever/",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://takei-iin.com/menu/vaccination/",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://takei-iin.com/menu/dyslipidemia/",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://takei-iin.com/menu/hypertension/",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://takei-iin.com/menu/covid-vaccine/",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://takei-iin.com/menu/homevisitation/",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://takei-iin.com/menu/child-sore-throat/",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://takei-iin.com/menu/internal-medicine/",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://takei-iin.com/menu/sleep-apnea-syndrome/",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://takei-iin.com/menu/infant-health-checkup/",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://takei-iin.com/menu/influenza-vaccine-2026/",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://takei-iin.com/menu/child-vomiting-diarrhea/",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://takei-iin.com/menu/%E8%AA%8D%E7%9F%A5%E7%97%87/",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://takei-iin.com/cate_menu/%E8%A8%BA%E7%99%82%E6%A1%88%E5%86%85/",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://takei-iin.com/menu/%E5%AD%90%E4%BE%9B%E3%81%AE%E5%92%B3%E3%81%A8%E9%BC%BB%E6%B0%B4/",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        }
+      ],
+      "price_review_code": "",
+      "price_refresh": "verified",
+      "verified_doses": [
+        "2.5",
+        "5",
+        "7.5",
+        "10"
+      ]
+    },
+    {
+      "clinic_ids": [
+        "national-21e57cab8ea1c8"
+      ],
+      "name": "永福おおつかクリニック",
+      "url": "https://eifuku-toc.info/",
+      "checked_at": "2026-12-12T18:40:55+09:00",
+      "status": "checked",
+      "page_errors": [],
+      "pages_checked": 2,
+      "navigation_truncated": false,
+      "navigation_remaining": 0,
+      "navigation_new_pages": null,
+      "page_diagnostics": [
+        {
+          "url": "https://eifuku-toc.info/",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://eifuku-toc.info/medical-diet.html",
+          "reason": "",
+          "doses": [
+            "10",
+            "12.5",
+            "15",
+            "2.5",
+            "5",
+            "7.5"
+          ],
+          "conflicts": [],
+          "layout_issues": []
+        }
+      ],
+      "price_review_code": "",
+      "price_refresh": "verified",
+      "verified_doses": [
+        "2.5",
+        "5",
+        "7.5",
+        "10",
+        "12.5",
+        "15"
+      ]
+    },
+    {
+      "clinic_ids": [
+        "national-dac573b83d9065"
+      ],
+      "name": "藤沢美容クリニック",
+      "url": "https://fujisawa-biyo.com/",
+      "checked_at": "2026-12-12T18:40:55+09:00",
+      "status": "checked",
+      "page_errors": [
+        {
+          "url": "https://www.fujisawa-biyo.com/prc/index.html",
+          "error": "404 Client Error: Not Found for url: https://fujisawa-biyo.com/prc/index.html"
+        }
+      ],
+      "pages_checked": 25,
+      "navigation_truncated": true,
+      "navigation_remaining": 3,
+      "navigation_new_pages": 1,
+      "page_diagnostics": [
+        {
+          "url": "https://fujisawa-biyo.com/",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://fujisawa-biyo.com/price/price-list.html",
+          "reason": "",
+          "doses": [
+            "2.5",
+            "5",
+            "7.5"
+          ],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://fujisawa-biyo.com/skinbotox/index.html",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://fujisawa-biyo.com/price/index.html",
+          "reason": "price_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://fujisawa-biyo.com/qsw/index.html",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://fujisawa-biyo.com/auge/index.html",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://fujisawa-biyo.com/eco2/index.html",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://fujisawa-biyo.com/botox/index.html",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://fujisawa-biyo.com/ulspe/index.html",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://fujisawa-biyo.com/volux/index.html",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://fujisawa-biyo.com/grande/index.html",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://fujisawa-biyo.com/milano/index.html",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://fujisawa-biyo.com/voluma/index.html",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://fujisawa-biyo.com/genesis/index.html",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://fujisawa-biyo.com/liptint/index.html",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://fujisawa-biyo.com/oligiox/index.html",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://fujisawa-biyo.com/potenza/index.html",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://fujisawa-biyo.com/spectra/index.html",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://fujisawa-biyo.com/bellapro/index.html",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://fujisawa-biyo.com/fat-burn/index.html",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://fujisawa-biyo.com/redensity/index.html",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://fujisawa-biyo.com/tattooope/index.html",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://fujisawa-biyo.com/agnes-acne/index.html",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://fujisawa-biyo.com/ultracelzi/index.html",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://fujisawa-biyo.com/bnls-ultimate/index.html",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        }
+      ],
+      "price_review_code": "",
+      "price_refresh": "verified",
+      "verified_doses": [
+        "2.5",
+        "5",
+        "7.5"
+      ]
+    },
+    {
+      "clinic_ids": [
+        "national-19418662f92925"
+      ],
+      "name": "ＣＬＩＮＩＣ　ＵＰ　大森院",
+      "url": "https://machinoma-naika.com/",
+      "checked_at": "2026-12-12T18:40:55+09:00",
+      "status": "checked",
+      "page_errors": [],
+      "pages_checked": 5,
+      "navigation_truncated": false,
+      "navigation_remaining": 0,
+      "navigation_new_pages": null,
+      "page_diagnostics": [
+        {
+          "url": "https://machinoma-naika.com/",
+          "reason": "price_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://machinoma-naika.com/medical/mounjaro.html",
+          "reason": "",
+          "doses": [
+            "2.5",
+            "5"
+          ],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://machinoma-naika.com/online-kiyaku.html",
+          "reason": "price_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://machinoma-naika.com/medical/medical10.html",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://machinoma-naika.com/pdf/privacy_tokumeikakou.pdf",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        }
+      ],
+      "price_review_code": "",
+      "price_refresh": "verified",
+      "verified_doses": [
+        "2.5",
+        "5"
+      ]
+    },
+    {
+      "clinic_ids": [
+        "national-72532864223b07"
+      ],
+      "name": "ＭＩＯ　ＳＫＩＮ　ＣＬＩＮＩＣ",
+      "url": "https://mioskin-clinic.com/fee/",
+      "checked_at": "2026-12-12T18:40:55+09:00",
+      "status": "checked",
+      "page_errors": [],
+      "pages_checked": 25,
+      "navigation_truncated": true,
+      "navigation_remaining": 1,
+      "navigation_new_pages": 1,
+      "page_diagnostics": [
+        {
+          "url": "https://mioskin-clinic.com/fee/",
+          "reason": "",
+          "doses": [
+            "2.5",
+            "5",
+            "7.5"
+          ],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://mioskin-clinic.com/",
+          "reason": "price_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://mioskin-clinic.com/treatment/glp1b/",
+          "reason": "",
+          "doses": [
+            "2.5",
+            "5",
+            "7.5"
+          ],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://mioskin-clinic.com/treatment/co2laser-2/",
+          "reason": "price_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://mioskin-clinic.com",
+          "reason": "price_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://mioskin-clinic.com/blog/2026/12/12/acne-treatment-guide/",
+          "reason": "price_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://mioskin-clinic.com/treatment/fat/",
+          "reason": "price_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://mioskin-clinic.com/treatment/drip/",
+          "reason": "price_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://mioskin-clinic.com/treatment/qyag/",
+          "reason": "price_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://mioskin-clinic.com/treatment/xerf/",
+          "reason": "price_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://mioskin-clinic.com/treatment/curejet/",
+          "reason": "price_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://mioskin-clinic.com/treatment/exosome/",
+          "reason": "price_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://mioskin-clinic.com/treatment/jalupro/",
+          "reason": "price_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://mioskin-clinic.com/treatment/rejuran/",
+          "reason": "price_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://mioskin-clinic.com/treatment/sunekos/",
+          "reason": "price_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://mioskin-clinic.com/treatment/aga-faga/",
+          "reason": "price_evidence_unresolved",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://mioskin-clinic.com/treatment/dermapen/",
+          "reason": "price_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://mioskin-clinic.com/treatment/hanafusa/",
+          "reason": "price_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://mioskin-clinic.com/treatment/juvelook/",
+          "reason": "price_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://mioskin-clinic.com/treatment/subcision/",
+          "reason": "price_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://mioskin-clinic.com/treatment/glashvista/",
+          "reason": "price_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://mioskin-clinic.com/treatment/hyaluronic/",
+          "reason": "price_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://mioskin-clinic.com/treatment/threadlift/",
+          "reason": "price_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://mioskin-clinic.com/treatment/hydragentle/",
+          "reason": "price_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://mioskin-clinic.com/treatment/isotretionin/",
+          "reason": "price_evidence_unresolved",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        }
+      ],
+      "price_review_code": "",
+      "price_refresh": "verified",
+      "verified_doses": [
+        "2.5",
+        "5",
+        "7.5"
+      ]
+    },
+    {
+      "clinic_ids": [
+        "national-d7374ece197502"
+      ],
+      "name": "ＳＫ新宿歌舞伎町美容外科・歯科",
+      "url": "https://sk-clinic3.com/",
+      "checked_at": "2026-12-12T18:40:55+09:00",
+      "status": "checked",
+      "page_errors": [],
+      "pages_checked": 20,
+      "navigation_truncated": true,
+      "navigation_remaining": 38,
+      "navigation_new_pages": 15,
+      "page_diagnostics": [
+        {
+          "url": "https://sk-clinic3.com/",
+          "reason": "price_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://sk-clinic3.com/price/",
+          "reason": "",
+          "doses": [
+            "2.5",
+            "5",
+            "7.5"
+          ],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://sk-clinic3.com/menu/785/",
+          "reason": "price_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://sk-clinic3.com/wp/wp-content/themes/sk-clinic/assets/pdf/consent_form.pdf",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://sk-clinic3.com/wp/wp-content/themes/sk-clinic/assets/pdf/introduction.pdf",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://sk-clinic3.com/diet-column/",
+          "reason": "price_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://sk-clinic3.com/price/141/",
+          "reason": "price_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://sk-clinic3.com/price/418/",
+          "reason": "price_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://sk-clinic3.com/menu/140/",
+          "reason": "price_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://sk-clinic3.com/menu/273/",
+          "reason": "price_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://sk-clinic3.com/menu/275/",
+          "reason": "price_evidence_unresolved",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://sk-clinic3.com/menu/279/",
+          "reason": "price_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://sk-clinic3.com/menu/280/",
+          "reason": "price_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://sk-clinic3.com/menu/300/",
+          "reason": "price_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://sk-clinic3.com/menu/303/",
+          "reason": "price_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://sk-clinic3.com/menu/308/",
+          "reason": "price_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://sk-clinic3.com/menu/349/",
+          "reason": "price_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://sk-clinic3.com/menu/351/",
+          "reason": "price_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://sk-clinic3.com/menu/353/",
+          "reason": "price_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://sk-clinic3.com/menu/355/",
+          "reason": "price_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        }
+      ],
+      "price_review_code": "",
+      "price_refresh": "verified",
+      "verified_doses": [
+        "2.5",
+        "5",
+        "7.5"
+      ]
+    },
+    {
+      "clinic_ids": [
+        "national-db7da05398feb3"
+      ],
+      "name": "あさひ 美容外科",
+      "url": "https://www.asahi-biyou.or.jp/",
+      "checked_at": "2026-12-12T18:40:55+09:00",
+      "status": "checked",
+      "page_errors": [],
+      "pages_checked": 6,
+      "navigation_truncated": false,
+      "navigation_remaining": 0,
+      "navigation_new_pages": null,
+      "page_diagnostics": [
+        {
+          "url": "https://www.asahi-biyou.or.jp/",
+          "reason": "price_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://www.asahi-biyou.or.jp/operation/glp.html",
+          "reason": "",
+          "doses": [
+            "2.5",
+            "5"
+          ],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://www.asahi-biyou.or.jp/price/index.html",
+          "reason": "price_evidence_unresolved",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://www.asahi-biyou.or.jp/price/payment.html",
+          "reason": "price_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://www.asahi-biyou.or.jp/chinese/index.html",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://www.asahi-biyou.or.jp/retreatment/index.html",
+          "reason": "price_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        }
+      ],
+      "price_review_code": "",
+      "price_refresh": "verified",
+      "verified_doses": [
+        "2.5",
+        "5"
+      ]
+    },
+    {
+      "clinic_ids": [
+        "national-aafbfdecdeaff5"
+      ],
+      "name": "くろずみ 内科 クリニック",
+      "url": "https://kurozumi-naika.com/",
+      "checked_at": "2026-12-12T18:40:55+09:00",
+      "status": "checked",
+      "page_errors": [],
+      "pages_checked": 5,
+      "navigation_truncated": false,
+      "navigation_remaining": 0,
+      "navigation_new_pages": null,
+      "page_diagnostics": [
+        {
+          "url": "https://kurozumi-naika.com/",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://kurozumi-naika.com/info/120/",
+          "reason": "",
+          "doses": [
+            "10",
+            "12.5",
+            "15",
+            "2.5",
+            "5",
+            "7.5"
+          ],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://kurozumi-naika.com/info/178/",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://kurozumi-naika.com/medical/",
+          "reason": "price_evidence_unresolved",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://kurozumi-naika.com/info/185/",
+          "reason": "price_evidence_unresolved",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        }
+      ],
+      "price_review_code": "",
+      "price_refresh": "verified",
+      "verified_doses": [
+        "2.5",
+        "5",
+        "7.5",
+        "10",
+        "12.5",
+        "15"
+      ]
+    },
+    {
+      "clinic_ids": [
+        "national-e0f7d76cfd5f8b"
+      ],
+      "name": "服部 形成外科・皮ふ科",
+      "url": "https://hattori-keisei.com/",
+      "checked_at": "2026-12-12T18:40:55+09:00",
+      "status": "checked",
+      "page_errors": [],
+      "pages_checked": 3,
+      "navigation_truncated": false,
+      "navigation_remaining": 0,
+      "navigation_new_pages": 0,
+      "page_diagnostics": [
+        {
+          "url": "https://hattori-keisei.com/",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://hattori-keisei.com/uninsured/diet/",
+          "reason": "",
+          "doses": [
+            "2.5",
+            "5",
+            "7.5"
+          ],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://hattori-keisei.com/price/",
+          "reason": "",
+          "doses": [
+            "2.5",
+            "5",
+            "7.5"
+          ],
+          "conflicts": [],
+          "layout_issues": []
+        }
+      ],
+      "price_review_code": "",
+      "price_refresh": "verified",
+      "verified_doses": [
+        "2.5",
+        "5",
+        "7.5"
+      ]
+    },
+    {
+      "clinic_ids": [
+        "national-f7e48a03088d32"
+      ],
+      "name": "清水新地中山 クリニック",
+      "url": "https://obayashi-clinic.net/",
+      "checked_at": "2026-12-12T18:40:55+09:00",
+      "status": "checked",
+      "page_errors": [],
+      "pages_checked": 3,
+      "navigation_truncated": false,
+      "navigation_remaining": 0,
+      "navigation_new_pages": null,
+      "page_diagnostics": [
+        {
+          "url": "https://obayashi-clinic.net/",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://obayashi-clinic.net/medical-diet/",
+          "reason": "",
+          "doses": [
+            "10",
+            "12.5",
+            "15",
+            "2.5",
+            "5",
+            "7.5"
+          ],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://obayashi-clinic.net/placenta/",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        }
+      ],
+      "price_review_code": "",
+      "price_refresh": "verified",
+      "verified_doses": [
+        "2.5",
+        "5",
+        "7.5",
+        "10",
+        "12.5",
+        "15"
+      ]
+    },
+    {
+      "clinic_ids": [
+        "found-3cb817d52812"
+      ],
+      "name": "両国横綱クリニック",
+      "url": "https://ryogoku-yokozuna-clinic.jp/",
+      "checked_at": "2026-12-12T18:40:55+09:00",
+      "status": "checked",
+      "page_errors": [],
+      "pages_checked": 9,
+      "navigation_truncated": false,
+      "navigation_remaining": 0,
+      "navigation_new_pages": null,
+      "page_diagnostics": [
+        {
+          "url": "https://ryogoku-yokozuna-clinic.jp/",
+          "reason": "price_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://ryogoku-yokozuna-clinic.jp/%E3%83%A1%E3%83%87%E3%82%A3%E3%82%AB%E3%83%AB%E3%83%80%E3%82%A4%E3%82%A8%E3%83%83%E3%83%88%E3%80%8C%E3%83%9E%E3%83%B3%E3%82%B8%E3%83%A3%E3%83%AD%EF%BC%88mounjaro%EF%BC%89%E3%80%8D",
+          "reason": "",
+          "doses": [
+            "2.5",
+            "5"
+          ],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://ryogoku-yokozuna-clinic.jp/%E3%83%9E%E3%83%B3%E3%82%B8%E3%83%A3%E3%83%AD%E3%81%A8%E3%82%BC%E3%83%83%E3%83%97%E3%83%90%E3%82%A6%E3%83%B3%E3%83%89%E3%81%AE%E9%81%95%E3%81%84",
+          "reason": "price_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://ryogoku-yokozuna-clinic.jp/%E8%87%AA%E8%B2%BB%E8%A8%BA%E7%99%82",
+          "reason": "price_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://ryogoku-yokozuna-clinic.jp/%E8%87%AA%E8%B2%BB%E8%A8%BA%E7%99%82%E3%81%AE%E3%81%94%E6%A1%88%E5%86%85",
+          "reason": "price_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://ryogoku-yokozuna-clinic.jp/%E8%8A%B1%E7%B2%89%E7%97%87%EF%BC%88%E3%82%BE%E3%83%AC%E3%82%A2%E6%B3%A8%E5%B0%84%EF%BC%89",
+          "reason": "price_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://ryogoku-yokozuna-clinic.jp/%E3%83%86%E3%82%B9%E3%83%88%E3%82%B9%E3%83%86%E3%83%AD%E3%83%B3%E6%B3%A8%E5%B0%84%EF%BC%88%E4%BF%9D%E9%99%BA%EF%BC%8F%E8%87%AA%E8%B2%BB%EF%BC%89",
+          "reason": "price_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://ryogoku-yokozuna-clinic.jp/%E3%83%A1%E3%83%87%E3%82%A3%E3%82%AB%E3%83%AB%E3%83%80%E3%82%A4%E3%82%A8%E3%83%83%E3%83%88",
+          "reason": "price_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://ryogoku-yokozuna-clinic.jp/%E5%BD%93%E9%99%A2%E3%81%AE%E7%89%B9%E5%BE%B4",
+          "reason": "price_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        }
+      ],
+      "price_review_code": "",
+      "price_refresh": "verified",
+      "verified_doses": [
+        "2.5",
+        "5"
+      ]
+    },
+    {
+      "clinic_ids": [
+        "found-a983a9ef1cac"
+      ],
+      "name": "藤が丘メンタルクリニック",
+      "url": "https://fujigaoka-mcl.com/menu/self_pay/",
+      "checked_at": "2026-12-12T18:40:55+09:00",
+      "status": "checked",
+      "page_errors": [],
+      "pages_checked": 11,
+      "navigation_truncated": false,
+      "navigation_remaining": 0,
+      "navigation_new_pages": null,
+      "page_diagnostics": [
+        {
+          "url": "https://fujigaoka-mcl.com/menu/self_pay/",
+          "reason": "",
+          "doses": [
+            "2.5",
+            "5"
+          ],
+          "conflicts": [],
+          "layout_issues": [
+            "ambiguous_amount"
+          ]
+        },
+        {
+          "url": "https://fujigaoka-mcl.com/",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://fujigaoka-mcl.com/medical/",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://fujigaoka-mcl.com/menu/gad/",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://fujigaoka-mcl.com/menu/ocd/",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://fujigaoka-mcl.com/menu/adhd/",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://fujigaoka-mcl.com/menu/bipolar/",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://fujigaoka-mcl.com/menu/insomnia/",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://fujigaoka-mcl.com/menu/depression/",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://fujigaoka-mcl.com/menu/maladjustment/",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        },
+        {
+          "url": "https://fujigaoka-mcl.com/menu/herbal-medicine/",
+          "reason": "product_not_found",
+          "doses": [],
+          "conflicts": [],
+          "layout_issues": []
+        }
+      ],
+      "price_review_code": "",
+      "price_refresh": "verified",
+      "verified_doses": [
+        "2.5",
+        "5"
       ]
     }
   ]
