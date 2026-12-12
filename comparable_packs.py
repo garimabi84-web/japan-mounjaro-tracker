@@ -168,6 +168,7 @@ def block_offers(doc,url,at):
 def comparable_offers(doc,url,at):
     yield from pack_tables(doc,url)
     yield from block_offers(doc,url,at)
+    yield from checked_units(doc,url)
 
 
 def reconcile_week_rows(doc,url,prices,proof,diag):
@@ -196,3 +197,63 @@ def reconcile_week_rows(doc,url,prices,proof,diag):
             if d in diag.get('conflicts',[]):diag['conflicts'].remove(d)
             diag.get('conflict_prices',{}).pop(d,None)
             if not diag.get('conflicts') and diag.get('reason')=='price_evidence_unresolved':diag.pop('reason')
+
+def pretax(m,n,cell,source,url):
+    raw=value(cell,n)
+    if raw:
+        note='세전 약값 · 소비세 10% 가산 추정'
+        yield dict(offer(dose(m),n,raw,source,url,note),tax='세전 가격에 소비세 10% 가산',
+                   equivalent_12=round(round(raw*1.1)*12/n))
+
+
+def checked_units(doc,url):
+    for dl in doc.select('dl'):
+        if not dl.dt or not dl.dd or not safe(dl) or bad(text(dl.find_previous(HEADINGS))):continue
+        label,details=text(dl.dt),text(dl.dd)
+        m=SINGLE.fullmatch(label)
+        if not m or text(dl)!=label+' '+details:continue
+        pair=re.fullmatch(r'1本\s*'+YEN+r'\(税抜\)\s*4本\s*'+YEN+r'\(税抜\)',details)
+        if pair and value(pair[1],1) and value(pair[2],4) and value(pair[1],1)<=value(pair[2],4)<=4*value(pair[1],1):
+            yield from pretax(m,4,pair[2],label+' | '+details[details.index('4本'):],url)
+
+    for t in doc.select('table'):
+        if t.find('table') or t.find_parent('table') or not safe(t) or t.caption:continue
+        h=t.find_previous(HEADINGS)
+        title=text(h)
+        rows=grid(t)
+        if not rows:continue
+        if re.fullmatch(r'(?:料金|価格)\(税(?:抜|別)\)',title) and rows[0] in (['用量','料金(1本あたり)'],['容量','価格(1本あたり)']):
+            section=h.find_previous(HEADINGS[:HEADINGS.index(h.name)])
+            product=text(section)
+            minimum=text(t.find_previous_sibling())
+            if not product.startswith('マンジャロ') or bad(product) or not safe(section):continue
+            if not re.fullmatch(r'※?2本単位(?:での販売(?:となります|です)?)?。?',minimum):continue
+            if not text(t.parent).startswith(title+' '+minimum+' '+text(t)+' ※マンジャロは'):continue
+            for row in rows[1:]:
+                if len(row)!=2 or not (m:=STRENGTH.fullmatch(row[0])) or not MONEY.fullmatch(row[1]):continue
+                yield from pretax(m,1,row[1],' | '.join([product,title,minimum,rows[0][1],*row]),url)
+        if not re.fullmatch(r'(?:価格|費用|料金)\((?:全て)?税込(?:価格)?\)',title):continue
+        for row in rows:
+            if len(row)!=2 or not (m:=SINGLE.fullmatch(row[0])):continue
+            # Only use a separately labelled four-pen endpoint if the annual unit price agrees.
+            pair=re.fullmatch(r'(?:1か月分){1,2}\((?:1週間に1度皮下注射 )?4本入り\) '+YEN+
+                              r'\s*[〜~]\s*12ヶ月分\((?:1週間に1度皮下注射 )?48本入り\) '+YEN,row[1])
+            if pair and value(pair[1],4) and value(pair[2],48)==12*value(pair[1],4):
+                source=' | '.join([title,row[0],row[1][:pair.end(1)]])
+                yield dict(offer(dose(m),4,value(pair[1],4),source,url,'4펜 약값 · 연간 48펜 단가 대조'),
+                           full_quote=' | '.join(row))
+
+    for p in doc.select('p'):
+        if '(マンジャロ)' not in text(p) or not safe(p) or bad(text(p.find_previous(HEADINGS))):continue
+        # A misplaced thousands separator is never used as the source amount.
+        lines=text(p).split('(マンジャロ)')
+        if len(lines)!=2 or not lines[0].endswith('GLP-1皮下注射') or bad(text(p).replace('※別途自己注射の指導料あり','')):continue
+        parts=lines[1].split('※別途自己注射の指導料あり')
+        if len(parts)<2 or parts[-1]:continue
+        for line in parts[:-1]:
+            m=re.fullmatch(STRENGTH.pattern+r'\s*1本\s*'+YEN+r'\(税込\)1か月(\d+,\d{3,4})円',line.strip(),re.I)
+            if not m:break
+            raw=value(m[2],1)
+            if raw and int(m[3].replace(',',''))==4*raw:
+                source='(マンジャロ) | '+m[0][:m.end(2)]+'(税込) | ※別途自己注射の指導料あり'
+                yield offer(dose(m),1,raw,source,url,'1펜 약값 · 주사 지도료 별도')

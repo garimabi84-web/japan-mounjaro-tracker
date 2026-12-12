@@ -162,7 +162,7 @@ def main():
         last=ROOT/'phase3_price_audit.json'
         if last.exists():
             previous=json.loads(last.read_text()).get('phase')
-            scope={'price_layouts':'packs','reviewed_packs':'terms','conditional_tariffs':'screened'}.get(previous,'layouts')
+            scope={'price_layouts':'packs','reviewed_packs':'terms','conditional_tariffs':'screened','screened_layouts':'remaining'}.get(previous,'layouts')
     if scope=='dynamic':
         from price_integrity import public_catalog
         missing=[r for r in public_catalog(cat)['clinics'] if r.get('price_review_code')=='price_not_found'
@@ -171,18 +171,21 @@ def main():
             probes=list(pool.map(missing_probe,missing))
         wanted={p['id'] for p in probes if p['match']}
         print('Screened',len(probes),'unpriced clinics, matched',len(wanted),flush=True)
-    elif scope in ('layouts','packs','terms','screened'):
+    elif scope in ('layouts','packs','terms','screened','remaining'):
         from price_integrity import public_catalog
         public=public_catalog(cat)['clinics']
         backlog=current_layout_targets(public)
         # Revisit extracted but unpublished packs first.
         pending=[r for r in public if r['id'] in backlog]
-        if scope=='screened':
+        if scope in ('screened','remaining'):
             from layout_review import load_reviews, matching_review, SCREENING
             records=load_reviews(ROOT/'data/layout_screening.csv',SCREENING)
             eligible={r['id']:item for r in pending if (item:=matching_review(r,records))}
-            contact_sources={i:x['source_url'] for i,x in eligible.items() if x['category']==SCREENING[3]}
-            pending=[r for r in pending if eligible.get(r['id'],{}).get('category') in SCREENING[:2]]
+            if scope=='remaining':
+                pending=[r for r in pending if eligible.get(r['id'],{}).get('category')==SCREENING[2]]
+            else:
+                contact_sources={i:x['source_url'] for i,x in eligible.items() if x['category']==SCREENING[3]}
+                pending=[r for r in pending if eligible.get(r['id'],{}).get('category') in SCREENING[:2]]
         if scope in ('packs','terms'):
             category='조건·변경가 확인' if scope=='terms' else '판매가·수량 후보'
             from layout_review import load_reviews, matching_review
@@ -197,6 +200,9 @@ def main():
         with ThreadPoolExecutor(max_workers=8) as pool:
             probes=list(pool.map(lambda row:probe(row,at),pending))
         wanted={p['id'] for p in probes if p['match']}
+        if scope=='remaining':
+            contact_sources={p['id']:eligible[p['id']]['source_url'] for p in probes
+                             if not p['match'] and p['attempted']>p['failed']}
         print('Screened',len(probes),'layouts, matched',len(wanted),flush=True)
     else:
         wanted=review_targets(cat)
@@ -233,7 +239,7 @@ def main():
     entries.extend(results)
     monitor.write_text('window.__PRICE_WATCH__ = '+json.dumps(dict(ran_at=at,sources=entries,summary=Counter(r['status'] for r in entries)),ensure_ascii=False)+';\n')
     recovered=sorted({i for i,d in after.keys()-baseline.keys()})
-    report=dict(ran_at=at,phase={'dynamic':'dynamic_tariffs','packs':'reviewed_packs','terms':'conditional_tariffs','screened':'screened_layouts'}.get(scope,'price_layouts'),original_targets=len(probes) or len(wanted),probes=probes,
+    report=dict(ran_at=at,phase={'dynamic':'dynamic_tariffs','packs':'reviewed_packs','terms':'conditional_tariffs','screened':'screened_layouts','remaining':'remaining_layouts'}.get(scope,'price_layouts'),original_targets=len(probes) or len(wanted),probes=probes,
                 recovered_clinic_ids=recovered,added_dose_count=len(after.keys()-baseline.keys()),
                 active_targets=len(actual),attempted=len(batch),verified=sum(bool(r['verified_doses']) for r in results),
                 by_dose={d:sum(d in r['verified_doses'] for r in results) for d in DOSES},
