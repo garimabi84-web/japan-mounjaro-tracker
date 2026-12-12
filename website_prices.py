@@ -163,4 +163,5 @@ def read_prices(html, url, at, mode='', shared=False):
             diag.setdefault('conflict_evidence',{})[d]=candidates
     if not prices and not diag.get('conflicts'):
         diag.setdefault('reason','price_evidence_unresolved' if has_dose and has_yen else 'price_not_found')
-    return prices,proof,diag
+    from price_review_rules import reconcile
+    return reconcile(prices,proof,diag,soup,at)

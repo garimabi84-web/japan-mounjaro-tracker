@@ -73,30 +73,27 @@ def probe(row):
     return dict(id=row['id'],attempted=len(links),failed=failed,match=False)
 
 
+def review_targets(cat):
+    from price_integrity import public_catalog
+    return {r['id'] for r in public_catalog(cat)['clinics']
+            if r.get('price_review_code') in ('conflict','image_price_candidate')
+            and not any(r.get('prices',{}).values())}
+
+
 def main():
     at=now()
-    original=json.loads((ROOT/'confirmed_website_price_audit.json').read_text())
-    phase1=json.loads((ROOT/'phase1_price_audit.json').read_text())
-    phase2=json.loads((ROOT/'phase2_price_audit.json').read_text())
-    wanted=targets(original,phase1,phase2)
     cat=json.loads(CATALOG.read_text())
     rows=cat['clinics']
-    # Run the full identity, route, multi-page and publication checks on matches.
-    # Probe failures never erase any prior data.
     probes=[]
-    if os.getenv('GITHUB_EVENT_NAME')=='push':
-        wanted=current_layout_targets(rows,active_only=True)
-        candidates=current_layout_targets(rows)-wanted
-        with ThreadPoolExecutor(max_workers=8) as pool:
-            probes=list(pool.map(probe,[r for r in rows if r['id'] in candidates]))
-        wanted.update(item['id'] for item in probes if item['match'] or item['failed'])
-    else:
-        wanted.update(current_layout_targets(rows))
+    wanted=review_targets(cat)
+    if os.getenv('PRICE_REVIEW_SCOPE')=='layouts':
+        wanted=current_layout_targets(rows)
     before=deepcopy(rows)
     baseline=prices(rows)
     actual=active_targets(wanted,cat)
     batch=[r for r in rows if r['id'] in actual and not any(published_price(r,d) is not None for d in DOSES)
            and not r.get('price_verified')]
+    if {r['id'] for r in batch}!=wanted:raise RuntimeError('Review target mismatch')
     print('Phase three:',len(wanted),'original targets;',len(batch),'unresolved active targets',flush=True)
     results=run(rows,batch,at)
     if Counter(r['id'] for r in batch)!=Counter(i for r in results for i in r['clinic_ids']):

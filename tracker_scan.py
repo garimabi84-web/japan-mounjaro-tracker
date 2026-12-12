@@ -270,7 +270,7 @@ def collect(row, at, shared, owners):
         previous={d['url'] for d in last.get('page_diagnostics',[]) if d.get('url')} if last.get('navigation_truncated') else set()
         remembered=[e['url'] for e in REGISTRY.get(row['id'],{}).get('price_pages',[]) if official_host(e['url'])==root]
         remembered+=sorted({e['source_url'] for e in row.get('price_evidence',{}).values()
-                            if e.get('source_url') and official_host(e['source_url'])==root})
+                            if e.get('source_type')!='공식 이미지 OCR' and e.get('source_url') and official_host(e['source_url'])==root})
         links=list(dict.fromkeys(u for u in remembered+links if u!=url))
         prior=row.get('price_source_verified_url','')
         if prior and prior!=url and official_host(prior)==root:
@@ -322,7 +322,7 @@ def collect(row, at, shared, owners):
                 errors.append({'url':link,'error':str(exc)[:140]})
         # Expand only unresolved institutions with unambiguous domain ownership.
         # Never broaden branch/route attribution or disturb previously confirmed prices.
-        expansion=not row.get('price_verified') and not shared and len(owners.get(root,set()))<=1
+        expansion=(not row.get('price_verified') or any(e.get('source_type')=='공식 이미지 OCR' for e in row.get('price_evidence',{}).values())) and not shared and len(owners.get(root,set()))<=1
         if expansion and not any(p or d.get('conflicts') for p,_,d in parsed):
             extra={}
             search_urls=set()
@@ -412,6 +412,11 @@ def collect(row, at, shared, owners):
                 except Exception as exc:
                     result['image_candidates'].append(dict(url=asset,status='error',error=str(exc)[:120]))
             result['image_candidates_truncated']=len(assets)>image_limit
+            if (not shared and not result['image_candidates_truncated'] and not errors
+                    and not any(d.get('reason')=='parser_error' for _,_,d in parsed)):
+                from price_review_rules import image_proof
+                proof=image_proof(result['image_candidates'],at)
+                prices={d:e['equivalent_12'] for d,e in proof.items()}
         # A failed unrelated link must not hide successful page diagnostics.
         # Retain all errors and classify the available official pages.
         if errors and not prices and not conflicts and len(pages)==1 and parsed[0][2].get('reason')!='parser_error':
@@ -465,7 +470,7 @@ def store_prices(row,prices,proof,conflicts,by_dose,url,at,conflict_proofs=None)
                price_review_attempted_at=at,official_price_audited_at=at,
                partial_price_verification=bool(set(old)-proof.keys() or row['price_conflicts']),
                price_source_kind='official_website',price_source_verified_url=next(
-                   (e['source_url'] for e in proof.values()),url))
+                   (e['source_url'] for e in proof.values() if e.get('source_type')!='공식 이미지 OCR'),url))
     row['price_review_code']='conflict' if row['price_conflicts'] else '' if proof else 'parse_unconfirmed'
     row['price_review_reason']=('복수의 현행 공식 가격 후보' if row['price_conflicts'] else
                                 '' if proof else '용량·판매 수량·금액을 원문에서 확인할 수 없음')

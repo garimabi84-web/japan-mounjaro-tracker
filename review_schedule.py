@@ -21,6 +21,12 @@ def history(row):
 
 def tier(row):
     collection=row.get('website_collection') or {}
+    if ((collection.get('status')=='error' and row.get('price_review_code')=='collection_unconfirmed')
+            or (collection.get('status')=='checked' and row.get('price_review_code')=='navigation_incomplete')):
+        if not any((row.get('prices') or {}).values()) and not row.get('price_conflicts'):
+            prior=history(row) or any(type(v) in (int,float) and v>0
+                                      for v in (row.get('last_checked_prices') or {}).values())
+            return 'weekly' if prior else 'archive'
     if collection.get('status')=='error' and row.get('last_unresolved_tier') in TIERS:
         previous=row['last_unresolved_tier']
         return 'weekly' if previous=='inquiry' else previous
