@@ -13,6 +13,7 @@ from pack_layouts import explicit_rows, prepare
 from price_explicit_recovery import recover_explicit
 from multilingual_pack_tables import multilingual_pack_offers, structured_offers
 from scoped_tariffs import tariff_offers
+from dynamic_tariffs import eligible, inspect_rates
 
 def table_offers(soup, url, at):
     page = clean(soup.get_text(' ', strip=True))
@@ -76,11 +77,12 @@ def table_offers(soup, url, at):
 
 def read_prices(html, url, at, mode='', shared=False):
     soup = BeautifulSoup(html,'html.parser')
+    interactive=eligible(soup)
     for hidden in soup.select('script,style,template,noscript,[hidden],[aria-hidden=true],del,s'):
         hidden.decompose()
     text=clean(soup.get_text(' ',strip=True))
     diag={}
-    if not BRAND.search(text):
+    if not BRAND.search(text) and not interactive:
         return {},{},dict(reason='product_not_found')
     has_dose=bool(DOSE.search(text))
     has_yen=bool(YEN.search(text))
@@ -120,6 +122,9 @@ def read_prices(html, url, at, mode='', shared=False):
         if not prices:
             return {},{},dict(reason='공통 페이지에서 진료 경로별 가격을 구분할 수 없음')
         return prices,proof,diag
+    if url.startswith('https://') and interactive and not (has_dose and has_yen):
+        proof=inspect_rates(html,url,BeautifulSoup(html,'html.parser'),diag)
+        if proof:return {d:e['equivalent_12'] for d,e in proof.items()},proof,diag
     prepare(soup)
     prices,proof=extract_with_evidence(str(soup),url,diag)
     extra=[]

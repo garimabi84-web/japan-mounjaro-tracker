@@ -54,7 +54,7 @@
 .pagination{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;padding:12px 16px;border-top:1px solid var(--line)}.pagination .btn:disabled{opacity:.45;cursor:default}.pagination select{max-width:120px;padding:7px;border:1px solid var(--line);border-radius:8px;background:white}.notice-entry{padding:9px 0;border-bottom:1px solid var(--line)}.notice-entry summary{cursor:pointer;overflow-wrap:anywhere}
 </style></head>
 <body><header><div class="brand"><span class="eyebrow">JAPAN · MOUNJARO · OFFICIAL + DIRECTORY</span><span class="date" id="headerscantime">최근 재검색 확인 중…</span></div><h1>일본 마운자로 12주 가격 추적기</h1><p>2.5–15mg 전체 용량 비교 · 외국인 처방 · 온라인 진료 · 일본 전국 냉장배송 · 공식 홈페이지·가격 비교 사이트에서 신규 병원 발굴</p></header>
-<main><div class="intro"><span class="pill">기준: 12펜 = 주 1회 × 12주</span><span class="pill">통화: 일본 엔(¥)</span><span class="pill">약값 중심 · 추가비용 별도 표기</span><span class="pill">미검증 후보와 공식 확인 병원을 분리 · 미확인 ≠ 불가</span><span class="pill">공식 원문이 확인된 가격만 비교</span><span class="pill">가격 미기재: 확인된 공식 가격표에 해당 용량 미기재 (실제 처방 여부 별도 확인)</span><span class="pill">가격 공개 안함: 취급 확인 · 검색한 공식 페이지에서 가격을 찾지 못함 (용량별 취급 여부 별도 확인)</span></div>
+<main><div class="intro"><span class="pill">기준: 12펜 = 주 1회 × 12주</span><span class="pill">통화: 일본 엔(¥)</span><span class="pill">약값 중심 · 추가비용 별도 표기</span><span class="pill">미검증 후보와 공식 확인 병원을 분리 · 미확인 ≠ 불가</span><span class="pill">공식 원문이 확인된 가격만 비교</span><span class="pill">가격 미기재: 확인된 공식 가격표에 해당 용량 미기재 (실제 처방 여부 별도 확인)</span><span class="pill">공개 가격 미발견: 검색한 공식 페이지에서 가격을 찾지 못함 (용량별 취급 여부 별도 확인)</span></div>
 <div class="kpis"><div class="kpi"><small>전체 병원·후보</small><strong id="metric-all">–</strong><em>건</em></div><div class="kpi"><small>관광객/외국인 명시 가능</small><strong id="metric-visitor">–</strong><em>건</em></div><div class="kpi"><small>온라인 진료 가능</small><strong id="metric-online">–</strong><em>건</em></div><div class="kpi"><small id="metric-cheapest-label">선택 용량 최저 약값</small><strong id="metric-cheapest">–</strong></div></div>
 
 <section class="section"><div class="sheader"><h2>검색 및 비교 조건</h2><button class="btn" id="resetfilters">필터 초기화</button></div><div class="filters">
@@ -213,6 +213,7 @@ function publicPriceBasis(x,d){
   if(x.price_effective_from)return x.price_effective_from+' '+(x.price_effective_scope||'적용')+' 가격';
   const ev=x.price_evidence?.[d];
   if(!(ev&&isTrustedPrice(x,d)))return '공식가';
+  if(ev.source_type==='처방 기간별 월 단가')return ev.period_label+' 처방 · 세금 포함 월 단가 × 3 · '+ev.route_labels.join(' / ');
   if(ev.review_note)return ev.review_note+' · '+ev.pens+'펜 기준 환산';
   if(ev.source_type==='3개월 계약 월액')return '공식 월액 × 3 환산';
   if(ev.pens===12)return '공식 12펜 판매가';
@@ -433,21 +434,21 @@ function latestNoticeCell(x){
 function missingDoseLabel(x,d){
  if(x.status==='paused'||x.prescribing_state==='paused'||x.identity_conflict)return '미확인';
  if(x.limited_supply_prices?.[d]?.amount>0||typeof x.last_checked_prices?.[d]==='number'||conflictInfo(x,d)||typeof websiteClaimPrice(x,d)==='number'||promotionalPrices(x,d).length||(x.official_price_references||[]).some(r=>typeof r.per_pen?.[d]==='number')||(x.price_variants||[]).some(r=>typeof r.prices?.[d]==='number'))return '미확인';
- if(x.review_state==='가격 공개 안함'&&!DS.some(k=>isTrustedPrice(x,k)))return '가격 공개 안함';
+ if(x.review_state==='공개 가격 미발견'&&!DS.some(k=>isTrustedPrice(x,k)))return '공개 가격 미발견';
  if(pendingPriceAudit(x)||x.partial_price_verification||x.official_price_audit_status!=='checked')return '미확인';
  return DS.some(k=>k!==d&&isTrustedPrice(x,k))?'가격 미기재':'미확인';
 }
 function priceSortGroup(x,d){
  if(rankingPrice(x,d)!==null)return 0;
  const label=missingDoseLabel(x,d);
- return label==='가격 미기재'?1:label==='가격 공개 안함'?2:3;
+ return label==='가격 미기재'?1:label==='공개 가격 미발견'?2:3;
 }
 function confirmedDoseText(x){
  return DS.filter(k=>isTrustedPrice(x,k)).map(k=>k+'mg').join(' / ');
 }
 function missingDoseHtml(x,d){
  const label=missingDoseLabel(x,d);
- const title=label==='가격 미기재'?'공식 가격표 기준 해당 용량 미기재 · 실제 처방 가능 여부는 별도 확인':label==='가격 공개 안함'?'마운자로 취급 확인 · 검색한 공식 페이지에서 공개 가격을 찾지 못함 · 용량별 취급 여부는 별도 확인':'';
+ const title=label==='가격 미기재'?'공식 가격표 기준 해당 용량 미기재 · 실제 처방 가능 여부는 별도 확인':label==='공개 가격 미발견'?'검색한 공식 페이지에서 공개 가격을 찾지 못함 · 용량별 취급 여부는 별도 확인':'';
  const doses=label==='가격 미기재'?confirmedDoseText(x):'';
  return '<span class="muted"'+(title?' title="'+escape(title)+'"':'')+'>'+label+'</span>'+(doses?'<div class="smalltext">확인 용량: '+escape(doses)+'</div>':'');
 }
@@ -457,7 +458,7 @@ function lastPriceHtml(x){const p=x.last_checked_prices||{};return (pendingPrice
 function officialPriceRefs(x){const refs=x.official_price_references||[];if(!refs.length)return '';return '<div class="smalltext"><b>공식 참고 가격 · 순위 제외</b>'+refs.map(r=>'<p>'+escape(r.label)+' · '+escape(r.unit)+' · '+escape(r.checked_at)+'<br>'+DS.filter(d=>typeof r.per_pen?.[d]==='number').map(d=>d+'mg '+fmt(r.per_pen[d])+' / 12펜 환산 '+fmt(r.per_pen[d]*12)).join(' · ')+'<br><a href="'+escape(r.source_url)+'" target="_blank" rel="noopener">공식 원문</a></p>').join('')+'</div>'}
 function officialRefInline(x,d){if(typeof displayPrice(x,d)==='number')return '';const r=(x.official_price_references||[])[0];return r&&typeof r.per_pen?.[d]==='number'?'<div class="smalltext">공식 참고가 '+fmt(r.per_pen[d]*12)+' (순위 제외)</div>':''}
 function priceVariants(x){const v=x.price_variants||[];if(!v.length)return '';return '<div style="margin:12px 0 0;padding:10px;background:#edf8f6;border:1px solid #cce7dd;border-radius:8px"><b>예약 경로별 12주 가격 (일반가/여행객가 구분)</b>'+v.map(p=>'<div style="margin-top:8px"><b>'+escape(p.name)+'</b><div>'+DS.filter(d=>typeof p.prices?.[d]==='number').map(d=>escape(d)+'mg '+fmt(p.prices[d])).join(' · ')+'</div>'+(p.source_url?'<a href="'+escape(p.source_url)+'" target="_blank" rel="noopener noreferrer">해당 가격 출처 ↗</a>':'')+'</div>').join('')+'</div>'}
-function priceEvidenceHtml(x){let e=x.price_evidence||{};let seen=Object.keys(e).filter(d=>typeof priceInfo(x,d).amount==='number');if(seen.length)return '<p class="smalltext"><b>원문 확인 근거 (용량 · 판매 단위 · 금액)</b></p>'+seen.map(d=>{let k=e[d];return '<p class="smalltext">'+escape(d)+'mg: 원문 '+escape(k.raw_yen)+'엔 / '+escape(k.pens)+'펜 → 12펜 '+fmt(k.equivalent_12)+(k.tax==='unknown'?' (세금 별도 확인)':'')+' · '+escape(publicPriceBasis(x,d))+' · '+escape(k.quote||'')+(typeof k.route_total_yen==='number'?' · 해당 진료 경로 총액 '+fmt(k.route_total_yen):'')+'</p>'}).join('');if(x.price_unit_reviewed_at)return '<p class="smalltext">판매 단위 별도 검증: '+escape(x.price_unit_reviewed_kind||'')+' · '+escape(x.price_unit_reviewed_at||'')+'</p>';if(x.source_pack_pens)return '<p class="smalltext">원문 '+escape(x.source_pack_pens)+'펜 단위 검수 완료</p>';if(pendingPriceAudit(x))return '<p class="smalltext">가격 재검증 보류: '+escape(x.price_review_reason||'가격 원문 단위·조건 재확인 필요')+' · 마지막 시도 '+escape(x.price_review_attempted_at||'미기록')+' · '+escape(tierNotes[managementTier(x)])+' · 가격 순위 제외</p>';return ''}
+function priceEvidenceHtml(x){let e=x.price_evidence||{};let seen=Object.keys(e).filter(d=>typeof priceInfo(x,d).amount==='number');if(seen.length)return '<p class="smalltext"><b>원문 확인 근거 (용량 · 판매 단위 · 금액)</b></p>'+seen.map(d=>{let k=e[d];return '<p class="smalltext">'+escape(d)+'mg: 원문 '+escape(k.raw_yen)+(k.source_type==='처방 기간별 월 단가'?'엔 / 월 → 3개월 ':'엔 / '+escape(k.pens)+'펜 → 12펜 ')+fmt(k.equivalent_12)+(k.tax==='unknown'?' (세금 별도 확인)':'')+' · '+escape(publicPriceBasis(x,d))+' · '+escape(k.quote||'')+(typeof k.route_total_yen==='number'?' · 해당 진료 경로 총액 '+fmt(k.route_total_yen):'')+'</p>'}).join('');if(x.price_unit_reviewed_at)return '<p class="smalltext">판매 단위 별도 검증: '+escape(x.price_unit_reviewed_kind||'')+' · '+escape(x.price_unit_reviewed_at||'')+'</p>';if(x.source_pack_pens)return '<p class="smalltext">원문 '+escape(x.source_pack_pens)+'펜 단위 검수 완료</p>';if(pendingPriceAudit(x))return '<p class="smalltext">가격 재검증 보류: '+escape(x.price_review_reason||'가격 원문 단위·조건 재확인 필요')+' · 마지막 시도 '+escape(x.price_review_attempted_at||'미기록')+' · '+escape(tierNotes[managementTier(x)])+' · 가격 순위 제외</p>';return ''}
 function priorTerm(x,field){
  const prior=x.historical_terms;
  if(!prior||x.current_conditions?.[field]||prior.values[field]===undefined||prior.values[field]!==x[field])return '';

@@ -295,7 +295,8 @@ def collect(row, at, shared, owners, review_url=None):
         home=homepage(url)
         if home!=url and home not in links:
             frontier[home]=1
-        visited={source,url}
+        # A homepage fallback did not inspect the original tariff URL.
+        visited={url} if source in remembered and url!=source else {source,url}
         navigated=0
         deferred=set()
         remembered_set=set(remembered)
@@ -375,7 +376,8 @@ def collect(row, at, shared, owners, review_url=None):
         result['navigation_new_pages']=sum(p[0] not in previous for p in pages) if previous else None
         result['page_diagnostics']=[dict(url=page[0],reason=diag.get('reason',''),doses=sorted(p),
                                         conflicts=diag.get('conflicts',[]),
-                                        layout_issues=diag.get('layout_issues',[])) for (p,_,diag),page in zip(parsed,pages)]
+                                        layout_issues=diag.get('layout_issues',[]),
+                                        **{k:diag[k] for k in ('dynamic_options','dynamic_status') if k in diag}) for (p,_,diag),page in zip(parsed,pages)]
         project_conditions(row)
         by_dose=defaultdict(dict)
         blocked=set()

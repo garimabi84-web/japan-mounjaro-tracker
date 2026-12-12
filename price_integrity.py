@@ -76,6 +76,13 @@ def trusted(c,d):
         r'(?:(?:[¥￥]|\bJPY)\s*([\d,]+)|([\d,]+)\s*(?:円|엔|[¥￥]|\bJPY\b))',fragment,re.I)
         for value in match if re.fullmatch(r'\d+|\d{1,3}(?:,\d{3})+',value)}
     if raw not in source_amounts:return False
+    if ev.get('source_type')=='처방 기간별 월 단가':
+        from dynamic_tariffs import period
+        label=ev.get('period_label','')
+        bounds=period(label)
+        return bool(n==4 and p==raw*3 and ev.get('route_labels') and bounds and bounds[0]<=3<=bounds[1]
+                    and label in quote and re.search(r'1\s*(?:개월당|[ヶかカヵ]月(?:あたり|当たり))',fragment)
+                    and re.search(r'세금\s*포함|税込',fragment) and not re.search(r'할인|割引|初回|첫달',fragment))
     # Prevent an inherited "12 pens reviewed" label from masking monthly
     # column rates (e.g. 19,600円/月 in the 3ヶ月分 column).
     monthly=bool(re.search(r'月額|毎月|月あたり|月々|[/／]\s*月',fragment))

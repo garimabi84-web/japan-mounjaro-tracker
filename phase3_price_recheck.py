@@ -75,6 +75,35 @@ def probe(row):
     return dict(id=row['id'],attempted=len(links),failed=failed,match=False)
 
 
+def missing_probe(row):
+    """Inspect every previously unpriced official product page, including alternate languages."""
+    from dynamic_tariffs import eligible, inspect_rates
+    source=website(row)
+    links=dict.fromkeys(u for p in row.get('website_collection',{}).get('page_diagnostics',[])
+                        if p.get('reason')=='price_not_found' and (u:=safe_link(source,p.get('url'))))
+    checks=[]
+    with requests.Session() as session:
+        session.headers.update({'User-Agent':UA,'Accept-Language':'ja,ko;q=0.8'})
+        for link in links:
+            check=dict(url=link)
+            checks.append(check)
+            try:
+                try:
+                    url,html,doc=fetch_page(session,link,official_host(link))
+                except requests.Timeout:
+                    url,html,doc=fetch_page(session,link,official_host(link))
+                if not eligible(doc):
+                    check['status']='no_supported_selector'
+                    continue
+                evidence=inspect_rates(html,url,doc,check)
+                check['status']='match' if evidence else 'unconfirmed'
+            except (requests.RequestException,ValueError) as exc:
+                check.update(status='error',error=str(exc)[:140])
+    matches=[c['url'] for c in checks if c['status']=='match']
+    return dict(id=row['id'],attempted=len(checks),failed=sum(c['status']=='error' for c in checks),
+                match=bool(matches),url=next(iter(matches),None),checks=checks)
+
+
 def review_targets(cat):
     from price_integrity import public_catalog
     return {r['id'] for r in public_catalog(cat)['clinics']
@@ -87,7 +116,16 @@ def main():
     cat=json.loads(CATALOG.read_text())
     rows=cat['clinics']
     probes=[]
-    if os.getenv('PRICE_REVIEW_SCOPE','layouts')=='layouts':
+    scope=os.getenv('PRICE_REVIEW_SCOPE','dynamic')
+    if scope=='dynamic':
+        from price_integrity import public_catalog
+        missing=[r for r in public_catalog(cat)['clinics'] if r.get('price_review_code')=='price_not_found'
+                 and not any(r.get('prices',{}).values()) and not r.get('price_verified')]
+        with ThreadPoolExecutor(max_workers=8) as pool:
+            probes=list(pool.map(missing_probe,missing))
+        wanted={p['id'] for p in probes if p['match']}
+        print('Screened',len(probes),'unpriced clinics, matched',len(wanted),flush=True)
+    elif scope=='layouts':
         from price_integrity import public_catalog
         public=public_catalog(cat)['clinics']
         backlog=current_layout_targets(public)
@@ -123,7 +161,7 @@ def main():
     entries.extend(results)
     monitor.write_text('window.__PRICE_WATCH__ = '+json.dumps(dict(ran_at=at,sources=entries,summary=Counter(r['status'] for r in entries)),ensure_ascii=False)+';\n')
     recovered=sorted({i for i,d in after.keys()-baseline.keys()})
-    report=dict(ran_at=at,phase='price_layouts',original_targets=len(probes) or len(wanted),probes=probes,
+    report=dict(ran_at=at,phase='dynamic_tariffs' if scope=='dynamic' else 'price_layouts',original_targets=len(probes) or len(wanted),probes=probes,
                 recovered_clinic_ids=recovered,added_dose_count=len(after.keys()-baseline.keys()),
                 active_targets=len(actual),attempted=len(batch),verified=sum(bool(r['verified_doses']) for r in results),
                 by_dose={d:sum(d in r['verified_doses'] for r in results) for d in DOSES},
