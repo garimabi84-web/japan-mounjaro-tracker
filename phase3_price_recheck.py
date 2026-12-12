@@ -4,7 +4,11 @@ import os
 from collections import Counter
 from copy import deepcopy
 from price_integrity import DOSES, published_price
-from tracker_scan import CATALOG, ROOT, now, run, save
+from concurrent.futures import ThreadPoolExecutor
+import requests
+from official_navigation import safe_link
+from multilingual_pack_tables import structured_offers
+from tracker_scan import CATALOG, ROOT, now, run, save, fetch_page, website, official_host, UA
 
 LAYOUT_CODES={'table_format_unconfirmed','conflict','unresolved','price_evidence_unresolved'}
 
@@ -39,6 +43,36 @@ def current_layout_targets(rows, active_only=False):
             and (not active_only or r.get('status')=='active')
             and not r.get('price_conflicts') and not r.get('price_verified')}
 
+def candidate_sources(row):
+    """Reuse already checked official URLs only. The probe cannot publish a price."""
+    source=website(row)
+    if not source or row.get('identity_conflict'):
+        return []
+    links=[]
+    for diag in row.get('website_collection',{}).get('page_diagnostics',[]):
+        if diag.get('reason') in ('product_not_found','price_not_found'):
+            continue
+        link=safe_link(source,diag.get('url'))
+        if link and link not in links:
+            links.append(link)
+    return links
+
+
+def probe(row):
+    links=candidate_sources(row)
+    failed=0
+    with requests.Session() as session:
+        session.headers.update({'User-Agent':UA,'Accept-Language':'ja,ko;q=0.8'})
+        for i,link in enumerate(links,1):
+            try:
+                url,_,doc=fetch_page(session,link,official_host(link))
+                if next(structured_offers(doc,url,{}),None):
+                    return dict(id=row['id'],attempted=i,failed=failed,match=True)
+            except (requests.RequestException,ValueError):
+                failed+=1
+    return dict(id=row['id'],attempted=len(links),failed=failed,match=False)
+
+
 def main():
     at=now()
     original=json.loads((ROOT/'confirmed_website_price_audit.json').read_text())
@@ -47,10 +81,15 @@ def main():
     wanted=targets(original,phase1,phase2)
     cat=json.loads(CATALOG.read_text())
     rows=cat['clinics']
-    # On layout changes, recheck the still-unpriced active rows first. Scheduled scans
-    # still cover every candidate. Manual layout runs include the legacy backlog.
+    # Run the full identity, route, multi-page and publication checks on matches.
+    # Probe failures never erase any prior data.
+    probes=[]
     if os.getenv('GITHUB_EVENT_NAME')=='push':
         wanted=current_layout_targets(rows,active_only=True)
+        candidates=current_layout_targets(rows)-wanted
+        with ThreadPoolExecutor(max_workers=8) as pool:
+            probes=list(pool.map(probe,[r for r in rows if r['id'] in candidates]))
+        wanted.update(item['id'] for item in probes if item['match'] or item['failed'])
     else:
         wanted.update(current_layout_targets(rows))
     before=deepcopy(rows)
@@ -78,7 +117,7 @@ def main():
     entries.extend(results)
     monitor.write_text('window.__PRICE_WATCH__ = '+json.dumps(dict(ran_at=at,sources=entries,summary=Counter(r['status'] for r in entries)),ensure_ascii=False)+';\n')
     recovered=sorted({i for i,d in after.keys()-baseline.keys()})
-    report=dict(ran_at=at,phase='price_layouts',original_targets=len(wanted),
+    report=dict(ran_at=at,phase='price_layouts',original_targets=len(wanted),probes=probes,
                 recovered_clinic_ids=recovered,added_dose_count=len(after.keys()-baseline.keys()),
                 active_targets=len(actual),attempted=len(batch),verified=sum(bool(r['verified_doses']) for r in results),
                 by_dose={d:sum(d in r['verified_doses'] for r in results) for d in DOSES},
@@ -87,7 +126,7 @@ def main():
                     for r in results if not r['verified_doses'])),results=results)
     save(CATALOG,cat)
     save(ROOT/'phase3_price_audit.json',report)
-    print({k:v for k,v in report.items() if k!='results'},flush=True)
+    print({k:v for k,v in report.items() if k not in ('results','probes')},flush=True)
 
 if __name__=='__main__':
     main()

@@ -143,31 +143,6 @@ def shipping_breakdown(html,url):
     return prices,proof,effective
 
 
-def branded_pack_rows(html,url):
-    """Explicit Korean in-clinic 4-pen rows; do not mix online plans or fees."""
-    soup=BeautifulSoup(html,'html.parser')
-    candidates=[]
-    for table in soup.select('table'):
-        text=unicodedata.normalize('NFKC',' '.join(table.stripped_strings))
-        if not re.search(r'VAT\s*포함|税込',text,re.I):continue
-        prices={};proof={}
-        for tr in table.select('tr'):
-            cells=[unicodedata.normalize('NFKC',' '.join(cell.stripped_strings)).strip() for cell in tr.find_all(['td','th'],recursive=False)]
-            if len(cells)!=2:continue
-            m=re.fullmatch(r'마운자로\s*(2\.5|5|7\.5|10|12\.5|15)\s*mg\s*4\s*펜\s*\(\s*1\s*개월분\s*\)',cells[0],re.I)
-            if not m:continue
-            v=re.fullmatch(r'([\d,]+)\s*(?:円|엔)',cells[1])
-            if not v:return None
-            d=m[1];p=int(v[1].replace(',',''))
-            if d in prices or p<=0:return None
-            prices[d]=3*p
-            proof[d]={'dose':d,'raw_yen':p,'pens':4,'equivalent_12':3*p,'quote':' | '.join(cells),'source_url':url,'source_type':'4펜(1개월분)','unit_label':'4펜 약값','method':'공식 한국어 원내 처방표 × 3','tax':'VAT 포함'}
-        if prices:candidates.append((prices,proof))
-    if len(candidates)!=1:return None
-    prices,proof=candidates[0]
-    return prices,proof
-
-
 def column_price_tables(html,url):
     """Verify explicit product-specific columns or dosage-specific package totals."""
     from price_engine_v2 import norm
@@ -181,25 +156,36 @@ def column_price_tables(html,url):
         rows=[[clean(c.get_text(' ',strip=True)) for c in tr.find_all(['th','td'],recursive=False)] for tr in table.select('tr')]
         rows=[r for r in rows if r]
         if not rows:continue
-        if rows[0]==['プラン','本数','総額(税込)','1ヶ月あたり(税込)']:
+        # Assign roles by heading, then independently check duration, quantity,
+        # pack total and the monthly reference. A second matching column is ambiguous.
+        def column(pattern):
+            hits=[j for j,h in enumerate(rows[0]) if re.fullmatch(pattern,h,re.I)]
+            return hits[0] if len(hits)==1 else None
+        total=column(r'(?:総額|合計(?:金額)?|총액|total)\((?:税込|세금포함|taxincluded)\)')
+        rate=column(r'(?:1[ヶかヵ]?月あたり|月額|月単価|월액|monthly)\((?:税込|세금포함|taxincluded)\)')
+        packs=column(r'本数|数量|個数|수량|펜수|pens?')
+        term=column(r'プラン|期間|処方期間|기간|플랜|plan|duration')
+        if None not in (total,rate,packs,term) and len(rows[0])==4:
             section=table.find_previous('h2')
             heading=table.find_previous('h3')
             if not section or not heading:continue
-            container=section.parent
-            if not BRAND.search(clean(container.get_text(' ',strip=True))) and not any(re.search(r'mounjaro|manjaro',img.get('src','')+' '+img.get('alt',''),re.I) for img in (table.parent.parent or table.parent).select('img')):continue
-            d=re.fullmatch(r'(2\.5|5|7\.5|10|12\.5|15)mg',clean(heading.get_text()))
+            scope=clean(section.parent.get_text(' ',strip=True))
+            if OTHER.search(scope):continue
+            if not BRAND.search(scope) and not any(re.search(r'mounjaro|manjaro',img.get('src','')+' '+img.get('alt',''),re.I) for img in (table.parent.parent or table.parent).select('img')):continue
+            name=clean(heading.get_text())
+            d=dose(name)
             if not d:continue
-            h=rows[0]
-            if h!=['プラン','本数','総額(税込)','1ヶ月あたり(税込)']:continue
             for r in rows[1:]:
-                if len(r)!=4 or r[:2]!=['3ヶ月分','12本']:continue
-                m=re.fullmatch(r'([\d,]+)円',r[2]);month=re.fullmatch(r'([\d,]+)円/月',r[3])
-                if m and month:
-                    p=int(m[1].replace(',',''));v=int(month[1].replace(',',''))
-                    if abs(p/3-v)<=1:add(d[1],p,f'{d[1]}mg | 12本 | 3ヶ月分 | {p:,}円(税込)')
+                if len(r)!=len(rows[0]) or not re.fullmatch(r'3(?:[ヶかヵ]?月分?|개월분?|months?)',r[term],re.I):continue
+                if not re.fullmatch(r'12(?:本|펜|개|pens?)',r[packs],re.I):continue
+                money=yen(r[total])
+                monthly=re.fullmatch(r'([\d,]+円)/月',r[rate])
+                unit=yen(monthly[1]) if monthly else None
+                if money and unit and abs(money/3-unit)<=1:
+                    add(d,money,' | '.join([name,r[packs],r[term],rows[0][total],r[total]]))
         else:
             for i,r in enumerate(rows):
-                if not r or r[0]!='薬剤':continue
+                if not r or not re.fullmatch(r'薬剤|薬品名|製剤名|医薬品名|薬剤名',r[0]):continue
                 for j,label in enumerate(r[1:],1):
                     d=re.fullmatch(r'マンジャロ皮下注(2\.5|5|7\.5|10|12\.5|15)mgアテオス',label)
                     if not d:continue
@@ -209,8 +195,9 @@ def column_price_tables(html,url):
                         m=re.fullmatch(r'([\d,]+)円\(税込\)(?:※送料無料)?',row[j])
                         if not m:continue
                         v=int(m[1].replace(',',''))
-                        if row[0]=='3ヶ月分処方価格':totals.append(v)
-                        if row[0]=='1ヶ月分処方価格':months.append(v)
+                        period=re.fullmatch(r'([13])[ヶかヵ]?月分(?:処方)?(?:価格|料金|費用)',row[0])
+                        if period:
+                            (totals if period[1]=='3' else months).append(v)
                     if len(totals)==len(months)==1 and totals[0]==3*months[0]:
                         add(d[1],totals[0],f'{label} | 3ヶ月分 | {totals[0]:,}円(税込)')
     ev={d:e for d,e in out.items() if d not in bad}

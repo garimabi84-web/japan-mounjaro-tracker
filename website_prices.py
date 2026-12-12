@@ -5,13 +5,13 @@ from collections import defaultdict
 from bs4 import BeautifulSoup
 from observations import source_day
 from price_engine_v2 import BRAND, DOSE, OTHER, OLD, INTRO, YEN, NON_PRICE
-from price_layouts import (branded_pack_rows, clean, dose, evidence, grid, plan_page,
+from price_layouts import (clean, dose, evidence, grid, plan_page,
                            route_prices, shipping_breakdown, yen, column_price_tables, scoped_structured_prices)
 from price_recovery import paired_prices
 from strict_price_parser import extract_with_evidence
 from pack_layouts import explicit_rows, prepare
 from price_explicit_recovery import recover_explicit
-from multilingual_pack_tables import multilingual_pack_offers, adjacent_offers, list_offers
+from multilingual_pack_tables import multilingual_pack_offers, structured_offers
 
 def table_offers(soup, url, at):
     page = clean(soup.get_text(' ', strip=True))
@@ -94,8 +94,13 @@ def read_prices(html, url, at, mode='', shared=False):
         prev=table.find_previous_sibling()
         heading=table.find_previous(['h2','h3','h4'])
         label=clean(' '.join(x.get_text(' ',strip=True) for x in (caption,prev,heading) if x))
-        # A single availability sentence does not partition a table into two tariffs.
-        label=re.sub(r'(?:対面|来院)診療でもオンライン診療でも(?:どちらでも)?対応可能(?:です)?','',label)
+        # Availability prose is not a tariff heading. Keep route-specific
+        # captions, headings and price notes, including both on a shared page.
+        if prev and prev.name in ('p','div') and not re.search(
+                r'価格|料金|費用|代金|金額|円|가격|요금|비용|금액|price|fee',prev.get_text(),re.I):
+            availability=re.search(r'対応|可能|利用|가능|available',prev.get_text(),re.I)
+            if availability:
+                label=clean(' '.join(x.get_text(' ',strip=True) for x in (caption,heading) if x))
         local=clean(table.get_text(' ',strip=True))
         if not BRAND.search(label+' '+local) or not DOSE.search(local) or not YEN.search(local):
             continue
@@ -124,12 +129,11 @@ def read_prices(html, url, at, mode='', shared=False):
         extra.extend(explicit_rows(soup,url))
         extra.extend(recover_explicit(soup,url))
         extra.extend(multilingual_pack_offers(soup,url))
-        extra.extend(adjacent_offers(soup,url))
-        extra.extend(list_offers(soup,url))
+        extra.extend(structured_offers(soup,url,diag))
         plan=plan_page(str(soup),url)
         if plan:
             extra.append(plan)
-        for result in (branded_pack_rows(str(soup),url),paired_prices(str(soup),url),
+        for result in (paired_prices(str(soup),url),
                        column_price_tables(str(soup),url),scoped_structured_prices(str(soup),url,mode,at)):
             if result:
                 extra.extend(result[1].values())

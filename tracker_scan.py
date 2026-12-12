@@ -126,7 +126,9 @@ def price_diagnosis(parsed, pages, truncated=False):
     if rejected:
         return 'table_format_unconfirmed','가격 추출 후 원문·수량·환산 검증 실패 · '+', '.join(rejected)+'mg'
     if 'price_evidence_unresolved' in reasons:
-        labels={'explicit_pack_unparsed':'수량 표기와 금액 연결 확인 필요',
+        labels={'ambiguous_amount':'한 행에 금액이 여러 개이거나 금액 형식 불명확',
+                'ambiguous_quantity':'펜 수량 누락 또는 기간과 수량 불일치',
+                'explicit_pack_unparsed':'수량 표기와 금액 연결 확인 필요',
                 'missing_or_ambiguous_pack':'판매 수량 누락 또는 복수 단위',
                 'mixed_product_fragment':'여러 약품이 함께 표기됨',
                 'historical_or_conditional_fragment':'과거·조건부 가격 포함',
@@ -134,6 +136,7 @@ def price_diagnosis(parsed, pages, truncated=False):
                 'product_dose_amount_not_locally_linked':'약명·용량·금액 분산 표기'}
         hints={k for (_,_,diag),(_,_,doc) in zip(parsed,pages)
                if diag.get('reason')=='price_evidence_unresolved' for k in diagnose_layout(doc)}
+        hints.update(k for _,_,d in parsed for k in d.get('layout_issues',[]))
         return 'table_format_unconfirmed',' · '.join(v for k,v in labels.items() if k in hints) or '가격과 판매 단위 연결 미확인'
     if any(r and r not in ('product_not_found','price_not_found') for r in reasons):
         return 'table_format_unconfirmed','공식 페이지의 적용 조건 또는 진료 경로 재확인 필요'
@@ -163,7 +166,11 @@ def collect(row, at, shared, owners):
         root=official_host(source)
         result['url']=source
         try:
-            url,html,soup=fetch_entry(session,source,root)
+            try:
+                url,html,soup=fetch_entry(session,source,root)
+            except requests.Timeout:
+                # Retry only the entry point, never a full navigation tree.
+                url,html,soup=fetch_entry(session,source,root)
         except (requests.RequestException,ValueError) as exc:
             result['error']=str(exc)[:240]
             return result
@@ -307,7 +314,8 @@ def collect(row, at, shared, owners):
         result['pages_checked']=len(pages)
         result['navigation_truncated']=truncated
         result['page_diagnostics']=[dict(url=page[0],reason=diag.get('reason',''),doses=sorted(p),
-                                        conflicts=diag.get('conflicts',[])) for (p,_,diag),page in zip(parsed,pages)]
+                                        conflicts=diag.get('conflicts',[]),
+                                        layout_issues=diag.get('layout_issues',[])) for (p,_,diag),page in zip(parsed,pages)]
         project_conditions(row)
         by_dose=defaultdict(dict)
         blocked=set()
