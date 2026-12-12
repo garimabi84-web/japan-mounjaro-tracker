@@ -675,6 +675,10 @@ def merge_into_catalog(cat, rawhits, archive):
         u = row.get('official_url_hint') or row.get('url','')
         if hostname(u) in known_official_hosts:
             seen_official_pairs.add((hostname(u),norm_name(row['name'])))
+    from review_schedule import offer_hint
+    by_name={}
+    for row in cat['clinics']:
+        by_name.setdefault(norm_name(row['name']),[]).append(row)
     fresh = []
     stamp = now()
     # Keep every mention even when it cannot establish that an institution exists.
@@ -705,6 +709,13 @@ def merge_into_catalog(cat, rawhits, archive):
         if official:
             from product_evidence_policy import try_restore
             for name in hit['clinic_names']:
+                url=hit.get('official_url_hint') or hit['url']
+                matches=by_name.get(norm_name(name),[])
+                if len(matches)==1 and potential_official_site(url):
+                    row=matches[0]
+                    old_host=hostname(row.get('official_url_hint') or '')
+                    if not old_host or old_host==official_domain:
+                        offer_hint(row,url,stamp,product=True)
                 if try_restore(cat,name,hit.get('official_url_hint') or hit['url'],stamp):
                     restored=cat['clinics'][-1]
                     ids.add(restored['id'])

@@ -20,6 +20,7 @@ from price_failure_diagnostics import diagnose_layout
 from website_prices import read_prices
 from price_assets import pdf_html, image_links, read_image
 from registry_price_scope import scoped_entries
+from review_schedule import tier, due, finish_review
 from official_navigation import page_links, search_links, sitemap_links, rank
 
 MAX_EXTRA_PAGES=36
@@ -57,6 +58,8 @@ def website(row):
     registered=REGISTRY.get(row['id'],{}).get('website')
     if registered:
         return registered
+    fresh=(row.get('review_trigger') or {}).get('url')
+    if fresh and potential_official_site(fresh):return fresh
     hint=row.get('official_url_hint')
     if hint and potential_official_site(hint):
         prior=row.get('price_source_verified_url') or row.get('url','')
@@ -65,8 +68,10 @@ def website(row):
         return hint
     return ''
 
-def queue(rows, candidate_limit=None, verified_limit=None):
-    """Default to every catalog row; explicit limits are diagnostic only."""
+def queue(rows, candidate_limit=None, verified_limit=None, at=None):
+    """Use the same due set for daily and manual discovery runs."""
+    at=at or now()
+    rows=[r for r in rows if due(r,at)]
     key=lambda r:(r.get('website_attempted_at',''), r.get('official_checked_at',''),r['id'])
     if candidate_limit is None and verified_limit is None:
         return sorted(rows,key=key)
@@ -428,6 +433,7 @@ def run(rows,batch,at):
             owners[official_host(website(c))].add(c['id'])
     def work(row):
         trial=deepcopy(row)
+        previous=tier(row)
         try:
             if scopes.get(row['id'])=='branch':
                 report=dict(clinic_ids=[row['id']],name=row['name'],url=website(row),checked_at=at,
@@ -449,6 +455,10 @@ def run(rows,batch,at):
                 trial['verified_source_host']=''
                 trial['source_identity_checked_at']=''
         trial['website_collection']={k:v for k,v in report.items() if k in ('status','error','url','checked_at','page_errors','pages_checked','navigation_truncated','page_diagnostics','price_review_code','image_candidates','image_candidates_truncated','extra_navigation_checked')}
+        if previous=='archive' and report['status']!='checked':
+            # A rejected lead is not a price-source credential.
+            trial['price_source_verified_url']=row.get('price_source_verified_url','')
+        finish_review(trial,previous,at)
         row.clear()
         row.update(trial)
         return report
@@ -466,19 +476,23 @@ def main():
     cat=json.loads(CATALOG.read_text()); at=now()
     print('Quarantined unverified social leads:',quarantine(cat,at),flush=True)
     rows=cat['clinics']
-    batch=([r for r in rows if r['id'] in args.only] if args.only else queue(rows,args.candidates,args.verified))
+    batch=([r for r in rows if r['id'] in args.only] if args.only else queue(rows,args.candidates,args.verified,at))
     if any(v is not None and v<0 for v in (args.candidates,args.verified)):
         ap.error('diagnostic caps must be nonnegative')
-    full_scan=not args.only and args.candidates is None and args.verified is None
-    if full_scan and (len(batch)!=len(rows) or Counter(c['id'] for c in batch)!=Counter(c['id'] for c in rows)):
-        raise RuntimeError('Full catalog queue coverage mismatch')
+    scheduled=not args.only and args.candidates is None and args.verified is None
+    eligible=[r for r in rows if due(r,at)]
+    skipped=Counter(tier(r) for r in rows if not due(r,at))
+    if scheduled and Counter(r['id'] for r in batch)!=Counter(r['id'] for r in eligible):
+        raise RuntimeError('Scheduled queue coverage mismatch')
+    print('Due:',len(eligible),'Deferred:',dict(skipped),flush=True)
     print(f'Website price audit: {len(batch)}/{len(rows)} catalog rows',flush=True)
     results=run(rows,batch,at)
     expected=Counter(c['id'] for c in batch)
     completed=Counter(i for r in results for i in r['clinic_ids'])
     if expected!=completed:
         raise RuntimeError('Website price audit result coverage mismatch')
-    coverage=dict(full_scan=full_scan,registered=len(rows),attempted=len(results),
+    coverage=dict(full_scan=len(batch)==len(rows),scheduled_scan=scheduled,
+                  due=len(eligible),deferred=dict(skipped) if scheduled else {},registered=len(rows),attempted=len(results),
                   unattempted=len(rows)-len(results),statuses=dict(Counter(r['status'] for r in results)),
                   verified=sum(r.get('price_refresh')=='verified' for r in results),
                   price_review_codes=dict(Counter(r.get('price_review_code') or r.get('status') for r in results)))

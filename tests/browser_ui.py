@@ -108,7 +108,7 @@ def main():
             page.locator('#active').check()
             assert '처방중단 테스트' not in page.locator('#tbody').inner_text()
             page.locator('#active').uncheck()
-            page.locator('#showcandidates').check()
+            page.locator('#management').select_option('all')
             page.locator('#q').fill(unverified['name'])
             assert '미인증' in page.locator('#tbody').inner_text()
             assert '84,000' not in page.locator('#tbody').inner_text()

@@ -246,7 +246,11 @@ def match_registry(leads,registry):
     return result
 
 def add_leads(cat,leads,limit):
+    from review_schedule import offer_hint,tier
     clinics=cat['clinics'];fresh=[]
+    registry_ids=defaultdict(list)
+    for c in clinics:
+        if c.get('mhlw_id'):registry_ids[c['mhlw_id']].append(c)
     names=defaultdict(list);existing_hosts=defaultdict(list)
     for c in clinics:
         names[normalized(c['name'])].append(c)
@@ -268,13 +272,28 @@ def add_leads(cat,leads,limit):
         domain=host(u)
         nn=normalized(name)
         same_host=existing_hosts[domain]
+        gov=lead.get('mhlw_id','') if lead.get('gov_matched') else ''
+        # A confirmed registry match is stronger than a same-name lead.
+        prior=registry_ids.get(gov) or names.get(nn,[])
+        if len(prior)==1 and tier(prior[0])!='normal':
+            row=prior[0]
+            old_host=host(row.get('official_url_hint') or '')
+            exact=bool(gov and row.get('mhlw_id')==gov)
+            if exact or (not old_host or old_host==domain) and not row.get('mhlw_id'):
+                # A name alone can request a check, never establish registry identity.
+                if gov or lead.get('official_product_probe'):
+                    accepted=offer_hint(row,u,now(),registry_id=gov,product=bool(lead.get('official_product_probe')))
+                    if accepted and gov and (exact or row in same_host):
+                        row.update(mhlw_id=gov,mhlw_identity_matched=True,
+                                   official_url_hint=u,identity_conflict=False)
+                continue
         # Avoid duplicating an existing provider's official site, even when
         # its Japanese legal title differs from the public brand.
         matches=[x for x in same_host if normalized(x['name'])==nn or
                  (x.get('mhlw_id') and x['mhlw_id']==lead.get('mhlw_id'))]
         if matches:
             for row in matches:
-                if lead.get('gov_matched'):
+                if lead.get('gov_matched') and row.get('mhlw_id') in (None,'',gov):
                     row.update(mhlw_id=lead['mhlw_id'],mhlw_identity_matched=True,identity_conflict=False)
                     row.setdefault('official_url_hint',u)
             continue
@@ -407,7 +426,8 @@ def main():
     removed+=quarantine(cat,now())
     active={r['id'] for r in cat['clinics']}
     added=[r for r in added if r['id'] in active]
-    if added or removed:save(CATALOG,cat)
+    # Existing rows can also receive new registry matches and verification requests.
+    save(CATALOG,cat)
     report['count'].update({'directory_links':len(leads),'matched_registry':sum(x.get('gov_matched',False) for x in matches),
        'registry_sites_checked':gov_tests,'gov_drug_site_leads':len(gov_leads),
        'new_candidates':len(added),'new_gov_matched':sum(x.get('mhlw_identity_matched') for x in added)})

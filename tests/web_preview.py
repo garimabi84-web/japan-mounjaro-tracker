@@ -32,6 +32,15 @@ def main():
                 page.goto('http://127.0.0.1:'+str(server.server_port)+'/index.html')
                 page.locator('#tbody tr.record').first.wait_for()
                 assert page.locator('#tbody tr.record').count()<=20
+                groups=offline.evaluate("JSON.parse(document.querySelector('#seed').textContent).clinics.map(x=>x.management_tier)")
+                for ctx in (page,offline):
+                    assert ctx.locator('#management').input_value()==''
+                    for group in ('normal','recovery','weekly','archive','all'):
+                        ctx.locator('#management').select_option('' if group=='normal' else group)
+                        expected=len(groups) if group=='all' else groups.count(group)
+                        assert ctx.locator('#summary').inner_text().startswith(f'검색 결과 {expected}건'),group
+                    ctx.locator('#resetfilters').click()
+                    assert ctx.locator('#management').input_value()==''
                 for dose in ('2.5','5','7.5','10','12.5','15'):
                     for ctx in (page,offline):
                         ctx.locator('#dose').select_option(dose)

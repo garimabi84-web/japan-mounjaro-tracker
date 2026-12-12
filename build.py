@@ -14,7 +14,9 @@ read=lambda x:(ROOT/x).read_text(encoding='utf-8')
 # Diagnose and export only the same validated public snapshot.
 cat=public_catalog(cat)
 from collections import Counter
+from review_schedule import tier
 for c in cat.get('clinics',[]):
+    c['management_tier']=tier(c)
     valid=[d for d in DOSES if published_price(c,d) is not None]
     code=c.get('price_review_code','')
     collection=c.get('website_collection',{})
