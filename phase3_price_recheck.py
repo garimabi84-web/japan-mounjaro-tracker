@@ -47,7 +47,7 @@ def main():
     wanted=targets(original,phase1,phase2)
     cat=json.loads(CATALOG.read_text())
     rows=cat['clinics']
-    # On parser pushes, refresh established clinics first. Scheduled full scans
+    # On layout changes, recheck the still-unpriced active rows first. Scheduled scans
     # still cover every candidate. Manual layout runs include the legacy backlog.
     if os.getenv('GITHUB_EVENT_NAME')=='push':
         wanted=current_layout_targets(rows,active_only=True)
@@ -77,7 +77,9 @@ def main():
     entries=[r for r in old.get('sources',[]) if not done.intersection(r.get('clinic_ids',[]))]
     entries.extend(results)
     monitor.write_text('window.__PRICE_WATCH__ = '+json.dumps(dict(ran_at=at,sources=entries,summary=Counter(r['status'] for r in entries)),ensure_ascii=False)+';\n')
+    recovered=sorted({i for i,d in after.keys()-baseline.keys()})
     report=dict(ran_at=at,phase='price_layouts',original_targets=len(wanted),
+                recovered_clinic_ids=recovered,added_dose_count=len(after.keys()-baseline.keys()),
                 active_targets=len(actual),attempted=len(batch),verified=sum(bool(r['verified_doses']) for r in results),
                 by_dose={d:sum(d in r['verified_doses'] for r in results) for d in DOSES},
                 before_price_count=len(baseline),after_price_count=len(after),

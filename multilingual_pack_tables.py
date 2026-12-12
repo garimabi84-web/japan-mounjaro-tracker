@@ -82,7 +82,10 @@ def adjacent_offers(soup,url):
         if len(rows)<2:continue
         heading=table.find_previous(['h1','h2','h3','h4','h5','h6'])
         title=clean(heading.get_text(' ',strip=True)) if heading else ''
-        if blocked(title) or blocked(' '.join(rows[0])):continue
+        if blocked(title):continue
+        header=' '.join(rows[0])
+        if not re.search(r'\d\s*mg',header,re.I) and blocked(header):continue
+        yield from compact_month_rows(table,rows,title,url)
         if rows[0][:2]==['種類','備考'] and rows[0][2:]==['料金','料金']:
             for row in rows[1:]:
                 if len(row)!=4 or blocked(' '.join(row)) or not BRAND.search(row[0]):continue
@@ -137,3 +140,22 @@ def list_offers(soup,url):
                 offers.append(evidence(m[1].removesuffix('.0'),n,raw,
                     ' | '.join([BRAND.search(heading)[0],prefix,part.strip()]),url,tax='원문 확인'))
             if len(offers)==3:yield from offers
+
+# Full row matches keep the amount attached to the named drug even when
+# other products appear in adjacent rows. Weekly frequency isn't a pack.
+FOUR_ROW=re.compile(
+    r'(マンジャロ\s+)?(2\.5|5(?:\.0)?|7\.5|10(?:\.0)?|12\.5|15(?:\.0)?)\s*mg\s*'
+    r'(?:1[ヶかヵ]月分\s*\(4本\)|\(1[ヶかヵ]月分\s*4本\s*:\s*週1回注射\)|[×x]\s*4本\s*1[ヶかヵ]月分)'
+    r'\s*((?:¥\s*[\d,]+|[\d,]+円)\s*\(税込\))',re.I)
+
+def compact_month_rows(table,rows,title,url):
+    named=bool(re.fullmatch(r'マンジャロ(?:費用|料金|価格)(?:表)?',title))
+    if table.find('caption') and blocked(clean(table.caption.get_text(' ',strip=True))):return
+    for row in rows:
+        if len(row)!=2:continue
+        line=' '.join(row)
+        m=FOUR_ROW.fullmatch(line)
+        if not m or (not m[1] and not named):continue
+        raw=price(m[3],'')
+        if raw:
+            yield evidence(m[2].removesuffix('.0'),4,raw,line if m[1] else title+' | '+line,url)

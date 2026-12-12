@@ -48,3 +48,17 @@ class PriceRecovery(unittest.TestCase):
 
     def test_rejection_diagnostic(self):
         self.assertIn('검증 실패',price_diagnosis([({'5':1},{},{})],[])[1])
+
+    def test_month_in_price_cell(self):
+        html="""<table><tr><th>マンジャロ</th><td>2.5mg 1ヶ月分(4本) ¥18,300 (税込)</td></tr>
+        <tr><th>ウゴービ</th><td>5mg 1ヶ月分(4本) ¥33,000 (税込)</td></tr></table>"""
+        self.assertEqual(extract(html),{'2.5':54900})
+        self.assertFalse(extract(html.replace('4本','8本')))
+        self.assertFalse(extract(html.replace('税込','税抜')))
+
+    def test_scoped_month_table(self):
+        html="""<h4>マンジャロ費用</h4><table><tr><th>項目</th><th>費用</th></tr>
+        <tr><td>5mg×4本 1か月分</td><td>24,300円(税込)</td></tr>
+        <tr><td>マンジャロ 10mg(1ヶ月分4本:週1回注射)</td><td>31,700円(税込)</td></tr></table>"""
+        self.assertEqual(extract(html),{'5':72900,'10':95100})
+        self.assertFalse(extract(html.replace('マンジャロ費用','ウゴービ費用')))
