@@ -513,6 +513,8 @@ def isolate_verified_packs(doc,url,prices,proof):
     if not pending:return
     compact=lambda s:re.sub(r'[\s|]+','',clean(s))
     def matched():
+        from comparable_packs import pack_tables
+        yield from pack_tables(doc,url)
         yield from checked_totals(doc,url)
         for table in doc.select('table'):
             yield from table_rows(table,url)

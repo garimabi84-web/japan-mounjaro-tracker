@@ -180,6 +180,7 @@ def price_diagnosis(parsed, pages, truncated=False):
 
 def collect(row, at, shared, owners, review_url=None):
     from clinic_notices import inspect_page
+    screened_contact=contact_review.screened(row)
     source=website(row)
     row['website_attempted_at']=at
     result={'clinic_ids':[row['id']],'name':row['name'],'url':source,'checked_at':at,'status':'error'}
@@ -433,7 +434,8 @@ def collect(row, at, shared, owners, review_url=None):
                 code,reason='image_price_candidate','공식 이미지 OCR에서 가격표 단서 발견; 원문과 단위 추가 검증 필요'
             row.update(price_review_code=code,price_review_reason=reason)
         row.pop('contact_review',None)
-        if row.get('price_review_code') in contact_review.MISSING:
+        still_screened=screened_contact and row.get('price_review_code')=='table_format_unconfirmed'
+        if still_screened or row.get('price_review_code') in contact_review.MISSING:
             # Same-origin contact pages only. Never follow messenger links or submit forms.
             contact_pages=list(pages)
             contact_errors=[]
@@ -443,7 +445,8 @@ def collect(row, at, shared, owners, review_url=None):
                     contact_pages.append(fetch_page(session,link,root))
                 except (requests.RequestException,ValueError) as exc:
                     contact_errors.append(dict(url=link,error=str(exc)[:140]))
-            row['contact_review']=contact_review.inspect(contact_pages,at,contact_errors)
+            row['contact_review']=(contact_review.inspect_screened(contact_pages,at,source,at,contact_errors)
+                                   if still_screened else contact_review.inspect(contact_pages,at,contact_errors))
         result['price_review_code']=row.get('price_review_code','')
         result['status']='checked'
         result['price_refresh']='verified' if row['price_verified'] else 'pending'

@@ -84,9 +84,44 @@ def inspect(pages,at,errors=()):
     return report
 
 
+def screened(row):
+    """Only previously screened, unresolved rows use the archive override."""
+    record=row.get('contact_review') or {}
+    wc=row.get('website_collection') or {}
+    return (record.get('scope')=='insufficient_layout' and wc.get('status')=='checked'
+            and wc.get('checked_at') and record.get('source_checked_at')==wc['checked_at']
+            and record.get('source_root')==wc.get('url') and not row.get('identity_conflict')
+            and row.get('price_review_code')=='table_format_unconfirmed'
+            and not row.get('price_verified') and not row.get('price_conflicts')
+            and not any((row.get('prices') or {}).values()))
+
+
+def inspect_screened(pages,at,source_root,source_checked_at,errors=()):
+    report=inspect(pages,at,errors)
+    report.update(scope='insufficient_layout',source_root=source_root,
+                  source_checked_at=source_checked_at,urls=[u for u,_,_ in pages])
+    explicit=re.compile(r'(?:if you are not Japanese|for (?:international|foreign) patients)[,:]?\s*(?:please )?contact us (?:via|by) (?:LINE|e-?mail)[^.]{0,50}|(?:카카오톡|LINE)(?:\s*(?:·|/|또는)\s*(?:카카오톡|LINE))?\s*(?:상담|문의)',re.I)
+    for url,_,doc in pages:
+        visible=normalize('NFKC',' '.join(doc.get_text(' ',strip=True).split()))
+        m=explicit.search(visible)
+        if m and not CLOSED.search(visible) and not re.search(r'문의\s*(?:불가|중단)|상담\s*불가',visible):
+            report['contact']=dict(kind='외국인 문의 안내',url=url,source=url,quote=m[0])
+            break
+    return report
+
+
 def decision(row,has_history):
     wc=row.get('website_collection') or {}
     review=row.get('contact_review') or {}
+    if screened(row):
+        if (review.get('contact') and not review.get('restriction') and row.get('foreign')!='no'
+                and 'paused' not in (row.get('status'),row.get('prescribing_state'))):
+            return 'inquiry','외국인 문의 창구 확인 · 마운자로 가격 및 처방 가능 여부는 문의 필요'
+        if not review.get('pages'):
+            return 'archive','가격 근거 부족 · 공식 페이지 접근 실패로 외국인 문의 창구 미확인'
+        if review.get('restriction') or review.get('contact'):
+            return 'archive','가격 근거 부족 · 외국인 또는 신규 접수 제한 재확인 필요'
+        return 'archive','가격 근거 부족 · 확인한 공식 페이지에서 외국인 문의 창구 미확인'
     if not target(row) or not review.get('pages') or review.get('checked_at')!=wc.get('checked_at'):
         return None
     contact=review.get('contact')

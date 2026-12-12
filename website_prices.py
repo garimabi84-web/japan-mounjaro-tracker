@@ -13,6 +13,7 @@ from pack_layouts import explicit_rows, prepare
 from price_explicit_recovery import recover_explicit
 from multilingual_pack_tables import multilingual_pack_offers, structured_offers
 from scoped_tariffs import tariff_offers
+from comparable_packs import comparable_offers, pack_tables, reconcile_week_rows
 from conditional_tariffs import conditional_offers
 from linked_tariffs import linked_offers, isolate_verified_packs
 from dynamic_tariffs import eligible, inspect_rates
@@ -152,8 +153,12 @@ def read_prices(html, url, at, mode='', shared=False):
             extra.extend(dict(e,source_date=breakdown[2]) for e in breakdown[1].values())
         if not prices and not proof and not extra and not diag.get("conflicts"):
             extra.extend(tariff_offers(soup,url))
+            if not extra:extra.extend(comparable_offers(soup,url,at))
             if not extra:extra.extend(conditional_offers(soup,url,at))
             if not extra:extra.extend(linked_offers(soup,url))
+    elif not prices and not proof and not diag.get('conflicts'):
+        # A hidden language panel must not suppress independent, visible tables.
+        extra.extend(e for e in pack_tables(soup,url) if e['pens']==12)
     # Prefer a directly quoted 12-pack over extrapolating smaller packs.
     # Equal-size disagreements are genuine alternatives, not last-write-wins.
     grouped=defaultdict(list)
@@ -177,6 +182,7 @@ def read_prices(html, url, at, mode='', shared=False):
         diag.setdefault('reason','price_evidence_unresolved' if has_dose and has_yen else 'price_not_found')
     from price_review_rules import reconcile
     prices,proof,diag=reconcile(prices,proof,diag,soup,at)
+    reconcile_week_rows(soup,url,prices,proof,diag)
     if proof and not diag.get('conflicts'):
         isolate_verified_packs(soup,url,prices,proof)
     return prices,proof,diag
