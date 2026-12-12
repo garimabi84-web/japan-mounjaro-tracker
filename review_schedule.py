@@ -4,10 +4,11 @@ import hashlib
 import json
 from urllib.parse import urlsplit
 from shared_price_groups import POLICY
+from contact_review import decision
 
 KST=timezone(timedelta(hours=9))
 GROUP_MEMBERS={i for g in json.loads(POLICY.read_text())['groups'] for i in g['member_ids']}
-TIERS={'normal','recovery','weekly','archive'}
+TIERS={'normal','inquiry','recovery','weekly','archive'}
 
 
 def history(row):
@@ -21,9 +22,11 @@ def history(row):
 def tier(row):
     collection=row.get('website_collection') or {}
     if collection.get('status')=='error' and row.get('last_unresolved_tier') in TIERS:
-        return row['last_unresolved_tier']
+        previous=row['last_unresolved_tier']
+        return 'weekly' if previous=='inquiry' else previous
     if collection.get('status')!='unresolved' and not row.get('identity_conflict'):
-        return 'normal'
+        result=decision(row,history(row))
+        return result[0] if result else 'normal'
     if history(row):
         return 'recovery'
     if (row.get('mhlw_id') or row.get('price_source_verified_url') or
@@ -42,7 +45,7 @@ def due(row,at):
     group=tier(row)
     if not (row.get('website_collection') or {}).get('status'):
         return True  # Always record a first observation, including conflicts.
-    if group in ('normal','recovery') or row.get('review_trigger'):
+    if group in ('normal','recovery','inquiry') or row.get('review_trigger'):
         return True
     if group=='archive':
         return False
@@ -55,7 +58,7 @@ def due(row,at):
 
 def offer_hint(row,url,stamp,*,registry_id='',product=False):
     """A new discovery is a one-shot verification request, never an identity assertion."""
-    if tier(row)=='normal':
+    if tier(row) in ('normal','inquiry'):
         return False
     try:
         parsed=urlsplit(url)

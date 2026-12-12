@@ -35,7 +35,7 @@ def main():
                 groups=offline.evaluate("JSON.parse(document.querySelector('#seed').textContent).clinics.map(x=>x.management_tier)")
                 for ctx in (page,offline):
                     assert ctx.locator('#management').input_value()==''
-                    for group in ('normal','recovery','weekly','archive','all'):
+                    for group in ('normal','inquiry','recovery','weekly','archive','all'):
                         ctx.locator('#management').select_option('' if group=='normal' else group)
                         expected=len(groups) if group=='all' else groups.count(group)
                         assert ctx.locator('#summary').inner_text().startswith(f'검색 결과 {expected}건'),group

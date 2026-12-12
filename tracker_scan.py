@@ -21,6 +21,7 @@ from website_prices import read_prices
 from price_assets import pdf_html, image_links, read_image
 from registry_price_scope import scoped_entries
 from review_schedule import tier, due, finish_review
+import contact_review
 from official_navigation import page_links, search_links, sitemap_links, rank
 
 MAX_EXTRA_PAGES=36
@@ -370,6 +371,18 @@ def collect(row, at, shared, owners):
             if any(a['status']=='price_text_candidate' for a in result.get('image_candidates',[])):
                 code,reason='image_price_candidate','공식 이미지 OCR에서 가격표 단서 발견; 원문과 단위 추가 검증 필요'
             row.update(price_review_code=code,price_review_reason=reason)
+        row.pop('contact_review',None)
+        if row.get('price_review_code') in contact_review.MISSING:
+            # Same-origin contact pages only. Never follow messenger links or submit forms.
+            contact_pages=list(pages)
+            contact_errors=[]
+            for link in contact_review.additional(pages,root):
+                if link in visited:continue
+                try:
+                    contact_pages.append(fetch_page(session,link,root))
+                except (requests.RequestException,ValueError) as exc:
+                    contact_errors.append(dict(url=link,error=str(exc)[:140]))
+            row['contact_review']=contact_review.inspect(contact_pages,at,contact_errors)
         result['price_review_code']=row.get('price_review_code','')
         result['status']='checked'
         result['price_refresh']='verified' if row['price_verified'] else 'pending'
@@ -447,6 +460,7 @@ def run(rows,batch,at):
             report=dict(clinic_ids=[row['id']],name=row['name'],url=website(row),checked_at=at,
                         status='error',error=f'{type(exc).__name__}: {exc}'[:240])
         if report['status'] in ('error','unresolved'):
+            trial.pop('contact_review',None)
             store_prices(trial,{}, {}, {}, {}, report.get('url',''),at)
             trial.update(official_price_audit_status='page_unavailable',
                          price_review_code='collection_unconfirmed',

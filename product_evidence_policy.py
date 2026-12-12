@@ -39,7 +39,9 @@ def negative_observation(row):
 
 def eligible(row):
     wc=row.get('website_collection') or {}
-    return negative_observation(row) and wc.get('pages_checked',0)>=2 and 'extra_navigation_checked' in wc
+    # Contact-reviewed negatives stay in the catalog for the scheduler and archive UI.
+    return (not row.get('contact_review') and negative_observation(row)
+            and wc.get('pages_checked',0)>=2 and 'extra_navigation_checked' in wc)
 
 def quarantine_products(cat,at):
     archive=cat.setdefault(ARCHIVE,{})
