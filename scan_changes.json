@@ -1,251 +1,196 @@
 {
   "schema": 2,
   "latest": {
-    "at": "2026-12-13T01:32:43.376366+09:00",
-    "total": 13,
+    "at": "2026-12-13T01:34:42.877356+09:00",
+    "total": 4,
     "counts": {
       "new": 0,
       "verified": 0,
       "price": 4,
       "evidence": 0,
       "promotion": 0,
-      "info": 9,
+      "info": 0,
       "status": 0,
       "source": 0
     },
     "clinic_ids": [
-      "national-ebb84a618afc84",
-      "national-d712be5d9a63e8",
-      "national-2d6276ef2e6816"
+      "mirai-medical-tokyo"
     ],
     "by_clinic": {
-      "national-ebb84a618afc84": [
+      "mirai-medical-tokyo": [
         {
           "type": "price",
-          "clinic_id": "national-ebb84a618afc84",
-          "clinic": "医療法人友広会　千里中央メディカルクリニック",
+          "clinic_id": "mirai-medical-tokyo",
+          "clinic": "미라이 메디컬 클리닉 · 도쿄 온라인",
           "dose": "2.5",
-          "before": null,
-          "after": 56100,
+          "before": 42000,
+          "after": 27000,
           "label": "2.5mg 12펜 비교가 변경"
         },
         {
           "type": "price",
-          "clinic_id": "national-ebb84a618afc84",
-          "clinic": "医療法人友広会　千里中央メディカルクリニック",
+          "clinic_id": "mirai-medical-tokyo",
+          "clinic": "미라이 메디컬 클리닉 · 도쿄 온라인",
           "dose": "5",
-          "before": null,
-          "after": 95700,
+          "before": 84000,
+          "after": 51000,
           "label": "5mg 12펜 비교가 변경"
         },
         {
-          "type": "info",
-          "clinic_id": "national-ebb84a618afc84",
-          "clinic": "医療法人友広会　千里中央メディカルクリニック",
-          "label": "가격 검증 상태 변경",
-          "before": false,
-          "after": true
-        },
-        {
-          "type": "info",
-          "clinic_id": "national-ebb84a618afc84",
-          "clinic": "医療法人友広会　千里中央メディカルクリニック",
-          "label": "가격 산정 근거 변경",
-          "before": "공식 가격 재확인 필요",
-          "after": "공식 원문 용량별 판매 단위의 12펜 환산"
-        },
-        {
-          "type": "info",
-          "clinic_id": "national-ebb84a618afc84",
-          "clinic": "医療法人友広会　千里中央メディカルクリニック",
-          "label": "가격 재검증 보류 상태 변경",
-          "before": true,
-          "after": false
-        },
-        {
-          "type": "info",
-          "clinic_id": "national-ebb84a618afc84",
-          "clinic": "医療法人友広会　千里中央メディカルクリニック",
-          "label": "가격 검증 사유 변경",
-          "before": "table_format_unconfirmed",
-          "after": ""
-        }
-      ],
-      "national-d712be5d9a63e8": [
-        {
           "type": "price",
-          "clinic_id": "national-d712be5d9a63e8",
-          "clinic": "医療法人友広会　大阪本町メディカルクリニック",
-          "dose": "2.5",
-          "before": null,
-          "after": 56100,
-          "label": "2.5mg 12펜 비교가 변경"
+          "clinic_id": "mirai-medical-tokyo",
+          "clinic": "미라이 메디컬 클리닉 · 도쿄 온라인",
+          "dose": "7.5",
+          "before": 126000,
+          "after": 69000,
+          "label": "7.5mg 12펜 비교가 변경"
         },
         {
           "type": "price",
-          "clinic_id": "national-d712be5d9a63e8",
-          "clinic": "医療法人友広会　大阪本町メディカルクリニック",
-          "dose": "5",
+          "clinic_id": "mirai-medical-tokyo",
+          "clinic": "미라이 메디컬 클리닉 · 도쿄 온라인",
+          "dose": "10",
           "before": null,
-          "after": 95700,
-          "label": "5mg 12펜 비교가 변경"
-        },
-        {
-          "type": "info",
-          "clinic_id": "national-d712be5d9a63e8",
-          "clinic": "医療法人友広会　大阪本町メディカルクリニック",
-          "label": "가격 검증 상태 변경",
-          "before": false,
-          "after": true
-        },
-        {
-          "type": "info",
-          "clinic_id": "national-d712be5d9a63e8",
-          "clinic": "医療法人友広会　大阪本町メディカルクリニック",
-          "label": "가격 산정 근거 변경",
-          "before": "공식 가격 재확인 필요",
-          "after": "공식 원문 용량별 판매 단위의 12펜 환산"
-        },
-        {
-          "type": "info",
-          "clinic_id": "national-d712be5d9a63e8",
-          "clinic": "医療法人友広会　大阪本町メディカルクリニック",
-          "label": "가격 재검증 보류 상태 변경",
-          "before": true,
-          "after": false
-        },
-        {
-          "type": "info",
-          "clinic_id": "national-d712be5d9a63e8",
-          "clinic": "医療法人友広会　大阪本町メディカルクリニック",
-          "label": "가격 검증 사유 변경",
-          "before": "table_format_unconfirmed",
-          "after": ""
-        }
-      ],
-      "national-2d6276ef2e6816": [
-        {
-          "type": "info",
-          "clinic_id": "national-2d6276ef2e6816",
-          "clinic": "今嶺は しもと 内科",
-          "label": "가격 검증 사유 변경",
-          "before": "price_not_found",
-          "after": "table_format_unconfirmed"
+          "after": 87000,
+          "label": "10mg 12펜 비교가 변경"
         }
       ]
     },
     "items": [
       {
         "type": "price",
-        "clinic_id": "national-ebb84a618afc84",
-        "clinic": "医療法人友広会　千里中央メディカルクリニック",
+        "clinic_id": "mirai-medical-tokyo",
+        "clinic": "미라이 메디컬 클리닉 · 도쿄 온라인",
         "dose": "2.5",
-        "before": null,
-        "after": 56100,
+        "before": 42000,
+        "after": 27000,
         "label": "2.5mg 12펜 비교가 변경"
       },
       {
         "type": "price",
-        "clinic_id": "national-ebb84a618afc84",
-        "clinic": "医療法人友広会　千里中央メディカルクリニック",
+        "clinic_id": "mirai-medical-tokyo",
+        "clinic": "미라이 메디컬 클리닉 · 도쿄 온라인",
         "dose": "5",
-        "before": null,
-        "after": 95700,
+        "before": 84000,
+        "after": 51000,
         "label": "5mg 12펜 비교가 변경"
       },
       {
-        "type": "info",
-        "clinic_id": "national-ebb84a618afc84",
-        "clinic": "医療法人友広会　千里中央メディカルクリニック",
-        "label": "가격 검증 상태 변경",
-        "before": false,
-        "after": true
-      },
-      {
-        "type": "info",
-        "clinic_id": "national-ebb84a618afc84",
-        "clinic": "医療法人友広会　千里中央メディカルクリニック",
-        "label": "가격 산정 근거 변경",
-        "before": "공식 가격 재확인 필요",
-        "after": "공식 원문 용량별 판매 단위의 12펜 환산"
-      },
-      {
-        "type": "info",
-        "clinic_id": "national-ebb84a618afc84",
-        "clinic": "医療法人友広会　千里中央メディカルクリニック",
-        "label": "가격 재검증 보류 상태 변경",
-        "before": true,
-        "after": false
-      },
-      {
-        "type": "info",
-        "clinic_id": "national-ebb84a618afc84",
-        "clinic": "医療法人友広会　千里中央メディカルクリニック",
-        "label": "가격 검증 사유 변경",
-        "before": "table_format_unconfirmed",
-        "after": ""
+        "type": "price",
+        "clinic_id": "mirai-medical-tokyo",
+        "clinic": "미라이 메디컬 클리닉 · 도쿄 온라인",
+        "dose": "7.5",
+        "before": 126000,
+        "after": 69000,
+        "label": "7.5mg 12펜 비교가 변경"
       },
       {
         "type": "price",
-        "clinic_id": "national-d712be5d9a63e8",
-        "clinic": "医療法人友広会　大阪本町メディカルクリニック",
-        "dose": "2.5",
+        "clinic_id": "mirai-medical-tokyo",
+        "clinic": "미라이 메디컬 클리닉 · 도쿄 온라인",
+        "dose": "10",
         "before": null,
-        "after": 56100,
-        "label": "2.5mg 12펜 비교가 변경"
-      },
-      {
-        "type": "price",
-        "clinic_id": "national-d712be5d9a63e8",
-        "clinic": "医療法人友広会　大阪本町メディカルクリニック",
-        "dose": "5",
-        "before": null,
-        "after": 95700,
-        "label": "5mg 12펜 비교가 변경"
-      },
-      {
-        "type": "info",
-        "clinic_id": "national-d712be5d9a63e8",
-        "clinic": "医療法人友広会　大阪本町メディカルクリニック",
-        "label": "가격 검증 상태 변경",
-        "before": false,
-        "after": true
-      },
-      {
-        "type": "info",
-        "clinic_id": "national-d712be5d9a63e8",
-        "clinic": "医療法人友広会　大阪本町メディカルクリニック",
-        "label": "가격 산정 근거 변경",
-        "before": "공식 가격 재확인 필요",
-        "after": "공식 원문 용량별 판매 단위의 12펜 환산"
-      },
-      {
-        "type": "info",
-        "clinic_id": "national-d712be5d9a63e8",
-        "clinic": "医療法人友広会　大阪本町メディカルクリニック",
-        "label": "가격 재검증 보류 상태 변경",
-        "before": true,
-        "after": false
-      },
-      {
-        "type": "info",
-        "clinic_id": "national-d712be5d9a63e8",
-        "clinic": "医療法人友広会　大阪本町メディカルクリニック",
-        "label": "가격 검증 사유 변경",
-        "before": "table_format_unconfirmed",
-        "after": ""
-      },
-      {
-        "type": "info",
-        "clinic_id": "national-2d6276ef2e6816",
-        "clinic": "今嶺は しもと 内科",
-        "label": "가격 검증 사유 변경",
-        "before": "price_not_found",
-        "after": "table_format_unconfirmed"
+        "after": 87000,
+        "label": "10mg 12펜 비교가 변경"
       }
     ]
   },
   "runs": [
+    {
+      "at": "2026-12-13T01:34:42.877356+09:00",
+      "total": 4,
+      "counts": {
+        "new": 0,
+        "verified": 0,
+        "price": 4,
+        "evidence": 0,
+        "promotion": 0,
+        "info": 0,
+        "status": 0,
+        "source": 0
+      },
+      "clinic_ids": [
+        "mirai-medical-tokyo"
+      ],
+      "by_clinic": {
+        "mirai-medical-tokyo": [
+          {
+            "type": "price",
+            "clinic_id": "mirai-medical-tokyo",
+            "clinic": "미라이 메디컬 클리닉 · 도쿄 온라인",
+            "dose": "2.5",
+            "before": 42000,
+            "after": 27000,
+            "label": "2.5mg 12펜 비교가 변경"
+          },
+          {
+            "type": "price",
+            "clinic_id": "mirai-medical-tokyo",
+            "clinic": "미라이 메디컬 클리닉 · 도쿄 온라인",
+            "dose": "5",
+            "before": 84000,
+            "after": 51000,
+            "label": "5mg 12펜 비교가 변경"
+          },
+          {
+            "type": "price",
+            "clinic_id": "mirai-medical-tokyo",
+            "clinic": "미라이 메디컬 클리닉 · 도쿄 온라인",
+            "dose": "7.5",
+            "before": 126000,
+            "after": 69000,
+            "label": "7.5mg 12펜 비교가 변경"
+          },
+          {
+            "type": "price",
+            "clinic_id": "mirai-medical-tokyo",
+            "clinic": "미라이 메디컬 클리닉 · 도쿄 온라인",
+            "dose": "10",
+            "before": null,
+            "after": 87000,
+            "label": "10mg 12펜 비교가 변경"
+          }
+        ]
+      },
+      "items": [
+        {
+          "type": "price",
+          "clinic_id": "mirai-medical-tokyo",
+          "clinic": "미라이 메디컬 클리닉 · 도쿄 온라인",
+          "dose": "2.5",
+          "before": 42000,
+          "after": 27000,
+          "label": "2.5mg 12펜 비교가 변경"
+        },
+        {
+          "type": "price",
+          "clinic_id": "mirai-medical-tokyo",
+          "clinic": "미라이 메디컬 클리닉 · 도쿄 온라인",
+          "dose": "5",
+          "before": 84000,
+          "after": 51000,
+          "label": "5mg 12펜 비교가 변경"
+        },
+        {
+          "type": "price",
+          "clinic_id": "mirai-medical-tokyo",
+          "clinic": "미라이 메디컬 클리닉 · 도쿄 온라인",
+          "dose": "7.5",
+          "before": 126000,
+          "after": 69000,
+          "label": "7.5mg 12펜 비교가 변경"
+        },
+        {
+          "type": "price",
+          "clinic_id": "mirai-medical-tokyo",
+          "clinic": "미라이 메디컬 클리닉 · 도쿄 온라인",
+          "dose": "10",
+          "before": null,
+          "after": 87000,
+          "label": "10mg 12펜 비교가 변경"
+        }
+      ]
+    },
     {
       "at": "2026-12-13T01:32:43.376366+09:00",
       "total": 13,

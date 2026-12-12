@@ -15995,10 +15995,10 @@
       "online": "yes",
       "ship": "yes",
       "prices": {
-        "2.5": 42000,
-        "5": 84000,
-        "7.5": 126000,
-        "10": null,
+        "2.5": 27000,
+        "5": 51000,
+        "7.5": 69000,
+        "10": 87000,
         "12.5": null,
         "15": null
       },
@@ -16012,7 +16012,7 @@
       "status": "active",
       "address": "東京都世田谷区太子堂2丁目12-2 T-one世田谷ビル5F, Japan",
       "channel": "한국인 여행객 한국어 공식 안내 · 일본어 공식 가격표 교차 검증",
-      "updated": "2026-12-11",
+      "updated": "2026-12-13",
       "events": [],
       "discovery": "korean_official",
       "price_verified": true,
@@ -16046,12 +16046,12 @@
         "https://twitter.com/mraimcc/status/2122528104828797436",
         "https://x.com/mraimcc"
       ],
-      "notice_checked_at": "2026-12-12T09:58:23+09:00",
+      "notice_checked_at": "2026-12-13T01:33:44+09:00",
       "last_checked_prices": {
-        "5": 51000,
+        "5": 84000,
         "10": 87000,
-        "2.5": 27000,
-        "7.5": 69000
+        "2.5": 42000,
+        "7.5": 126000
       },
       "partial_price_verification": false,
       "previous_prices": {
@@ -16060,57 +16060,71 @@
       "price_evidence": {
         "2.5": {
           "dose": "2.5",
-          "raw_yen": 14000,
-          "pens": 4,
-          "equivalent_12": 42000,
-          "unit_label": "명시된 펜·주수/기간",
-          "source_kind": "official_table",
-          "quote": "マンジャロ 2.5mg | 1か月分の価格 | 14,000円",
-          "tax": "세금 포함 여부는 병원 안내 확인",
-          "source_url": "https://mirai-medical.clinic/medical-diet/",
-          "source_type": "명시된 펜·주수/기간",
-          "method": "4펜 기준 12펜 환산",
-          "checked_at": "2026-12-12T09:58:23+09:00"
+          "raw_yen": 27000,
+          "pens": 12,
+          "equivalent_12": 27000,
+          "quote": "2.5mg | 3개월 | 총액 ¥27,000 (12개)",
+          "source_url": "https://mirai-medical.clinic/ko/mounjaro/",
+          "source_type": "명시된 펜 단위",
+          "unit_label": "명시된 펜 단위",
+          "method": "3개월 선택 · 12펜 총액과 월액·단가 대조",
+          "tax": "원문 확인",
+          "full_quote": "처음 시작 2.5mg 월 (펜 4개) ¥9,000 약 ₩85,000 1개당 ¥2,250 총액 ¥27,000 (12개)",
+          "checked_at": "2026-12-13T01:33:44+09:00"
         },
         "5": {
           "dose": "5",
-          "raw_yen": 28000,
-          "pens": 4,
-          "equivalent_12": 84000,
-          "unit_label": "명시된 펜·주수/기간",
-          "source_kind": "official_table",
-          "quote": "マンジャロ 5.0mg | 1か月分の価格 | 28,000円",
-          "tax": "세금 포함 여부는 병원 안내 확인",
-          "source_url": "https://mirai-medical.clinic/medical-diet/",
-          "source_type": "명시된 펜·주수/기간",
-          "method": "4펜 기준 12펜 환산",
-          "checked_at": "2026-12-12T09:58:23+09:00"
+          "raw_yen": 51000,
+          "pens": 12,
+          "equivalent_12": 51000,
+          "quote": "5mg | 3개월 | 총액 ¥51,000 (12개)",
+          "source_url": "https://mirai-medical.clinic/ko/mounjaro/",
+          "source_type": "명시된 펜 단위",
+          "unit_label": "명시된 펜 단위",
+          "method": "3개월 선택 · 12펜 총액과 월액·단가 대조",
+          "tax": "원문 확인",
+          "full_quote": "인기 5mg 월 (펜 4개) ¥17,000 약 ₩160,000 1개당 ¥4,250 총액 ¥51,000 (12개)",
+          "checked_at": "2026-12-13T01:33:44+09:00"
         },
         "7.5": {
           "dose": "7.5",
-          "raw_yen": 42000,
-          "pens": 4,
-          "equivalent_12": 126000,
-          "unit_label": "명시된 펜·주수/기간",
-          "source_kind": "official_table",
-          "quote": "マンジャロ 7.5mg | 1か月分の価格 | 42,000円",
-          "tax": "세금 포함 여부는 병원 안내 확인",
-          "source_url": "https://mirai-medical.clinic/medical-diet/",
-          "source_type": "명시된 펜·주수/기간",
-          "method": "4펜 기준 12펜 환산",
-          "checked_at": "2026-12-12T09:58:23+09:00"
+          "raw_yen": 69000,
+          "pens": 12,
+          "equivalent_12": 69000,
+          "quote": "7.5mg | 3개월 | 총액 ¥69,000 (12개)",
+          "source_url": "https://mirai-medical.clinic/ko/mounjaro/",
+          "source_type": "명시된 펜 단위",
+          "unit_label": "명시된 펜 단위",
+          "method": "3개월 선택 · 12펜 총액과 월액·단가 대조",
+          "tax": "원문 확인",
+          "full_quote": "7.5mg 월 (펜 4개) ¥23,000 약 ₩217,000 1개당 ¥5,750 총액 ¥69,000 (12개)",
+          "checked_at": "2026-12-13T01:33:44+09:00"
+        },
+        "10": {
+          "dose": "10",
+          "raw_yen": 87000,
+          "pens": 12,
+          "equivalent_12": 87000,
+          "quote": "10mg | 3개월 | 총액 ¥87,000 (12개)",
+          "source_url": "https://mirai-medical.clinic/ko/mounjaro/",
+          "source_type": "명시된 펜 단위",
+          "unit_label": "명시된 펜 단위",
+          "method": "3개월 선택 · 12펜 총액과 월액·단가 대조",
+          "tax": "원문 확인",
+          "full_quote": "10mg 월 (펜 4개) ¥29,000 약 ₩274,000 1개당 ¥7,250 총액 ¥87,000 (12개)",
+          "checked_at": "2026-12-13T01:33:44+09:00"
         }
       },
-      "official_price_audited_at": "2026-12-12T09:58:23+09:00",
+      "official_price_audited_at": "2026-12-13T01:33:44+09:00",
       "sns_notice_checked_at": "2026-12-11T12:41:47+09:00",
       "price_source_date": "2026-11-19",
-      "price_review_attempted_at": "2026-12-12T09:58:23+09:00",
+      "price_review_attempted_at": "2026-12-13T01:33:44+09:00",
       "price_source_kind": "official_website",
-      "price_source_verified_url": "https://mirai-medical.clinic/medical-diet/",
+      "price_source_verified_url": "https://mirai-medical.clinic/ko/mounjaro/",
       "sns_notice_error": "",
       "price_review_code": "",
       "price_review_reason": "",
-      "website_attempted_at": "2026-12-12T09:58:23+09:00",
+      "website_attempted_at": "2026-12-13T01:33:44+09:00",
       "condition_observations": [
         {
           "field": "fees",
@@ -16153,7 +16167,7 @@
           "channel": "website",
           "source_date": "",
           "checked_at": "2026-12-10T16:08:09+09:00",
-          "last_seen": "2026-12-12T09:58:23+09:00"
+          "last_seen": "2026-12-13T01:33:44+09:00"
         }
       ],
       "legacy_conditions": {
@@ -16170,7 +16184,7 @@
               "channel": "website",
               "source_date": "",
               "checked_at": "2026-12-10T16:08:09+09:00",
-              "last_seen": "2026-12-12T09:58:23+09:00"
+              "last_seen": "2026-12-13T01:33:44+09:00"
             }
           ],
           "conflict": false,
@@ -16354,21 +16368,95 @@
             "basis": "공식 원문 용량별 판매 단위의 12펜 환산",
             "price_source_verified_url": "https://md.mirai-medical.clinic/ko/tsushima/"
           }
+        },
+        {
+          "observed_at": "2026-12-12T09:58:23+09:00",
+          "archived_at": "2026-12-13T01:33:44+09:00",
+          "source_url": "https://mirai-medical.clinic/medical-diet/",
+          "fields": {
+            "prices": {
+              "2.5": 42000,
+              "5": 84000,
+              "7.5": 126000,
+              "10": null,
+              "12.5": null,
+              "15": null
+            },
+            "price_evidence": {
+              "2.5": {
+                "dose": "2.5",
+                "raw_yen": 14000,
+                "pens": 4,
+                "equivalent_12": 42000,
+                "unit_label": "명시된 펜·주수/기간",
+                "source_kind": "official_table",
+                "quote": "マンジャロ 2.5mg | 1か月分の価格 | 14,000円",
+                "tax": "세금 포함 여부는 병원 안내 확인",
+                "source_url": "https://mirai-medical.clinic/medical-diet/",
+                "source_type": "명시된 펜·주수/기간",
+                "method": "4펜 기준 12펜 환산",
+                "checked_at": "2026-12-12T09:58:23+09:00"
+              },
+              "5": {
+                "dose": "5",
+                "raw_yen": 28000,
+                "pens": 4,
+                "equivalent_12": 84000,
+                "unit_label": "명시된 펜·주수/기간",
+                "source_kind": "official_table",
+                "quote": "マンジャロ 5.0mg | 1か月分の価格 | 28,000円",
+                "tax": "세금 포함 여부는 병원 안내 확인",
+                "source_url": "https://mirai-medical.clinic/medical-diet/",
+                "source_type": "명시된 펜·주수/기간",
+                "method": "4펜 기준 12펜 환산",
+                "checked_at": "2026-12-12T09:58:23+09:00"
+              },
+              "7.5": {
+                "dose": "7.5",
+                "raw_yen": 42000,
+                "pens": 4,
+                "equivalent_12": 126000,
+                "unit_label": "명시된 펜·주수/기간",
+                "source_kind": "official_table",
+                "quote": "マンジャロ 7.5mg | 1か月分の価格 | 42,000円",
+                "tax": "세금 포함 여부는 병원 안내 확인",
+                "source_url": "https://mirai-medical.clinic/medical-diet/",
+                "source_type": "명시된 펜·주수/기간",
+                "method": "4펜 기준 12펜 환산",
+                "checked_at": "2026-12-12T09:58:23+09:00"
+              }
+            },
+            "price_conflicts": {},
+            "basis": "공식 원문 용량별 판매 단위의 12펜 환산",
+            "price_source_verified_url": "https://mirai-medical.clinic/medical-diet/"
+          }
         }
       ],
       "website_collection": {
         "url": "https://mirai-medical.clinic/ko/mounjaro/",
-        "checked_at": "2026-12-12T09:58:23+09:00",
+        "checked_at": "2026-12-13T01:33:44+09:00",
         "status": "checked",
         "page_errors": [],
         "pages_checked": 13,
         "navigation_truncated": false,
+        "navigation_remaining": 0,
+        "navigation_new_pages": null,
         "page_diagnostics": [
           {
             "url": "https://mirai-medical.clinic/ko/mounjaro/",
-            "reason": "price_evidence_unresolved",
-            "doses": [],
-            "conflicts": []
+            "reason": "",
+            "doses": [
+              "10",
+              "2.5",
+              "5",
+              "7.5"
+            ],
+            "conflicts": [],
+            "layout_issues": [],
+            "dynamic_options": [
+              "3개월"
+            ],
+            "dynamic_status": "verified"
           },
           {
             "url": "https://mirai-medical.clinic/medical-diet/",
@@ -16378,73 +16466,87 @@
               "5",
               "7.5"
             ],
-            "conflicts": []
-          },
-          {
-            "url": "https://mirai-medical.clinic/ko/mounjaro-comparison/",
-            "reason": "price_evidence_unresolved",
-            "doses": [],
-            "conflicts": []
+            "conflicts": [],
+            "layout_issues": []
           },
           {
             "url": "https://mirai-medical.clinic/",
             "reason": "price_not_found",
             "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://mirai-medical.clinic/category/medical-diet/",
-            "reason": "price_not_found",
-            "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://mirai-medical.clinic/category/medical-diet/manjaro/",
-            "reason": "price_not_found",
-            "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://mirai-medical.clinic/category/pill/low-dose-pil/ldp-private-medical-services/",
-            "reason": "price_not_found",
-            "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://mirai-medical.clinic/acne-treatment/",
-            "reason": "price_not_found",
-            "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://mirai-medical.clinic/insomnia-treatment/",
-            "reason": "price_evidence_unresolved",
-            "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://mirai-medical.clinic/category/acne-treatment/",
-            "reason": "price_not_found",
-            "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://mirai-medical.clinic/hyperhidrosis-treatment/",
-            "reason": "price_evidence_unresolved",
-            "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://mirai-medical.clinic/category/eyelash-treatment-medicine/",
-            "reason": "price_not_found",
-            "doses": [],
-            "conflicts": []
+            "conflicts": [],
+            "layout_issues": []
           },
           {
             "url": "https://mirai-medical.clinic/foundayo/",
             "reason": "price_not_found",
             "doses": [],
-            "conflicts": []
+            "conflicts": [],
+            "layout_issues": []
+          },
+          {
+            "url": "https://mirai-medical.clinic/ko/mounjaro-comparison/",
+            "reason": "",
+            "doses": [
+              "2.5"
+            ],
+            "conflicts": [],
+            "layout_issues": []
+          },
+          {
+            "url": "https://mirai-medical.clinic/category/medical-diet/manjaro/",
+            "reason": "price_not_found",
+            "doses": [],
+            "conflicts": [],
+            "layout_issues": []
+          },
+          {
+            "url": "https://mirai-medical.clinic/category/pill/low-dose-pil/ldp-private-medical-services/",
+            "reason": "price_not_found",
+            "doses": [],
+            "conflicts": [],
+            "layout_issues": []
+          },
+          {
+            "url": "https://mirai-medical.clinic/category/medical-diet/",
+            "reason": "price_not_found",
+            "doses": [],
+            "conflicts": [],
+            "layout_issues": []
+          },
+          {
+            "url": "https://mirai-medical.clinic/acne-treatment/",
+            "reason": "price_not_found",
+            "doses": [],
+            "conflicts": [],
+            "layout_issues": []
+          },
+          {
+            "url": "https://mirai-medical.clinic/insomnia-treatment/",
+            "reason": "price_evidence_unresolved",
+            "doses": [],
+            "conflicts": [],
+            "layout_issues": []
+          },
+          {
+            "url": "https://mirai-medical.clinic/category/acne-treatment/",
+            "reason": "price_not_found",
+            "doses": [],
+            "conflicts": [],
+            "layout_issues": []
+          },
+          {
+            "url": "https://mirai-medical.clinic/hyperhidrosis-treatment/",
+            "reason": "price_evidence_unresolved",
+            "doses": [],
+            "conflicts": [],
+            "layout_issues": []
+          },
+          {
+            "url": "https://mirai-medical.clinic/category/eyelash-treatment-medicine/",
+            "reason": "price_not_found",
+            "doses": [],
+            "conflicts": [],
+            "layout_issues": []
           }
         ],
         "price_review_code": ""
@@ -16452,7 +16554,7 @@
       "sns_posts_seen": 0,
       "sns_collection_state": "empty",
       "verified_source_host": "mirai-medical.clinic",
-      "source_identity_checked_at": "2026-12-12T09:58:23+09:00",
+      "source_identity_checked_at": "2026-12-13T01:33:44+09:00",
       "notices": [],
       "search_aliases": [
         "ミライメディカルクリニック"
