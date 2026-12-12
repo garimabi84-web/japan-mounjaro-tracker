@@ -1,582 +1,1726 @@
 {
   "schema": 2,
   "latest": {
-    "at": "2026-12-12T13:34:18.754726+09:00",
-    "total": 32,
+    "at": "2026-12-12T14:14:28.480555+09:00",
+    "total": 48,
     "counts": {
       "new": 0,
       "verified": 0,
-      "price": 7,
+      "price": 21,
       "evidence": 0,
       "promotion": 0,
-      "info": 25,
+      "info": 27,
       "status": 0,
       "source": 0
     },
     "clinic_ids": [
-      "found-1cabfd1f895a",
-      "found-0b32a6912ec2",
-      "national-62c29dfd7c0754",
-      "national-4ac85aa8b67e32",
-      "national-c1e11f0dd92e84",
-      "national-9afd648951a59e",
-      "national-5b09cca1076a3c",
-      "national-461028b44c57e0",
-      "national-cfae6844346eb8",
-      "national-772769b467be44"
+      "found-95b66ed12786",
+      "found-3d7887e35db2",
+      "national-4aed9175bcc498",
+      "national-a95a142cf17490",
+      "national-a170ac45246bc1",
+      "national-7fbdccf7b4c8b2",
+      "national-fcb1904d7e8299",
+      "national-93e9aa944692e4",
+      "national-40a614ba958792",
+      "found-59966e38a643"
     ],
     "by_clinic": {
-      "found-1cabfd1f895a": [
+      "found-95b66ed12786": [
         {
           "type": "info",
-          "clinic_id": "found-1cabfd1f895a",
-          "clinic": "新宿しまだ内科クリニック",
-          "label": "공식 가격 감사 상태 변경",
-          "before": "page_unavailable",
-          "after": "checked"
-        },
-        {
-          "type": "info",
-          "clinic_id": "found-1cabfd1f895a",
-          "clinic": "新宿しまだ内科クリニック",
+          "clinic_id": "found-95b66ed12786",
+          "clinic": "広島ウェルネスクリニック",
           "label": "가격 검증 사유 변경",
-          "before": "collection_unconfirmed",
-          "after": "conflict"
-        }
-      ],
-      "found-0b32a6912ec2": [
-        {
-          "type": "info",
-          "clinic_id": "found-0b32a6912ec2",
-          "clinic": "ひろつ内科クリニック",
-          "label": "가격 검증 사유 변경",
-          "before": "navigation_incomplete",
-          "after": "price_not_found"
-        }
-      ],
-      "national-62c29dfd7c0754": [
-        {
-          "type": "price",
-          "clinic_id": "national-62c29dfd7c0754",
-          "clinic": "ナガイクリニック",
-          "dose": "5",
-          "before": null,
-          "after": 79200,
-          "label": "5mg 12펜 비교가 변경"
-        },
-        {
-          "type": "price",
-          "clinic_id": "national-62c29dfd7c0754",
-          "clinic": "ナガイクリニック",
-          "dose": "7.5",
-          "before": null,
-          "after": 99000,
-          "label": "7.5mg 12펜 비교가 변경"
-        },
-        {
-          "type": "price",
-          "clinic_id": "national-62c29dfd7c0754",
-          "clinic": "ナガイクリニック",
-          "dose": "10",
-          "before": null,
-          "after": 118800,
-          "label": "10mg 12펜 비교가 변경"
-        },
-        {
-          "type": "info",
-          "clinic_id": "national-62c29dfd7c0754",
-          "clinic": "ナガイクリニック",
-          "label": "예약 링크 변경",
-          "before": "",
-          "after": "https://reservation.medical-force.com/c/be78609984074a97aa181a2bb2e859f0"
-        },
-        {
-          "type": "info",
-          "clinic_id": "national-62c29dfd7c0754",
-          "clinic": "ナガイクリニック",
-          "label": "예약 유형 변경",
-          "before": "none",
-          "after": "booking"
-        },
-        {
-          "type": "info",
-          "clinic_id": "national-62c29dfd7c0754",
-          "clinic": "ナガイクリニック",
-          "label": "공식 홈페이지 후보 변경",
-          "before": "https://www.drnagais-clinic.com/",
-          "after": "https://jmc-jiyugaoka.com/"
-        },
-        {
-          "type": "info",
-          "clinic_id": "national-62c29dfd7c0754",
-          "clinic": "ナガイクリニック",
-          "label": "가격 검증 상태 변경",
-          "before": false,
-          "after": true
-        },
-        {
-          "type": "info",
-          "clinic_id": "national-62c29dfd7c0754",
-          "clinic": "ナガイクリニック",
-          "label": "공식 가격 감사 상태 변경",
-          "before": "page_unavailable",
-          "after": "checked"
-        },
-        {
-          "type": "info",
-          "clinic_id": "national-62c29dfd7c0754",
-          "clinic": "ナガイクリニック",
-          "label": "가격 산정 근거 변경",
-          "before": "공식 가격 재확인 필요",
-          "after": "공식 원문 용량별 판매 단위의 12펜 환산"
-        },
-        {
-          "type": "info",
-          "clinic_id": "national-62c29dfd7c0754",
-          "clinic": "ナガイクリニック",
-          "label": "가격 재검증 보류 상태 변경",
-          "before": true,
-          "after": false
-        },
-        {
-          "type": "info",
-          "clinic_id": "national-62c29dfd7c0754",
-          "clinic": "ナガイクリニック",
-          "label": "가격 검증 사유 변경",
-          "before": "collection_unconfirmed",
-          "after": ""
-        }
-      ],
-      "national-4ac85aa8b67e32": [
-        {
-          "type": "info",
-          "clinic_id": "national-4ac85aa8b67e32",
-          "clinic": "フローラクリニック",
-          "label": "가격 검증 사유 변경",
-          "before": "navigation_incomplete",
-          "after": "price_not_found"
-        }
-      ],
-      "national-c1e11f0dd92e84": [
-        {
-          "type": "info",
-          "clinic_id": "national-c1e11f0dd92e84",
-          "clinic": "すずひろクリニック",
-          "label": "가격 검증 사유 변경",
-          "before": "navigation_incomplete",
-          "after": "price_not_found"
-        }
-      ],
-      "national-9afd648951a59e": [
-        {
-          "type": "info",
-          "clinic_id": "national-9afd648951a59e",
-          "clinic": "医療法人　新美会　新垣形成外科",
-          "label": "가격 검증 사유 변경",
-          "before": "navigation_incomplete",
-          "after": "price_not_found"
-        }
-      ],
-      "national-5b09cca1076a3c": [
-        {
-          "type": "info",
-          "clinic_id": "national-5b09cca1076a3c",
-          "clinic": "医療法人社団　伸緑会　森の宮皮フ科クリニック",
-          "label": "가격 검증 사유 변경",
-          "before": "navigation_incomplete",
-          "after": "product_not_found"
-        }
-      ],
-      "national-461028b44c57e0": [
-        {
-          "type": "info",
-          "clinic_id": "national-461028b44c57e0",
-          "clinic": "医療法人社団城東桐和会　タムス総合クリニック平井駅前",
-          "label": "예약 링크 변경",
-          "before": "",
-          "after": "https://ssc8.doctorqube.com/hirai.towakai/"
-        },
-        {
-          "type": "info",
-          "clinic_id": "national-461028b44c57e0",
-          "clinic": "医療法人社団城東桐和会　タムス総合クリニック平井駅前",
-          "label": "예약 유형 변경",
-          "before": "none",
-          "after": "booking"
-        },
-        {
-          "type": "info",
-          "clinic_id": "national-461028b44c57e0",
-          "clinic": "医療法人社団城東桐和会　タムス総合クリニック平井駅前",
-          "label": "공식 홈페이지 후보 변경",
-          "before": "https://hirai-clinic.tums.jp/",
-          "after": "https://hirai.tumsclinic.com/"
-        },
-        {
-          "type": "info",
-          "clinic_id": "national-461028b44c57e0",
-          "clinic": "医療法人社団城東桐和会　タムス総合クリニック平井駅前",
-          "label": "공식 가격 감사 상태 변경",
-          "before": "page_unavailable",
-          "after": "checked"
-        },
-        {
-          "type": "info",
-          "clinic_id": "national-461028b44c57e0",
-          "clinic": "医療法人社団城東桐和会　タムス総合クリニック平井駅前",
-          "label": "가격 검증 사유 변경",
-          "before": "collection_unconfirmed",
+          "before": "image_price_candidate",
           "after": "table_format_unconfirmed"
         }
       ],
-      "national-cfae6844346eb8": [
-        {
-          "type": "info",
-          "clinic_id": "national-cfae6844346eb8",
-          "clinic": "医療法人鯵坂医院",
-          "label": "공식 홈페이지 후보 변경",
-          "before": "https://ajisakaiin.jp/",
-          "after": ""
-        }
-      ],
-      "national-772769b467be44": [
+      "found-3d7887e35db2": [
         {
           "type": "price",
-          "clinic_id": "national-772769b467be44",
-          "clinic": "神野美容形成外科クリニック",
+          "clinic_id": "found-3d7887e35db2",
+          "clinic": "マルベルクリニック",
           "dose": "2.5",
           "before": null,
-          "after": 79200,
+          "after": 42900,
           "label": "2.5mg 12펜 비교가 변경"
         },
         {
           "type": "price",
-          "clinic_id": "national-772769b467be44",
-          "clinic": "神野美容形成外科クリニック",
+          "clinic_id": "found-3d7887e35db2",
+          "clinic": "マルベルクリニック",
           "dose": "5",
           "before": null,
-          "after": 158400,
+          "after": 75240,
           "label": "5mg 12펜 비교가 변경"
         },
         {
           "type": "price",
-          "clinic_id": "national-772769b467be44",
-          "clinic": "神野美容形成外科クリニック",
+          "clinic_id": "found-3d7887e35db2",
+          "clinic": "マルベルクリニック",
           "dose": "7.5",
           "before": null,
-          "after": 237600,
+          "after": 113520,
           "label": "7.5mg 12펜 비교가 변경"
         },
         {
           "type": "price",
-          "clinic_id": "national-772769b467be44",
-          "clinic": "神野美容形成外科クリニック",
+          "clinic_id": "found-3d7887e35db2",
+          "clinic": "マルベルクリニック",
           "dose": "10",
           "before": null,
-          "after": 316800,
+          "after": 143880,
           "label": "10mg 12펜 비교가 변경"
         },
         {
+          "type": "price",
+          "clinic_id": "found-3d7887e35db2",
+          "clinic": "マルベルクリニック",
+          "dose": "12.5",
+          "before": null,
+          "after": 208560,
+          "label": "12.5mg 12펜 비교가 변경"
+        },
+        {
+          "type": "price",
+          "clinic_id": "found-3d7887e35db2",
+          "clinic": "マルベルクリニック",
+          "dose": "15",
+          "before": null,
+          "after": 237600,
+          "label": "15mg 12펜 비교가 변경"
+        },
+        {
           "type": "info",
-          "clinic_id": "national-772769b467be44",
-          "clinic": "神野美容形成外科クリニック",
+          "clinic_id": "found-3d7887e35db2",
+          "clinic": "マルベルクリニック",
           "label": "가격 검증 상태 변경",
           "before": false,
           "after": true
         },
         {
           "type": "info",
-          "clinic_id": "national-772769b467be44",
-          "clinic": "神野美容形成外科クリニック",
+          "clinic_id": "found-3d7887e35db2",
+          "clinic": "マルベルクリニック",
           "label": "가격 산정 근거 변경",
           "before": "공식 가격 재확인 필요",
           "after": "공식 원문 용량별 판매 단위의 12펜 환산"
         },
         {
           "type": "info",
-          "clinic_id": "national-772769b467be44",
-          "clinic": "神野美容形成外科クリニック",
+          "clinic_id": "found-3d7887e35db2",
+          "clinic": "マルベルクリニック",
           "label": "가격 재검증 보류 상태 변경",
           "before": true,
           "after": false
         },
         {
           "type": "info",
-          "clinic_id": "national-772769b467be44",
-          "clinic": "神野美容形成外科クリニック",
+          "clinic_id": "found-3d7887e35db2",
+          "clinic": "マルベルクリニック",
           "label": "가격 검증 사유 변경",
-          "before": "navigation_incomplete",
+          "before": "conflict",
           "after": ""
+        }
+      ],
+      "national-4aed9175bcc498": [
+        {
+          "type": "price",
+          "clinic_id": "national-4aed9175bcc498",
+          "clinic": "せたがや仙川クリニック",
+          "dose": "2.5",
+          "before": null,
+          "after": 55440,
+          "label": "2.5mg 12펜 비교가 변경"
+        },
+        {
+          "type": "price",
+          "clinic_id": "national-4aed9175bcc498",
+          "clinic": "せたがや仙川クリニック",
+          "dose": "5",
+          "before": null,
+          "after": 89760,
+          "label": "5mg 12펜 비교가 변경"
+        },
+        {
+          "type": "price",
+          "clinic_id": "national-4aed9175bcc498",
+          "clinic": "せたがや仙川クリニック",
+          "dose": "7.5",
+          "before": null,
+          "after": 105600,
+          "label": "7.5mg 12펜 비교가 변경"
+        },
+        {
+          "type": "price",
+          "clinic_id": "national-4aed9175bcc498",
+          "clinic": "せたがや仙川クリニック",
+          "dose": "10",
+          "before": null,
+          "after": 132000,
+          "label": "10mg 12펜 비교가 변경"
+        },
+        {
+          "type": "info",
+          "clinic_id": "national-4aed9175bcc498",
+          "clinic": "せたがや仙川クリニック",
+          "label": "가격 검증 상태 변경",
+          "before": false,
+          "after": true
+        },
+        {
+          "type": "info",
+          "clinic_id": "national-4aed9175bcc498",
+          "clinic": "せたがや仙川クリニック",
+          "label": "가격 산정 근거 변경",
+          "before": "공식 가격 재확인 필요",
+          "after": "공식 원문 용량별 판매 단위의 12펜 환산"
+        },
+        {
+          "type": "info",
+          "clinic_id": "national-4aed9175bcc498",
+          "clinic": "せたがや仙川クリニック",
+          "label": "가격 재검증 보류 상태 변경",
+          "before": true,
+          "after": false
+        },
+        {
+          "type": "info",
+          "clinic_id": "national-4aed9175bcc498",
+          "clinic": "せたがや仙川クリニック",
+          "label": "가격 검증 사유 변경",
+          "before": "image_price_candidate",
+          "after": ""
+        }
+      ],
+      "national-a95a142cf17490": [
+        {
+          "type": "info",
+          "clinic_id": "national-a95a142cf17490",
+          "clinic": "パーソナルケアクリニック",
+          "label": "비대면 진료 정보 변경",
+          "before": "unknown",
+          "after": "yes"
+        },
+        {
+          "type": "info",
+          "clinic_id": "national-a95a142cf17490",
+          "clinic": "パーソナルケアクリニック",
+          "label": "진료·배송 비용 변경",
+          "before": "미확인",
+          "after": "또한 마운자로의 일반 배송비는 1,000엔 입니다."
+        }
+      ],
+      "national-a170ac45246bc1": [
+        {
+          "type": "info",
+          "clinic_id": "national-a170ac45246bc1",
+          "clinic": "ワンクリニック恵比寿",
+          "label": "진료·배송 비용 변경",
+          "before": "「マンジャロ 5mg 17,000円」「22,000円」といった激安価格は本当? | 安く見せるために「初回のみ」「別途高額な診察料や送料が発生する」といった条件が隠れていることが多いため、必ず 2ヶ月目以降の継続費用や各種手数料を含めた支払総額 を確認してください。 / 【最安値級】マンジャロが安いおすすめクリニック10選 | イースト駅前 クリニック 大手の安心感 診察料0円! 公式サイト 23,180円/月 (1ヶ月定期) 47,210円/月 (1ヶ月定期) 64,790円/月 (1ヶ月定期) オンライン 対面 0円 無料*2 最短当日発送 クレジット/代金引換 平日10:00-19:00 休日10:00-18:00 オンライン診療は新宿院のみ / 【最安値級】マンジャロが安いおすすめクリニック10選 | デジクリ 24時間診療 定期便が安い 公式サイト 初回 26,500円/月 通常 27,500円 /月 (1ヶ月定期) 初回 53,780円/月 通常 54,780円 /月 (1ヶ月定期) – オンライン 初診料 0円 *1 再診料 0円 通常550円 クール便1,100円 最短当日発送 クレジット/デビット/代金引換/銀行振込/コンビニ後払い 24時間 (年中無休) / 【最安値級】マンジャロが安いおすすめクリニック10選 | 池袋消化器内科・ 泌尿器科クリニック 診察料込みの 明朗会計 詳細を見る 22,000円/月 35,000円/月 49,000円/月 オンライン 対面 0円 要確認 要確認 現金/カード/電子マネー 平日 10:00-19:00 土日 10:00-14:00 / また、取り扱うお薬を「マンジャロのみ」に絞り込み、広告費をかけずSNSを中心とした案内に特化することで、 診察料・送料無料の業界最安値水準 を実現しています。 / オンライン処方でマンジャロを安く買うコツはある? | 診察料が無料のクリニックを選ぶ / オンライン処方でマンジャロを安く買うコツはある? | 送料が無料、または定額で安いクリニックを選ぶ / マンジャロが最安値級に安いクリニック10選!2.5mg・5mgなど用量別料金比較 | 診察料 配送料 診察料無料 配送料無料 診察料無料 *2 配送料550円 クール便1,100円 診察料無料 *4 配送料2,000円 / マンジャロのオンライン診療に対応している医療機関3選 | 診察料 配送料 診察料無料 配送料無料 診察料無料 *1 配送料550円 クール便1,100円 診察料無料 *3 通常350円 クール便2,000円 / マンジャロ処方ならクレジット決済で 実質送料無料 / 初診から再診まで診察料が一切かからず、マンジャロの場合はお薬代が15,000円を超えるため、送料も無料になります。",
+          "after": "「マンジャロ 5mg 17,000円」「22,000円」といった激安価格は本当? | 安く見せるために「初回のみ」「別途高額な診察料や送料が発生する」といった条件が隠れていることが多いため、必ず 2ヶ月目以降の継続費用や各種手数料を含めた支払総額 を確認してください。 / 【最安値級】マンジャロが安いおすすめクリニック10選 | イースト駅前 クリニック 大手の安心感 診察料0円! 公式サイト 23,180円/月 (1ヶ月定期) 47,210円/月 (1ヶ月定期) 64,790円/月 (1ヶ月定期) オンライン 対面 0円 無料*2 最短当日発送 クレジット/代金引換 平日10:00-19:00 休日10:00-18:00 オンライン診療は新宿院のみ / 【最安値級】マンジャロが安いおすすめクリニック10選 | デジクリ 24時間診療 定期便が安い 公式サイト 初回 26,500円/月 通常 27,500円 /月 (1ヶ月定期) 初回 53,780円/月 通常 54,780円 /月 (1ヶ月定期) – オンライン 初診料 0円 *1 再診料 0円 通常550円 クール便1,100円 最短当日発送 クレジット/デビット/代金引換/銀行振込/コンビニ後払い 24時間 (年中無休) / 【最安値級】マンジャロが安いおすすめクリニック10選 | 池袋消化器内科・ 泌尿器科クリニック 診察料込みの 明朗会計 詳細を見る 22,000円/月 35,000円/月 49,000円/月 オンライン 対面 0円 要確認 要確認 現金/カード/電子マネー 平日 10:00-19:00 土日 10:00-14:00 / また、取り扱うお薬を「マンジャロのみ」に絞り込み、広告費をかけずSNSを中心とした案内に特化することで、 診察料・送料無料の業界最安値水準 を実現しています。 / オンライン処方でマンジャロを安く買うコツはある? | 診察料が無料のクリニックを選ぶ / オンライン処方でマンジャロを安く買うコツはある? | 送料が無料、または定額で安いクリニックを選ぶ / マンジャロ2.5mg4週分 23,800円税込 2回分 マンジャロ5mg4週分 38,800円税込 4回分 送料 クール便 2,000円税込 6回分 合計 214,800円税込 / マンジャロ2.5mg4週分 23,800円税込を2回分 マンジャロ5mg 4週分38,800円税込を3回分 ルセフィ5mg30日 14,300円税込を3回分 送料 クール便 2,000円税込を5回分 合計 216,900円税込 / マンジャロが最安値級に安いクリニック10選!2.5mg・5mgなど用量別料金比較 | 診察料 配送料 診察料無料 配送料無料 診察料無料 *2 配送料550円 クール便1,100円 診察料無料 *4 配送料2,000円 / マンジャロのオンライン診療に対応している医療機関3選 | 診察料 配送料 診察料無料 配送料無料 診察料無料 *1 配送料550円 クール便1,100円 診察料無料 *3 通常350円 クール便2,000円 / マンジャロ処方ならクレジット決済で 実質送料無料 / 初診から再診まで診察料が一切かからず、マンジャロの場合はお薬代が15,000円を超えるため、送料も無料になります。 / 治療費用 マンジャロ2.5mg4週分 23,800円税込 2回分 マンジャロ5mg4週分 38,800円税込 4回分 送料 クール便 2,000円税込 6回分 合計 214,800円税込 / 治療費用 マンジャロ2.5mg4週分 23,800円税込を2回分 マンジャロ5mg 4週分38,800円税込を3回分 ルセフィ5mg30日 14,300円税込を3回分 送料 クール便 2,000円税込を5回分 合計 216,900円税込"
+        }
+      ],
+      "national-7fbdccf7b4c8b2": [
+        {
+          "type": "info",
+          "clinic_id": "national-7fbdccf7b4c8b2",
+          "clinic": "医療法人社団煌雲会リエートクリニック池袋院",
+          "label": "가격 검증 사유 변경",
+          "before": "conflict",
+          "after": "table_format_unconfirmed"
+        }
+      ],
+      "national-fcb1904d7e8299": [
+        {
+          "type": "price",
+          "clinic_id": "national-fcb1904d7e8299",
+          "clinic": "肌のクリニック　高円寺院",
+          "dose": "2.5",
+          "before": null,
+          "after": 47520,
+          "label": "2.5mg 12펜 비교가 변경"
+        },
+        {
+          "type": "price",
+          "clinic_id": "national-fcb1904d7e8299",
+          "clinic": "肌のクリニック　高円寺院",
+          "dose": "5",
+          "before": null,
+          "after": 87120,
+          "label": "5mg 12펜 비교가 변경"
+        },
+        {
+          "type": "price",
+          "clinic_id": "national-fcb1904d7e8299",
+          "clinic": "肌のクリニック　高円寺院",
+          "dose": "7.5",
+          "before": null,
+          "after": 124080,
+          "label": "7.5mg 12펜 비교가 변경"
+        },
+        {
+          "type": "price",
+          "clinic_id": "national-fcb1904d7e8299",
+          "clinic": "肌のクリニック　高円寺院",
+          "dose": "10",
+          "before": null,
+          "after": 162360,
+          "label": "10mg 12펜 비교가 변경"
+        },
+        {
+          "type": "price",
+          "clinic_id": "national-fcb1904d7e8299",
+          "clinic": "肌のクリニック　高円寺院",
+          "dose": "12.5",
+          "before": null,
+          "after": 200640,
+          "label": "12.5mg 12펜 비교가 변경"
+        },
+        {
+          "type": "price",
+          "clinic_id": "national-fcb1904d7e8299",
+          "clinic": "肌のクリニック　高円寺院",
+          "dose": "15",
+          "before": null,
+          "after": 229680,
+          "label": "15mg 12펜 비교가 변경"
+        },
+        {
+          "type": "info",
+          "clinic_id": "national-fcb1904d7e8299",
+          "clinic": "肌のクリニック　高円寺院",
+          "label": "가격 검증 상태 변경",
+          "before": false,
+          "after": true
+        },
+        {
+          "type": "info",
+          "clinic_id": "national-fcb1904d7e8299",
+          "clinic": "肌のクリニック　高円寺院",
+          "label": "가격 산정 근거 변경",
+          "before": "공식 가격 재확인 필요",
+          "after": "공식 원문 용량별 판매 단위의 12펜 환산"
+        },
+        {
+          "type": "info",
+          "clinic_id": "national-fcb1904d7e8299",
+          "clinic": "肌のクリニック　高円寺院",
+          "label": "가격 재검증 보류 상태 변경",
+          "before": true,
+          "after": false
+        },
+        {
+          "type": "info",
+          "clinic_id": "national-fcb1904d7e8299",
+          "clinic": "肌のクリニック　高円寺院",
+          "label": "가격 검증 사유 변경",
+          "before": "conflict",
+          "after": ""
+        }
+      ],
+      "national-93e9aa944692e4": [
+        {
+          "type": "price",
+          "clinic_id": "national-93e9aa944692e4",
+          "clinic": "ＡＩＬＥ　Ｃｌｉｎｉｃ",
+          "dose": "2.5",
+          "before": null,
+          "after": 48000,
+          "label": "2.5mg 12펜 비교가 변경"
+        },
+        {
+          "type": "price",
+          "clinic_id": "national-93e9aa944692e4",
+          "clinic": "ＡＩＬＥ　Ｃｌｉｎｉｃ",
+          "dose": "5",
+          "before": null,
+          "after": 72000,
+          "label": "5mg 12펜 비교가 변경"
+        },
+        {
+          "type": "price",
+          "clinic_id": "national-93e9aa944692e4",
+          "clinic": "ＡＩＬＥ　Ｃｌｉｎｉｃ",
+          "dose": "7.5",
+          "before": null,
+          "after": 98400,
+          "label": "7.5mg 12펜 비교가 변경"
+        },
+        {
+          "type": "info",
+          "clinic_id": "national-93e9aa944692e4",
+          "clinic": "ＡＩＬＥ　Ｃｌｉｎｉｃ",
+          "label": "가격 검증 상태 변경",
+          "before": false,
+          "after": true
+        },
+        {
+          "type": "info",
+          "clinic_id": "national-93e9aa944692e4",
+          "clinic": "ＡＩＬＥ　Ｃｌｉｎｉｃ",
+          "label": "가격 산정 근거 변경",
+          "before": "공식 가격 재확인 필요",
+          "after": "공식 원문 용량별 판매 단위의 12펜 환산"
+        },
+        {
+          "type": "info",
+          "clinic_id": "national-93e9aa944692e4",
+          "clinic": "ＡＩＬＥ　Ｃｌｉｎｉｃ",
+          "label": "가격 재검증 보류 상태 변경",
+          "before": true,
+          "after": false
+        },
+        {
+          "type": "info",
+          "clinic_id": "national-93e9aa944692e4",
+          "clinic": "ＡＩＬＥ　Ｃｌｉｎｉｃ",
+          "label": "가격 검증 사유 변경",
+          "before": "conflict",
+          "after": ""
+        }
+      ],
+      "national-40a614ba958792": [
+        {
+          "type": "price",
+          "clinic_id": "national-40a614ba958792",
+          "clinic": "神戸岡本キッズ ファミリー クリニック",
+          "dose": "2.5",
+          "before": null,
+          "after": 42000,
+          "label": "2.5mg 12펜 비교가 변경"
+        },
+        {
+          "type": "price",
+          "clinic_id": "national-40a614ba958792",
+          "clinic": "神戸岡本キッズ ファミリー クリニック",
+          "dose": "5",
+          "before": null,
+          "after": 78000,
+          "label": "5mg 12펜 비교가 변경"
+        },
+        {
+          "type": "info",
+          "clinic_id": "national-40a614ba958792",
+          "clinic": "神戸岡本キッズ ファミリー クリニック",
+          "label": "가격 검증 상태 변경",
+          "before": false,
+          "after": true
+        },
+        {
+          "type": "info",
+          "clinic_id": "national-40a614ba958792",
+          "clinic": "神戸岡本キッズ ファミリー クリニック",
+          "label": "가격 산정 근거 변경",
+          "before": "공식 가격 재확인 필요",
+          "after": "공식 원문 용량별 판매 단위의 12펜 환산"
+        },
+        {
+          "type": "info",
+          "clinic_id": "national-40a614ba958792",
+          "clinic": "神戸岡本キッズ ファミリー クリニック",
+          "label": "가격 재검증 보류 상태 변경",
+          "before": true,
+          "after": false
+        },
+        {
+          "type": "info",
+          "clinic_id": "national-40a614ba958792",
+          "clinic": "神戸岡本キッズ ファミリー クリニック",
+          "label": "가격 검증 사유 변경",
+          "before": "conflict",
+          "after": ""
+        }
+      ],
+      "found-59966e38a643": [
+        {
+          "type": "info",
+          "clinic_id": "found-59966e38a643",
+          "clinic": "パーソナルケアクリニック",
+          "label": "비대면 진료 정보 변경",
+          "before": "unknown",
+          "after": "yes"
+        },
+        {
+          "type": "info",
+          "clinic_id": "found-59966e38a643",
+          "clinic": "パーソナルケアクリニック",
+          "label": "진료·배송 비용 변경",
+          "before": "미확인",
+          "after": "또한 마운자로의 일반 배송비는 1,000엔 입니다."
         }
       ]
     },
     "items": [
       {
         "type": "info",
-        "clinic_id": "found-1cabfd1f895a",
-        "clinic": "新宿しまだ内科クリニック",
-        "label": "공식 가격 감사 상태 변경",
-        "before": "page_unavailable",
-        "after": "checked"
-      },
-      {
-        "type": "info",
-        "clinic_id": "found-1cabfd1f895a",
-        "clinic": "新宿しまだ内科クリニック",
+        "clinic_id": "found-95b66ed12786",
+        "clinic": "広島ウェルネスクリニック",
         "label": "가격 검증 사유 변경",
-        "before": "collection_unconfirmed",
-        "after": "conflict"
-      },
-      {
-        "type": "info",
-        "clinic_id": "found-0b32a6912ec2",
-        "clinic": "ひろつ内科クリニック",
-        "label": "가격 검증 사유 변경",
-        "before": "navigation_incomplete",
-        "after": "price_not_found"
-      },
-      {
-        "type": "price",
-        "clinic_id": "national-62c29dfd7c0754",
-        "clinic": "ナガイクリニック",
-        "dose": "5",
-        "before": null,
-        "after": 79200,
-        "label": "5mg 12펜 비교가 변경"
-      },
-      {
-        "type": "price",
-        "clinic_id": "national-62c29dfd7c0754",
-        "clinic": "ナガイクリニック",
-        "dose": "7.5",
-        "before": null,
-        "after": 99000,
-        "label": "7.5mg 12펜 비교가 변경"
-      },
-      {
-        "type": "price",
-        "clinic_id": "national-62c29dfd7c0754",
-        "clinic": "ナガイクリニック",
-        "dose": "10",
-        "before": null,
-        "after": 118800,
-        "label": "10mg 12펜 비교가 변경"
-      },
-      {
-        "type": "info",
-        "clinic_id": "national-62c29dfd7c0754",
-        "clinic": "ナガイクリニック",
-        "label": "예약 링크 변경",
-        "before": "",
-        "after": "https://reservation.medical-force.com/c/be78609984074a97aa181a2bb2e859f0"
-      },
-      {
-        "type": "info",
-        "clinic_id": "national-62c29dfd7c0754",
-        "clinic": "ナガイクリニック",
-        "label": "예약 유형 변경",
-        "before": "none",
-        "after": "booking"
-      },
-      {
-        "type": "info",
-        "clinic_id": "national-62c29dfd7c0754",
-        "clinic": "ナガイクリニック",
-        "label": "공식 홈페이지 후보 변경",
-        "before": "https://www.drnagais-clinic.com/",
-        "after": "https://jmc-jiyugaoka.com/"
-      },
-      {
-        "type": "info",
-        "clinic_id": "national-62c29dfd7c0754",
-        "clinic": "ナガイクリニック",
-        "label": "가격 검증 상태 변경",
-        "before": false,
-        "after": true
-      },
-      {
-        "type": "info",
-        "clinic_id": "national-62c29dfd7c0754",
-        "clinic": "ナガイクリニック",
-        "label": "공식 가격 감사 상태 변경",
-        "before": "page_unavailable",
-        "after": "checked"
-      },
-      {
-        "type": "info",
-        "clinic_id": "national-62c29dfd7c0754",
-        "clinic": "ナガイクリニック",
-        "label": "가격 산정 근거 변경",
-        "before": "공식 가격 재확인 필요",
-        "after": "공식 원문 용량별 판매 단위의 12펜 환산"
-      },
-      {
-        "type": "info",
-        "clinic_id": "national-62c29dfd7c0754",
-        "clinic": "ナガイクリニック",
-        "label": "가격 재검증 보류 상태 변경",
-        "before": true,
-        "after": false
-      },
-      {
-        "type": "info",
-        "clinic_id": "national-62c29dfd7c0754",
-        "clinic": "ナガイクリニック",
-        "label": "가격 검증 사유 변경",
-        "before": "collection_unconfirmed",
-        "after": ""
-      },
-      {
-        "type": "info",
-        "clinic_id": "national-4ac85aa8b67e32",
-        "clinic": "フローラクリニック",
-        "label": "가격 검증 사유 변경",
-        "before": "navigation_incomplete",
-        "after": "price_not_found"
-      },
-      {
-        "type": "info",
-        "clinic_id": "national-c1e11f0dd92e84",
-        "clinic": "すずひろクリニック",
-        "label": "가격 검증 사유 변경",
-        "before": "navigation_incomplete",
-        "after": "price_not_found"
-      },
-      {
-        "type": "info",
-        "clinic_id": "national-9afd648951a59e",
-        "clinic": "医療法人　新美会　新垣形成外科",
-        "label": "가격 검증 사유 변경",
-        "before": "navigation_incomplete",
-        "after": "price_not_found"
-      },
-      {
-        "type": "info",
-        "clinic_id": "national-5b09cca1076a3c",
-        "clinic": "医療法人社団　伸緑会　森の宮皮フ科クリニック",
-        "label": "가격 검증 사유 변경",
-        "before": "navigation_incomplete",
-        "after": "product_not_found"
-      },
-      {
-        "type": "info",
-        "clinic_id": "national-461028b44c57e0",
-        "clinic": "医療法人社団城東桐和会　タムス総合クリニック平井駅前",
-        "label": "예약 링크 변경",
-        "before": "",
-        "after": "https://ssc8.doctorqube.com/hirai.towakai/"
-      },
-      {
-        "type": "info",
-        "clinic_id": "national-461028b44c57e0",
-        "clinic": "医療法人社団城東桐和会　タムス総合クリニック平井駅前",
-        "label": "예약 유형 변경",
-        "before": "none",
-        "after": "booking"
-      },
-      {
-        "type": "info",
-        "clinic_id": "national-461028b44c57e0",
-        "clinic": "医療法人社団城東桐和会　タムス総合クリニック平井駅前",
-        "label": "공식 홈페이지 후보 변경",
-        "before": "https://hirai-clinic.tums.jp/",
-        "after": "https://hirai.tumsclinic.com/"
-      },
-      {
-        "type": "info",
-        "clinic_id": "national-461028b44c57e0",
-        "clinic": "医療法人社団城東桐和会　タムス総合クリニック平井駅前",
-        "label": "공식 가격 감사 상태 변경",
-        "before": "page_unavailable",
-        "after": "checked"
-      },
-      {
-        "type": "info",
-        "clinic_id": "national-461028b44c57e0",
-        "clinic": "医療法人社団城東桐和会　タムス総合クリニック平井駅前",
-        "label": "가격 검증 사유 변경",
-        "before": "collection_unconfirmed",
+        "before": "image_price_candidate",
         "after": "table_format_unconfirmed"
       },
       {
-        "type": "info",
-        "clinic_id": "national-cfae6844346eb8",
-        "clinic": "医療法人鯵坂医院",
-        "label": "공식 홈페이지 후보 변경",
-        "before": "https://ajisakaiin.jp/",
-        "after": ""
-      },
-      {
         "type": "price",
-        "clinic_id": "national-772769b467be44",
-        "clinic": "神野美容形成外科クリニック",
+        "clinic_id": "found-3d7887e35db2",
+        "clinic": "マルベルクリニック",
         "dose": "2.5",
         "before": null,
-        "after": 79200,
+        "after": 42900,
         "label": "2.5mg 12펜 비교가 변경"
       },
       {
         "type": "price",
-        "clinic_id": "national-772769b467be44",
-        "clinic": "神野美容形成外科クリニック",
+        "clinic_id": "found-3d7887e35db2",
+        "clinic": "マルベルクリニック",
         "dose": "5",
         "before": null,
-        "after": 158400,
+        "after": 75240,
         "label": "5mg 12펜 비교가 변경"
       },
       {
         "type": "price",
-        "clinic_id": "national-772769b467be44",
-        "clinic": "神野美容形成外科クリニック",
+        "clinic_id": "found-3d7887e35db2",
+        "clinic": "マルベルクリニック",
         "dose": "7.5",
         "before": null,
-        "after": 237600,
+        "after": 113520,
         "label": "7.5mg 12펜 비교가 변경"
       },
       {
         "type": "price",
-        "clinic_id": "national-772769b467be44",
-        "clinic": "神野美容形成外科クリニック",
+        "clinic_id": "found-3d7887e35db2",
+        "clinic": "マルベルクリニック",
         "dose": "10",
         "before": null,
-        "after": 316800,
+        "after": 143880,
         "label": "10mg 12펜 비교가 변경"
       },
       {
+        "type": "price",
+        "clinic_id": "found-3d7887e35db2",
+        "clinic": "マルベルクリニック",
+        "dose": "12.5",
+        "before": null,
+        "after": 208560,
+        "label": "12.5mg 12펜 비교가 변경"
+      },
+      {
+        "type": "price",
+        "clinic_id": "found-3d7887e35db2",
+        "clinic": "マルベルクリニック",
+        "dose": "15",
+        "before": null,
+        "after": 237600,
+        "label": "15mg 12펜 비교가 변경"
+      },
+      {
         "type": "info",
-        "clinic_id": "national-772769b467be44",
-        "clinic": "神野美容形成外科クリニック",
+        "clinic_id": "found-3d7887e35db2",
+        "clinic": "マルベルクリニック",
         "label": "가격 검증 상태 변경",
         "before": false,
         "after": true
       },
       {
         "type": "info",
-        "clinic_id": "national-772769b467be44",
-        "clinic": "神野美容形成外科クリニック",
+        "clinic_id": "found-3d7887e35db2",
+        "clinic": "マルベルクリニック",
         "label": "가격 산정 근거 변경",
         "before": "공식 가격 재확인 필요",
         "after": "공식 원문 용량별 판매 단위의 12펜 환산"
       },
       {
         "type": "info",
-        "clinic_id": "national-772769b467be44",
-        "clinic": "神野美容形成外科クリニック",
+        "clinic_id": "found-3d7887e35db2",
+        "clinic": "マルベルクリニック",
         "label": "가격 재검증 보류 상태 변경",
         "before": true,
         "after": false
       },
       {
         "type": "info",
-        "clinic_id": "national-772769b467be44",
-        "clinic": "神野美容形成外科クリニック",
+        "clinic_id": "found-3d7887e35db2",
+        "clinic": "マルベルクリニック",
         "label": "가격 검증 사유 변경",
-        "before": "navigation_incomplete",
+        "before": "conflict",
         "after": ""
+      },
+      {
+        "type": "price",
+        "clinic_id": "national-4aed9175bcc498",
+        "clinic": "せたがや仙川クリニック",
+        "dose": "2.5",
+        "before": null,
+        "after": 55440,
+        "label": "2.5mg 12펜 비교가 변경"
+      },
+      {
+        "type": "price",
+        "clinic_id": "national-4aed9175bcc498",
+        "clinic": "せたがや仙川クリニック",
+        "dose": "5",
+        "before": null,
+        "after": 89760,
+        "label": "5mg 12펜 비교가 변경"
+      },
+      {
+        "type": "price",
+        "clinic_id": "national-4aed9175bcc498",
+        "clinic": "せたがや仙川クリニック",
+        "dose": "7.5",
+        "before": null,
+        "after": 105600,
+        "label": "7.5mg 12펜 비교가 변경"
+      },
+      {
+        "type": "price",
+        "clinic_id": "national-4aed9175bcc498",
+        "clinic": "せたがや仙川クリニック",
+        "dose": "10",
+        "before": null,
+        "after": 132000,
+        "label": "10mg 12펜 비교가 변경"
+      },
+      {
+        "type": "info",
+        "clinic_id": "national-4aed9175bcc498",
+        "clinic": "せたがや仙川クリニック",
+        "label": "가격 검증 상태 변경",
+        "before": false,
+        "after": true
+      },
+      {
+        "type": "info",
+        "clinic_id": "national-4aed9175bcc498",
+        "clinic": "せたがや仙川クリニック",
+        "label": "가격 산정 근거 변경",
+        "before": "공식 가격 재확인 필요",
+        "after": "공식 원문 용량별 판매 단위의 12펜 환산"
+      },
+      {
+        "type": "info",
+        "clinic_id": "national-4aed9175bcc498",
+        "clinic": "せたがや仙川クリニック",
+        "label": "가격 재검증 보류 상태 변경",
+        "before": true,
+        "after": false
+      },
+      {
+        "type": "info",
+        "clinic_id": "national-4aed9175bcc498",
+        "clinic": "せたがや仙川クリニック",
+        "label": "가격 검증 사유 변경",
+        "before": "image_price_candidate",
+        "after": ""
+      },
+      {
+        "type": "info",
+        "clinic_id": "national-a95a142cf17490",
+        "clinic": "パーソナルケアクリニック",
+        "label": "비대면 진료 정보 변경",
+        "before": "unknown",
+        "after": "yes"
+      },
+      {
+        "type": "info",
+        "clinic_id": "national-a95a142cf17490",
+        "clinic": "パーソナルケアクリニック",
+        "label": "진료·배송 비용 변경",
+        "before": "미확인",
+        "after": "또한 마운자로의 일반 배송비는 1,000엔 입니다."
+      },
+      {
+        "type": "info",
+        "clinic_id": "national-a170ac45246bc1",
+        "clinic": "ワンクリニック恵比寿",
+        "label": "진료·배송 비용 변경",
+        "before": "「マンジャロ 5mg 17,000円」「22,000円」といった激安価格は本当? | 安く見せるために「初回のみ」「別途高額な診察料や送料が発生する」といった条件が隠れていることが多いため、必ず 2ヶ月目以降の継続費用や各種手数料を含めた支払総額 を確認してください。 / 【最安値級】マンジャロが安いおすすめクリニック10選 | イースト駅前 クリニック 大手の安心感 診察料0円! 公式サイト 23,180円/月 (1ヶ月定期) 47,210円/月 (1ヶ月定期) 64,790円/月 (1ヶ月定期) オンライン 対面 0円 無料*2 最短当日発送 クレジット/代金引換 平日10:00-19:00 休日10:00-18:00 オンライン診療は新宿院のみ / 【最安値級】マンジャロが安いおすすめクリニック10選 | デジクリ 24時間診療 定期便が安い 公式サイト 初回 26,500円/月 通常 27,500円 /月 (1ヶ月定期) 初回 53,780円/月 通常 54,780円 /月 (1ヶ月定期) – オンライン 初診料 0円 *1 再診料 0円 通常550円 クール便1,100円 最短当日発送 クレジット/デビット/代金引換/銀行振込/コンビニ後払い 24時間 (年中無休) / 【最安値級】マンジャロが安いおすすめクリニック10選 | 池袋消化器内科・ 泌尿器科クリニック 診察料込みの 明朗会計 詳細を見る 22,000円/月 35,000円/月 49,000円/月 オンライン 対面 0円 要確認 要確認 現金/カード/電子マネー 平日 10:00-19:00 土日 10:00-14:00 / また、取り扱うお薬を「マンジャロのみ」に絞り込み、広告費をかけずSNSを中心とした案内に特化することで、 診察料・送料無料の業界最安値水準 を実現しています。 / オンライン処方でマンジャロを安く買うコツはある? | 診察料が無料のクリニックを選ぶ / オンライン処方でマンジャロを安く買うコツはある? | 送料が無料、または定額で安いクリニックを選ぶ / マンジャロが最安値級に安いクリニック10選!2.5mg・5mgなど用量別料金比較 | 診察料 配送料 診察料無料 配送料無料 診察料無料 *2 配送料550円 クール便1,100円 診察料無料 *4 配送料2,000円 / マンジャロのオンライン診療に対応している医療機関3選 | 診察料 配送料 診察料無料 配送料無料 診察料無料 *1 配送料550円 クール便1,100円 診察料無料 *3 通常350円 クール便2,000円 / マンジャロ処方ならクレジット決済で 実質送料無料 / 初診から再診まで診察料が一切かからず、マンジャロの場合はお薬代が15,000円を超えるため、送料も無料になります。",
+        "after": "「マンジャロ 5mg 17,000円」「22,000円」といった激安価格は本当? | 安く見せるために「初回のみ」「別途高額な診察料や送料が発生する」といった条件が隠れていることが多いため、必ず 2ヶ月目以降の継続費用や各種手数料を含めた支払総額 を確認してください。 / 【最安値級】マンジャロが安いおすすめクリニック10選 | イースト駅前 クリニック 大手の安心感 診察料0円! 公式サイト 23,180円/月 (1ヶ月定期) 47,210円/月 (1ヶ月定期) 64,790円/月 (1ヶ月定期) オンライン 対面 0円 無料*2 最短当日発送 クレジット/代金引換 平日10:00-19:00 休日10:00-18:00 オンライン診療は新宿院のみ / 【最安値級】マンジャロが安いおすすめクリニック10選 | デジクリ 24時間診療 定期便が安い 公式サイト 初回 26,500円/月 通常 27,500円 /月 (1ヶ月定期) 初回 53,780円/月 通常 54,780円 /月 (1ヶ月定期) – オンライン 初診料 0円 *1 再診料 0円 通常550円 クール便1,100円 最短当日発送 クレジット/デビット/代金引換/銀行振込/コンビニ後払い 24時間 (年中無休) / 【最安値級】マンジャロが安いおすすめクリニック10選 | 池袋消化器内科・ 泌尿器科クリニック 診察料込みの 明朗会計 詳細を見る 22,000円/月 35,000円/月 49,000円/月 オンライン 対面 0円 要確認 要確認 現金/カード/電子マネー 平日 10:00-19:00 土日 10:00-14:00 / また、取り扱うお薬を「マンジャロのみ」に絞り込み、広告費をかけずSNSを中心とした案内に特化することで、 診察料・送料無料の業界最安値水準 を実現しています。 / オンライン処方でマンジャロを安く買うコツはある? | 診察料が無料のクリニックを選ぶ / オンライン処方でマンジャロを安く買うコツはある? | 送料が無料、または定額で安いクリニックを選ぶ / マンジャロ2.5mg4週分 23,800円税込 2回分 マンジャロ5mg4週分 38,800円税込 4回分 送料 クール便 2,000円税込 6回分 合計 214,800円税込 / マンジャロ2.5mg4週分 23,800円税込を2回分 マンジャロ5mg 4週分38,800円税込を3回分 ルセフィ5mg30日 14,300円税込を3回分 送料 クール便 2,000円税込を5回分 合計 216,900円税込 / マンジャロが最安値級に安いクリニック10選!2.5mg・5mgなど用量別料金比較 | 診察料 配送料 診察料無料 配送料無料 診察料無料 *2 配送料550円 クール便1,100円 診察料無料 *4 配送料2,000円 / マンジャロのオンライン診療に対応している医療機関3選 | 診察料 配送料 診察料無料 配送料無料 診察料無料 *1 配送料550円 クール便1,100円 診察料無料 *3 通常350円 クール便2,000円 / マンジャロ処方ならクレジット決済で 実質送料無料 / 初診から再診まで診察料が一切かからず、マンジャロの場合はお薬代が15,000円を超えるため、送料も無料になります。 / 治療費用 マンジャロ2.5mg4週分 23,800円税込 2回分 マンジャロ5mg4週分 38,800円税込 4回分 送料 クール便 2,000円税込 6回分 合計 214,800円税込 / 治療費用 マンジャロ2.5mg4週分 23,800円税込を2回分 マンジャロ5mg 4週分38,800円税込を3回分 ルセフィ5mg30日 14,300円税込を3回分 送料 クール便 2,000円税込を5回分 合計 216,900円税込"
+      },
+      {
+        "type": "info",
+        "clinic_id": "national-7fbdccf7b4c8b2",
+        "clinic": "医療法人社団煌雲会リエートクリニック池袋院",
+        "label": "가격 검증 사유 변경",
+        "before": "conflict",
+        "after": "table_format_unconfirmed"
+      },
+      {
+        "type": "price",
+        "clinic_id": "national-fcb1904d7e8299",
+        "clinic": "肌のクリニック　高円寺院",
+        "dose": "2.5",
+        "before": null,
+        "after": 47520,
+        "label": "2.5mg 12펜 비교가 변경"
+      },
+      {
+        "type": "price",
+        "clinic_id": "national-fcb1904d7e8299",
+        "clinic": "肌のクリニック　高円寺院",
+        "dose": "5",
+        "before": null,
+        "after": 87120,
+        "label": "5mg 12펜 비교가 변경"
+      },
+      {
+        "type": "price",
+        "clinic_id": "national-fcb1904d7e8299",
+        "clinic": "肌のクリニック　高円寺院",
+        "dose": "7.5",
+        "before": null,
+        "after": 124080,
+        "label": "7.5mg 12펜 비교가 변경"
+      },
+      {
+        "type": "price",
+        "clinic_id": "national-fcb1904d7e8299",
+        "clinic": "肌のクリニック　高円寺院",
+        "dose": "10",
+        "before": null,
+        "after": 162360,
+        "label": "10mg 12펜 비교가 변경"
+      },
+      {
+        "type": "price",
+        "clinic_id": "national-fcb1904d7e8299",
+        "clinic": "肌のクリニック　高円寺院",
+        "dose": "12.5",
+        "before": null,
+        "after": 200640,
+        "label": "12.5mg 12펜 비교가 변경"
+      },
+      {
+        "type": "price",
+        "clinic_id": "national-fcb1904d7e8299",
+        "clinic": "肌のクリニック　高円寺院",
+        "dose": "15",
+        "before": null,
+        "after": 229680,
+        "label": "15mg 12펜 비교가 변경"
+      },
+      {
+        "type": "info",
+        "clinic_id": "national-fcb1904d7e8299",
+        "clinic": "肌のクリニック　高円寺院",
+        "label": "가격 검증 상태 변경",
+        "before": false,
+        "after": true
+      },
+      {
+        "type": "info",
+        "clinic_id": "national-fcb1904d7e8299",
+        "clinic": "肌のクリニック　高円寺院",
+        "label": "가격 산정 근거 변경",
+        "before": "공식 가격 재확인 필요",
+        "after": "공식 원문 용량별 판매 단위의 12펜 환산"
+      },
+      {
+        "type": "info",
+        "clinic_id": "national-fcb1904d7e8299",
+        "clinic": "肌のクリニック　高円寺院",
+        "label": "가격 재검증 보류 상태 변경",
+        "before": true,
+        "after": false
+      },
+      {
+        "type": "info",
+        "clinic_id": "national-fcb1904d7e8299",
+        "clinic": "肌のクリニック　高円寺院",
+        "label": "가격 검증 사유 변경",
+        "before": "conflict",
+        "after": ""
+      },
+      {
+        "type": "price",
+        "clinic_id": "national-93e9aa944692e4",
+        "clinic": "ＡＩＬＥ　Ｃｌｉｎｉｃ",
+        "dose": "2.5",
+        "before": null,
+        "after": 48000,
+        "label": "2.5mg 12펜 비교가 변경"
+      },
+      {
+        "type": "price",
+        "clinic_id": "national-93e9aa944692e4",
+        "clinic": "ＡＩＬＥ　Ｃｌｉｎｉｃ",
+        "dose": "5",
+        "before": null,
+        "after": 72000,
+        "label": "5mg 12펜 비교가 변경"
+      },
+      {
+        "type": "price",
+        "clinic_id": "national-93e9aa944692e4",
+        "clinic": "ＡＩＬＥ　Ｃｌｉｎｉｃ",
+        "dose": "7.5",
+        "before": null,
+        "after": 98400,
+        "label": "7.5mg 12펜 비교가 변경"
+      },
+      {
+        "type": "info",
+        "clinic_id": "national-93e9aa944692e4",
+        "clinic": "ＡＩＬＥ　Ｃｌｉｎｉｃ",
+        "label": "가격 검증 상태 변경",
+        "before": false,
+        "after": true
+      },
+      {
+        "type": "info",
+        "clinic_id": "national-93e9aa944692e4",
+        "clinic": "ＡＩＬＥ　Ｃｌｉｎｉｃ",
+        "label": "가격 산정 근거 변경",
+        "before": "공식 가격 재확인 필요",
+        "after": "공식 원문 용량별 판매 단위의 12펜 환산"
+      },
+      {
+        "type": "info",
+        "clinic_id": "national-93e9aa944692e4",
+        "clinic": "ＡＩＬＥ　Ｃｌｉｎｉｃ",
+        "label": "가격 재검증 보류 상태 변경",
+        "before": true,
+        "after": false
+      },
+      {
+        "type": "info",
+        "clinic_id": "national-93e9aa944692e4",
+        "clinic": "ＡＩＬＥ　Ｃｌｉｎｉｃ",
+        "label": "가격 검증 사유 변경",
+        "before": "conflict",
+        "after": ""
+      },
+      {
+        "type": "price",
+        "clinic_id": "national-40a614ba958792",
+        "clinic": "神戸岡本キッズ ファミリー クリニック",
+        "dose": "2.5",
+        "before": null,
+        "after": 42000,
+        "label": "2.5mg 12펜 비교가 변경"
+      },
+      {
+        "type": "price",
+        "clinic_id": "national-40a614ba958792",
+        "clinic": "神戸岡本キッズ ファミリー クリニック",
+        "dose": "5",
+        "before": null,
+        "after": 78000,
+        "label": "5mg 12펜 비교가 변경"
+      },
+      {
+        "type": "info",
+        "clinic_id": "national-40a614ba958792",
+        "clinic": "神戸岡本キッズ ファミリー クリニック",
+        "label": "가격 검증 상태 변경",
+        "before": false,
+        "after": true
+      },
+      {
+        "type": "info",
+        "clinic_id": "national-40a614ba958792",
+        "clinic": "神戸岡本キッズ ファミリー クリニック",
+        "label": "가격 산정 근거 변경",
+        "before": "공식 가격 재확인 필요",
+        "after": "공식 원문 용량별 판매 단위의 12펜 환산"
+      },
+      {
+        "type": "info",
+        "clinic_id": "national-40a614ba958792",
+        "clinic": "神戸岡本キッズ ファミリー クリニック",
+        "label": "가격 재검증 보류 상태 변경",
+        "before": true,
+        "after": false
+      },
+      {
+        "type": "info",
+        "clinic_id": "national-40a614ba958792",
+        "clinic": "神戸岡本キッズ ファミリー クリニック",
+        "label": "가격 검증 사유 변경",
+        "before": "conflict",
+        "after": ""
+      },
+      {
+        "type": "info",
+        "clinic_id": "found-59966e38a643",
+        "clinic": "パーソナルケアクリニック",
+        "label": "비대면 진료 정보 변경",
+        "before": "unknown",
+        "after": "yes"
+      },
+      {
+        "type": "info",
+        "clinic_id": "found-59966e38a643",
+        "clinic": "パーソナルケアクリニック",
+        "label": "진료·배송 비용 변경",
+        "before": "미확인",
+        "after": "또한 마운자로의 일반 배송비는 1,000엔 입니다."
       }
     ]
   },
   "runs": [
+    {
+      "at": "2026-12-12T14:14:28.480555+09:00",
+      "total": 48,
+      "counts": {
+        "new": 0,
+        "verified": 0,
+        "price": 21,
+        "evidence": 0,
+        "promotion": 0,
+        "info": 27,
+        "status": 0,
+        "source": 0
+      },
+      "clinic_ids": [
+        "found-95b66ed12786",
+        "found-3d7887e35db2",
+        "national-4aed9175bcc498",
+        "national-a95a142cf17490",
+        "national-a170ac45246bc1",
+        "national-7fbdccf7b4c8b2",
+        "national-fcb1904d7e8299",
+        "national-93e9aa944692e4",
+        "national-40a614ba958792",
+        "found-59966e38a643"
+      ],
+      "by_clinic": {
+        "found-95b66ed12786": [
+          {
+            "type": "info",
+            "clinic_id": "found-95b66ed12786",
+            "clinic": "広島ウェルネスクリニック",
+            "label": "가격 검증 사유 변경",
+            "before": "image_price_candidate",
+            "after": "table_format_unconfirmed"
+          }
+        ],
+        "found-3d7887e35db2": [
+          {
+            "type": "price",
+            "clinic_id": "found-3d7887e35db2",
+            "clinic": "マルベルクリニック",
+            "dose": "2.5",
+            "before": null,
+            "after": 42900,
+            "label": "2.5mg 12펜 비교가 변경"
+          },
+          {
+            "type": "price",
+            "clinic_id": "found-3d7887e35db2",
+            "clinic": "マルベルクリニック",
+            "dose": "5",
+            "before": null,
+            "after": 75240,
+            "label": "5mg 12펜 비교가 변경"
+          },
+          {
+            "type": "price",
+            "clinic_id": "found-3d7887e35db2",
+            "clinic": "マルベルクリニック",
+            "dose": "7.5",
+            "before": null,
+            "after": 113520,
+            "label": "7.5mg 12펜 비교가 변경"
+          },
+          {
+            "type": "price",
+            "clinic_id": "found-3d7887e35db2",
+            "clinic": "マルベルクリニック",
+            "dose": "10",
+            "before": null,
+            "after": 143880,
+            "label": "10mg 12펜 비교가 변경"
+          },
+          {
+            "type": "price",
+            "clinic_id": "found-3d7887e35db2",
+            "clinic": "マルベルクリニック",
+            "dose": "12.5",
+            "before": null,
+            "after": 208560,
+            "label": "12.5mg 12펜 비교가 변경"
+          },
+          {
+            "type": "price",
+            "clinic_id": "found-3d7887e35db2",
+            "clinic": "マルベルクリニック",
+            "dose": "15",
+            "before": null,
+            "after": 237600,
+            "label": "15mg 12펜 비교가 변경"
+          },
+          {
+            "type": "info",
+            "clinic_id": "found-3d7887e35db2",
+            "clinic": "マルベルクリニック",
+            "label": "가격 검증 상태 변경",
+            "before": false,
+            "after": true
+          },
+          {
+            "type": "info",
+            "clinic_id": "found-3d7887e35db2",
+            "clinic": "マルベルクリニック",
+            "label": "가격 산정 근거 변경",
+            "before": "공식 가격 재확인 필요",
+            "after": "공식 원문 용량별 판매 단위의 12펜 환산"
+          },
+          {
+            "type": "info",
+            "clinic_id": "found-3d7887e35db2",
+            "clinic": "マルベルクリニック",
+            "label": "가격 재검증 보류 상태 변경",
+            "before": true,
+            "after": false
+          },
+          {
+            "type": "info",
+            "clinic_id": "found-3d7887e35db2",
+            "clinic": "マルベルクリニック",
+            "label": "가격 검증 사유 변경",
+            "before": "conflict",
+            "after": ""
+          }
+        ],
+        "national-4aed9175bcc498": [
+          {
+            "type": "price",
+            "clinic_id": "national-4aed9175bcc498",
+            "clinic": "せたがや仙川クリニック",
+            "dose": "2.5",
+            "before": null,
+            "after": 55440,
+            "label": "2.5mg 12펜 비교가 변경"
+          },
+          {
+            "type": "price",
+            "clinic_id": "national-4aed9175bcc498",
+            "clinic": "せたがや仙川クリニック",
+            "dose": "5",
+            "before": null,
+            "after": 89760,
+            "label": "5mg 12펜 비교가 변경"
+          },
+          {
+            "type": "price",
+            "clinic_id": "national-4aed9175bcc498",
+            "clinic": "せたがや仙川クリニック",
+            "dose": "7.5",
+            "before": null,
+            "after": 105600,
+            "label": "7.5mg 12펜 비교가 변경"
+          },
+          {
+            "type": "price",
+            "clinic_id": "national-4aed9175bcc498",
+            "clinic": "せたがや仙川クリニック",
+            "dose": "10",
+            "before": null,
+            "after": 132000,
+            "label": "10mg 12펜 비교가 변경"
+          },
+          {
+            "type": "info",
+            "clinic_id": "national-4aed9175bcc498",
+            "clinic": "せたがや仙川クリニック",
+            "label": "가격 검증 상태 변경",
+            "before": false,
+            "after": true
+          },
+          {
+            "type": "info",
+            "clinic_id": "national-4aed9175bcc498",
+            "clinic": "せたがや仙川クリニック",
+            "label": "가격 산정 근거 변경",
+            "before": "공식 가격 재확인 필요",
+            "after": "공식 원문 용량별 판매 단위의 12펜 환산"
+          },
+          {
+            "type": "info",
+            "clinic_id": "national-4aed9175bcc498",
+            "clinic": "せたがや仙川クリニック",
+            "label": "가격 재검증 보류 상태 변경",
+            "before": true,
+            "after": false
+          },
+          {
+            "type": "info",
+            "clinic_id": "national-4aed9175bcc498",
+            "clinic": "せたがや仙川クリニック",
+            "label": "가격 검증 사유 변경",
+            "before": "image_price_candidate",
+            "after": ""
+          }
+        ],
+        "national-a95a142cf17490": [
+          {
+            "type": "info",
+            "clinic_id": "national-a95a142cf17490",
+            "clinic": "パーソナルケアクリニック",
+            "label": "비대면 진료 정보 변경",
+            "before": "unknown",
+            "after": "yes"
+          },
+          {
+            "type": "info",
+            "clinic_id": "national-a95a142cf17490",
+            "clinic": "パーソナルケアクリニック",
+            "label": "진료·배송 비용 변경",
+            "before": "미확인",
+            "after": "또한 마운자로의 일반 배송비는 1,000엔 입니다."
+          }
+        ],
+        "national-a170ac45246bc1": [
+          {
+            "type": "info",
+            "clinic_id": "national-a170ac45246bc1",
+            "clinic": "ワンクリニック恵比寿",
+            "label": "진료·배송 비용 변경",
+            "before": "「マンジャロ 5mg 17,000円」「22,000円」といった激安価格は本当? | 安く見せるために「初回のみ」「別途高額な診察料や送料が発生する」といった条件が隠れていることが多いため、必ず 2ヶ月目以降の継続費用や各種手数料を含めた支払総額 を確認してください。 / 【最安値級】マンジャロが安いおすすめクリニック10選 | イースト駅前 クリニック 大手の安心感 診察料0円! 公式サイト 23,180円/月 (1ヶ月定期) 47,210円/月 (1ヶ月定期) 64,790円/月 (1ヶ月定期) オンライン 対面 0円 無料*2 最短当日発送 クレジット/代金引換 平日10:00-19:00 休日10:00-18:00 オンライン診療は新宿院のみ / 【最安値級】マンジャロが安いおすすめクリニック10選 | デジクリ 24時間診療 定期便が安い 公式サイト 初回 26,500円/月 通常 27,500円 /月 (1ヶ月定期) 初回 53,780円/月 通常 54,780円 /月 (1ヶ月定期) – オンライン 初診料 0円 *1 再診料 0円 通常550円 クール便1,100円 最短当日発送 クレジット/デビット/代金引換/銀行振込/コンビニ後払い 24時間 (年中無休) / 【最安値級】マンジャロが安いおすすめクリニック10選 | 池袋消化器内科・ 泌尿器科クリニック 診察料込みの 明朗会計 詳細を見る 22,000円/月 35,000円/月 49,000円/月 オンライン 対面 0円 要確認 要確認 現金/カード/電子マネー 平日 10:00-19:00 土日 10:00-14:00 / また、取り扱うお薬を「マンジャロのみ」に絞り込み、広告費をかけずSNSを中心とした案内に特化することで、 診察料・送料無料の業界最安値水準 を実現しています。 / オンライン処方でマンジャロを安く買うコツはある? | 診察料が無料のクリニックを選ぶ / オンライン処方でマンジャロを安く買うコツはある? | 送料が無料、または定額で安いクリニックを選ぶ / マンジャロが最安値級に安いクリニック10選!2.5mg・5mgなど用量別料金比較 | 診察料 配送料 診察料無料 配送料無料 診察料無料 *2 配送料550円 クール便1,100円 診察料無料 *4 配送料2,000円 / マンジャロのオンライン診療に対応している医療機関3選 | 診察料 配送料 診察料無料 配送料無料 診察料無料 *1 配送料550円 クール便1,100円 診察料無料 *3 通常350円 クール便2,000円 / マンジャロ処方ならクレジット決済で 実質送料無料 / 初診から再診まで診察料が一切かからず、マンジャロの場合はお薬代が15,000円を超えるため、送料も無料になります。",
+            "after": "「マンジャロ 5mg 17,000円」「22,000円」といった激安価格は本当? | 安く見せるために「初回のみ」「別途高額な診察料や送料が発生する」といった条件が隠れていることが多いため、必ず 2ヶ月目以降の継続費用や各種手数料を含めた支払総額 を確認してください。 / 【最安値級】マンジャロが安いおすすめクリニック10選 | イースト駅前 クリニック 大手の安心感 診察料0円! 公式サイト 23,180円/月 (1ヶ月定期) 47,210円/月 (1ヶ月定期) 64,790円/月 (1ヶ月定期) オンライン 対面 0円 無料*2 最短当日発送 クレジット/代金引換 平日10:00-19:00 休日10:00-18:00 オンライン診療は新宿院のみ / 【最安値級】マンジャロが安いおすすめクリニック10選 | デジクリ 24時間診療 定期便が安い 公式サイト 初回 26,500円/月 通常 27,500円 /月 (1ヶ月定期) 初回 53,780円/月 通常 54,780円 /月 (1ヶ月定期) – オンライン 初診料 0円 *1 再診料 0円 通常550円 クール便1,100円 最短当日発送 クレジット/デビット/代金引換/銀行振込/コンビニ後払い 24時間 (年中無休) / 【最安値級】マンジャロが安いおすすめクリニック10選 | 池袋消化器内科・ 泌尿器科クリニック 診察料込みの 明朗会計 詳細を見る 22,000円/月 35,000円/月 49,000円/月 オンライン 対面 0円 要確認 要確認 現金/カード/電子マネー 平日 10:00-19:00 土日 10:00-14:00 / また、取り扱うお薬を「マンジャロのみ」に絞り込み、広告費をかけずSNSを中心とした案内に特化することで、 診察料・送料無料の業界最安値水準 を実現しています。 / オンライン処方でマンジャロを安く買うコツはある? | 診察料が無料のクリニックを選ぶ / オンライン処方でマンジャロを安く買うコツはある? | 送料が無料、または定額で安いクリニックを選ぶ / マンジャロ2.5mg4週分 23,800円税込 2回分 マンジャロ5mg4週分 38,800円税込 4回分 送料 クール便 2,000円税込 6回分 合計 214,800円税込 / マンジャロ2.5mg4週分 23,800円税込を2回分 マンジャロ5mg 4週分38,800円税込を3回分 ルセフィ5mg30日 14,300円税込を3回分 送料 クール便 2,000円税込を5回分 合計 216,900円税込 / マンジャロが最安値級に安いクリニック10選!2.5mg・5mgなど用量別料金比較 | 診察料 配送料 診察料無料 配送料無料 診察料無料 *2 配送料550円 クール便1,100円 診察料無料 *4 配送料2,000円 / マンジャロのオンライン診療に対応している医療機関3選 | 診察料 配送料 診察料無料 配送料無料 診察料無料 *1 配送料550円 クール便1,100円 診察料無料 *3 通常350円 クール便2,000円 / マンジャロ処方ならクレジット決済で 実質送料無料 / 初診から再診まで診察料が一切かからず、マンジャロの場合はお薬代が15,000円を超えるため、送料も無料になります。 / 治療費用 マンジャロ2.5mg4週分 23,800円税込 2回分 マンジャロ5mg4週分 38,800円税込 4回分 送料 クール便 2,000円税込 6回分 合計 214,800円税込 / 治療費用 マンジャロ2.5mg4週分 23,800円税込を2回分 マンジャロ5mg 4週分38,800円税込を3回分 ルセフィ5mg30日 14,300円税込を3回分 送料 クール便 2,000円税込を5回分 合計 216,900円税込"
+          }
+        ],
+        "national-7fbdccf7b4c8b2": [
+          {
+            "type": "info",
+            "clinic_id": "national-7fbdccf7b4c8b2",
+            "clinic": "医療法人社団煌雲会リエートクリニック池袋院",
+            "label": "가격 검증 사유 변경",
+            "before": "conflict",
+            "after": "table_format_unconfirmed"
+          }
+        ],
+        "national-fcb1904d7e8299": [
+          {
+            "type": "price",
+            "clinic_id": "national-fcb1904d7e8299",
+            "clinic": "肌のクリニック　高円寺院",
+            "dose": "2.5",
+            "before": null,
+            "after": 47520,
+            "label": "2.5mg 12펜 비교가 변경"
+          },
+          {
+            "type": "price",
+            "clinic_id": "national-fcb1904d7e8299",
+            "clinic": "肌のクリニック　高円寺院",
+            "dose": "5",
+            "before": null,
+            "after": 87120,
+            "label": "5mg 12펜 비교가 변경"
+          },
+          {
+            "type": "price",
+            "clinic_id": "national-fcb1904d7e8299",
+            "clinic": "肌のクリニック　高円寺院",
+            "dose": "7.5",
+            "before": null,
+            "after": 124080,
+            "label": "7.5mg 12펜 비교가 변경"
+          },
+          {
+            "type": "price",
+            "clinic_id": "national-fcb1904d7e8299",
+            "clinic": "肌のクリニック　高円寺院",
+            "dose": "10",
+            "before": null,
+            "after": 162360,
+            "label": "10mg 12펜 비교가 변경"
+          },
+          {
+            "type": "price",
+            "clinic_id": "national-fcb1904d7e8299",
+            "clinic": "肌のクリニック　高円寺院",
+            "dose": "12.5",
+            "before": null,
+            "after": 200640,
+            "label": "12.5mg 12펜 비교가 변경"
+          },
+          {
+            "type": "price",
+            "clinic_id": "national-fcb1904d7e8299",
+            "clinic": "肌のクリニック　高円寺院",
+            "dose": "15",
+            "before": null,
+            "after": 229680,
+            "label": "15mg 12펜 비교가 변경"
+          },
+          {
+            "type": "info",
+            "clinic_id": "national-fcb1904d7e8299",
+            "clinic": "肌のクリニック　高円寺院",
+            "label": "가격 검증 상태 변경",
+            "before": false,
+            "after": true
+          },
+          {
+            "type": "info",
+            "clinic_id": "national-fcb1904d7e8299",
+            "clinic": "肌のクリニック　高円寺院",
+            "label": "가격 산정 근거 변경",
+            "before": "공식 가격 재확인 필요",
+            "after": "공식 원문 용량별 판매 단위의 12펜 환산"
+          },
+          {
+            "type": "info",
+            "clinic_id": "national-fcb1904d7e8299",
+            "clinic": "肌のクリニック　高円寺院",
+            "label": "가격 재검증 보류 상태 변경",
+            "before": true,
+            "after": false
+          },
+          {
+            "type": "info",
+            "clinic_id": "national-fcb1904d7e8299",
+            "clinic": "肌のクリニック　高円寺院",
+            "label": "가격 검증 사유 변경",
+            "before": "conflict",
+            "after": ""
+          }
+        ],
+        "national-93e9aa944692e4": [
+          {
+            "type": "price",
+            "clinic_id": "national-93e9aa944692e4",
+            "clinic": "ＡＩＬＥ　Ｃｌｉｎｉｃ",
+            "dose": "2.5",
+            "before": null,
+            "after": 48000,
+            "label": "2.5mg 12펜 비교가 변경"
+          },
+          {
+            "type": "price",
+            "clinic_id": "national-93e9aa944692e4",
+            "clinic": "ＡＩＬＥ　Ｃｌｉｎｉｃ",
+            "dose": "5",
+            "before": null,
+            "after": 72000,
+            "label": "5mg 12펜 비교가 변경"
+          },
+          {
+            "type": "price",
+            "clinic_id": "national-93e9aa944692e4",
+            "clinic": "ＡＩＬＥ　Ｃｌｉｎｉｃ",
+            "dose": "7.5",
+            "before": null,
+            "after": 98400,
+            "label": "7.5mg 12펜 비교가 변경"
+          },
+          {
+            "type": "info",
+            "clinic_id": "national-93e9aa944692e4",
+            "clinic": "ＡＩＬＥ　Ｃｌｉｎｉｃ",
+            "label": "가격 검증 상태 변경",
+            "before": false,
+            "after": true
+          },
+          {
+            "type": "info",
+            "clinic_id": "national-93e9aa944692e4",
+            "clinic": "ＡＩＬＥ　Ｃｌｉｎｉｃ",
+            "label": "가격 산정 근거 변경",
+            "before": "공식 가격 재확인 필요",
+            "after": "공식 원문 용량별 판매 단위의 12펜 환산"
+          },
+          {
+            "type": "info",
+            "clinic_id": "national-93e9aa944692e4",
+            "clinic": "ＡＩＬＥ　Ｃｌｉｎｉｃ",
+            "label": "가격 재검증 보류 상태 변경",
+            "before": true,
+            "after": false
+          },
+          {
+            "type": "info",
+            "clinic_id": "national-93e9aa944692e4",
+            "clinic": "ＡＩＬＥ　Ｃｌｉｎｉｃ",
+            "label": "가격 검증 사유 변경",
+            "before": "conflict",
+            "after": ""
+          }
+        ],
+        "national-40a614ba958792": [
+          {
+            "type": "price",
+            "clinic_id": "national-40a614ba958792",
+            "clinic": "神戸岡本キッズ ファミリー クリニック",
+            "dose": "2.5",
+            "before": null,
+            "after": 42000,
+            "label": "2.5mg 12펜 비교가 변경"
+          },
+          {
+            "type": "price",
+            "clinic_id": "national-40a614ba958792",
+            "clinic": "神戸岡本キッズ ファミリー クリニック",
+            "dose": "5",
+            "before": null,
+            "after": 78000,
+            "label": "5mg 12펜 비교가 변경"
+          },
+          {
+            "type": "info",
+            "clinic_id": "national-40a614ba958792",
+            "clinic": "神戸岡本キッズ ファミリー クリニック",
+            "label": "가격 검증 상태 변경",
+            "before": false,
+            "after": true
+          },
+          {
+            "type": "info",
+            "clinic_id": "national-40a614ba958792",
+            "clinic": "神戸岡本キッズ ファミリー クリニック",
+            "label": "가격 산정 근거 변경",
+            "before": "공식 가격 재확인 필요",
+            "after": "공식 원문 용량별 판매 단위의 12펜 환산"
+          },
+          {
+            "type": "info",
+            "clinic_id": "national-40a614ba958792",
+            "clinic": "神戸岡本キッズ ファミリー クリニック",
+            "label": "가격 재검증 보류 상태 변경",
+            "before": true,
+            "after": false
+          },
+          {
+            "type": "info",
+            "clinic_id": "national-40a614ba958792",
+            "clinic": "神戸岡本キッズ ファミリー クリニック",
+            "label": "가격 검증 사유 변경",
+            "before": "conflict",
+            "after": ""
+          }
+        ],
+        "found-59966e38a643": [
+          {
+            "type": "info",
+            "clinic_id": "found-59966e38a643",
+            "clinic": "パーソナルケアクリニック",
+            "label": "비대면 진료 정보 변경",
+            "before": "unknown",
+            "after": "yes"
+          },
+          {
+            "type": "info",
+            "clinic_id": "found-59966e38a643",
+            "clinic": "パーソナルケアクリニック",
+            "label": "진료·배송 비용 변경",
+            "before": "미확인",
+            "after": "또한 마운자로의 일반 배송비는 1,000엔 입니다."
+          }
+        ]
+      },
+      "items": [
+        {
+          "type": "info",
+          "clinic_id": "found-95b66ed12786",
+          "clinic": "広島ウェルネスクリニック",
+          "label": "가격 검증 사유 변경",
+          "before": "image_price_candidate",
+          "after": "table_format_unconfirmed"
+        },
+        {
+          "type": "price",
+          "clinic_id": "found-3d7887e35db2",
+          "clinic": "マルベルクリニック",
+          "dose": "2.5",
+          "before": null,
+          "after": 42900,
+          "label": "2.5mg 12펜 비교가 변경"
+        },
+        {
+          "type": "price",
+          "clinic_id": "found-3d7887e35db2",
+          "clinic": "マルベルクリニック",
+          "dose": "5",
+          "before": null,
+          "after": 75240,
+          "label": "5mg 12펜 비교가 변경"
+        },
+        {
+          "type": "price",
+          "clinic_id": "found-3d7887e35db2",
+          "clinic": "マルベルクリニック",
+          "dose": "7.5",
+          "before": null,
+          "after": 113520,
+          "label": "7.5mg 12펜 비교가 변경"
+        },
+        {
+          "type": "price",
+          "clinic_id": "found-3d7887e35db2",
+          "clinic": "マルベルクリニック",
+          "dose": "10",
+          "before": null,
+          "after": 143880,
+          "label": "10mg 12펜 비교가 변경"
+        },
+        {
+          "type": "price",
+          "clinic_id": "found-3d7887e35db2",
+          "clinic": "マルベルクリニック",
+          "dose": "12.5",
+          "before": null,
+          "after": 208560,
+          "label": "12.5mg 12펜 비교가 변경"
+        },
+        {
+          "type": "price",
+          "clinic_id": "found-3d7887e35db2",
+          "clinic": "マルベルクリニック",
+          "dose": "15",
+          "before": null,
+          "after": 237600,
+          "label": "15mg 12펜 비교가 변경"
+        },
+        {
+          "type": "info",
+          "clinic_id": "found-3d7887e35db2",
+          "clinic": "マルベルクリニック",
+          "label": "가격 검증 상태 변경",
+          "before": false,
+          "after": true
+        },
+        {
+          "type": "info",
+          "clinic_id": "found-3d7887e35db2",
+          "clinic": "マルベルクリニック",
+          "label": "가격 산정 근거 변경",
+          "before": "공식 가격 재확인 필요",
+          "after": "공식 원문 용량별 판매 단위의 12펜 환산"
+        },
+        {
+          "type": "info",
+          "clinic_id": "found-3d7887e35db2",
+          "clinic": "マルベルクリニック",
+          "label": "가격 재검증 보류 상태 변경",
+          "before": true,
+          "after": false
+        },
+        {
+          "type": "info",
+          "clinic_id": "found-3d7887e35db2",
+          "clinic": "マルベルクリニック",
+          "label": "가격 검증 사유 변경",
+          "before": "conflict",
+          "after": ""
+        },
+        {
+          "type": "price",
+          "clinic_id": "national-4aed9175bcc498",
+          "clinic": "せたがや仙川クリニック",
+          "dose": "2.5",
+          "before": null,
+          "after": 55440,
+          "label": "2.5mg 12펜 비교가 변경"
+        },
+        {
+          "type": "price",
+          "clinic_id": "national-4aed9175bcc498",
+          "clinic": "せたがや仙川クリニック",
+          "dose": "5",
+          "before": null,
+          "after": 89760,
+          "label": "5mg 12펜 비교가 변경"
+        },
+        {
+          "type": "price",
+          "clinic_id": "national-4aed9175bcc498",
+          "clinic": "せたがや仙川クリニック",
+          "dose": "7.5",
+          "before": null,
+          "after": 105600,
+          "label": "7.5mg 12펜 비교가 변경"
+        },
+        {
+          "type": "price",
+          "clinic_id": "national-4aed9175bcc498",
+          "clinic": "せたがや仙川クリニック",
+          "dose": "10",
+          "before": null,
+          "after": 132000,
+          "label": "10mg 12펜 비교가 변경"
+        },
+        {
+          "type": "info",
+          "clinic_id": "national-4aed9175bcc498",
+          "clinic": "せたがや仙川クリニック",
+          "label": "가격 검증 상태 변경",
+          "before": false,
+          "after": true
+        },
+        {
+          "type": "info",
+          "clinic_id": "national-4aed9175bcc498",
+          "clinic": "せたがや仙川クリニック",
+          "label": "가격 산정 근거 변경",
+          "before": "공식 가격 재확인 필요",
+          "after": "공식 원문 용량별 판매 단위의 12펜 환산"
+        },
+        {
+          "type": "info",
+          "clinic_id": "national-4aed9175bcc498",
+          "clinic": "せたがや仙川クリニック",
+          "label": "가격 재검증 보류 상태 변경",
+          "before": true,
+          "after": false
+        },
+        {
+          "type": "info",
+          "clinic_id": "national-4aed9175bcc498",
+          "clinic": "せたがや仙川クリニック",
+          "label": "가격 검증 사유 변경",
+          "before": "image_price_candidate",
+          "after": ""
+        },
+        {
+          "type": "info",
+          "clinic_id": "national-a95a142cf17490",
+          "clinic": "パーソナルケアクリニック",
+          "label": "비대면 진료 정보 변경",
+          "before": "unknown",
+          "after": "yes"
+        },
+        {
+          "type": "info",
+          "clinic_id": "national-a95a142cf17490",
+          "clinic": "パーソナルケアクリニック",
+          "label": "진료·배송 비용 변경",
+          "before": "미확인",
+          "after": "또한 마운자로의 일반 배송비는 1,000엔 입니다."
+        },
+        {
+          "type": "info",
+          "clinic_id": "national-a170ac45246bc1",
+          "clinic": "ワンクリニック恵比寿",
+          "label": "진료·배송 비용 변경",
+          "before": "「マンジャロ 5mg 17,000円」「22,000円」といった激安価格は本当? | 安く見せるために「初回のみ」「別途高額な診察料や送料が発生する」といった条件が隠れていることが多いため、必ず 2ヶ月目以降の継続費用や各種手数料を含めた支払総額 を確認してください。 / 【最安値級】マンジャロが安いおすすめクリニック10選 | イースト駅前 クリニック 大手の安心感 診察料0円! 公式サイト 23,180円/月 (1ヶ月定期) 47,210円/月 (1ヶ月定期) 64,790円/月 (1ヶ月定期) オンライン 対面 0円 無料*2 最短当日発送 クレジット/代金引換 平日10:00-19:00 休日10:00-18:00 オンライン診療は新宿院のみ / 【最安値級】マンジャロが安いおすすめクリニック10選 | デジクリ 24時間診療 定期便が安い 公式サイト 初回 26,500円/月 通常 27,500円 /月 (1ヶ月定期) 初回 53,780円/月 通常 54,780円 /月 (1ヶ月定期) – オンライン 初診料 0円 *1 再診料 0円 通常550円 クール便1,100円 最短当日発送 クレジット/デビット/代金引換/銀行振込/コンビニ後払い 24時間 (年中無休) / 【最安値級】マンジャロが安いおすすめクリニック10選 | 池袋消化器内科・ 泌尿器科クリニック 診察料込みの 明朗会計 詳細を見る 22,000円/月 35,000円/月 49,000円/月 オンライン 対面 0円 要確認 要確認 現金/カード/電子マネー 平日 10:00-19:00 土日 10:00-14:00 / また、取り扱うお薬を「マンジャロのみ」に絞り込み、広告費をかけずSNSを中心とした案内に特化することで、 診察料・送料無料の業界最安値水準 を実現しています。 / オンライン処方でマンジャロを安く買うコツはある? | 診察料が無料のクリニックを選ぶ / オンライン処方でマンジャロを安く買うコツはある? | 送料が無料、または定額で安いクリニックを選ぶ / マンジャロが最安値級に安いクリニック10選!2.5mg・5mgなど用量別料金比較 | 診察料 配送料 診察料無料 配送料無料 診察料無料 *2 配送料550円 クール便1,100円 診察料無料 *4 配送料2,000円 / マンジャロのオンライン診療に対応している医療機関3選 | 診察料 配送料 診察料無料 配送料無料 診察料無料 *1 配送料550円 クール便1,100円 診察料無料 *3 通常350円 クール便2,000円 / マンジャロ処方ならクレジット決済で 実質送料無料 / 初診から再診まで診察料が一切かからず、マンジャロの場合はお薬代が15,000円を超えるため、送料も無料になります。",
+          "after": "「マンジャロ 5mg 17,000円」「22,000円」といった激安価格は本当? | 安く見せるために「初回のみ」「別途高額な診察料や送料が発生する」といった条件が隠れていることが多いため、必ず 2ヶ月目以降の継続費用や各種手数料を含めた支払総額 を確認してください。 / 【最安値級】マンジャロが安いおすすめクリニック10選 | イースト駅前 クリニック 大手の安心感 診察料0円! 公式サイト 23,180円/月 (1ヶ月定期) 47,210円/月 (1ヶ月定期) 64,790円/月 (1ヶ月定期) オンライン 対面 0円 無料*2 最短当日発送 クレジット/代金引換 平日10:00-19:00 休日10:00-18:00 オンライン診療は新宿院のみ / 【最安値級】マンジャロが安いおすすめクリニック10選 | デジクリ 24時間診療 定期便が安い 公式サイト 初回 26,500円/月 通常 27,500円 /月 (1ヶ月定期) 初回 53,780円/月 通常 54,780円 /月 (1ヶ月定期) – オンライン 初診料 0円 *1 再診料 0円 通常550円 クール便1,100円 最短当日発送 クレジット/デビット/代金引換/銀行振込/コンビニ後払い 24時間 (年中無休) / 【最安値級】マンジャロが安いおすすめクリニック10選 | 池袋消化器内科・ 泌尿器科クリニック 診察料込みの 明朗会計 詳細を見る 22,000円/月 35,000円/月 49,000円/月 オンライン 対面 0円 要確認 要確認 現金/カード/電子マネー 平日 10:00-19:00 土日 10:00-14:00 / また、取り扱うお薬を「マンジャロのみ」に絞り込み、広告費をかけずSNSを中心とした案内に特化することで、 診察料・送料無料の業界最安値水準 を実現しています。 / オンライン処方でマンジャロを安く買うコツはある? | 診察料が無料のクリニックを選ぶ / オンライン処方でマンジャロを安く買うコツはある? | 送料が無料、または定額で安いクリニックを選ぶ / マンジャロ2.5mg4週分 23,800円税込 2回分 マンジャロ5mg4週分 38,800円税込 4回分 送料 クール便 2,000円税込 6回分 合計 214,800円税込 / マンジャロ2.5mg4週分 23,800円税込を2回分 マンジャロ5mg 4週分38,800円税込を3回分 ルセフィ5mg30日 14,300円税込を3回分 送料 クール便 2,000円税込を5回分 合計 216,900円税込 / マンジャロが最安値級に安いクリニック10選!2.5mg・5mgなど用量別料金比較 | 診察料 配送料 診察料無料 配送料無料 診察料無料 *2 配送料550円 クール便1,100円 診察料無料 *4 配送料2,000円 / マンジャロのオンライン診療に対応している医療機関3選 | 診察料 配送料 診察料無料 配送料無料 診察料無料 *1 配送料550円 クール便1,100円 診察料無料 *3 通常350円 クール便2,000円 / マンジャロ処方ならクレジット決済で 実質送料無料 / 初診から再診まで診察料が一切かからず、マンジャロの場合はお薬代が15,000円を超えるため、送料も無料になります。 / 治療費用 マンジャロ2.5mg4週分 23,800円税込 2回分 マンジャロ5mg4週分 38,800円税込 4回分 送料 クール便 2,000円税込 6回分 合計 214,800円税込 / 治療費用 マンジャロ2.5mg4週分 23,800円税込を2回分 マンジャロ5mg 4週分38,800円税込を3回分 ルセフィ5mg30日 14,300円税込を3回分 送料 クール便 2,000円税込を5回分 合計 216,900円税込"
+        },
+        {
+          "type": "info",
+          "clinic_id": "national-7fbdccf7b4c8b2",
+          "clinic": "医療法人社団煌雲会リエートクリニック池袋院",
+          "label": "가격 검증 사유 변경",
+          "before": "conflict",
+          "after": "table_format_unconfirmed"
+        },
+        {
+          "type": "price",
+          "clinic_id": "national-fcb1904d7e8299",
+          "clinic": "肌のクリニック　高円寺院",
+          "dose": "2.5",
+          "before": null,
+          "after": 47520,
+          "label": "2.5mg 12펜 비교가 변경"
+        },
+        {
+          "type": "price",
+          "clinic_id": "national-fcb1904d7e8299",
+          "clinic": "肌のクリニック　高円寺院",
+          "dose": "5",
+          "before": null,
+          "after": 87120,
+          "label": "5mg 12펜 비교가 변경"
+        },
+        {
+          "type": "price",
+          "clinic_id": "national-fcb1904d7e8299",
+          "clinic": "肌のクリニック　高円寺院",
+          "dose": "7.5",
+          "before": null,
+          "after": 124080,
+          "label": "7.5mg 12펜 비교가 변경"
+        },
+        {
+          "type": "price",
+          "clinic_id": "national-fcb1904d7e8299",
+          "clinic": "肌のクリニック　高円寺院",
+          "dose": "10",
+          "before": null,
+          "after": 162360,
+          "label": "10mg 12펜 비교가 변경"
+        },
+        {
+          "type": "price",
+          "clinic_id": "national-fcb1904d7e8299",
+          "clinic": "肌のクリニック　高円寺院",
+          "dose": "12.5",
+          "before": null,
+          "after": 200640,
+          "label": "12.5mg 12펜 비교가 변경"
+        },
+        {
+          "type": "price",
+          "clinic_id": "national-fcb1904d7e8299",
+          "clinic": "肌のクリニック　高円寺院",
+          "dose": "15",
+          "before": null,
+          "after": 229680,
+          "label": "15mg 12펜 비교가 변경"
+        },
+        {
+          "type": "info",
+          "clinic_id": "national-fcb1904d7e8299",
+          "clinic": "肌のクリニック　高円寺院",
+          "label": "가격 검증 상태 변경",
+          "before": false,
+          "after": true
+        },
+        {
+          "type": "info",
+          "clinic_id": "national-fcb1904d7e8299",
+          "clinic": "肌のクリニック　高円寺院",
+          "label": "가격 산정 근거 변경",
+          "before": "공식 가격 재확인 필요",
+          "after": "공식 원문 용량별 판매 단위의 12펜 환산"
+        },
+        {
+          "type": "info",
+          "clinic_id": "national-fcb1904d7e8299",
+          "clinic": "肌のクリニック　高円寺院",
+          "label": "가격 재검증 보류 상태 변경",
+          "before": true,
+          "after": false
+        },
+        {
+          "type": "info",
+          "clinic_id": "national-fcb1904d7e8299",
+          "clinic": "肌のクリニック　高円寺院",
+          "label": "가격 검증 사유 변경",
+          "before": "conflict",
+          "after": ""
+        },
+        {
+          "type": "price",
+          "clinic_id": "national-93e9aa944692e4",
+          "clinic": "ＡＩＬＥ　Ｃｌｉｎｉｃ",
+          "dose": "2.5",
+          "before": null,
+          "after": 48000,
+          "label": "2.5mg 12펜 비교가 변경"
+        },
+        {
+          "type": "price",
+          "clinic_id": "national-93e9aa944692e4",
+          "clinic": "ＡＩＬＥ　Ｃｌｉｎｉｃ",
+          "dose": "5",
+          "before": null,
+          "after": 72000,
+          "label": "5mg 12펜 비교가 변경"
+        },
+        {
+          "type": "price",
+          "clinic_id": "national-93e9aa944692e4",
+          "clinic": "ＡＩＬＥ　Ｃｌｉｎｉｃ",
+          "dose": "7.5",
+          "before": null,
+          "after": 98400,
+          "label": "7.5mg 12펜 비교가 변경"
+        },
+        {
+          "type": "info",
+          "clinic_id": "national-93e9aa944692e4",
+          "clinic": "ＡＩＬＥ　Ｃｌｉｎｉｃ",
+          "label": "가격 검증 상태 변경",
+          "before": false,
+          "after": true
+        },
+        {
+          "type": "info",
+          "clinic_id": "national-93e9aa944692e4",
+          "clinic": "ＡＩＬＥ　Ｃｌｉｎｉｃ",
+          "label": "가격 산정 근거 변경",
+          "before": "공식 가격 재확인 필요",
+          "after": "공식 원문 용량별 판매 단위의 12펜 환산"
+        },
+        {
+          "type": "info",
+          "clinic_id": "national-93e9aa944692e4",
+          "clinic": "ＡＩＬＥ　Ｃｌｉｎｉｃ",
+          "label": "가격 재검증 보류 상태 변경",
+          "before": true,
+          "after": false
+        },
+        {
+          "type": "info",
+          "clinic_id": "national-93e9aa944692e4",
+          "clinic": "ＡＩＬＥ　Ｃｌｉｎｉｃ",
+          "label": "가격 검증 사유 변경",
+          "before": "conflict",
+          "after": ""
+        },
+        {
+          "type": "price",
+          "clinic_id": "national-40a614ba958792",
+          "clinic": "神戸岡本キッズ ファミリー クリニック",
+          "dose": "2.5",
+          "before": null,
+          "after": 42000,
+          "label": "2.5mg 12펜 비교가 변경"
+        },
+        {
+          "type": "price",
+          "clinic_id": "national-40a614ba958792",
+          "clinic": "神戸岡本キッズ ファミリー クリニック",
+          "dose": "5",
+          "before": null,
+          "after": 78000,
+          "label": "5mg 12펜 비교가 변경"
+        },
+        {
+          "type": "info",
+          "clinic_id": "national-40a614ba958792",
+          "clinic": "神戸岡本キッズ ファミリー クリニック",
+          "label": "가격 검증 상태 변경",
+          "before": false,
+          "after": true
+        },
+        {
+          "type": "info",
+          "clinic_id": "national-40a614ba958792",
+          "clinic": "神戸岡本キッズ ファミリー クリニック",
+          "label": "가격 산정 근거 변경",
+          "before": "공식 가격 재확인 필요",
+          "after": "공식 원문 용량별 판매 단위의 12펜 환산"
+        },
+        {
+          "type": "info",
+          "clinic_id": "national-40a614ba958792",
+          "clinic": "神戸岡本キッズ ファミリー クリニック",
+          "label": "가격 재검증 보류 상태 변경",
+          "before": true,
+          "after": false
+        },
+        {
+          "type": "info",
+          "clinic_id": "national-40a614ba958792",
+          "clinic": "神戸岡本キッズ ファミリー クリニック",
+          "label": "가격 검증 사유 변경",
+          "before": "conflict",
+          "after": ""
+        },
+        {
+          "type": "info",
+          "clinic_id": "found-59966e38a643",
+          "clinic": "パーソナルケアクリニック",
+          "label": "비대면 진료 정보 변경",
+          "before": "unknown",
+          "after": "yes"
+        },
+        {
+          "type": "info",
+          "clinic_id": "found-59966e38a643",
+          "clinic": "パーソナルケアクリニック",
+          "label": "진료·배송 비용 변경",
+          "before": "미확인",
+          "after": "또한 마운자로의 일반 배송비는 1,000엔 입니다."
+        }
+      ]
+    },
     {
       "at": "2026-12-12T13:34:18.754726+09:00",
       "total": 32,
