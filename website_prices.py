@@ -11,7 +11,7 @@ from price_recovery import paired_prices
 from strict_price_parser import extract_with_evidence
 from pack_layouts import explicit_rows, prepare
 from price_explicit_recovery import recover_explicit
-from multilingual_pack_tables import multilingual_pack_offers
+from multilingual_pack_tables import multilingual_pack_offers, adjacent_offers, list_offers
 
 def table_offers(soup, url, at):
     page = clean(soup.get_text(' ', strip=True))
@@ -94,6 +94,8 @@ def read_prices(html, url, at, mode='', shared=False):
         prev=table.find_previous_sibling()
         heading=table.find_previous(['h2','h3','h4'])
         label=clean(' '.join(x.get_text(' ',strip=True) for x in (caption,prev,heading) if x))
+        # A single availability sentence does not partition a table into two tariffs.
+        label=re.sub(r'(?:対面|来院)診療でもオンライン診療でも(?:どちらでも)?対応可能(?:です)?','',label)
         local=clean(table.get_text(' ',strip=True))
         if not BRAND.search(label+' '+local) or not DOSE.search(local) or not YEN.search(local):
             continue
@@ -122,6 +124,8 @@ def read_prices(html, url, at, mode='', shared=False):
         extra.extend(explicit_rows(soup,url))
         extra.extend(recover_explicit(soup,url))
         extra.extend(multilingual_pack_offers(soup,url))
+        extra.extend(adjacent_offers(soup,url))
+        extra.extend(list_offers(soup,url))
         plan=plan_page(str(soup),url)
         if plan:
             extra.append(plan)

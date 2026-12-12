@@ -16,6 +16,7 @@ from discover import CATALOG, ROOT, UA, now, potential_official_site
 from enrich_official import branded_identity, official_host, official_link, set_identity
 from observations import project_conditions, replace_web_facts, website_facts
 from price_integrity import DOSES, trusted
+from price_failure_diagnostics import diagnose_layout
 from website_prices import read_prices
 from price_assets import pdf_html, image_links, read_image
 from registry_price_scope import scoped_entries
@@ -121,7 +122,19 @@ def fetch_entry(session,source,root):
 def price_diagnosis(parsed, pages, truncated=False):
     reasons=[d.get('reason','') for _,_,d in parsed]
     if any(d.get('conflicts') for _,_,d in parsed):return 'conflict','복수의 공식 가격 후보'
-    if any(p or ev for p,ev,_ in parsed) or any(r=='price_evidence_unresolved' for r in reasons):return 'table_format_unconfirmed','약명·용량·금액 단서는 있으나 가격/판매 단위 연결 미확인'
+    rejected=sorted({d for p,_,_ in parsed for d in p},key=float)
+    if rejected:
+        return 'table_format_unconfirmed','가격 추출 후 원문·수량·환산 검증 실패 · '+', '.join(rejected)+'mg'
+    if 'price_evidence_unresolved' in reasons:
+        labels={'explicit_pack_unparsed':'수량 표기와 금액 연결 확인 필요',
+                'missing_or_ambiguous_pack':'판매 수량 누락 또는 복수 단위',
+                'mixed_product_fragment':'여러 약품이 함께 표기됨',
+                'historical_or_conditional_fragment':'과거·조건부 가격 포함',
+                'fee_context':'진찰료·배송비 구분 필요',
+                'product_dose_amount_not_locally_linked':'약명·용량·금액 분산 표기'}
+        hints={k for (_,_,diag),(_,_,doc) in zip(parsed,pages)
+               if diag.get('reason')=='price_evidence_unresolved' for k in diagnose_layout(doc)}
+        return 'table_format_unconfirmed',' · '.join(v for k,v in labels.items() if k in hints) or '가격과 판매 단위 연결 미확인'
     if any(r and r not in ('product_not_found','price_not_found') for r in reasons):
         return 'table_format_unconfirmed','공식 페이지의 적용 조건 또는 진료 경로 재확인 필요'
     if truncated:return 'navigation_incomplete','공식 관련 페이지 탐색 한도 도달; 가격표 추가 확인 필요'
@@ -268,8 +281,10 @@ def collect(row, at, shared, owners):
             for u in sitemap_links(session,url):
                 add_extra(u,1,rank(u) if rank(u) is not None else 4)
             examined=0
-            while extra and examined<MAX_EXTRA_PAGES:
+            # After the normal budget only follow direct product links, never general menus.
+            while extra and examined<MAX_EXTRA_PAGES+12:
                 link=min(extra,key=lambda u:(extra[u],len(u),u))
+                if examined>=MAX_EXTRA_PAGES and extra[link][0]>1:break
                 _,depth=extra.pop(link)
                 if link in visited:continue
                 visited.add(link)

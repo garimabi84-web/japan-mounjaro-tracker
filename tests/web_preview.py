@@ -1,5 +1,6 @@
 """Compare live-style lazy web rendering with the offline snapshot."""
 import functools
+import os
 import http.server
 import json
 import re
@@ -21,7 +22,7 @@ def main():
         threading.Thread(target=server.serve_forever,daemon=True).start()
         try:
             with sync_playwright() as p:
-                browser=p.chromium.launch(args=['--no-sandbox'])
+                browser=p.chromium.launch(executable_path=os.getenv('CHROMIUM_EXECUTABLE'),args=['--no-sandbox'])
                 page=browser.new_page(viewport={'width':412,'height':915})
                 errors=[];requests=[]
                 page.on('pageerror',lambda e:errors.append(str(e)))

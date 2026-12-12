@@ -9,6 +9,7 @@ def clean(s):return re.sub(r'\s+',' ',re.sub(r'[\u200b\u200c\u200d\ufeff]','',no
 def yen(s,allow_bare=False):
     m=re.fullmatch(r'(?:¥\s*)?([\d,]+)\s*(?:円|円\s*\(税込\)|\(\s*税込\s*\))?',clean(s))
     if not m or not (allow_bare or re.search(r'¥|円',s)):return None
+    if not re.fullmatch(r'\d+|\d{1,3}(?:,\d{3})+',m[1]):return None
     v=int(m[1].replace(',',''))
     return v if v>0 else None
 def dose(s):

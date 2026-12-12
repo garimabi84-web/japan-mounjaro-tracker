@@ -25,7 +25,7 @@ class ClinicTests(unittest.TestCase):
     def check(self,body,at=DAY):
         content=('<h1>Example Clinic</h1><h2>マンジャロ</h2>'+body).encode()
         page=URL,content,BeautifulSoup(content,'html.parser',from_encoding='utf-8')
-        with patch('tracker_scan.fetch_page',return_value=page):
+        with patch('tracker_scan.fetch_page',return_value=page), patch('tracker_scan.sitemap_links',return_value=[]):
             return run([self.row],[self.row],at)[0]
 
     def test_price_changes_and_outage(self):

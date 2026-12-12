@@ -1,5 +1,6 @@
 """Recheck unresolved price layouts without mutating existing verified rows."""
 import json
+import os
 from collections import Counter
 from copy import deepcopy
 from price_integrity import DOSES, published_price
@@ -33,6 +34,11 @@ def active_targets(wanted,cat):
 def prices(rows):
     return {(r['id'],d):v for r in rows for d in DOSES if (v:=published_price(r,d)) is not None}
 
+def current_layout_targets(rows, active_only=False):
+    return {r['id'] for r in rows if r.get('price_review_code')=='table_format_unconfirmed'
+            and (not active_only or r.get('status')=='active')
+            and not r.get('price_conflicts') and not r.get('price_verified')}
+
 def main():
     at=now()
     original=json.loads((ROOT/'confirmed_website_price_audit.json').read_text())
@@ -41,6 +47,12 @@ def main():
     wanted=targets(original,phase1,phase2)
     cat=json.loads(CATALOG.read_text())
     rows=cat['clinics']
+    # On parser pushes, refresh established clinics first. Scheduled full scans
+    # still cover every candidate. Manual layout runs include the legacy backlog.
+    if os.getenv('GITHUB_EVENT_NAME')=='push':
+        wanted=current_layout_targets(rows,active_only=True)
+    else:
+        wanted.update(current_layout_targets(rows))
     before=deepcopy(rows)
     baseline=prices(rows)
     actual=active_targets(wanted,cat)

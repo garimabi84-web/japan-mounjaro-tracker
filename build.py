@@ -21,8 +21,8 @@ for c in cat.get('clinics',[]):
     if valid and c.get('partial_price_verification'):
         state='일부 용량 확인';reason=c.get('price_review_reason') or '일부 용량 재확인 필요'
     elif valid:
-        state='가격 확인'
-        reason='확인된 용량 '+', '.join(valid)+'mg; 나머지 용량의 가격/취급 여부 별도'
+        state='가격 확인' if len(valid)==len(DOSES) else '일부 용량 확인'
+        reason='확인된 용량 '+', '.join(valid)+'mg'+(' · 나머지 용량은 미확인' if len(valid)<len(DOSES) else '')
     elif c.get('price_conflicts'):
         state='가격 충돌 · 실제 확인 필요';reason='복수 공식 후보가 중 최저값 표시, 확정가 순위 제외'
     elif c.get('identity_conflict'):

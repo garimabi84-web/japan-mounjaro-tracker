@@ -74,7 +74,7 @@ def trusted(c,d):
         return False
     source_amounts={int(value.replace(',','')) for match in re.findall(
         r'(?:(?:[¥￥]|\bJPY)\s*([\d,]+)|([\d,]+)\s*(?:円|엔|[¥￥]|\bJPY\b))',fragment,re.I)
-        for value in match if value}
+        for value in match if re.fullmatch(r'\d+|\d{1,3}(?:,\d{3})+',value)}
     if raw not in source_amounts:return False
     # Prevent an inherited "12 pens reviewed" label from masking monthly
     # column rates (e.g. 19,600円/月 in the 3ヶ月分 column).
@@ -93,7 +93,7 @@ def trusted(c,d):
     if re.search(r'円\s*[/／]\s*(?:本|ペン|キット|펜|개)',fragment):
         if n!=1:return False
     source_units={int(m[1]) for m in re.finditer(
-        r'(?<!\d)(1|2|4|8|12)\s*(?:本|ペン|キット|펜|개|pens?\b)',fragment,re.I)
+        r'(?<!\d)(1|2|4|8|12)\s*(?:本|ペン|キット|펜|개(?!월)|pens?\b)',fragment,re.I)
         if not re.match(r'\s*(?:ずつ|単位(?:で|から)?|ごと|以上|から(?:販売|処方))',
                         fragment[m.end():])}
     source_units.update(int(v)*4 for v in re.findall(
