@@ -2,45 +2,29 @@
 import json
 from collections import Counter
 from copy import deepcopy
-from price_integrity import DOSES, published_price
+from price_integrity import DOSES, published_price, public_catalog
 from tracker_scan import CATALOG, ROOT, now, run, save
 
-NAV_CODES={'navigation_incomplete','product_not_found','price_not_found'}
-
-def targets(original,phase1):
-    return {i for report in original['results'] if not report.get('verified_doses')
-            and report.get('price_review_code') in NAV_CODES for i in report['clinic_ids']} | {
-            i for report in phase1['results'] if not report.get('verified_doses') for i in report['clinic_ids']}
-
-def active_targets(wanted,cat):
-    active={r['id'] for r in cat['clinics']}
-    archived=cat.get('retired_duplicate_leads',{})
-    pending=list(wanted)
-    seen=set()
-    retained=set()
-    while pending:
-        i=pending.pop()
-        if i in seen:continue
-        seen.add(i)
-        if i in active:retained.add(i)
-        elif i in archived:pending.extend(archived[i]['retained_ids'])
-    return retained
+def targets(cat):
+    """Use current public representatives, never stale historical audit IDs."""
+    return {r['id'] for r in public_catalog(cat)['clinics']
+            if ((r.get('website_collection') or {}).get('status')=='error'
+                or r.get('price_review_code')=='navigation_incomplete')
+            and not any(r.get('prices',{}).values()) and not r.get('price_conflicts')}
 
 def prices(rows):
     return {(r['id'],d):v for r in rows for d in DOSES if (v:=published_price(r,d)) is not None}
 
 def main():
     at=now()
-    original=json.loads((ROOT/'confirmed_website_price_audit.json').read_text())
-    phase1=json.loads((ROOT/'phase1_price_audit.json').read_text())
-    wanted=targets(original,phase1)
     cat=json.loads(CATALOG.read_text())
+    wanted=targets(cat)
     rows=cat['clinics']
     before=deepcopy(rows)
     baseline=prices(rows)
-    actual=active_targets(wanted,cat)
-    batch=[r for r in rows if r['id'] in actual and not any(published_price(r,d) is not None for d in DOSES)
+    batch=[r for r in rows if r['id'] in wanted and not any(published_price(r,d) is not None for d in DOSES)
            and not r.get('price_verified')]
+    if len(batch)!=len(wanted):raise RuntimeError('Target mismatch')
     print('Phase two:',len(wanted),'original targets;',len(batch),'unresolved active targets',flush=True)
     results=run(rows,batch,at)
     if Counter(r['id'] for r in batch)!=Counter(i for r in results for i in r['clinic_ids']):
@@ -60,7 +44,7 @@ def main():
     entries.extend(results)
     monitor.write_text('window.__PRICE_WATCH__ = '+json.dumps(dict(ran_at=at,sources=entries,summary=Counter(r['status'] for r in entries)),ensure_ascii=False)+';\n')
     report=dict(ran_at=at,phase='official_navigation',original_targets=len(wanted),
-                active_targets=len(actual),attempted=len(batch),verified=sum(bool(r['verified_doses']) for r in results),
+                active_targets=len(wanted),attempted=len(batch),verified=sum(bool(r['verified_doses']) for r in results),
                 by_dose={d:sum(d in r['verified_doses'] for r in results) for d in DOSES},
                 before_price_count=len(baseline),after_price_count=len(after),
                 existing_prices_preserved=True,failures=dict(Counter(r.get('price_review_code') or r.get('status')

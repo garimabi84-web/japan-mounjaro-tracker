@@ -1,13 +1,14 @@
 """Single writer for website observations, independent from X and identity discovery."""
 import argparse
 import hashlib
+from functools import lru_cache
 import json
 import re
 from collections import Counter, defaultdict
 from concurrent.futures import ThreadPoolExecutor
 from copy import deepcopy
 from pathlib import Path
-from urllib.parse import urljoin, urlsplit, urlunsplit
+from urllib.parse import urlsplit, urlunsplit
 
 import requests
 from bs4 import BeautifulSoup
@@ -22,16 +23,14 @@ from price_assets import pdf_html, image_links, read_image
 from registry_price_scope import scoped_entries
 from review_schedule import tier, due, finish_review
 import contact_review
-from official_navigation import page_links, search_links, sitemap_links, rank
+from link_priority import link_scores, order_key
+from official_navigation import safe_link, search_links, sitemap_links, rank
 
+MAX_NAV_PAGES=24
 MAX_EXTRA_PAGES=36
 MAX_EXTRA_DEPTH=4
 
 REGISTRY=json.loads((ROOT/'data/source_registry.json').read_text(encoding='utf-8'))
-PRODUCT_LINK=re.compile(r'mounjaro|マンジャロ|마운자로|チルゼパチド|GLP.?1|medical.?diet|メディカルダイエット|医療ダイエット|肥満治療',re.I)
-PRICE_LINK=re.compile(r'料金|価格|費用|price|fee|가격표|自費診療|自由診療',re.I)
-FOLLOW=re.compile(PRODUCT_LINK.pattern+'|'+PRICE_LINK.pattern+r'|診療案内|重要なお知らせ|診療内容|treatment|menu',re.I)
-MAX_NAV_PAGES=24
 SNAPSHOT_FIELDS=('prices','price_evidence','price_conflicts','basis','price_variants','limited_supply_prices',
                  'purchase_limit_pens','price_effective_from','price_total_inclusive','price_source_verified_url')
 
@@ -98,20 +97,6 @@ def fetch_page(session,url,root):
         raise ValueError('access challenge')
     return r.url,body,soup
 
-def candidate_links(soup,url):
-    links={}
-    for a in soup.select('a[href]'):
-        u=urljoin(url,a['href']).split('#')[0]
-        bits=urlsplit(u)
-        label=a.get_text(' ',strip=True)+' '+u
-        if re.search(r'(?:^|&)(?:preview|preview_id|preview_nonce)=',bits.query):continue
-        if u==url or bits.scheme!='https' or official_host(u)!=official_host(url) or not FOLLOW.search(label):
-            continue
-        # Rank actual drug links first, then fee schedules, then broad menus.
-        rank=0 if PRODUCT_LINK.search(label) else 1 if PRICE_LINK.search(label) else 2
-        links[u]=min(rank,links.get(u,rank))
-    return sorted(links,key=lambda u:(links[u],len(u),u))
-
 def homepage(url):
     p=urlsplit(url)
     return urlunsplit(('https',p.netloc,'/','',''))
@@ -119,11 +104,53 @@ def homepage(url):
 def fetch_entry(session,source,root):
     try:
         return fetch_page(session,source,root)
-    except (requests.RequestException,ValueError):
-        # A moved price page is not the same as an unavailable clinic.
+    except (requests.RequestException,ValueError) as exc:
+        if isinstance(exc,requests.exceptions.SSLError) or 'NameResolutionError' in str(exc):
+            # Try the equivalent HTTPS hostname. Keep normal certificate checks enabled.
+            p=urlsplit(source)
+            if safe_link(source,source) and p.hostname and not p.port:
+                alias=root if p.hostname.startswith('www.') else 'www.'+root
+                try:
+                    return fetch_page(session,p._replace(netloc=alias).geturl(),root)
+                except (requests.RequestException,ValueError):
+                    pass
         home=homepage(source)
         if home==source:raise
         return fetch_page(session,home,root)
+
+
+@lru_cache(maxsize=1)
+def audited_sites():
+    path=ROOT/'official_url_audit.json'
+    if not path.exists():return {}
+    return {r['id']:r for r in json.loads(path.read_text())['results']}
+
+
+def relocated_site(session,row,source,owners):
+    """An audit candidate is a lead only. Require fresh branding and registered street address."""
+    from official_url_audit import site, key, plain
+    record=audited_sites().get(row['id'],{})
+    gov=record.get('registry') or {}
+    dest=site(record.get('candidate_url') or '')
+    if (not dest or not row.get('mhlw_identity_matched') or not gov.get('id')
+            or gov['id']!=row.get('mhlw_id') or official_host(gov.get('url'))!=official_host(source)
+            or official_host(dest)==official_host(source) or official_host(dest) in owners
+            or not safe_link(dest,dest) or not gov.get('address')):
+        return None
+    try:
+        page=fetch_page(session,dest,official_host(dest))
+    except (ValueError,requests.RequestException):
+        return None
+    if not branded_identity(row,page[1]):return None
+    def street(value):
+        text=re.sub(r'\s+','',plain(value))
+        return re.sub(r'(?<=\d)(?:丁目|番地?|[‐‑−ー–—-])(?=\d)','-',text)
+    address=street(gov['address'])
+    lot=re.match(r'^(.+?\d+(?:-\d+){1,3})(?![0-9-])',address)
+    if not lot or len(key(lot[1]))<8:return None
+    if not re.search(re.escape(lot[1])+r'(?![0-9-])',street(page[2].get_text(' ',strip=True))):
+        return None
+    return page
 
 def price_diagnosis(parsed, pages, truncated=False):
     reasons=[d.get('reason','') for _,_,d in parsed]
@@ -144,6 +171,7 @@ def price_diagnosis(parsed, pages, truncated=False):
                if diag.get('reason')=='price_evidence_unresolved' for k in diagnose_layout(doc)}
         hints.update(k for _,_,d in parsed for k in d.get('layout_issues',[]))
         return 'table_format_unconfirmed',' · '.join(v for k,v in labels.items() if k in hints) or '가격과 판매 단위 연결 미확인'
+    if 'parser_error' in reasons:return 'parser_error','가격 원문 처리 오류 · 해당 페이지 재검증 필요'
     if any(r and r not in ('product_not_found','price_not_found') for r in reasons):
         return 'table_format_unconfirmed','공식 페이지의 적용 조건 또는 진료 경로 재확인 필요'
     if truncated:return 'navigation_incomplete','공식 관련 페이지 탐색 한도 도달; 가격표 추가 확인 필요'
@@ -178,8 +206,17 @@ def collect(row, at, shared, owners):
                 # Retry only the entry point, never a full navigation tree.
                 url,html,soup=fetch_entry(session,source,root)
         except (requests.RequestException,ValueError) as exc:
-            result['error']=str(exc)[:240]
-            return result
+            moved=None
+            if not shared and row['id'] not in REGISTRY and not audited_registry(row) and not row.get('price_verified'):
+                moved=relocated_site(session,row,source,owners)
+            if not moved:
+                result['error']=str(exc)[:240]
+                return result
+            url,html,soup=moved
+            row['site_relocation']=dict(previous=source,current=url,checked_at=at,
+                                         reason='registered address and clinic branding matched')
+            root=official_host(url)
+            result['url']=url
         registered=row['id'] in REGISTRY
         gov=audited_registry(row)
         if gov:
@@ -227,7 +264,10 @@ def collect(row, at, shared, owners):
         pages=[(url,html,soup)]
         # Discover product and notice pages from the actual clinic's navigation.
         # Always revisit the previously used source, even if its navigation moved.
-        links=candidate_links(soup,url)
+        scores=link_scores(soup,url)
+        links=[u for u,v in scores.items() if v<=5]
+        last=row.get('website_collection') or {}
+        previous={d['url'] for d in last.get('page_diagnostics',[]) if d.get('url')} if last.get('navigation_truncated') else set()
         remembered=[e['url'] for e in REGISTRY.get(row['id'],{}).get('price_pages',[]) if official_host(e['url'])==root]
         remembered+=sorted({e['source_url'] for e in row.get('price_evidence',{}).values()
                             if e.get('source_url') and official_host(e['source_url'])==root})
@@ -240,25 +280,31 @@ def collect(row, at, shared, owners):
             page_url,body,doc=page
             inspect_page(row,body,page_url,at)
             replace_web_facts(row,page_url,website_facts(doc,page_url,at),at)
-            return read_prices(body,page_url,at,row.get('mode',''),shared)
+            try:
+                return read_prices(body,page_url,at,row.get('mode',''),shared)
+            except ValueError as exc:
+                # Keep examining independent pages. Never publish a malformed page's amounts.
+                errors.append(dict(url=page_url,error='parser: '+str(exc)[:120]))
+                return {},{},dict(reason='parser_error')
         parsed=[parse_page(pages[0])]
         # Revisit all remembered URLs, and follow relevant navigation two levels.
         # The navigation safety cap is per clinic, never a clinic-count cap.
-        frontier=[(u,1) for u in links]
+        frontier={u:1 for u in links}
         home=homepage(url)
         if home!=url and home not in links:
-            frontier.append((home,1))
+            frontier[home]=1
         visited={source,url}
         navigated=0
-        truncated=False
+        deferred=set()
         remembered_set=set(remembered)
         if prior:remembered_set.add(prior)
         while frontier:
-            link,depth=frontier.pop(0)
+            if navigated>=MAX_NAV_PAGES and not remembered_set.intersection(frontier):
+                deferred.update(frontier)
+                break
+            link=min(frontier,key=lambda u:order_key(u,-2 if u in remembered_set else -1 if u==home else scores[u],previous))
+            depth=frontier.pop(link)
             if link in visited:continue
-            if link not in remembered_set and navigated>=MAX_NAV_PAGES:
-                truncated=True
-                continue
             visited.add(link)
             if link not in remembered_set:navigated+=1
             try:
@@ -268,7 +314,10 @@ def collect(row, at, shared, owners):
                 parsed.append(parse_page(page))
                 pages.append(page)
                 if depth<2:
-                    frontier.extend((u,depth+1) for u in candidate_links(page[2],page[0]) if u not in visited)
+                    for u,score in link_scores(page[2],page[0]).items():
+                        if score<=5 and u not in visited:
+                            scores[u]=min(score,scores.get(u,99))
+                            frontier.setdefault(u,depth+1)
             except (requests.RequestException,ValueError) as exc:
                 errors.append({'url':link,'error':str(exc)[:140]})
         # Expand only unresolved institutions with unambiguous domain ownership.
@@ -281,9 +330,8 @@ def collect(row, at, shared, owners):
                 if u not in visited and depth<=MAX_EXTRA_DEPTH:
                     extra[u]=min(extra.get(u,(99,99)),(score,depth))
             def discover_extra(doc,page_url,depth):
-                for u in page_links(doc,page_url):
-                    score=rank(u)
-                    add_extra(u,depth,score if score is not None else 4)
+                for u,score in link_scores(doc,page_url).items():
+                    add_extra(u,depth,score)
                 if len(search_urls)<2:
                     for u in search_links(doc,page_url):
                         if len(search_urls)>=2:break
@@ -296,7 +344,7 @@ def collect(row, at, shared, owners):
             examined=0
             # After the normal budget only follow direct product links, never general menus.
             while extra and examined<MAX_EXTRA_PAGES+12:
-                link=min(extra,key=lambda u:(extra[u],len(u),u))
+                link=min(extra,key=lambda u:order_key(u,extra[u][0],previous))
                 if examined>=MAX_EXTRA_PAGES and extra[link][0]>1:break
                 _,depth=extra.pop(link)
                 if link in visited:continue
@@ -314,11 +362,15 @@ def collect(row, at, shared, owners):
                         discover_extra(page[2],page[0],depth+1)
                 except (requests.RequestException,ValueError) as exc:
                     errors.append({'url':link,'error':str(exc)[:140]})
-            truncated=truncated or bool(extra)
+            deferred.update(extra)
             result['extra_navigation_checked']=examined
         result['page_errors']=errors
         result['pages_checked']=len(pages)
+        pending=deferred-visited
+        truncated=bool(pending)
         result['navigation_truncated']=truncated
+        result['navigation_remaining']=len(pending)
+        result['navigation_new_pages']=sum(p[0] not in previous for p in pages) if previous else None
         result['page_diagnostics']=[dict(url=page[0],reason=diag.get('reason',''),doses=sorted(p),
                                         conflicts=diag.get('conflicts',[]),
                                         layout_issues=diag.get('layout_issues',[])) for (p,_,diag),page in zip(parsed,pages)]
@@ -362,7 +414,7 @@ def collect(row, at, shared, owners):
             result['image_candidates_truncated']=len(assets)>image_limit
         # A failed unrelated link must not hide successful page diagnostics.
         # Retain all errors and classify the available official pages.
-        if errors and not prices and not conflicts and len(pages)==1:
+        if errors and not prices and not conflicts and len(pages)==1 and parsed[0][2].get('reason')!='parser_error':
             result['error']='공식 하위 페이지 접근 실패'
             return result
         store_prices(row,prices,proof,conflicts,by_dose,url,at,conflict_proofs)
@@ -468,7 +520,7 @@ def run(rows,batch,at):
             if report['status']=='unresolved':
                 trial['verified_source_host']=''
                 trial['source_identity_checked_at']=''
-        trial['website_collection']={k:v for k,v in report.items() if k in ('status','error','url','checked_at','page_errors','pages_checked','navigation_truncated','page_diagnostics','price_review_code','image_candidates','image_candidates_truncated','extra_navigation_checked')}
+        trial['website_collection']={k:v for k,v in report.items() if k in ('status','error','url','checked_at','page_errors','pages_checked','navigation_truncated','navigation_remaining','navigation_new_pages','page_diagnostics','price_review_code','image_candidates','image_candidates_truncated','extra_navigation_checked')}
         if previous=='archive' and report['status']!='checked':
             # A rejected lead is not a price-source credential.
             trial['price_source_verified_url']=row.get('price_source_verified_url','')
