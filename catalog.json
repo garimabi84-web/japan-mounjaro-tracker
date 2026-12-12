@@ -632586,17 +632586,17 @@
       "channel": "한국어 공식 진료 안내",
       "mode": "대면·온라인",
       "prices": {
-        "2.5": null,
-        "5": null,
-        "7.5": null,
-        "10": null,
+        "2.5": 36171,
+        "5": 70620,
+        "7.5": 100140,
+        "10": 103830,
         "12.5": null,
         "15": null
       },
-      "price_verified": false,
-      "price_review_pending": true,
-      "price_review_reason": "확인한 공식 페이지에서 가격·용량 표기를 찾지 못함",
-      "basis": "공식 가격 재확인 필요",
+      "price_verified": true,
+      "price_review_pending": false,
+      "price_review_reason": "",
+      "basis": "공식 원문 용량별 판매 단위의 12펜 환산",
       "fees": "마운자로 온라인 진료 예약 | 진료비·배송비 0엔",
       "url": "https://geunal-online.vercel.app/ko",
       "official_domain": "geunal.jp",
@@ -632604,7 +632604,7 @@
       "booking_url": "",
       "booking_method": "의료기관 직접 문의",
       "booking_notes": "실제 처방 여부·재고는 의료기관 판단",
-      "updated": "2026-11-30",
+      "updated": "2026-12-12",
       "notes": "한국어 진료 안내에서 일본 체류 환자 대상 영상 진료와 오사카 대면 진료 확인. 전국 배송 조건은 직접 검증하지 못함.",
       "address": "",
       "events": [],
@@ -632618,14 +632618,14 @@
         "https://x.com/geunal_online"
       ],
       "notices": [],
-      "notice_checked_at": "2026-12-12T13:15:49+09:00",
-      "price_review_attempted_at": "2026-12-12T13:15:49+09:00",
+      "notice_checked_at": "2026-12-12T18:26:36+09:00",
+      "price_review_attempted_at": "2026-12-12T18:26:36+09:00",
       "last_checked_prices": {},
       "source_refresh_status": "pending",
-      "price_review_code": "price_not_found",
+      "price_review_code": "",
       "sns_notice_checked_at": "2026-12-11T12:41:47+09:00",
       "sns_notice_error": "",
-      "website_attempted_at": "2026-12-12T13:15:49+09:00",
+      "website_attempted_at": "2026-12-12T18:26:36+09:00",
       "condition_observations": [
         {
           "field": "fees",
@@ -632635,7 +632635,7 @@
           "channel": "website",
           "source_date": "",
           "checked_at": "2026-12-10T16:08:09+09:00",
-          "last_seen": "2026-12-12T13:15:49+09:00"
+          "last_seen": "2026-12-12T18:26:36+09:00"
         }
       ],
       "legacy_conditions": {
@@ -632652,36 +632652,125 @@
               "channel": "website",
               "source_date": "",
               "checked_at": "2026-12-10T16:08:09+09:00",
-              "last_seen": "2026-12-12T13:15:49+09:00"
+              "last_seen": "2026-12-12T18:26:36+09:00"
             }
           ],
           "conflict": false,
           "value": "마운자로 온라인 진료 예약 | 진료비·배송비 0엔"
         }
       },
-      "price_evidence": {},
+      "price_evidence": {
+        "2.5": {
+          "dose": "2.5",
+          "raw_yen": 12057,
+          "pens": 4,
+          "equivalent_12": 36171,
+          "source_url": "https://geunal-online.vercel.app/ko",
+          "source_type": "처방 기간별 월 단가",
+          "unit_label": "월 단가",
+          "period_label": "2~5개월",
+          "route_labels": [
+            "온라인 진료",
+            "클리닉 내원 (대면 진료)",
+            "신사이바시에서 내원 (대면 진료)"
+          ],
+          "quote": "마운자로 온라인 진료 예약 | 요금표 (1개월당·세금 포함) | 2~5개월 | 2.5mg | 12,057엔",
+          "tax": "세금 포함",
+          "method": "진료 선택 화면별 월 단가 대조",
+          "checked_at": "2026-12-12T18:26:36+09:00"
+        },
+        "5": {
+          "dose": "5",
+          "raw_yen": 23540,
+          "pens": 4,
+          "equivalent_12": 70620,
+          "source_url": "https://geunal-online.vercel.app/ko",
+          "source_type": "처방 기간별 월 단가",
+          "unit_label": "월 단가",
+          "period_label": "2~5개월",
+          "route_labels": [
+            "온라인 진료",
+            "클리닉 내원 (대면 진료)",
+            "신사이바시에서 내원 (대면 진료)"
+          ],
+          "quote": "마운자로 온라인 진료 예약 | 요금표 (1개월당·세금 포함) | 2~5개월 | 5mg | 23,540엔",
+          "tax": "세금 포함",
+          "method": "진료 선택 화면별 월 단가 대조",
+          "checked_at": "2026-12-12T18:26:36+09:00"
+        },
+        "7.5": {
+          "dose": "7.5",
+          "raw_yen": 33380,
+          "pens": 4,
+          "equivalent_12": 100140,
+          "source_url": "https://geunal-online.vercel.app/ko",
+          "source_type": "처방 기간별 월 단가",
+          "unit_label": "월 단가",
+          "period_label": "2~5개월",
+          "route_labels": [
+            "온라인 진료",
+            "클리닉 내원 (대면 진료)",
+            "신사이바시에서 내원 (대면 진료)"
+          ],
+          "quote": "마운자로 온라인 진료 예약 | 요금표 (1개월당·세금 포함) | 2~5개월 | 7.5mg | 33,380엔",
+          "tax": "세금 포함",
+          "method": "진료 선택 화면별 월 단가 대조",
+          "checked_at": "2026-12-12T18:26:36+09:00"
+        },
+        "10": {
+          "dose": "10",
+          "raw_yen": 34610,
+          "pens": 4,
+          "equivalent_12": 103830,
+          "source_url": "https://geunal-online.vercel.app/ko",
+          "source_type": "처방 기간별 월 단가",
+          "unit_label": "월 단가",
+          "period_label": "2~5개월",
+          "route_labels": [
+            "온라인 진료",
+            "클리닉 내원 (대면 진료)",
+            "신사이바시에서 내원 (대면 진료)"
+          ],
+          "quote": "마운자로 온라인 진료 예약 | 요금표 (1개월당·세금 포함) | 2~5개월 | 10mg | 34,610엔",
+          "tax": "세금 포함",
+          "method": "진료 선택 화면별 월 단가 대조",
+          "checked_at": "2026-12-12T18:26:36+09:00"
+        }
+      },
       "price_integrity": "strict_v2",
       "official_price_audit_status": "checked",
       "price_conflicts": {},
-      "official_price_audited_at": "2026-12-12T13:15:49+09:00",
+      "official_price_audited_at": "2026-12-12T18:26:36+09:00",
       "partial_price_verification": false,
       "price_source_kind": "official_website",
       "price_source_verified_url": "https://geunal-online.vercel.app/ko",
       "website_collection": {
         "url": "https://geunal-online.vercel.app/ko",
-        "checked_at": "2026-12-12T13:15:49+09:00",
+        "checked_at": "2026-12-12T18:26:36+09:00",
         "status": "checked",
-        "extra_navigation_checked": 2,
         "page_errors": [],
         "pages_checked": 4,
         "navigation_truncated": false,
+        "navigation_remaining": 0,
+        "navigation_new_pages": null,
         "page_diagnostics": [
           {
             "url": "https://geunal-online.vercel.app/ko",
-            "reason": "price_not_found",
-            "doses": [],
+            "reason": "",
+            "doses": [
+              "10",
+              "2.5",
+              "5",
+              "7.5"
+            ],
             "conflicts": [],
-            "layout_issues": []
+            "layout_issues": [],
+            "dynamic_options": [
+              "온라인 진료",
+              "클리닉 내원 (대면 진료)",
+              "신사이바시에서 내원 (대면 진료)"
+            ],
+            "dynamic_status": "verified"
           },
           {
             "url": "https://geunal-online.vercel.app/",
@@ -632705,30 +632794,33 @@
             "layout_issues": []
           }
         ],
-        "image_candidates": [],
-        "image_candidates_truncated": false,
-        "price_review_code": "price_not_found"
+        "price_review_code": ""
       },
       "sns_posts_seen": 0,
       "sns_collection_state": "empty",
       "verified_source_host": "geunal-online.vercel.app",
-      "source_identity_checked_at": "2026-12-12T13:15:49+09:00",
-      "contact_review": {
-        "checked_at": "2026-12-12T13:15:49+09:00",
-        "pages": 4,
-        "errors": [],
-        "channels": [],
-        "product": {
-          "source": "https://geunal-online.vercel.app/ko",
-          "quote": "그날 온라인|마운자로 온라인 진료 예약 그날 온라인 Geunal Online 日本語 한국어 English 简体中文"
-        },
-        "contact": {
-          "source": "https://geunal-online.vercel.app/ko",
-          "quote": "ne 日本語 한국어 English 简体中文 일본 체류 중이신 분을 위한 마운자로 온라인 진료 예약 의사가 영상 통화로 진료하고, 적합한 용량을 안",
-          "kind": "다국어 예약·문의 안내",
-          "url": "https://geunal-online.vercel.app/ko"
+      "source_identity_checked_at": "2026-12-12T18:26:36+09:00",
+      "price_history": [
+        {
+          "observed_at": "2026-12-12T13:15:49+09:00",
+          "archived_at": "2026-12-12T18:26:36+09:00",
+          "source_url": "https://geunal-online.vercel.app/ko",
+          "fields": {
+            "prices": {
+              "2.5": null,
+              "5": null,
+              "7.5": null,
+              "10": null,
+              "12.5": null,
+              "15": null
+            },
+            "price_evidence": {},
+            "price_conflicts": {},
+            "basis": "공식 가격 재확인 필요",
+            "price_source_verified_url": "https://geunal-online.vercel.app/ko"
+          }
         }
-      }
+      ]
     },
     {
       "id": "found-9478a32b8962",
