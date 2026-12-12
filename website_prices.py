@@ -13,6 +13,7 @@ from pack_layouts import explicit_rows, prepare
 from price_explicit_recovery import recover_explicit
 from multilingual_pack_tables import multilingual_pack_offers, structured_offers
 from scoped_tariffs import tariff_offers
+from linked_tariffs import linked_offers
 from dynamic_tariffs import eligible, inspect_rates
 
 def table_offers(soup, url, at):
@@ -150,6 +151,7 @@ def read_prices(html, url, at, mode='', shared=False):
             extra.extend(dict(e,source_date=breakdown[2]) for e in breakdown[1].values())
         if not prices and not proof and not extra and not diag.get("conflicts"):
             extra.extend(tariff_offers(soup,url))
+            if not extra:extra.extend(linked_offers(soup,url))
     # Prefer a directly quoted 12-pack over extrapolating smaller packs.
     # Equal-size disagreements are genuine alternatives, not last-write-wins.
     grouped=defaultdict(list)

@@ -7,7 +7,7 @@ from price_integrity import DOSES, published_price
 from concurrent.futures import ThreadPoolExecutor
 import requests
 from official_navigation import safe_link
-from scoped_tariffs import tariff_offers
+from linked_tariffs import linked_offers
 from tracker_scan import CATALOG, ROOT, now, run, save, fetch_page, website, official_host, UA
 
 LAYOUT_CODES={'table_format_unconfirmed','conflict','unresolved','price_evidence_unresolved'}
@@ -65,10 +65,13 @@ def probe(row):
         session.headers.update({'User-Agent':UA,'Accept-Language':'ja,ko;q=0.8'})
         for i,link in enumerate(links,1):
             try:
-                url,_,doc=fetch_page(session,link,official_host(link))
+                try:
+                    url,_,doc=fetch_page(session,link,official_host(link))
+                except requests.Timeout:
+                    url,_,doc=fetch_page(session,link,official_host(link))
                 for node in doc.select('script,style,template,noscript,[hidden],[aria-hidden=true],del,s'):
                     node.decompose()
-                if next(tariff_offers(doc,url),None):
+                if next(linked_offers(doc,url),None):
                     return dict(id=row['id'],attempted=i,failed=failed,match=True,url=url)
             except (requests.RequestException,ValueError):
                 failed+=1
@@ -116,7 +119,7 @@ def main():
     cat=json.loads(CATALOG.read_text())
     rows=cat['clinics']
     probes=[]
-    scope=os.getenv('PRICE_REVIEW_SCOPE','dynamic')
+    scope=os.getenv('PRICE_REVIEW_SCOPE','layouts')
     if scope=='dynamic':
         from price_integrity import public_catalog
         missing=[r for r in public_catalog(cat)['clinics'] if r.get('price_review_code')=='price_not_found'
