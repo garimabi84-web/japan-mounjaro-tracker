@@ -1,38 +1,615 @@
 {
-  "ran_at": "2026-12-11T23:22:51+09:00",
-  "negative_candidates": 71,
-  "rechecked": 71,
-  "archived": 25,
-  "historical": 0,
-  "pending": 46,
-  "active_before": 1010,
-  "active_after": 985,
+  "ran_at": "2026-12-12T13:15:49+09:00",
+  "rechecked": 90,
+  "management": {
+    "archive": 57,
+    "recovery": 1,
+    "weekly": 31,
+    "inquiry": 1
+  },
+  "statuses": {
+    "checked": 90
+  },
   "existing_prices_preserved": true,
   "archived_ids": [
-    "national-03e6bd2f76b687",
-    "national-0451f754eb69ea",
-    "national-09e17b031d1461",
-    "national-139bfdff150ac3",
-    "national-188a9e2e50127c",
-    "national-2009f34fbb9077",
-    "national-35b84b8cd8282f",
-    "national-400ead74e0d1f1",
-    "national-45baf0b6fdf982",
-    "national-4720d5f64ce789",
-    "national-5181ac3abb768b",
-    "national-5233413a93bb4c",
-    "national-536631f517417e",
-    "national-537a8c8c5104bc",
-    "national-5f6a325493540c",
-    "national-6212bf75c10571",
-    "national-6235742f3d01b3",
-    "national-65f02840ebb5b9",
-    "national-7d4126c5ef8ca9",
-    "national-9f6b38e5536c5c",
-    "national-a4e08ffbc0a39d",
-    "national-aca939f0dae83c",
-    "national-c1775268d904da",
-    "national-d942ffde7bb1a4",
-    "national-def4b56d25cad8"
+    "aurelia",
+    "found-c985dfced3fa",
+    "national-00290e7da3cd99",
+    "national-03df9058f92b4f",
+    "national-0c209507adde9a",
+    "national-0da55ec390e008",
+    "national-14ee369ef77bdd",
+    "national-1c2c919042ce17",
+    "national-248e417f8ed52f",
+    "national-271e389016c4f5",
+    "national-28590a87346e48",
+    "national-2d53276aa390c9",
+    "national-2d6276ef2e6816",
+    "national-331c73f6a177ba",
+    "national-34f9997f9e3559",
+    "national-3604243406b5b1",
+    "national-3a809bbbaac330",
+    "national-3b83ecfaa42472",
+    "national-3c37c78f3335fd",
+    "national-3c894d6357ec42",
+    "national-4594f1f1cd7ae6",
+    "national-494c49fbcb9c15",
+    "national-5b6886cde5e75c",
+    "national-5f36be0ddb73c3",
+    "national-63b7c41459a0ed",
+    "national-66c9802544aee2",
+    "national-68ba07dc2cef01",
+    "national-6a0bd492fe57ea",
+    "national-6dbe813a6d3af7",
+    "national-6f178f23752dd8",
+    "national-764e0c6528382d",
+    "national-7a671971027e8d",
+    "national-7ba06126b7ec87",
+    "national-8aa1d9fc9ae476",
+    "national-9259fda0d299a4",
+    "national-9da79f3728fae0",
+    "national-a067b071aa3504",
+    "national-a36b421e9618bd",
+    "national-a4a1d352c28eba",
+    "national-aeb26bc220b0e3",
+    "national-b3b6b1a679ff22",
+    "national-b4788f8e9543a6",
+    "national-b4880ae2396c2d",
+    "national-bc5e9e07f53917",
+    "national-c0c0493ffbcb1b",
+    "national-c9bd6c4a05e0db",
+    "national-d4126303d22d04",
+    "national-d77cd8570f1e61",
+    "national-d7bb94670608ff",
+    "national-d894a098b6e0d2",
+    "national-dbb7cdb87a37b6",
+    "national-e1880aa1476348",
+    "national-e9f0e7196e23d6",
+    "national-ede291bdc451f9",
+    "national-f4fb2b906c75ef",
+    "national-f68bd185a28bb7",
+    "national-f93f828b6a3daf"
+  ],
+  "reviews": [
+    {
+      "id": "aurelia",
+      "tier": "archive",
+      "code": "product_not_found",
+      "channels": 1
+    },
+    {
+      "id": "fontana",
+      "tier": "recovery",
+      "code": "product_not_found",
+      "channels": 3
+    },
+    {
+      "id": "found-c985dfced3fa",
+      "tier": "archive",
+      "code": "price_not_found",
+      "channels": 0
+    },
+    {
+      "id": "national-738af7e6310601",
+      "tier": "weekly",
+      "code": "price_not_found",
+      "channels": 0
+    },
+    {
+      "id": "national-66c9802544aee2",
+      "tier": "archive",
+      "code": "price_not_found",
+      "channels": 0
+    },
+    {
+      "id": "national-5f36be0ddb73c3",
+      "tier": "archive",
+      "code": "price_not_found",
+      "channels": 1
+    },
+    {
+      "id": "national-271e389016c4f5",
+      "tier": "archive",
+      "code": "price_not_found",
+      "channels": 0
+    },
+    {
+      "id": "national-d77cd8570f1e61",
+      "tier": "archive",
+      "code": "price_not_found",
+      "channels": 0
+    },
+    {
+      "id": "national-2d53276aa390c9",
+      "tier": "archive",
+      "code": "price_not_found",
+      "channels": 0
+    },
+    {
+      "id": "national-3df13fd555da55",
+      "tier": "weekly",
+      "code": "price_not_found",
+      "channels": 0
+    },
+    {
+      "id": "national-16b4a96d56713f",
+      "tier": "weekly",
+      "code": "price_not_found",
+      "channels": 2
+    },
+    {
+      "id": "national-ae0c517fae8d22",
+      "tier": "weekly",
+      "code": "product_not_found",
+      "channels": 0
+    },
+    {
+      "id": "national-f52be95c3e93f3",
+      "tier": "weekly",
+      "code": "product_not_found",
+      "channels": 0
+    },
+    {
+      "id": "national-e9f0e7196e23d6",
+      "tier": "archive",
+      "code": "price_not_found",
+      "channels": 0
+    },
+    {
+      "id": "national-4594f1f1cd7ae6",
+      "tier": "archive",
+      "code": "price_not_found",
+      "channels": 2
+    },
+    {
+      "id": "national-14ee369ef77bdd",
+      "tier": "archive",
+      "code": "price_not_found",
+      "channels": 0
+    },
+    {
+      "id": "national-248e417f8ed52f",
+      "tier": "archive",
+      "code": "price_not_found",
+      "channels": 0
+    },
+    {
+      "id": "national-a36b421e9618bd",
+      "tier": "archive",
+      "code": "price_not_found",
+      "channels": 0
+    },
+    {
+      "id": "national-9259fda0d299a4",
+      "tier": "archive",
+      "code": "price_not_found",
+      "channels": 0
+    },
+    {
+      "id": "national-09bf487ac4b276",
+      "tier": "weekly",
+      "code": "product_not_found",
+      "channels": 0
+    },
+    {
+      "id": "national-3604243406b5b1",
+      "tier": "archive",
+      "code": "price_not_found",
+      "channels": 0
+    },
+    {
+      "id": "national-7ba06126b7ec87",
+      "tier": "archive",
+      "code": "price_not_found",
+      "channels": 0
+    },
+    {
+      "id": "national-494c49fbcb9c15",
+      "tier": "archive",
+      "code": "price_not_found",
+      "channels": 0
+    },
+    {
+      "id": "national-bacee8f9e71086",
+      "tier": "weekly",
+      "code": "product_not_found",
+      "channels": 0
+    },
+    {
+      "id": "national-9da79f3728fae0",
+      "tier": "archive",
+      "code": "price_not_found",
+      "channels": 1
+    },
+    {
+      "id": "national-9658aba6d72fdf",
+      "tier": "weekly",
+      "code": "price_not_found",
+      "channels": 0
+    },
+    {
+      "id": "national-7a671971027e8d",
+      "tier": "archive",
+      "code": "price_not_found",
+      "channels": 0
+    },
+    {
+      "id": "national-3c894d6357ec42",
+      "tier": "archive",
+      "code": "price_not_found",
+      "channels": 0
+    },
+    {
+      "id": "national-0c209507adde9a",
+      "tier": "archive",
+      "code": "price_not_found",
+      "channels": 0
+    },
+    {
+      "id": "national-764e0c6528382d",
+      "tier": "archive",
+      "code": "price_not_found",
+      "channels": 0
+    },
+    {
+      "id": "national-95023026452e58",
+      "tier": "weekly",
+      "code": "price_not_found",
+      "channels": 1
+    },
+    {
+      "id": "national-f823033522c263",
+      "tier": "weekly",
+      "code": "product_not_found",
+      "channels": 0
+    },
+    {
+      "id": "national-3a809bbbaac330",
+      "tier": "archive",
+      "code": "price_not_found",
+      "channels": 0
+    },
+    {
+      "id": "national-3b83ecfaa42472",
+      "tier": "archive",
+      "code": "price_not_found",
+      "channels": 0
+    },
+    {
+      "id": "national-3be97eaf0a2bf1",
+      "tier": "weekly",
+      "code": "product_not_found",
+      "channels": 0
+    },
+    {
+      "id": "national-c0c0493ffbcb1b",
+      "tier": "archive",
+      "code": "price_not_found",
+      "channels": 1
+    },
+    {
+      "id": "national-322219e5020482",
+      "tier": "weekly",
+      "code": "product_not_found",
+      "channels": 0
+    },
+    {
+      "id": "national-3c37c78f3335fd",
+      "tier": "archive",
+      "code": "product_not_found",
+      "channels": 1
+    },
+    {
+      "id": "national-5312cbe27fd893",
+      "tier": "weekly",
+      "code": "price_not_found",
+      "channels": 1
+    },
+    {
+      "id": "national-0da55ec390e008",
+      "tier": "archive",
+      "code": "price_not_found",
+      "channels": 2
+    },
+    {
+      "id": "national-661490dbbd70ff",
+      "tier": "weekly",
+      "code": "product_not_found",
+      "channels": 0
+    },
+    {
+      "id": "national-03df9058f92b4f",
+      "tier": "archive",
+      "code": "price_not_found",
+      "channels": 0
+    },
+    {
+      "id": "national-07ab70d7dac8d3",
+      "tier": "weekly",
+      "code": "product_not_found",
+      "channels": 0
+    },
+    {
+      "id": "national-5b6886cde5e75c",
+      "tier": "archive",
+      "code": "price_not_found",
+      "channels": 1
+    },
+    {
+      "id": "national-75ff0abcc241e1",
+      "tier": "weekly",
+      "code": "price_not_found",
+      "channels": 1
+    },
+    {
+      "id": "national-e1880aa1476348",
+      "tier": "archive",
+      "code": "price_not_found",
+      "channels": 0
+    },
+    {
+      "id": "national-f5d3a96fdaaf17",
+      "tier": "weekly",
+      "code": "product_not_found",
+      "channels": 0
+    },
+    {
+      "id": "national-f93f828b6a3daf",
+      "tier": "archive",
+      "code": "price_not_found",
+      "channels": 0
+    },
+    {
+      "id": "national-34f9997f9e3559",
+      "tier": "archive",
+      "code": "price_not_found",
+      "channels": 1
+    },
+    {
+      "id": "national-4fe1fdf184c6eb",
+      "tier": "weekly",
+      "code": "price_not_found",
+      "channels": 0
+    },
+    {
+      "id": "national-d894a098b6e0d2",
+      "tier": "archive",
+      "code": "price_not_found",
+      "channels": 0
+    },
+    {
+      "id": "national-d4126303d22d04",
+      "tier": "archive",
+      "code": "price_not_found",
+      "channels": 0
+    },
+    {
+      "id": "national-6a0bd492fe57ea",
+      "tier": "archive",
+      "code": "price_not_found",
+      "channels": 0
+    },
+    {
+      "id": "national-f4fb2b906c75ef",
+      "tier": "archive",
+      "code": "price_not_found",
+      "channels": 1
+    },
+    {
+      "id": "national-f897919159789b",
+      "tier": "weekly",
+      "code": "product_not_found",
+      "channels": 1
+    },
+    {
+      "id": "national-f68bd185a28bb7",
+      "tier": "archive",
+      "code": "price_not_found",
+      "channels": 0
+    },
+    {
+      "id": "national-8aa1d9fc9ae476",
+      "tier": "archive",
+      "code": "price_not_found",
+      "channels": 0
+    },
+    {
+      "id": "national-3c3c2eefe77439",
+      "tier": "weekly",
+      "code": "price_not_found",
+      "channels": 0
+    },
+    {
+      "id": "national-bccee3548dd614",
+      "tier": "weekly",
+      "code": "product_not_found",
+      "channels": 0
+    },
+    {
+      "id": "national-b3b6b1a679ff22",
+      "tier": "archive",
+      "code": "price_not_found",
+      "channels": 0
+    },
+    {
+      "id": "national-28590a87346e48",
+      "tier": "archive",
+      "code": "price_not_found",
+      "channels": 0
+    },
+    {
+      "id": "national-ede291bdc451f9",
+      "tier": "archive",
+      "code": "price_not_found",
+      "channels": 0
+    },
+    {
+      "id": "national-1c2c919042ce17",
+      "tier": "archive",
+      "code": "price_not_found",
+      "channels": 0
+    },
+    {
+      "id": "national-b4788f8e9543a6",
+      "tier": "archive",
+      "code": "price_not_found",
+      "channels": 1
+    },
+    {
+      "id": "national-00290e7da3cd99",
+      "tier": "archive",
+      "code": "price_not_found",
+      "channels": 0
+    },
+    {
+      "id": "national-b4880ae2396c2d",
+      "tier": "archive",
+      "code": "price_not_found",
+      "channels": 0
+    },
+    {
+      "id": "national-f04946b0e2c6dd",
+      "tier": "weekly",
+      "code": "price_not_found",
+      "channels": 2
+    },
+    {
+      "id": "national-a4a1d352c28eba",
+      "tier": "archive",
+      "code": "price_not_found",
+      "channels": 1
+    },
+    {
+      "id": "national-68ba07dc2cef01",
+      "tier": "archive",
+      "code": "price_not_found",
+      "channels": 0
+    },
+    {
+      "id": "national-dbb7cdb87a37b6",
+      "tier": "archive",
+      "code": "price_not_found",
+      "channels": 0
+    },
+    {
+      "id": "national-c9bd6c4a05e0db",
+      "tier": "archive",
+      "code": "price_not_found",
+      "channels": 2
+    },
+    {
+      "id": "national-bb966ec002460e",
+      "tier": "weekly",
+      "code": "price_not_found",
+      "channels": 1
+    },
+    {
+      "id": "national-331c73f6a177ba",
+      "tier": "archive",
+      "code": "price_not_found",
+      "channels": 0
+    },
+    {
+      "id": "national-a067b071aa3504",
+      "tier": "archive",
+      "code": "price_not_found",
+      "channels": 2
+    },
+    {
+      "id": "national-767c44d58e5acd",
+      "tier": "weekly",
+      "code": "product_not_found",
+      "channels": 0
+    },
+    {
+      "id": "national-4c9f2329181d31",
+      "tier": "weekly",
+      "code": "price_not_found",
+      "channels": 2
+    },
+    {
+      "id": "national-6f178f23752dd8",
+      "tier": "archive",
+      "code": "price_not_found",
+      "channels": 0
+    },
+    {
+      "id": "national-4047a830e65d79",
+      "tier": "weekly",
+      "code": "product_not_found",
+      "channels": 0
+    },
+    {
+      "id": "national-3dca2ac7d210d3",
+      "tier": "weekly",
+      "code": "product_not_found",
+      "channels": 2
+    },
+    {
+      "id": "national-ef790698fb3f55",
+      "tier": "weekly",
+      "code": "price_not_found",
+      "channels": 1
+    },
+    {
+      "id": "national-53ae1cd9c13b0b",
+      "tier": "weekly",
+      "code": "product_not_found",
+      "channels": 0
+    },
+    {
+      "id": "national-aeb26bc220b0e3",
+      "tier": "archive",
+      "code": "price_not_found",
+      "channels": 0
+    },
+    {
+      "id": "national-63b7c41459a0ed",
+      "tier": "archive",
+      "code": "price_not_found",
+      "channels": 0
+    },
+    {
+      "id": "national-6dbe813a6d3af7",
+      "tier": "archive",
+      "code": "price_not_found",
+      "channels": 0
+    },
+    {
+      "id": "national-2d6276ef2e6816",
+      "tier": "archive",
+      "code": "price_not_found",
+      "channels": 0
+    },
+    {
+      "id": "national-4602eb5f512618",
+      "tier": "weekly",
+      "code": "product_not_found",
+      "channels": 0
+    },
+    {
+      "id": "national-5c5d6d31dee9d8",
+      "tier": "weekly",
+      "code": "product_not_found",
+      "channels": 0
+    },
+    {
+      "id": "geunal-osaka",
+      "tier": "inquiry",
+      "code": "price_not_found",
+      "channels": 0
+    },
+    {
+      "id": "national-bc5e9e07f53917",
+      "tier": "archive",
+      "code": "price_not_found",
+      "channels": 0
+    },
+    {
+      "id": "national-d7bb94670608ff",
+      "tier": "archive",
+      "code": "product_not_found",
+      "channels": 6
+    }
   ]
 }
