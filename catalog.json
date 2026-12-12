@@ -11938,16 +11938,16 @@
           "review": "원문 확인 필요"
         }
       ],
-      "notice_checked_at": "2026-12-12T09:58:23+09:00",
-      "price_review_attempted_at": "2026-12-12T09:58:23+09:00",
-      "price_review_reason": "약명·용량·금액 단서는 있으나 가격/판매 단위 연결 미확인",
+      "notice_checked_at": "2026-12-12T12:10:27+09:00",
+      "price_review_attempted_at": "2026-12-12T12:10:27+09:00",
+      "price_review_reason": "여러 약품이 함께 표기됨",
       "price_review_code": "table_format_unconfirmed",
       "price_review_pending": true,
       "notice_error": "404 Client Error: Not Found for url: https://www.uchida-naishikyo.com/news/2813/",
-      "website_attempted_at": "2026-12-12T09:58:23+09:00",
+      "website_attempted_at": "2026-12-12T12:10:27+09:00",
       "website_collection": {
         "url": "https://www.uchida-naishikyo.com/news/2813/",
-        "checked_at": "2026-12-12T09:58:23+09:00",
+        "checked_at": "2026-12-12T12:10:27+09:00",
         "status": "checked",
         "extra_navigation_checked": 36,
         "page_errors": [
@@ -12191,7 +12191,7 @@
               "channel": "website",
               "source_date": "",
               "checked_at": "2026-12-12T09:58:23+09:00",
-              "last_seen": "2026-12-12T09:58:23+09:00"
+              "last_seen": "2026-12-12T12:10:27+09:00"
             }
           ],
           "conflict": false,
@@ -12207,16 +12207,16 @@
           "channel": "website",
           "source_date": "",
           "checked_at": "2026-12-12T09:58:23+09:00",
-          "last_seen": "2026-12-12T09:58:23+09:00"
+          "last_seen": "2026-12-12T12:10:27+09:00"
         }
       ],
       "verified_source_host": "uchida-naishikyo.com",
-      "source_identity_checked_at": "2026-12-12T09:58:23+09:00",
+      "source_identity_checked_at": "2026-12-12T12:10:27+09:00",
       "price_evidence": {},
       "price_integrity": "strict_v2",
       "official_price_audit_status": "checked",
       "price_conflicts": {},
-      "official_price_audited_at": "2026-12-12T09:58:23+09:00",
+      "official_price_audited_at": "2026-12-12T12:10:27+09:00",
       "partial_price_verification": false,
       "price_source_kind": "official_website",
       "price_source_verified_url": "https://www.uchida-naishikyo.com/",
@@ -13191,14 +13191,14 @@
       "online": "no",
       "ship": "unknown",
       "prices": {
-        "2.5": null,
-        "5": null,
-        "7.5": null,
-        "10": null,
-        "12.5": null,
-        "15": null
+        "2.5": 24000,
+        "5": 42000,
+        "7.5": 72000,
+        "10": 96000,
+        "12.5": 114000,
+        "15": 129000
       },
-      "basis": "공식 가격 재확인 필요",
+      "basis": "공식 원문 용량별 판매 단위의 12펜 환산",
       "url": "https://yamamotoclinic.or.jp/beauty/m-diet/",
       "notes": "한국인 방문 후기에서 여행자 처방 사례 확인되나 공식 단기체류 조건은 미확인. 10mg 이상 주문발주·재고 문의 필요. / 2026-11-21 공식 예약 시스템에 온라인 마운자로 처방 중단 공지, 대면 진료만 진행",
       "fees": "진료비·배송비 및 12펜 처방 여부 확인 필요",
@@ -13207,7 +13207,7 @@
       "channel": "SNS 발견 → 병원 공식 확인",
       "updated": "2026-12-12",
       "discovery": "sns",
-      "price_verified": false,
+      "price_verified": true,
       "events": [],
       "booking_method": "마운자로 온라인 처방 중단: 요나고 대면 진료를 사전 문의",
       "booking_url": "https://yamamotoclinic.or.jp/contact/",
@@ -13246,9 +13246,9 @@
         "https://yamamotoclinic.or.jp/news/2026/11/30/12%e6%9c%88%e3%81%ae%e8%a8%ba%e7%99%82%e6%99%82%e9%96%93%e3%81%ab%e3%81%a4%e3%81%84%e3%81%a6/",
         "https://yamamotoclinic.or.jp/news/2026/12/07/%eb%8b%a4%ec%9d%b4%ec%96%b4%ed%8a%b8-%ec%95%bd-%ec%b2%98%eb%b0%a9%ec%97%90-%ea%b4%80%ed%95%98%ec%97%ac%e3%80%80%e3%80%80%e3%83%80%e3%82%a4%e3%82%a8%e3%83%83%e3%83%88%e8%96%ac%e3%81%ae%e5%87%a6/"
       ],
-      "price_review_attempted_at": "2026-12-12T09:58:23+09:00",
-      "price_review_pending": true,
-      "notice_checked_at": "2026-12-12T09:58:23+09:00",
+      "price_review_attempted_at": "2026-12-12T12:10:27+09:00",
+      "price_review_pending": false,
+      "notice_checked_at": "2026-12-12T12:10:27+09:00",
       "last_checked_prices": {
         "5": 42000,
         "10": 96000,
@@ -13258,18 +13258,103 @@
         "12.5": 114000
       },
       "source_refresh_status": "verified",
-      "partial_price_verification": true,
-      "price_evidence": {},
+      "partial_price_verification": false,
+      "price_evidence": {
+        "2.5": {
+          "dose": "2.5",
+          "raw_yen": 8000,
+          "pens": 4,
+          "equivalent_12": 24000,
+          "unit_label": "명시된 펜·주수/기간",
+          "source_kind": "official_table",
+          "quote": "マンジャロ2.5mg | 8,000円 | 1ヵ月分 4キット",
+          "tax": "세금 포함 여부는 병원 안내 확인",
+          "source_url": "https://yamamotoclinic.or.jp/beauty/m-diet/",
+          "source_type": "명시된 펜·주수/기간",
+          "method": "4펜 기준 12펜 환산",
+          "checked_at": "2026-12-12T12:10:27+09:00"
+        },
+        "5": {
+          "dose": "5",
+          "raw_yen": 14000,
+          "pens": 4,
+          "equivalent_12": 42000,
+          "unit_label": "명시된 펜·주수/기간",
+          "source_kind": "official_table",
+          "quote": "マンジャロ5.0mg | 14,000円 | 1ヵ月分 4キット",
+          "tax": "세금 포함 여부는 병원 안내 확인",
+          "source_url": "https://yamamotoclinic.or.jp/beauty/m-diet/",
+          "source_type": "명시된 펜·주수/기간",
+          "method": "4펜 기준 12펜 환산",
+          "checked_at": "2026-12-12T12:10:27+09:00"
+        },
+        "7.5": {
+          "dose": "7.5",
+          "raw_yen": 24000,
+          "pens": 4,
+          "equivalent_12": 72000,
+          "unit_label": "명시된 펜·주수/기간",
+          "source_kind": "official_table",
+          "quote": "マンジャロ7.5mg | 24,000円 | 1ヵ月分 4キット",
+          "tax": "세금 포함 여부는 병원 안내 확인",
+          "source_url": "https://yamamotoclinic.or.jp/beauty/m-diet/",
+          "source_type": "명시된 펜·주수/기간",
+          "method": "4펜 기준 12펜 환산",
+          "checked_at": "2026-12-12T12:10:27+09:00"
+        },
+        "10": {
+          "dose": "10",
+          "raw_yen": 32000,
+          "pens": 4,
+          "equivalent_12": 96000,
+          "unit_label": "명시된 펜·주수/기간",
+          "source_kind": "official_table",
+          "quote": "マンジャロ10.0mg | 32,000円 | 1ヵ月分 4キット",
+          "tax": "세금 포함 여부는 병원 안내 확인",
+          "source_url": "https://yamamotoclinic.or.jp/beauty/m-diet/",
+          "source_type": "명시된 펜·주수/기간",
+          "method": "4펜 기준 12펜 환산",
+          "checked_at": "2026-12-12T12:10:27+09:00"
+        },
+        "12.5": {
+          "dose": "12.5",
+          "raw_yen": 38000,
+          "pens": 4,
+          "equivalent_12": 114000,
+          "unit_label": "명시된 펜·주수/기간",
+          "source_kind": "official_table",
+          "quote": "マンジャロ12.5mg | 38,000円 | 1ヵ月分 4キット",
+          "tax": "세금 포함 여부는 병원 안내 확인",
+          "source_url": "https://yamamotoclinic.or.jp/beauty/m-diet/",
+          "source_type": "명시된 펜·주수/기간",
+          "method": "4펜 기준 12펜 환산",
+          "checked_at": "2026-12-12T12:10:27+09:00"
+        },
+        "15": {
+          "dose": "15",
+          "raw_yen": 43000,
+          "pens": 4,
+          "equivalent_12": 129000,
+          "unit_label": "명시된 펜·주수/기간",
+          "source_kind": "official_table",
+          "quote": "マンジャロ15.0mg | 43,000円 | 1ヵ月分 4キット",
+          "tax": "세금 포함 여부는 병원 안내 확인",
+          "source_url": "https://yamamotoclinic.or.jp/beauty/m-diet/",
+          "source_type": "명시된 펜·주수/기간",
+          "method": "4펜 기준 12펜 환산",
+          "checked_at": "2026-12-12T12:10:27+09:00"
+        }
+      },
       "price_source_kind": "official_website",
       "price_source_verified_url": "https://yamamotoclinic.or.jp/beauty/m-diet/",
-      "official_price_audited_at": "2026-12-12T09:58:23+09:00",
+      "official_price_audited_at": "2026-12-12T12:10:27+09:00",
       "sns_notice_checked_at": "2026-12-11T12:41:47+09:00",
       "sns_notice_error": "",
-      "website_attempted_at": "2026-12-12T09:58:23+09:00",
+      "website_attempted_at": "2026-12-12T12:10:27+09:00",
       "official_x_accounts": {
         "yamamoto_cli": {
           "source_url": "https://yamamotoclinic.or.jp/news/2026/11/28/%E3%80%90%E5%80%A4%E4%B8%8B%E3%81%92%E3%80%91%E3%83%9D%E3%83%86%E3%83%B3%E3%83%84%E3%82%A1%E3%81%AE%E6%96%99%E9%87%91%E3%81%8C%E6%96%B0%E3%81%97%E3%81%8F%E3%81%AA%E3%82%8A%E3%81%BE%E3%81%97%E3%81%9F/",
-          "checked_at": "2026-12-12T09:58:23+09:00"
+          "checked_at": "2026-12-12T12:10:27+09:00"
         }
       },
       "condition_observations": [],
@@ -13277,11 +13362,11 @@
       "price_integrity": "strict_v2",
       "official_price_audit_status": "checked",
       "price_conflicts": {},
-      "price_review_code": "table_format_unconfirmed",
-      "price_review_reason": "공식 페이지의 적용 조건 또는 진료 경로 재확인 필요",
+      "price_review_code": "",
+      "price_review_reason": "",
       "website_collection": {
         "url": "https://yamamotoclinic.or.jp/beauty/m-diet/",
-        "checked_at": "2026-12-12T09:58:23+09:00",
+        "checked_at": "2026-12-12T12:10:27+09:00",
         "status": "checked",
         "page_errors": [],
         "pages_checked": 5,
@@ -13289,8 +13374,15 @@
         "page_diagnostics": [
           {
             "url": "https://yamamotoclinic.or.jp/beauty/m-diet/",
-            "reason": "공통 페이지에서 진료 경로별 가격을 구분할 수 없음",
-            "doses": [],
+            "reason": "",
+            "doses": [
+              "10",
+              "12.5",
+              "15",
+              "2.5",
+              "5",
+              "7.5"
+            ],
             "conflicts": []
           },
           {
@@ -13318,14 +13410,12 @@
             "conflicts": []
           }
         ],
-        "image_candidates": [],
-        "image_candidates_truncated": false,
-        "price_review_code": "table_format_unconfirmed"
+        "price_review_code": ""
       },
       "sns_posts_seen": 0,
       "sns_collection_state": "empty",
       "verified_source_host": "yamamotoclinic.or.jp",
-      "source_identity_checked_at": "2026-12-12T09:58:23+09:00",
+      "source_identity_checked_at": "2026-12-12T12:10:27+09:00",
       "notices": [],
       "price_history": [
         {
@@ -13429,6 +13519,25 @@
             },
             "price_conflicts": {},
             "basis": "공식 원문 용량별 판매 단위의 12펜 환산",
+            "price_source_verified_url": "https://yamamotoclinic.or.jp/beauty/m-diet/"
+          }
+        },
+        {
+          "observed_at": "2026-12-12T09:58:23+09:00",
+          "archived_at": "2026-12-12T12:10:27+09:00",
+          "source_url": "https://yamamotoclinic.or.jp/beauty/m-diet/",
+          "fields": {
+            "prices": {
+              "2.5": null,
+              "5": null,
+              "7.5": null,
+              "10": null,
+              "12.5": null,
+              "15": null
+            },
+            "price_evidence": {},
+            "price_conflicts": {},
+            "basis": "공식 가격 재확인 필요",
             "price_source_verified_url": "https://yamamotoclinic.or.jp/beauty/m-diet/"
           }
         }
@@ -14693,24 +14802,24 @@
       "online": "yes",
       "ship": "yes",
       "prices": {
-        "2.5": null,
-        "5": null,
-        "7.5": null,
-        "10": null,
-        "12.5": null,
-        "15": null
+        "2.5": 48200,
+        "5": 88300,
+        "7.5": 133800,
+        "10": 159200,
+        "12.5": 156000,
+        "15": 177000
       },
-      "basis": "공식 가격 재확인 필요",
+      "basis": "공식 원문 용량별 판매 단위의 12펜 환산",
       "url": "https://care.bw-med.clinic/ko/blogs/news/mounjaro-price-in-japan",
       "notes": "한국인 관광객을 명시하고 일본 호텔 배송을 지원. 진료는 리츠 미용외과 오사카원이 담당.",
       "fees": "JWC의 마운자로는 2.5mg 4개(4주분) 18,700엔, 15mg 4개 68,000엔입니다(일본 엔, 세금 포함). 화상 진료비와 냉장 배송비가 가격에 포함되어 있으며, 일본 건강보험은 적용되지 않습니다. 따로 드는 비용은 선택한 경우의 진단서(3,300엔)·보냉 가방(400엔)·오토바이 퀵서비스(실비)뿐입니다. 결제는 일본 엔으로 카드 결제하며, 해외에서 발급된 카드는 카드사 앱에서 승인이 필요할 수 있습니다. 또한 호텔에서 받아 줄 수 있도록 발송 전에 저희 직원이 호텔에 미리 연락해 둡니다(호텔에 따라 평소 투숙객 앞으로 온 택배를 받아 주지 않는 경우가 있습니다). 이 준비도 가격에 포함되어 있습니다. 자세히: 일본 마운자로 가격: JWC 용량·수량별 총액과 1개당 비용 / マンジャロ(チルゼパチド) | 値段 2.5mg・4本(4週間分)は¥18,700。ビデオ診察料・冷蔵便の送料・受け取ってもらうためのホテルへの事前連絡込み / マンジャロ(チルゼパチド) ¥18,700〜(ビデオ診察料・送料込み)。選んだ場合は、診断書 ¥3,300・保冷バッグ ¥400。 / 마운자로 Mounjaro(터제파타이드) | 가격 2.5mg 4개(4주분) ¥18,700. 화상 진료비·냉장 배송비·호텔이 받아 주도록 하는 사전 연락 포함 / 마운자로 Mounjaro(터제파타이드) ¥18,700부터(화상 진료비·배송비 포함). 선택하신 경우: 진단서 ¥3,300・보냉백 ¥400. / 비교할 때는 같은 용량·같은 개수로, 진료비와 배송비를 포함한 총액으로 비교해 주세요. JWC의 2.5mg 4개는 18,700엔이며 화상 진료비와 냉장 배송비가 포함되어 있습니다. 진단서(3,300엔) 등은 별도입니다. 참고로 한국에서는 마운자로에 건강보험이 적용되지 않아 전액 본인 부담이며, 한국 언론에서는 '일본 가격은 한국의 약 3분의 1'이라고 보도되기도 했습니다(언론 보도 표현이며, JWC 가격과 비교한 수치가 아닙니다).",
       "status": "active",
       "address": "",
       "channel": "한국어 공식 웹 홍보",
-      "updated": "2026-12-10",
+      "updated": "2026-12-12",
       "events": [],
       "discovery": "korean_official",
-      "price_verified": false,
+      "price_verified": true,
       "booking_type": "booking",
       "booking_url": "https://care.bw-med.clinic/ko/products/mounjaro",
       "booking_checked": "2026-11-21",
@@ -14807,11 +14916,11 @@
           "review": "원문 확인 필요"
         }
       ],
-      "notice_checked_at": "2026-12-12T09:58:23+09:00",
-      "price_review_reason": "약명·용량·금액 단서는 있으나 가격/판매 단위 연결 미확인",
-      "price_review_code": "table_format_unconfirmed",
-      "price_review_attempted_at": "2026-12-12T09:58:23+09:00",
-      "price_review_pending": true,
+      "notice_checked_at": "2026-12-12T12:10:27+09:00",
+      "price_review_reason": "",
+      "price_review_code": "",
+      "price_review_attempted_at": "2026-12-12T12:10:27+09:00",
+      "price_review_pending": false,
       "last_checked_prices": {
         "5": 74100,
         "10": 115500,
@@ -14821,7 +14930,7 @@
         "12.5": 156000
       },
       "source_refresh_status": "pending",
-      "website_attempted_at": "2026-12-12T09:58:23+09:00",
+      "website_attempted_at": "2026-12-12T12:10:27+09:00",
       "condition_observations": [
         {
           "field": "fees",
@@ -14831,7 +14940,7 @@
           "channel": "website",
           "source_date": "2026-12-09",
           "checked_at": "2026-12-10T16:08:09+09:00",
-          "last_seen": "2026-12-12T09:58:23+09:00"
+          "last_seen": "2026-12-12T12:10:27+09:00"
         },
         {
           "field": "fees",
@@ -14841,7 +14950,7 @@
           "channel": "website",
           "source_date": "",
           "checked_at": "2026-12-10T16:08:09+09:00",
-          "last_seen": "2026-12-12T09:58:23+09:00"
+          "last_seen": "2026-12-12T12:10:27+09:00"
         },
         {
           "field": "reservation_status",
@@ -14851,7 +14960,7 @@
           "channel": "website",
           "source_date": "",
           "checked_at": "2026-12-10T16:08:09+09:00",
-          "last_seen": "2026-12-12T09:58:23+09:00"
+          "last_seen": "2026-12-12T12:10:27+09:00"
         },
         {
           "field": "fees",
@@ -14861,7 +14970,7 @@
           "channel": "website",
           "source_date": "",
           "checked_at": "2026-12-10T16:08:09+09:00",
-          "last_seen": "2026-12-12T09:58:23+09:00"
+          "last_seen": "2026-12-12T12:10:27+09:00"
         },
         {
           "field": "reservation_status",
@@ -14871,7 +14980,7 @@
           "channel": "website",
           "source_date": "",
           "checked_at": "2026-12-10T16:08:09+09:00",
-          "last_seen": "2026-12-12T09:58:23+09:00"
+          "last_seen": "2026-12-12T12:10:27+09:00"
         },
         {
           "field": "fees",
@@ -14881,7 +14990,7 @@
           "channel": "website",
           "source_date": "",
           "checked_at": "2026-12-10T16:08:09+09:00",
-          "last_seen": "2026-12-12T09:58:23+09:00"
+          "last_seen": "2026-12-12T12:10:27+09:00"
         },
         {
           "field": "fees",
@@ -14891,7 +15000,7 @@
           "channel": "website",
           "source_date": "",
           "checked_at": "2026-12-11T00:12:50+09:00",
-          "last_seen": "2026-12-12T09:58:23+09:00"
+          "last_seen": "2026-12-12T12:10:27+09:00"
         },
         {
           "field": "fees",
@@ -14940,7 +15049,7 @@
               "channel": "website",
               "source_date": "",
               "checked_at": "2026-12-10T16:08:09+09:00",
-              "last_seen": "2026-12-12T09:58:23+09:00"
+              "last_seen": "2026-12-12T12:10:27+09:00"
             },
             {
               "field": "fees",
@@ -14950,7 +15059,7 @@
               "channel": "website",
               "source_date": "",
               "checked_at": "2026-12-10T16:08:09+09:00",
-              "last_seen": "2026-12-12T09:58:23+09:00"
+              "last_seen": "2026-12-12T12:10:27+09:00"
             },
             {
               "field": "fees",
@@ -14960,7 +15069,7 @@
               "channel": "website",
               "source_date": "",
               "checked_at": "2026-12-10T16:08:09+09:00",
-              "last_seen": "2026-12-12T09:58:23+09:00"
+              "last_seen": "2026-12-12T12:10:27+09:00"
             },
             {
               "field": "fees",
@@ -14970,7 +15079,7 @@
               "channel": "website",
               "source_date": "",
               "checked_at": "2026-12-11T00:12:50+09:00",
-              "last_seen": "2026-12-12T09:58:23+09:00"
+              "last_seen": "2026-12-12T12:10:27+09:00"
             },
             {
               "field": "fees",
@@ -15006,7 +15115,7 @@
               "channel": "website",
               "source_date": "",
               "checked_at": "2026-12-10T16:08:09+09:00",
-              "last_seen": "2026-12-12T09:58:23+09:00"
+              "last_seen": "2026-12-12T12:10:27+09:00"
             },
             {
               "field": "reservation_status",
@@ -15016,7 +15125,7 @@
               "channel": "website",
               "source_date": "",
               "checked_at": "2026-12-10T16:08:09+09:00",
-              "last_seen": "2026-12-12T09:58:23+09:00"
+              "last_seen": "2026-12-12T12:10:27+09:00"
             },
             {
               "field": "reservation_status",
@@ -15033,11 +15142,90 @@
           "value": "マンジャロ(チルゼパチド) | ホテル配送 日本時間15時までにビデオ診察が終われば当日発送・翌日到着(北海道・沖縄などは翌々日)。予約不要・19時まで・365日 / 마운자로 Mounjaro(터제파타이드) | 호텔 배송 일본 시간 15시까지 화상 진료가 끝나면 당일 발송, 다음 날 도착(홋카이도·오키나와 등은 발송일로부터 이틀 후). 예약 불필요·19시까지·365일 / 한국 마운자로와 유효성분이 똑같아요. | 선택하기 전에, 이 5가지를 확인하세요. 확인할 사항 다른 온라인 클리닉 JAPAN WEB CLINIC 1 예약 없이 진료받을 수 있나요? 다른 온라인 클리닉: 예약 필요 JAPAN WEB CLINIC: 예약 불필요. 절차는 약 10분 2 일본어 외의 언어로 진료받을 수 있나요? 다른 온라인 클리닉: 일본어만 가능 JAPAN WEB CLINIC: 거의 모든 언어 3 호텔로 배송해 주나요? 다른 온라인 클리닉: 기본적으로 자택만 JAPAN WEB CLINIC: 내일, 호텔 프런트로 4 귀국 시 신고에 쓸 서류를 발급해 주나요? 다른 온라인 클리닉: 클리닉마다 다름 JAPAN WEB CLINIC: 신고용 진단서(영어+모국어) 5 총액을 처음에 알 수 있나요? 다른 온라인 클리닉: 배송비 등이 별도인 경우 있음 JAPAN WEB CLINIC: 처음부터 총액을 볼 수 있습니다. JAPAN WEB CLINIC이라면 5가지 모두 갖추고 있습니다."
         }
       },
-      "price_evidence": {},
+      "price_evidence": {
+        "2.5": {
+          "dose": "2.5",
+          "raw_yen": 48200,
+          "pens": 12,
+          "equivalent_12": 48200,
+          "quote": "마운자로 | 2.5mg | 12개 48,200엔",
+          "source_url": "https://care.bw-med.clinic/ko/blogs/news/mounjaro-price-in-japan",
+          "source_type": "명시된 펜 단위",
+          "unit_label": "명시된 펜 단위",
+          "method": "공식 원문 명시 수량·가격 검증",
+          "tax": "원문 확인",
+          "checked_at": "2026-12-12T12:10:27+09:00"
+        },
+        "5": {
+          "dose": "5",
+          "raw_yen": 88300,
+          "pens": 12,
+          "equivalent_12": 88300,
+          "quote": "마운자로 | 5mg | 12개 88,300엔",
+          "source_url": "https://care.bw-med.clinic/ko/blogs/news/mounjaro-price-in-japan",
+          "source_type": "명시된 펜 단위",
+          "unit_label": "명시된 펜 단위",
+          "method": "공식 원문 명시 수량·가격 검증",
+          "tax": "원문 확인",
+          "checked_at": "2026-12-12T12:10:27+09:00"
+        },
+        "7.5": {
+          "dose": "7.5",
+          "raw_yen": 133800,
+          "pens": 12,
+          "equivalent_12": 133800,
+          "quote": "마운자로 | 7.5mg | 12개 133,800엔",
+          "source_url": "https://care.bw-med.clinic/ko/blogs/news/mounjaro-price-in-japan",
+          "source_type": "명시된 펜 단위",
+          "unit_label": "명시된 펜 단위",
+          "method": "공식 원문 명시 수량·가격 검증",
+          "tax": "원문 확인",
+          "checked_at": "2026-12-12T12:10:27+09:00"
+        },
+        "10": {
+          "dose": "10",
+          "raw_yen": 159200,
+          "pens": 12,
+          "equivalent_12": 159200,
+          "quote": "마운자로 | 10mg | 12개 159,200엔",
+          "source_url": "https://care.bw-med.clinic/ko/blogs/news/mounjaro-price-in-japan",
+          "source_type": "명시된 펜 단위",
+          "unit_label": "명시된 펜 단위",
+          "method": "공식 원문 명시 수량·가격 검증",
+          "tax": "원문 확인",
+          "checked_at": "2026-12-12T12:10:27+09:00"
+        },
+        "12.5": {
+          "dose": "12.5",
+          "raw_yen": 156000,
+          "pens": 12,
+          "equivalent_12": 156000,
+          "quote": "마운자로 | 12.5mg | 12개 156,000엔",
+          "source_url": "https://care.bw-med.clinic/ko/blogs/news/mounjaro-price-in-japan",
+          "source_type": "명시된 펜 단위",
+          "unit_label": "명시된 펜 단위",
+          "method": "공식 원문 명시 수량·가격 검증",
+          "tax": "원문 확인",
+          "checked_at": "2026-12-12T12:10:27+09:00"
+        },
+        "15": {
+          "dose": "15",
+          "raw_yen": 177000,
+          "pens": 12,
+          "equivalent_12": 177000,
+          "quote": "마운자로 | 15mg | 12개 177,000엔",
+          "source_url": "https://care.bw-med.clinic/ko/blogs/news/mounjaro-price-in-japan",
+          "source_type": "명시된 펜 단위",
+          "unit_label": "명시된 펜 단위",
+          "method": "공식 원문 명시 수량·가격 검증",
+          "tax": "원문 확인",
+          "checked_at": "2026-12-12T12:10:27+09:00"
+        }
+      },
       "price_integrity": "strict_v2",
       "official_price_audit_status": "checked",
       "price_conflicts": {},
-      "official_price_audited_at": "2026-12-12T09:58:23+09:00",
+      "official_price_audited_at": "2026-12-12T12:10:27+09:00",
       "partial_price_verification": false,
       "price_source_kind": "official_website",
       "price_source_verified_url": "https://care.bw-med.clinic/ko/blogs/news/mounjaro-price-in-japan",
@@ -15057,21 +15245,46 @@
             },
             "basis": "2026-11-13 공식 한국어 가격표 12펜(12주) 묶음"
           }
+        },
+        {
+          "observed_at": "2026-12-12T09:58:23+09:00",
+          "archived_at": "2026-12-12T12:10:27+09:00",
+          "source_url": "https://care.bw-med.clinic/ko/blogs/news/mounjaro-price-in-japan",
+          "fields": {
+            "prices": {
+              "2.5": null,
+              "5": null,
+              "7.5": null,
+              "10": null,
+              "12.5": null,
+              "15": null
+            },
+            "price_evidence": {},
+            "price_conflicts": {},
+            "basis": "공식 가격 재확인 필요",
+            "price_source_verified_url": "https://care.bw-med.clinic/ko/blogs/news/mounjaro-price-in-japan"
+          }
         }
       ],
       "website_collection": {
         "url": "https://care.bw-med.clinic/ko/blogs/news/mounjaro-price-in-japan",
-        "checked_at": "2026-12-12T09:58:23+09:00",
+        "checked_at": "2026-12-12T12:10:27+09:00",
         "status": "checked",
-        "extra_navigation_checked": 36,
         "page_errors": [],
-        "pages_checked": 51,
-        "navigation_truncated": true,
+        "pages_checked": 15,
+        "navigation_truncated": false,
         "page_diagnostics": [
           {
             "url": "https://care.bw-med.clinic/ko/blogs/news/mounjaro-price-in-japan",
-            "reason": "price_evidence_unresolved",
-            "doses": [],
+            "reason": "",
+            "doses": [
+              "10",
+              "12.5",
+              "15",
+              "2.5",
+              "5",
+              "7.5"
+            ],
             "conflicts": []
           },
           {
@@ -15157,271 +15370,12 @@
             "reason": "price_not_found",
             "doses": [],
             "conflicts": []
-          },
-          {
-            "url": "https://care.bw-med.clinic/blogs/news/mounjaro-price-in-japan",
-            "reason": "price_evidence_unresolved",
-            "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://care.bw-med.clinic/ja/blogs/news/mounjaro-price-in-japan",
-            "reason": "price_evidence_unresolved",
-            "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://care.bw-med.clinic/zh-hans/blogs/news/mounjaro-price-in-japan",
-            "reason": "price_evidence_unresolved",
-            "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://care.bw-med.clinic/zh-hant/blogs/news/mounjaro-price-in-japan",
-            "reason": "price_evidence_unresolved",
-            "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://care.bw-med.clinic/ja/products/mounjaro",
-            "reason": "price_evidence_unresolved",
-            "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://care.bw-med.clinic/zh-hans/products/mounjaro",
-            "reason": "price_evidence_unresolved",
-            "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://care.bw-med.clinic/zh-hant/products/mounjaro",
-            "reason": "price_evidence_unresolved",
-            "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://care.bw-med.clinic/blogs/news/genuine-mounjaro-japan",
-            "reason": "price_not_found",
-            "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://care.bw-med.clinic/blogs/news/mounjaro-japan-by-city",
-            "reason": "price_not_found",
-            "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://care.bw-med.clinic/blogs/news/mounjaro-japan-faq-korea",
-            "reason": "price_evidence_unresolved",
-            "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://care.bw-med.clinic/ja/blogs/news/genuine-mounjaro-japan",
-            "reason": "price_not_found",
-            "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://care.bw-med.clinic/ja/blogs/news/mounjaro-japan-by-city",
-            "reason": "price_not_found",
-            "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://care.bw-med.clinic/ja/blogs/news/mounjaro-japan-faq-korea",
-            "reason": "price_evidence_unresolved",
-            "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://care.bw-med.clinic/zh-hans/blogs/news/genuine-mounjaro-japan",
-            "reason": "price_not_found",
-            "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://care.bw-med.clinic/zh-hans/blogs/news/mounjaro-japan-by-city",
-            "reason": "price_not_found",
-            "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://care.bw-med.clinic/zh-hant/blogs/news/genuine-mounjaro-japan",
-            "reason": "price_not_found",
-            "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://care.bw-med.clinic/zh-hant/blogs/news/mounjaro-japan-by-city",
-            "reason": "price_not_found",
-            "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://care.bw-med.clinic/blogs/news/korea-mounjaro-carry-in-2026-11",
-            "reason": "price_evidence_unresolved",
-            "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://care.bw-med.clinic/blogs/news/mounjaro-bmi-height-weight-japan",
-            "reason": "price_not_found",
-            "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://care.bw-med.clinic/zh-hans/blogs/news/mounjaro-japan-faq-korea",
-            "reason": "price_evidence_unresolved",
-            "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://care.bw-med.clinic/zh-hant/blogs/news/mounjaro-japan-faq-korea",
-            "reason": "price_evidence_unresolved",
-            "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://care.bw-med.clinic/ja/blogs/news/korea-mounjaro-carry-in-2026-11",
-            "reason": "price_evidence_unresolved",
-            "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://care.bw-med.clinic/ja/blogs/news/mounjaro-bmi-height-weight-japan",
-            "reason": "price_not_found",
-            "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://care.bw-med.clinic/blogs/news/mounjaro-japan-day-trip-pickup-point",
-            "reason": "price_not_found",
-            "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://care.bw-med.clinic/ja/blogs/news/mounjaro-japan-day-trip-pickup-point",
-            "reason": "price_not_found",
-            "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://care.bw-med.clinic/zh-hans/blogs/news/korea-mounjaro-carry-in-2026-11",
-            "reason": "price_evidence_unresolved",
-            "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://care.bw-med.clinic/zh-hant/blogs/news/korea-mounjaro-carry-in-2026-11",
-            "reason": "price_evidence_unresolved",
-            "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://care.bw-med.clinic/zh-hans/blogs/news/mounjaro-bmi-height-weight-japan",
-            "reason": "price_not_found",
-            "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://care.bw-med.clinic/zh-hant/blogs/news/mounjaro-bmi-height-weight-japan",
-            "reason": "price_not_found",
-            "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://care.bw-med.clinic/blogs/news/mounjaro-next-day-same-day-pickup-in-japan",
-            "reason": "price_not_found",
-            "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://care.bw-med.clinic/blogs/news/mounjaro-prescription-in-japan-for-travelers",
-            "reason": "price_evidence_unresolved",
-            "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://care.bw-med.clinic/zh-hans/blogs/news/mounjaro-japan-day-trip-pickup-point",
-            "reason": "price_not_found",
-            "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://care.bw-med.clinic/zh-hant/blogs/news/mounjaro-japan-day-trip-pickup-point",
-            "reason": "price_not_found",
-            "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://care.bw-med.clinic/ja/blogs/news/mounjaro-next-day-same-day-pickup-in-japan",
-            "reason": "price_not_found",
-            "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://care.bw-med.clinic/ja/blogs/news/mounjaro-prescription-in-japan-for-travelers",
-            "reason": "price_evidence_unresolved",
-            "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://care.bw-med.clinic/blogs/news/mounjaro-direct-purchase-vs-prescription-in-japan",
-            "reason": "price_not_found",
-            "doses": [],
-            "conflicts": []
           }
         ],
-        "image_candidates": [
-          {
-            "url": "https://care.bw-med.clinic/cdn/shop/articles/jwc-blog-en-mounjaro-box.png?v=1794540356&width=1100",
-            "status": "no_consistent_price_text",
-            "excerpts": []
-          },
-          {
-            "url": "https://care.bw-med.clinic/cdn/shop/files/mounjaro-pen-5mg.png?v=1791776013&width=1445",
-            "status": "no_consistent_price_text",
-            "excerpts": []
-          },
-          {
-            "url": "https://care.bw-med.clinic/cdn/shop/files/mounjaro-pen-10mg.png?v=1791776013&width=1445",
-            "status": "no_consistent_price_text",
-            "excerpts": []
-          },
-          {
-            "url": "https://care.bw-med.clinic/cdn/shop/files/mounjaro-pen-15mg.png?v=1791776013&width=1445",
-            "status": "no_consistent_price_text",
-            "excerpts": []
-          },
-          {
-            "url": "https://care.bw-med.clinic/cdn/shop/files/mounjaro-pen-2.5mg.png?v=1791776013&width=1445",
-            "status": "no_consistent_price_text",
-            "excerpts": []
-          },
-          {
-            "url": "https://care.bw-med.clinic/cdn/shop/files/mounjaro-pen-7.5mg.png?v=1791776012&width=1445",
-            "status": "no_consistent_price_text",
-            "excerpts": []
-          },
-          {
-            "url": "https://care.bw-med.clinic/cdn/shop/files/mounjaro-pen-12.5mg.png?v=1791776012&width=1445",
-            "status": "no_consistent_price_text",
-            "excerpts": []
-          },
-          {
-            "url": "https://care.bw-med.clinic/cdn/shop/files/mounjaro-box-pen-5mg.png?v=1791794981&width=1445",
-            "status": "no_consistent_price_text",
-            "excerpts": []
-          }
-        ],
-        "image_candidates_truncated": true,
-        "price_review_code": "table_format_unconfirmed"
+        "price_review_code": ""
       },
       "verified_source_host": "care.bw-med.clinic",
-      "source_identity_checked_at": "2026-12-12T09:58:23+09:00"
+      "source_identity_checked_at": "2026-12-12T12:10:27+09:00"
     },
     {
       "mode": "방문",
@@ -15429,24 +15383,24 @@
       "online": "unknown",
       "ship": "unknown",
       "prices": {
-        "2.5": null,
-        "5": null,
-        "7.5": null,
-        "10": null,
-        "12.5": null,
+        "2.5": 36000,
+        "5": 66000,
+        "7.5": 90000,
+        "10": 114000,
+        "12.5": 138000,
         "15": null
       },
-      "basis": "공식 가격 재확인 필요",
+      "basis": "공식 원문 용량별 판매 단위의 12펜 환산",
       "url": "https://miraimedical.com/treatment/online/diet/kr/",
       "notes": "해외에서 온 한국인 진료 명시. 병원 내 처방 가격을 12주로 환산했으며 배송 가능 여부는 별도 확인.",
       "fees": "초회 상담료 1,650엔, 재진 990엔, 증명서 3,300엔 별도",
       "status": "active",
       "address": "福岡県福岡市博多区下川端町3-1 博多リバレイン1F, Japan",
       "channel": "한국어 공식 웹 홍보",
-      "updated": "2026-12-11",
+      "updated": "2026-12-12",
       "events": [],
       "discovery": "korean_official",
-      "price_verified": false,
+      "price_verified": true,
       "booking_type": "booking",
       "booking_url": "https://clinics-app.com/clinic/622ee5023d54a12871768d66",
       "booking_checked": "2026-12-12",
@@ -15491,8 +15445,8 @@
         "https://page.line.me/613czwhp?openQrModal=true",
         "https://www.instagram.com/miraimedical_clinic/"
       ],
-      "notice_checked_at": "2026-12-12T09:58:23+09:00",
-      "price_review_pending": true,
+      "notice_checked_at": "2026-12-12T12:10:27+09:00",
+      "price_review_pending": false,
       "source_refresh_status": "verified",
       "notices": [
         {
@@ -15526,10 +15480,81 @@
           "link_type": "article"
         }
       ],
-      "price_evidence": {},
-      "price_review_attempted_at": "2026-12-12T09:58:23+09:00",
-      "official_price_audited_at": "2026-12-12T09:58:23+09:00",
-      "website_attempted_at": "2026-12-12T09:58:23+09:00",
+      "price_evidence": {
+        "2.5": {
+          "dose": "2.5",
+          "raw_yen": 12000,
+          "pens": 4,
+          "equivalent_12": 36000,
+          "unit_label": "명시된 펜·주수/기간",
+          "source_kind": "official_table",
+          "quote": "마운자로 2.5mg 4펜(1개월분) | 12,000円",
+          "tax": "세금 포함 여부는 병원 안내 확인",
+          "source_url": "https://miraimedical.com/treatment/online/diet/kr/",
+          "source_type": "명시된 펜·주수/기간",
+          "method": "4펜 기준 12펜 환산",
+          "checked_at": "2026-12-12T12:10:27+09:00"
+        },
+        "5": {
+          "dose": "5",
+          "raw_yen": 22000,
+          "pens": 4,
+          "equivalent_12": 66000,
+          "unit_label": "명시된 펜·주수/기간",
+          "source_kind": "official_table",
+          "quote": "마운자로 5mg 4펜(1개월분) | 22,000円",
+          "tax": "세금 포함 여부는 병원 안내 확인",
+          "source_url": "https://miraimedical.com/treatment/online/diet/kr/",
+          "source_type": "명시된 펜·주수/기간",
+          "method": "4펜 기준 12펜 환산",
+          "checked_at": "2026-12-12T12:10:27+09:00"
+        },
+        "7.5": {
+          "dose": "7.5",
+          "raw_yen": 30000,
+          "pens": 4,
+          "equivalent_12": 90000,
+          "unit_label": "명시된 펜·주수/기간",
+          "source_kind": "official_table",
+          "quote": "마운자로 7.5mg 4펜(1개월분) | 30,000円",
+          "tax": "세금 포함 여부는 병원 안내 확인",
+          "source_url": "https://miraimedical.com/treatment/online/diet/kr/",
+          "source_type": "명시된 펜·주수/기간",
+          "method": "4펜 기준 12펜 환산",
+          "checked_at": "2026-12-12T12:10:27+09:00"
+        },
+        "10": {
+          "dose": "10",
+          "raw_yen": 38000,
+          "pens": 4,
+          "equivalent_12": 114000,
+          "unit_label": "명시된 펜·주수/기간",
+          "source_kind": "official_table",
+          "quote": "마운자로 10mg 4펜(1개월분) | 38,000円",
+          "tax": "세금 포함 여부는 병원 안내 확인",
+          "source_url": "https://miraimedical.com/treatment/online/diet/kr/",
+          "source_type": "명시된 펜·주수/기간",
+          "method": "4펜 기준 12펜 환산",
+          "checked_at": "2026-12-12T12:10:27+09:00"
+        },
+        "12.5": {
+          "dose": "12.5",
+          "raw_yen": 46000,
+          "pens": 4,
+          "equivalent_12": 138000,
+          "unit_label": "명시된 펜·주수/기간",
+          "source_kind": "official_table",
+          "quote": "마운자로 12.5mg 4펜(1개월분) | 46,000円",
+          "tax": "세금 포함 여부는 병원 안내 확인",
+          "source_url": "https://miraimedical.com/treatment/online/diet/kr/",
+          "source_type": "명시된 펜·주수/기간",
+          "method": "4펜 기준 12펜 환산",
+          "checked_at": "2026-12-12T12:10:27+09:00"
+        }
+      },
+      "price_review_attempted_at": "2026-12-12T12:10:27+09:00",
+      "official_price_audited_at": "2026-12-12T12:10:27+09:00",
+      "website_attempted_at": "2026-12-12T12:10:27+09:00",
       "condition_observations": [
         {
           "field": "booking_url",
@@ -15539,7 +15564,7 @@
           "channel": "website",
           "source_date": "",
           "checked_at": "2026-12-11T00:12:50+09:00",
-          "last_seen": "2026-12-12T09:58:23+09:00"
+          "last_seen": "2026-12-12T12:10:27+09:00"
         },
         {
           "field": "booking_url",
@@ -15549,7 +15574,7 @@
           "channel": "website",
           "source_date": "",
           "checked_at": "2026-12-11T00:12:50+09:00",
-          "last_seen": "2026-12-12T09:58:23+09:00"
+          "last_seen": "2026-12-12T12:10:27+09:00"
         },
         {
           "field": "booking_url",
@@ -15559,7 +15584,7 @@
           "channel": "website",
           "source_date": "",
           "checked_at": "2026-12-11T00:12:50+09:00",
-          "last_seen": "2026-12-12T09:58:23+09:00"
+          "last_seen": "2026-12-12T12:10:27+09:00"
         }
       ],
       "current_conditions": {
@@ -15573,7 +15598,7 @@
               "channel": "website",
               "source_date": "",
               "checked_at": "2026-12-11T00:12:50+09:00",
-              "last_seen": "2026-12-12T09:58:23+09:00"
+              "last_seen": "2026-12-12T12:10:27+09:00"
             },
             {
               "field": "booking_url",
@@ -15583,7 +15608,7 @@
               "channel": "website",
               "source_date": "",
               "checked_at": "2026-12-11T00:12:50+09:00",
-              "last_seen": "2026-12-12T09:58:23+09:00"
+              "last_seen": "2026-12-12T12:10:27+09:00"
             },
             {
               "field": "booking_url",
@@ -15593,7 +15618,7 @@
               "channel": "website",
               "source_date": "",
               "checked_at": "2026-12-11T00:12:50+09:00",
-              "last_seen": "2026-12-12T09:58:23+09:00"
+              "last_seen": "2026-12-12T12:10:27+09:00"
             }
           ],
           "conflict": false,
@@ -15606,11 +15631,11 @@
       "partial_price_verification": false,
       "price_source_kind": "official_website",
       "price_source_verified_url": "https://miraimedical.com/treatment/online/diet/kr/",
-      "price_review_code": "table_format_unconfirmed",
-      "price_review_reason": "약명·용량·금액 단서는 있으나 가격/판매 단위 연결 미확인",
+      "price_review_code": "",
+      "price_review_reason": "",
       "website_collection": {
         "url": "https://miraimedical.com/treatment/online/diet/kr/",
-        "checked_at": "2026-12-12T09:58:23+09:00",
+        "checked_at": "2026-12-12T12:10:27+09:00",
         "status": "checked",
         "page_errors": [],
         "pages_checked": 14,
@@ -15713,7 +15738,7 @@
             "conflicts": []
           }
         ],
-        "price_review_code": "table_format_unconfirmed"
+        "price_review_code": ""
       },
       "legacy_conditions": {
         "booking_url": "https://qr.digikar-smart.jp/a6c1cbfc-b09c-4b60-90ec-97ca4d795fa8/reserve"
@@ -15803,6 +15828,25 @@
             "basis": "공식 원문 용량별 판매 단위의 12펜 환산",
             "price_source_verified_url": "https://miraimedical.com/treatment/online/diet/kr/"
           }
+        },
+        {
+          "observed_at": "2026-12-12T09:58:23+09:00",
+          "archived_at": "2026-12-12T12:10:27+09:00",
+          "source_url": "https://miraimedical.com/treatment/online/diet/kr/",
+          "fields": {
+            "prices": {
+              "2.5": null,
+              "5": null,
+              "7.5": null,
+              "10": null,
+              "12.5": null,
+              "15": null
+            },
+            "price_evidence": {},
+            "price_conflicts": {},
+            "basis": "공식 가격 재확인 필요",
+            "price_source_verified_url": "https://miraimedical.com/treatment/online/diet/kr/"
+          }
         }
       ],
       "last_checked_prices": {
@@ -15813,7 +15857,7 @@
         "12.5": 138000
       },
       "verified_source_host": "miraimedical.com",
-      "source_identity_checked_at": "2026-12-12T09:58:23+09:00"
+      "source_identity_checked_at": "2026-12-12T12:10:27+09:00"
     },
     {
       "id": "mirai-medical-tokyo",
@@ -17558,24 +17602,24 @@
       "online": "conditional",
       "ship": "unknown",
       "prices": {
-        "2.5": null,
-        "5": null,
-        "7.5": null,
-        "10": null,
+        "2.5": 39000,
+        "5": 63000,
+        "7.5": 81000,
+        "10": 99000,
         "12.5": null,
         "15": null
       },
-      "basis": "공식 가격 재확인 필요",
+      "basis": "공식 원문 용량별 판매 단위의 12펜 환산",
       "url": "https://tenjin.lapis-clinic.com/news/medical-diet-price-revision-2026-09/",
       "notes": "공식 가격 개정 공지 2026-11-02 수정. 해외 거주자 진료 간격 별도 상담, 처방 수량은 의사 판단.",
       "fees": "マンジャロ(チルゼパチド)の皮下注射 | ※ 国内在住の方が、初診の診察料が5,000円(税込)の自由診療(性感染症の検査・予防内服・PCR検査など)を併用する場合は、差額の3,000円(税込)をいただきます。 / マンジャロ(チルゼパチド)の皮下注射 | ※ 海外在住の方が、初診の診察料が5,000円(税込)の自由診療(性感染症の検査・予防内服・PCR検査など)を併用する場合は、差額の1,000円(税込)をいただきます。 / マンジャロ(チルゼパチド)の皮下注射は、4本(4週間分)で、用量により13,000円〜33,000円(税込、薬剤費込み)です。初診のときは、別に診察料2,000円(税込)がかかります。海外在住の方(日本にお住まいでない方)は、診察料が4,000円(税込)です。再診の診察料はかかりません。 / 当院のメディカルダイエットで使うマンジャロ(チルゼパチド)について(自由診療・適応外使用) | 費用(税込) :薬代は4本(4週分)で、2.5mg 13,000円、5mg 21,000円、7.5mg 27,000円、10mg 33,000円です。ほかに初診料がかかります。国内在住の方は 2,000円、海外在住の方(日本にお住まいでない方)は 4,000円です(いずれも税込)。再診料はかかりません。 / 마운자로(터제파타이드) 피하주사 | ※ 일본 국내 거주자가 초진 진찰료가 5,000엔(세금 포함)인 비급여 진료(성병 검사·예방 복용·PCR 검사 등)를 함께 받는 경우에는 차액 3,000엔(세금 포함)을 받습니다. / 마운자로(터제파타이드) 피하주사 | ※ 해외 거주자가 초진 진찰료가 5,000엔(세금 포함)인 비급여 진료(성병 검사·예방 복용·PCR 검사 등)를 함께 받는 경우에는 차액 1,000엔(세금 포함)을 받습니다. / 마운자로(터제파타이드) 피하주사는 4개(4주분)에 용량에 따라 13,000엔~33,000엔(세금 포함, 약제비 포함)입니다. 초진 때는 별도로 진찰료 2,000엔(세금 포함)이 듭니다. 해외에 거주하시는 분(일본에 거주하지 않는 분)은 진찰료가 4,000엔(세금 포함)입니다. 재진 진찰료는 들지 않습니다.",
       "status": "active",
       "address": "福岡県福岡市中央区天神2丁目2-12 T&Jビル5F, Japan",
       "channel": "한국어 공식 웹 홍보",
-      "updated": "2026-12-11",
+      "updated": "2026-12-12",
       "events": [],
       "discovery": "korean_official",
-      "price_verified": false,
+      "price_verified": true,
       "booking_type": "contact",
       "booking_url": "https://tenjin.lapis-clinic.com/contact/",
       "booking_checked": "2026-11-21",
@@ -17617,9 +17661,9 @@
         "https://tenjin.lapis-clinic.com/en/column/tirzepatide-price-cut-prescribing-policy/",
         "https://tenjin.lapis-clinic.com/en/column/tirzepatide-treatment-cost-japan/"
       ],
-      "notice_checked_at": "2026-12-12T09:58:23+09:00",
-      "price_review_attempted_at": "2026-12-12T09:58:23+09:00",
-      "price_review_pending": true,
+      "notice_checked_at": "2026-12-12T12:10:27+09:00",
+      "price_review_attempted_at": "2026-12-12T12:10:27+09:00",
+      "price_review_pending": false,
       "last_checked_prices": {
         "5": 63000,
         "10": 99000,
@@ -17629,17 +17673,70 @@
       "source_refresh_status": "verified",
       "price_effective_scope": "진료일 기준",
       "previous_prices": {},
-      "price_evidence": {},
+      "price_evidence": {
+        "2.5": {
+          "dose": "2.5",
+          "raw_yen": 13000,
+          "pens": 4,
+          "equivalent_12": 39000,
+          "quote": "表示価格はすべて税込で、4本(4週分)あたりの金額です。 | 2.5mg | 13,000円 | 使う薬剤は、マンジャロ(チルゼパチド。週1回の皮下注射)です",
+          "source_url": "https://tenjin.lapis-clinic.com/news/medical-diet-price-revision-2026-09/",
+          "source_type": "명시된 펜 단위",
+          "unit_label": "명시된 펜 단위",
+          "method": "공식 원문 명시 수량·가격 검증",
+          "tax": "세금 포함",
+          "checked_at": "2026-12-12T12:10:27+09:00"
+        },
+        "5": {
+          "dose": "5",
+          "raw_yen": 21000,
+          "pens": 4,
+          "equivalent_12": 63000,
+          "quote": "表示価格はすべて税込で、4本(4週分)あたりの金額です。 | 5mg | 21,000円 | 使う薬剤は、マンジャロ(チルゼパチド。週1回の皮下注射)です",
+          "source_url": "https://tenjin.lapis-clinic.com/news/medical-diet-price-revision-2026-09/",
+          "source_type": "명시된 펜 단위",
+          "unit_label": "명시된 펜 단위",
+          "method": "공식 원문 명시 수량·가격 검증",
+          "tax": "세금 포함",
+          "checked_at": "2026-12-12T12:10:27+09:00"
+        },
+        "7.5": {
+          "dose": "7.5",
+          "raw_yen": 27000,
+          "pens": 4,
+          "equivalent_12": 81000,
+          "quote": "表示価格はすべて税込で、4本(4週分)あたりの金額です。 | 7.5mg | 27,000円 | 使う薬剤は、マンジャロ(チルゼパチド。週1回の皮下注射)です",
+          "source_url": "https://tenjin.lapis-clinic.com/news/medical-diet-price-revision-2026-09/",
+          "source_type": "명시된 펜 단위",
+          "unit_label": "명시된 펜 단위",
+          "method": "공식 원문 명시 수량·가격 검증",
+          "tax": "세금 포함",
+          "checked_at": "2026-12-12T12:10:27+09:00"
+        },
+        "10": {
+          "dose": "10",
+          "raw_yen": 33000,
+          "pens": 4,
+          "equivalent_12": 99000,
+          "quote": "表示価格はすべて税込で、4本(4週分)あたりの金額です。 | 10mg | 33,000円 | 使う薬剤は、マンジャロ(チルゼパチド。週1回の皮下注射)です",
+          "source_url": "https://tenjin.lapis-clinic.com/news/medical-diet-price-revision-2026-09/",
+          "source_type": "명시된 펜 단위",
+          "unit_label": "명시된 펜 단위",
+          "method": "공식 원문 명시 수량·가격 검증",
+          "tax": "세금 포함",
+          "checked_at": "2026-12-12T12:10:27+09:00"
+        }
+      },
       "price_source_kind": "official_website",
       "price_source_verified_url": "https://tenjin.lapis-clinic.com/news/medical-diet-price-revision-2026-09/",
-      "official_price_audited_at": "2026-12-12T09:58:23+09:00",
+      "official_price_audited_at": "2026-12-12T12:10:27+09:00",
       "sns_notice_checked_at": "2026-12-11T12:41:47+09:00",
       "sns_notice_error": "",
-      "website_attempted_at": "2026-12-12T09:58:23+09:00",
+      "website_attempted_at": "2026-12-12T12:10:27+09:00",
       "official_x_accounts": {
         "lapis_x0p": {
-          "source_url": "https://tenjin.lapis-clinic.com/news/medical-diet-booking-deadline-change/",
-          "checked_at": "2026-12-12T09:58:23+09:00"
+          "source_url": "https://tenjin.lapis-clinic.com/column/tirzepatide-news-consultation-policy/",
+          "checked_at": "2026-12-12T12:10:27+09:00"
         }
       },
       "condition_observations": [
@@ -17651,7 +17748,7 @@
           "channel": "website",
           "source_date": "",
           "checked_at": "2026-12-11T00:12:50+09:00",
-          "last_seen": "2026-12-12T09:58:23+09:00"
+          "last_seen": "2026-12-12T12:10:27+09:00"
         },
         {
           "field": "fees",
@@ -17661,7 +17758,7 @@
           "channel": "website",
           "source_date": "",
           "checked_at": "2026-12-11T00:12:50+09:00",
-          "last_seen": "2026-12-12T09:58:23+09:00"
+          "last_seen": "2026-12-12T12:10:27+09:00"
         },
         {
           "field": "fees",
@@ -17671,7 +17768,7 @@
           "channel": "website",
           "source_date": "",
           "checked_at": "2026-12-11T00:12:50+09:00",
-          "last_seen": "2026-12-12T09:58:23+09:00"
+          "last_seen": "2026-12-12T12:10:27+09:00"
         },
         {
           "field": "fees",
@@ -17725,7 +17822,7 @@
               "channel": "website",
               "source_date": "",
               "checked_at": "2026-12-11T00:12:50+09:00",
-              "last_seen": "2026-12-12T09:58:23+09:00"
+              "last_seen": "2026-12-12T12:10:27+09:00"
             },
             {
               "field": "fees",
@@ -17735,7 +17832,7 @@
               "channel": "website",
               "source_date": "",
               "checked_at": "2026-12-11T00:12:50+09:00",
-              "last_seen": "2026-12-12T09:58:23+09:00"
+              "last_seen": "2026-12-12T12:10:27+09:00"
             },
             {
               "field": "fees",
@@ -17745,7 +17842,7 @@
               "channel": "website",
               "source_date": "",
               "checked_at": "2026-12-11T00:12:50+09:00",
-              "last_seen": "2026-12-12T09:58:23+09:00"
+              "last_seen": "2026-12-12T12:10:27+09:00"
             },
             {
               "field": "fees",
@@ -17796,8 +17893,8 @@
       "official_price_audit_status": "checked",
       "price_conflicts": {},
       "partial_price_verification": false,
-      "price_review_code": "table_format_unconfirmed",
-      "price_review_reason": "약명·용량·금액 단서는 있으나 가격/판매 단위 연결 미확인",
+      "price_review_code": "",
+      "price_review_reason": "",
       "price_history": [
         {
           "observed_at": "2026-12-03T18:20:51+09:00",
@@ -17939,21 +18036,44 @@
             "basis": "공식 원문 용량별 판매 단위의 12펜 환산",
             "price_source_verified_url": "https://tenjin.lapis-clinic.com/news/medical-diet-price-revision-2026-09/"
           }
+        },
+        {
+          "observed_at": "2026-12-12T09:58:23+09:00",
+          "archived_at": "2026-12-12T12:10:27+09:00",
+          "source_url": "https://tenjin.lapis-clinic.com/news/medical-diet-price-revision-2026-09/",
+          "fields": {
+            "prices": {
+              "2.5": null,
+              "5": null,
+              "7.5": null,
+              "10": null,
+              "12.5": null,
+              "15": null
+            },
+            "price_evidence": {},
+            "price_conflicts": {},
+            "basis": "공식 가격 재확인 필요",
+            "price_source_verified_url": "https://tenjin.lapis-clinic.com/news/medical-diet-price-revision-2026-09/"
+          }
         }
       ],
       "website_collection": {
         "url": "https://tenjin.lapis-clinic.com/news/medical-diet-price-revision-2026-09/",
-        "checked_at": "2026-12-12T09:58:23+09:00",
+        "checked_at": "2026-12-12T12:10:27+09:00",
         "status": "checked",
-        "extra_navigation_checked": 36,
         "page_errors": [],
-        "pages_checked": 50,
-        "navigation_truncated": true,
+        "pages_checked": 14,
+        "navigation_truncated": false,
         "page_diagnostics": [
           {
             "url": "https://tenjin.lapis-clinic.com/news/medical-diet-price-revision-2026-09/",
-            "reason": "price_evidence_unresolved",
-            "doses": [],
+            "reason": "",
+            "doses": [
+              "10",
+              "2.5",
+              "5",
+              "7.5"
+            ],
             "conflicts": []
           },
           {
@@ -18033,248 +18153,9 @@
             "reason": "price_evidence_unresolved",
             "doses": [],
             "conflicts": []
-          },
-          {
-            "url": "https://tenjin.lapis-clinic.com/column/tirzepatide-treatment-cost-japan/",
-            "reason": "price_evidence_unresolved",
-            "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://tenjin.lapis-clinic.com/en/column/tirzepatide-treatment-cost-japan/",
-            "reason": "price_evidence_unresolved",
-            "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://tenjin.lapis-clinic.com/ko/column/tirzepatide-treatment-cost-japan/",
-            "reason": "price_evidence_unresolved",
-            "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://tenjin.lapis-clinic.com/zh-tw/column/tirzepatide-treatment-cost-japan/",
-            "reason": "price_not_found",
-            "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://tenjin.lapis-clinic.com/column/tirzepatide-price-cut-prescribing-policy/",
-            "reason": "price_evidence_unresolved",
-            "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://tenjin.lapis-clinic.com/en/column/tirzepatide-price-cut-prescribing-policy/",
-            "reason": "price_evidence_unresolved",
-            "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://tenjin.lapis-clinic.com/ko/column/tirzepatide-price-cut-prescribing-policy/",
-            "reason": "price_evidence_unresolved",
-            "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://tenjin.lapis-clinic.com/zh-tw/column/tirzepatide-price-cut-prescribing-policy/",
-            "reason": "price_not_found",
-            "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://tenjin.lapis-clinic.com/column/tirzepatide-weight-management/",
-            "reason": "price_evidence_unresolved",
-            "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://tenjin.lapis-clinic.com/column/tirzepatide-pen-japan-vs-taiwan/",
-            "reason": "price_evidence_unresolved",
-            "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://tenjin.lapis-clinic.com/en/column/tirzepatide-weight-management/",
-            "reason": "price_evidence_unresolved",
-            "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://tenjin.lapis-clinic.com/ko/column/tirzepatide-weight-management/",
-            "reason": "price_evidence_unresolved",
-            "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://tenjin.lapis-clinic.com/en/column/tirzepatide-pen-japan-vs-taiwan/",
-            "reason": "price_evidence_unresolved",
-            "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://tenjin.lapis-clinic.com/ko/column/tirzepatide-pen-japan-vs-taiwan/",
-            "reason": "price_evidence_unresolved",
-            "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://tenjin.lapis-clinic.com/zh-tw/column/tirzepatide-weight-management/",
-            "reason": "price_not_found",
-            "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://tenjin.lapis-clinic.com/zh-tw/column/tirzepatide-pen-japan-vs-taiwan/",
-            "reason": "price_not_found",
-            "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://tenjin.lapis-clinic.com/en/column/tirzepatide-news-consultation-policy/",
-            "reason": "price_evidence_unresolved",
-            "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://tenjin.lapis-clinic.com/ko/column/tirzepatide-news-consultation-policy/",
-            "reason": "price_evidence_unresolved",
-            "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://tenjin.lapis-clinic.com/zh-tw/column/tirzepatide-news-consultation-policy/",
-            "reason": "product_not_found",
-            "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://tenjin.lapis-clinic.com/en/news/medical-diet-drug-price-response/",
-            "reason": "price_evidence_unresolved",
-            "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://tenjin.lapis-clinic.com/ko/news/medical-diet-drug-price-response/",
-            "reason": "price_evidence_unresolved",
-            "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://tenjin.lapis-clinic.com/zh-tw/news/medical-diet-drug-price-response/",
-            "reason": "price_not_found",
-            "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://tenjin.lapis-clinic.com/zh-tw/",
-            "reason": "product_not_found",
-            "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://tenjin.lapis-clinic.com/zh-tw/iv-therapy/",
-            "reason": "product_not_found",
-            "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://tenjin.lapis-clinic.com/zh-tw/aesthetic/sti-testing/",
-            "reason": "product_not_found",
-            "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://tenjin.lapis-clinic.com/ko/aesthetic/medical-weight-loss/",
-            "reason": "price_evidence_unresolved",
-            "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://tenjin.lapis-clinic.com/news/medical-diet-oral-support-set/",
-            "reason": "price_not_found",
-            "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://tenjin.lapis-clinic.com/en/news/medical-diet-oral-support-set/",
-            "reason": "price_not_found",
-            "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://tenjin.lapis-clinic.com/ko/news/medical-diet-oral-support-set/",
-            "reason": "price_not_found",
-            "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://tenjin.lapis-clinic.com/column/natural-glp1-sns-misinformation/",
-            "reason": "price_not_found",
-            "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://tenjin.lapis-clinic.com/column/glp1-appetite-loss-warning-signs/",
-            "reason": "price_evidence_unresolved",
-            "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://tenjin.lapis-clinic.com/zh-tw/news/medical-diet-oral-support-set/",
-            "reason": "product_not_found",
-            "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://tenjin.lapis-clinic.com/column/medical-diet-concerns-oral-support/",
-            "reason": "price_evidence_unresolved",
-            "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://tenjin.lapis-clinic.com/en/column/natural-glp1-sns-misinformation/",
-            "reason": "price_not_found",
-            "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://tenjin.lapis-clinic.com/ko/column/natural-glp1-sns-misinformation/",
-            "reason": "price_not_found",
-            "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://tenjin.lapis-clinic.com/news/medical-diet-booking-deadline-change/",
-            "reason": "product_not_found",
-            "doses": [],
-            "conflicts": []
           }
         ],
-        "image_candidates": [
-          {
-            "url": "https://tenjin.lapis-clinic.com/_astro/mounjaro-price-revision-20260901.Bx63rYCB_Z1aMQ7o.webp",
-            "status": "no_consistent_price_text",
-            "excerpts": []
-          },
-          {
-            "url": "https://tenjin.lapis-clinic.com/_astro/mj-sec1.CmMRDZwI_2uH1g6.webp",
-            "status": "no_consistent_price_text",
-            "excerpts": []
-          },
-          {
-            "url": "https://tenjin.lapis-clinic.com/_astro/mjpen-sec2.CJb842Vm_28rPzq.webp",
-            "status": "no_consistent_price_text",
-            "excerpts": []
-          },
-          {
-            "url": "https://tenjin.lapis-clinic.com/_astro/exec-e63e184d-3db3-4f15-ae6e-f8a3d841a59b.Bm4N-qnf_yueVk.webp",
-            "status": "no_consistent_price_text",
-            "excerpts": []
-          }
-        ],
-        "image_candidates_truncated": false,
-        "price_review_code": "table_format_unconfirmed"
+        "price_review_code": ""
       },
       "sns_posts_seen": 0,
       "sns_collection_state": "empty",
@@ -18294,7 +18175,7 @@
         "fees": "방일·해외 거주 초진 4,000엔, 국내 초진 2,000엔, 재진 무료, 증명서 3,000엔"
       },
       "verified_source_host": "tenjin.lapis-clinic.com",
-      "source_identity_checked_at": "2026-12-12T09:58:23+09:00"
+      "source_identity_checked_at": "2026-12-12T12:10:27+09:00"
     },
     {
       "mode": "방문",
@@ -91235,7 +91116,7 @@
       "price_integrity": "strict_v2",
       "price_evidence": {},
       "official_price_audit_status": "checked",
-      "official_price_audited_at": "2026-12-12T09:58:23+09:00",
+      "official_price_audited_at": "2026-12-12T12:10:27+09:00",
       "notice_channels": [
         "https://twitter.com/8sora_yuki8/status/1018802703672139776?ref_src=twsrc%5Etfw",
         "https://twitter.com/Lalami_self/status/1018710926411771904?ref_src=twsrc%5Etfw",
@@ -91246,6 +91127,8 @@
         "https://twitter.com/hina17r/status/1019252084091207680?ref_src=twsrc%5Etfw",
         "https://twitter.com/honoka__voice/status/1018998061299785729?ref_src=twsrc%5Etfw",
         "https://twitter.com/kandume009/status/1018803565349883905?ref_src=twsrc%5Etfw",
+        "https://twitter.com/kazunosuke13/status/1299273153223426048",
+        "https://twitter.com/kazunosuke13/status/1299273153223426048?ref_src=twsrc%5Etfw",
         "https://twitter.com/krd_kurochisa/status/1019207999519244288?ref_src=twsrc%5Etfw",
         "https://twitter.com/lift019/status/1018839392775913474?ref_src=twsrc%5Etfw",
         "https://twitter.com/midori_0319/status/1018858069189513216?ref_src=twsrc%5Etfw",
@@ -91264,12 +91147,10 @@
         "https://twitter.com/tibinos",
         "https://twitter.com/tokyo_datsumou",
         "https://twitter.com/tsugumin1101/status/1018813258176688129?ref_src=twsrc%5Etfw",
-        "https://twitter.com/uchidashungicu/status/1019176943877423109?ref_src=twsrc%5Etfw",
-        "https://twitter.com/xsyndromex/status/1018736838016577537?ref_src=twsrc%5Etfw",
-        "https://twitter.com/yashi09/status/1018734461142237184?ref_src=twsrc%5Etfw"
+        "https://twitter.com/uchidashungicu/status/1019176943877423109?ref_src=twsrc%5Etfw"
       ],
-      "notice_checked_at": "2026-12-12T09:58:23+09:00",
-      "price_review_attempted_at": "2026-12-12T09:58:23+09:00",
+      "notice_checked_at": "2026-12-12T12:10:27+09:00",
+      "price_review_attempted_at": "2026-12-12T12:10:27+09:00",
       "price_review_pending": true,
       "partial_price_verification": false,
       "last_checked_prices": {
@@ -91278,23 +91159,23 @@
       },
       "sns_notice_checked_at": "2026-12-11T12:41:47+09:00",
       "sns_notice_error": "",
-      "website_attempted_at": "2026-12-12T09:58:23+09:00",
+      "website_attempted_at": "2026-12-12T12:10:27+09:00",
       "website_name_matched": true,
       "identity_checked_at": "2026-12-11T11:18:02+09:00",
       "identity_verified": true,
       "candidate_review_reason": "공식 기관 확인 완료; 가격 원문 및 판매 단위 별도 검증 대기",
       "official_x_accounts": {
         "tokyo_datsumou": {
-          "source_url": "https://yubt.net/news/21701.html",
-          "checked_at": "2026-12-12T09:58:23+09:00"
+          "source_url": "https://yubt.net/news/21703.html",
+          "checked_at": "2026-12-12T12:10:27+09:00"
         },
         "tibinos": {
           "source_url": "https://yubt.net/qamanga/48.html",
-          "checked_at": "2026-12-12T09:58:23+09:00"
+          "checked_at": "2026-12-12T12:10:27+09:00"
         },
         "sinrinet": {
-          "source_url": "https://yubt.net/news/3126.html",
-          "checked_at": "2026-12-12T09:58:23+09:00"
+          "source_url": "https://yubt.net/qamanga/48.html",
+          "checked_at": "2026-12-12T12:10:27+09:00"
         }
       },
       "condition_observations": [
@@ -91306,7 +91187,7 @@
           "channel": "website",
           "source_date": "",
           "checked_at": "2026-12-10T16:08:09+09:00",
-          "last_seen": "2026-12-12T09:58:23+09:00"
+          "last_seen": "2026-12-12T12:10:27+09:00"
         },
         {
           "field": "booking_url",
@@ -91316,7 +91197,7 @@
           "channel": "website",
           "source_date": "",
           "checked_at": "2026-12-10T16:08:09+09:00",
-          "last_seen": "2026-12-12T09:58:23+09:00"
+          "last_seen": "2026-12-12T12:10:27+09:00"
         },
         {
           "field": "booking_url",
@@ -91326,7 +91207,7 @@
           "channel": "website",
           "source_date": "",
           "checked_at": "2026-12-10T16:08:09+09:00",
-          "last_seen": "2026-12-12T09:58:23+09:00"
+          "last_seen": "2026-12-12T12:10:27+09:00"
         },
         {
           "field": "booking_url",
@@ -91336,7 +91217,7 @@
           "channel": "website",
           "source_date": "",
           "checked_at": "2026-12-10T16:08:09+09:00",
-          "last_seen": "2026-12-12T09:58:23+09:00"
+          "last_seen": "2026-12-12T12:10:27+09:00"
         },
         {
           "field": "booking_url",
@@ -91346,7 +91227,7 @@
           "channel": "website",
           "source_date": "",
           "checked_at": "2026-12-10T16:08:09+09:00",
-          "last_seen": "2026-12-12T09:58:23+09:00"
+          "last_seen": "2026-12-12T12:10:27+09:00"
         },
         {
           "field": "booking_url",
@@ -91356,7 +91237,7 @@
           "channel": "website",
           "source_date": "",
           "checked_at": "2026-12-10T16:08:09+09:00",
-          "last_seen": "2026-12-12T09:58:23+09:00"
+          "last_seen": "2026-12-12T12:10:27+09:00"
         },
         {
           "field": "booking_url",
@@ -91366,7 +91247,7 @@
           "channel": "website",
           "source_date": "",
           "checked_at": "2026-12-11T00:12:50+09:00",
-          "last_seen": "2026-12-12T09:58:23+09:00"
+          "last_seen": "2026-12-12T12:10:27+09:00"
         },
         {
           "field": "booking_url",
@@ -91376,7 +91257,7 @@
           "channel": "website",
           "source_date": "",
           "checked_at": "2026-12-11T00:12:50+09:00",
-          "last_seen": "2026-12-12T09:58:23+09:00"
+          "last_seen": "2026-12-12T12:10:27+09:00"
         },
         {
           "field": "booking_url",
@@ -91386,7 +91267,7 @@
           "channel": "website",
           "source_date": "",
           "checked_at": "2026-12-11T00:12:50+09:00",
-          "last_seen": "2026-12-12T09:58:23+09:00"
+          "last_seen": "2026-12-12T12:10:27+09:00"
         },
         {
           "field": "booking_url",
@@ -91396,7 +91277,7 @@
           "channel": "website",
           "source_date": "",
           "checked_at": "2026-12-11T00:12:50+09:00",
-          "last_seen": "2026-12-12T09:58:23+09:00"
+          "last_seen": "2026-12-12T12:10:27+09:00"
         },
         {
           "field": "booking_url",
@@ -91406,7 +91287,7 @@
           "channel": "website",
           "source_date": "",
           "checked_at": "2026-12-11T00:12:50+09:00",
-          "last_seen": "2026-12-12T09:58:23+09:00"
+          "last_seen": "2026-12-12T12:10:27+09:00"
         },
         {
           "field": "booking_url",
@@ -91416,7 +91297,7 @@
           "channel": "website",
           "source_date": "",
           "checked_at": "2026-12-11T00:12:50+09:00",
-          "last_seen": "2026-12-12T09:58:23+09:00"
+          "last_seen": "2026-12-12T12:10:27+09:00"
         },
         {
           "field": "booking_url",
@@ -91426,7 +91307,7 @@
           "channel": "website",
           "source_date": "",
           "checked_at": "2026-12-12T00:12:11+09:00",
-          "last_seen": "2026-12-12T09:58:23+09:00"
+          "last_seen": "2026-12-12T12:10:27+09:00"
         },
         {
           "field": "booking_url",
@@ -91436,7 +91317,7 @@
           "channel": "website",
           "source_date": "",
           "checked_at": "2026-12-12T00:12:11+09:00",
-          "last_seen": "2026-12-12T09:58:23+09:00"
+          "last_seen": "2026-12-12T12:10:27+09:00"
         },
         {
           "field": "booking_url",
@@ -91446,7 +91327,7 @@
           "channel": "website",
           "source_date": "",
           "checked_at": "2026-12-12T00:12:11+09:00",
-          "last_seen": "2026-12-12T09:58:23+09:00"
+          "last_seen": "2026-12-12T12:10:27+09:00"
         },
         {
           "field": "booking_url",
@@ -91456,7 +91337,7 @@
           "channel": "website",
           "source_date": "",
           "checked_at": "2026-12-12T00:12:11+09:00",
-          "last_seen": "2026-12-12T09:58:23+09:00"
+          "last_seen": "2026-12-12T12:10:27+09:00"
         },
         {
           "field": "booking_url",
@@ -91466,7 +91347,7 @@
           "channel": "website",
           "source_date": "",
           "checked_at": "2026-12-12T00:12:11+09:00",
-          "last_seen": "2026-12-12T09:58:23+09:00"
+          "last_seen": "2026-12-12T12:10:27+09:00"
         },
         {
           "field": "booking_url",
@@ -91476,7 +91357,7 @@
           "channel": "website",
           "source_date": "",
           "checked_at": "2026-12-12T00:12:11+09:00",
-          "last_seen": "2026-12-12T09:58:23+09:00"
+          "last_seen": "2026-12-12T12:10:27+09:00"
         },
         {
           "field": "booking_url",
@@ -91486,7 +91367,7 @@
           "channel": "website",
           "source_date": "",
           "checked_at": "2026-12-12T00:12:11+09:00",
-          "last_seen": "2026-12-12T09:58:23+09:00"
+          "last_seen": "2026-12-12T12:10:27+09:00"
         },
         {
           "field": "booking_url",
@@ -91496,7 +91377,7 @@
           "channel": "website",
           "source_date": "",
           "checked_at": "2026-12-12T00:12:11+09:00",
-          "last_seen": "2026-12-12T09:58:23+09:00"
+          "last_seen": "2026-12-12T12:10:27+09:00"
         },
         {
           "field": "booking_url",
@@ -91506,7 +91387,7 @@
           "channel": "website",
           "source_date": "",
           "checked_at": "2026-12-12T00:12:11+09:00",
-          "last_seen": "2026-12-12T09:58:23+09:00"
+          "last_seen": "2026-12-12T12:10:27+09:00"
         },
         {
           "field": "booking_url",
@@ -91516,7 +91397,7 @@
           "channel": "website",
           "source_date": "",
           "checked_at": "2026-12-12T00:12:11+09:00",
-          "last_seen": "2026-12-12T09:58:23+09:00"
+          "last_seen": "2026-12-12T12:10:27+09:00"
         },
         {
           "field": "booking_url",
@@ -91526,7 +91407,7 @@
           "channel": "website",
           "source_date": "",
           "checked_at": "2026-12-12T00:12:11+09:00",
-          "last_seen": "2026-12-12T09:58:23+09:00"
+          "last_seen": "2026-12-12T12:10:27+09:00"
         },
         {
           "field": "booking_url",
@@ -91536,7 +91417,7 @@
           "channel": "website",
           "source_date": "",
           "checked_at": "2026-12-12T00:12:11+09:00",
-          "last_seen": "2026-12-12T09:58:23+09:00"
+          "last_seen": "2026-12-12T12:10:27+09:00"
         },
         {
           "field": "booking_url",
@@ -91566,7 +91447,7 @@
           "channel": "website",
           "source_date": "",
           "checked_at": "2026-12-12T00:12:11+09:00",
-          "last_seen": "2026-12-12T00:12:11+09:00"
+          "last_seen": "2026-12-12T12:10:27+09:00"
         },
         {
           "field": "booking_url",
@@ -91576,7 +91457,7 @@
           "channel": "website",
           "source_date": "",
           "checked_at": "2026-12-12T00:12:11+09:00",
-          "last_seen": "2026-12-12T00:12:11+09:00"
+          "last_seen": "2026-12-12T12:10:27+09:00"
         },
         {
           "field": "booking_url",
@@ -91586,7 +91467,7 @@
           "channel": "website",
           "source_date": "",
           "checked_at": "2026-12-12T00:12:11+09:00",
-          "last_seen": "2026-12-12T09:58:23+09:00"
+          "last_seen": "2026-12-12T12:10:27+09:00"
         },
         {
           "field": "booking_url",
@@ -91596,7 +91477,7 @@
           "channel": "website",
           "source_date": "",
           "checked_at": "2026-12-12T00:12:11+09:00",
-          "last_seen": "2026-12-12T09:58:23+09:00"
+          "last_seen": "2026-12-12T12:10:27+09:00"
         },
         {
           "field": "booking_url",
@@ -91606,7 +91487,7 @@
           "channel": "website",
           "source_date": "",
           "checked_at": "2026-12-12T00:12:11+09:00",
-          "last_seen": "2026-12-12T09:58:23+09:00"
+          "last_seen": "2026-12-12T12:10:27+09:00"
         },
         {
           "field": "booking_url",
@@ -91616,7 +91497,7 @@
           "channel": "website",
           "source_date": "",
           "checked_at": "2026-12-12T00:12:11+09:00",
-          "last_seen": "2026-12-12T09:58:23+09:00"
+          "last_seen": "2026-12-12T12:10:27+09:00"
         },
         {
           "field": "booking_url",
@@ -91746,7 +91627,7 @@
           "channel": "website",
           "source_date": "",
           "checked_at": "2026-12-12T00:12:11+09:00",
-          "last_seen": "2026-12-12T09:58:23+09:00"
+          "last_seen": "2026-12-12T12:10:27+09:00"
         },
         {
           "field": "booking_url",
@@ -91756,7 +91637,7 @@
           "channel": "website",
           "source_date": "",
           "checked_at": "2026-12-12T00:12:11+09:00",
-          "last_seen": "2026-12-12T09:58:23+09:00"
+          "last_seen": "2026-12-12T12:10:27+09:00"
         },
         {
           "field": "booking_url",
@@ -91786,7 +91667,7 @@
           "channel": "website",
           "source_date": "",
           "checked_at": "2026-12-12T00:12:11+09:00",
-          "last_seen": "2026-12-12T09:58:23+09:00"
+          "last_seen": "2026-12-12T12:10:27+09:00"
         },
         {
           "field": "booking_url",
@@ -91796,7 +91677,7 @@
           "channel": "website",
           "source_date": "",
           "checked_at": "2026-12-12T00:12:11+09:00",
-          "last_seen": "2026-12-12T09:58:23+09:00"
+          "last_seen": "2026-12-12T12:10:27+09:00"
         },
         {
           "field": "booking_url",
@@ -91866,7 +91747,7 @@
           "channel": "website",
           "source_date": "",
           "checked_at": "2026-12-12T00:12:11+09:00",
-          "last_seen": "2026-12-12T00:12:11+09:00"
+          "last_seen": "2026-12-12T12:10:27+09:00"
         },
         {
           "field": "booking_url",
@@ -91876,7 +91757,7 @@
           "channel": "website",
           "source_date": "",
           "checked_at": "2026-12-12T00:12:11+09:00",
-          "last_seen": "2026-12-12T00:12:11+09:00"
+          "last_seen": "2026-12-12T12:10:27+09:00"
         },
         {
           "field": "booking_url",
@@ -91886,7 +91767,7 @@
           "channel": "website",
           "source_date": "",
           "checked_at": "2026-12-12T00:12:11+09:00",
-          "last_seen": "2026-12-12T00:12:11+09:00"
+          "last_seen": "2026-12-12T12:10:27+09:00"
         },
         {
           "field": "booking_url",
@@ -91896,7 +91777,7 @@
           "channel": "website",
           "source_date": "",
           "checked_at": "2026-12-12T00:12:11+09:00",
-          "last_seen": "2026-12-12T00:12:11+09:00"
+          "last_seen": "2026-12-12T12:10:27+09:00"
         },
         {
           "field": "booking_url",
@@ -91926,7 +91807,7 @@
           "channel": "website",
           "source_date": "",
           "checked_at": "2026-12-12T00:12:11+09:00",
-          "last_seen": "2026-12-12T09:58:23+09:00"
+          "last_seen": "2026-12-12T12:10:27+09:00"
         },
         {
           "field": "booking_url",
@@ -91936,7 +91817,7 @@
           "channel": "website",
           "source_date": "",
           "checked_at": "2026-12-12T00:12:11+09:00",
-          "last_seen": "2026-12-12T09:58:23+09:00"
+          "last_seen": "2026-12-12T12:10:27+09:00"
         },
         {
           "field": "booking_url",
@@ -91986,7 +91867,7 @@
           "channel": "website",
           "source_date": "",
           "checked_at": "2026-12-12T00:12:11+09:00",
-          "last_seen": "2026-12-12T09:58:23+09:00"
+          "last_seen": "2026-12-12T12:10:27+09:00"
         },
         {
           "field": "booking_url",
@@ -91996,7 +91877,7 @@
           "channel": "website",
           "source_date": "",
           "checked_at": "2026-12-12T00:12:11+09:00",
-          "last_seen": "2026-12-12T09:58:23+09:00"
+          "last_seen": "2026-12-12T12:10:27+09:00"
         },
         {
           "field": "booking_url",
@@ -92006,7 +91887,7 @@
           "channel": "website",
           "source_date": "",
           "checked_at": "2026-12-12T00:12:11+09:00",
-          "last_seen": "2026-12-12T09:58:23+09:00"
+          "last_seen": "2026-12-12T12:10:27+09:00"
         },
         {
           "field": "booking_url",
@@ -92016,7 +91897,7 @@
           "channel": "website",
           "source_date": "",
           "checked_at": "2026-12-12T00:12:11+09:00",
-          "last_seen": "2026-12-12T09:58:23+09:00"
+          "last_seen": "2026-12-12T12:10:27+09:00"
         },
         {
           "field": "booking_url",
@@ -92046,7 +91927,7 @@
           "channel": "website",
           "source_date": "",
           "checked_at": "2026-12-12T00:12:11+09:00",
-          "last_seen": "2026-12-12T00:12:11+09:00"
+          "last_seen": "2026-12-12T12:10:27+09:00"
         },
         {
           "field": "booking_url",
@@ -92056,7 +91937,7 @@
           "channel": "website",
           "source_date": "",
           "checked_at": "2026-12-12T00:12:11+09:00",
-          "last_seen": "2026-12-12T00:12:11+09:00"
+          "last_seen": "2026-12-12T12:10:27+09:00"
         },
         {
           "field": "booking_url",
@@ -92066,7 +91947,7 @@
           "channel": "website",
           "source_date": "",
           "checked_at": "2026-12-12T00:12:11+09:00",
-          "last_seen": "2026-12-12T00:12:11+09:00"
+          "last_seen": "2026-12-12T12:10:27+09:00"
         },
         {
           "field": "booking_url",
@@ -92076,7 +91957,7 @@
           "channel": "website",
           "source_date": "",
           "checked_at": "2026-12-12T00:12:11+09:00",
-          "last_seen": "2026-12-12T00:12:11+09:00"
+          "last_seen": "2026-12-12T12:10:27+09:00"
         },
         {
           "field": "booking_url",
@@ -92086,7 +91967,7 @@
           "channel": "website",
           "source_date": "",
           "checked_at": "2026-12-12T09:58:23+09:00",
-          "last_seen": "2026-12-12T09:58:23+09:00"
+          "last_seen": "2026-12-12T12:10:27+09:00"
         },
         {
           "field": "booking_url",
@@ -92096,7 +91977,7 @@
           "channel": "website",
           "source_date": "",
           "checked_at": "2026-12-12T09:58:23+09:00",
-          "last_seen": "2026-12-12T09:58:23+09:00"
+          "last_seen": "2026-12-12T12:10:27+09:00"
         },
         {
           "field": "booking_url",
@@ -92106,7 +91987,7 @@
           "channel": "website",
           "source_date": "",
           "checked_at": "2026-12-12T09:58:23+09:00",
-          "last_seen": "2026-12-12T09:58:23+09:00"
+          "last_seen": "2026-12-12T12:10:27+09:00"
         },
         {
           "field": "booking_url",
@@ -92116,7 +91997,7 @@
           "channel": "website",
           "source_date": "",
           "checked_at": "2026-12-12T09:58:23+09:00",
-          "last_seen": "2026-12-12T09:58:23+09:00"
+          "last_seen": "2026-12-12T12:10:27+09:00"
         },
         {
           "field": "booking_url",
@@ -92166,7 +92047,7 @@
           "channel": "website",
           "source_date": "",
           "checked_at": "2026-12-12T09:58:23+09:00",
-          "last_seen": "2026-12-12T09:58:23+09:00"
+          "last_seen": "2026-12-12T12:10:27+09:00"
         },
         {
           "field": "booking_url",
@@ -92176,7 +92057,7 @@
           "channel": "website",
           "source_date": "",
           "checked_at": "2026-12-12T09:58:23+09:00",
-          "last_seen": "2026-12-12T09:58:23+09:00"
+          "last_seen": "2026-12-12T12:10:27+09:00"
         },
         {
           "field": "booking_url",
@@ -92206,7 +92087,7 @@
           "channel": "website",
           "source_date": "",
           "checked_at": "2026-12-12T09:58:23+09:00",
-          "last_seen": "2026-12-12T09:58:23+09:00"
+          "last_seen": "2026-12-12T12:10:27+09:00"
         },
         {
           "field": "booking_url",
@@ -92216,7 +92097,7 @@
           "channel": "website",
           "source_date": "",
           "checked_at": "2026-12-12T09:58:23+09:00",
-          "last_seen": "2026-12-12T09:58:23+09:00"
+          "last_seen": "2026-12-12T12:10:27+09:00"
         },
         {
           "field": "booking_url",
@@ -92226,7 +92107,7 @@
           "channel": "website",
           "source_date": "",
           "checked_at": "2026-12-12T09:58:23+09:00",
-          "last_seen": "2026-12-12T09:58:23+09:00"
+          "last_seen": "2026-12-12T12:10:27+09:00"
         },
         {
           "field": "booking_url",
@@ -92236,7 +92117,7 @@
           "channel": "website",
           "source_date": "",
           "checked_at": "2026-12-12T09:58:23+09:00",
-          "last_seen": "2026-12-12T09:58:23+09:00"
+          "last_seen": "2026-12-12T12:10:27+09:00"
         },
         {
           "field": "booking_url",
@@ -92266,7 +92147,7 @@
           "channel": "website",
           "source_date": "",
           "checked_at": "2026-12-12T09:58:23+09:00",
-          "last_seen": "2026-12-12T09:58:23+09:00"
+          "last_seen": "2026-12-12T12:10:27+09:00"
         },
         {
           "field": "booking_url",
@@ -92276,7 +92157,7 @@
           "channel": "website",
           "source_date": "",
           "checked_at": "2026-12-12T09:58:23+09:00",
-          "last_seen": "2026-12-12T09:58:23+09:00"
+          "last_seen": "2026-12-12T12:10:27+09:00"
         },
         {
           "field": "booking_url",
@@ -92286,7 +92167,7 @@
           "channel": "website",
           "source_date": "",
           "checked_at": "2026-12-12T09:58:23+09:00",
-          "last_seen": "2026-12-12T09:58:23+09:00"
+          "last_seen": "2026-12-12T12:10:27+09:00"
         },
         {
           "field": "booking_url",
@@ -92296,7 +92177,147 @@
           "channel": "website",
           "source_date": "",
           "checked_at": "2026-12-12T09:58:23+09:00",
-          "last_seen": "2026-12-12T09:58:23+09:00"
+          "last_seen": "2026-12-12T12:10:27+09:00"
+        },
+        {
+          "field": "booking_url",
+          "value": "https://yubt.net/koe-4",
+          "quote": "予約",
+          "source_url": "https://yubt.net/news/21710.html",
+          "channel": "website",
+          "source_date": "",
+          "checked_at": "2026-12-12T12:10:27+09:00",
+          "last_seen": "2026-12-12T12:10:27+09:00"
+        },
+        {
+          "field": "booking_url",
+          "value": "https://yubt.net/koe-4",
+          "quote": "WEB予約",
+          "source_url": "https://yubt.net/news/21710.html",
+          "channel": "website",
+          "source_date": "",
+          "checked_at": "2026-12-12T12:10:27+09:00",
+          "last_seen": "2026-12-12T12:10:27+09:00"
+        },
+        {
+          "field": "booking_url",
+          "value": "https://yubt.net/koe-4",
+          "quote": "予約",
+          "source_url": "https://yubt.net/news/21811.html",
+          "channel": "website",
+          "source_date": "",
+          "checked_at": "2026-12-12T12:10:27+09:00",
+          "last_seen": "2026-12-12T12:10:27+09:00"
+        },
+        {
+          "field": "booking_url",
+          "value": "https://yubt.net/koe-4",
+          "quote": "WEB予約",
+          "source_url": "https://yubt.net/news/21811.html",
+          "channel": "website",
+          "source_date": "",
+          "checked_at": "2026-12-12T12:10:27+09:00",
+          "last_seen": "2026-12-12T12:10:27+09:00"
+        },
+        {
+          "field": "booking_url",
+          "value": "https://yubt.net/koe-4",
+          "quote": "予約",
+          "source_url": "https://yubt.net/news/23610.html",
+          "channel": "website",
+          "source_date": "",
+          "checked_at": "2026-12-12T12:10:27+09:00",
+          "last_seen": "2026-12-12T12:10:27+09:00"
+        },
+        {
+          "field": "booking_url",
+          "value": "https://yubt.net/koe-4",
+          "quote": "WEB予約",
+          "source_url": "https://yubt.net/news/23610.html",
+          "channel": "website",
+          "source_date": "",
+          "checked_at": "2026-12-12T12:10:27+09:00",
+          "last_seen": "2026-12-12T12:10:27+09:00"
+        },
+        {
+          "field": "booking_url",
+          "value": "https://yubt.net/koe-4",
+          "quote": "予約",
+          "source_url": "https://yubt.net/news/25160.html",
+          "channel": "website",
+          "source_date": "",
+          "checked_at": "2026-12-12T12:10:27+09:00",
+          "last_seen": "2026-12-12T12:10:27+09:00"
+        },
+        {
+          "field": "booking_url",
+          "value": "https://yubt.net/koe-4",
+          "quote": "WEB予約",
+          "source_url": "https://yubt.net/news/25160.html",
+          "channel": "website",
+          "source_date": "",
+          "checked_at": "2026-12-12T12:10:27+09:00",
+          "last_seen": "2026-12-12T12:10:27+09:00"
+        },
+        {
+          "field": "booking_url",
+          "value": "https://yubt.net/koe-4",
+          "quote": "予約",
+          "source_url": "https://yubt.net/news/26348.html",
+          "channel": "website",
+          "source_date": "",
+          "checked_at": "2026-12-12T12:10:27+09:00",
+          "last_seen": "2026-12-12T12:10:27+09:00"
+        },
+        {
+          "field": "booking_url",
+          "value": "https://yubt.net/koe-4",
+          "quote": "WEB予約",
+          "source_url": "https://yubt.net/news/26348.html",
+          "channel": "website",
+          "source_date": "",
+          "checked_at": "2026-12-12T12:10:27+09:00",
+          "last_seen": "2026-12-12T12:10:27+09:00"
+        },
+        {
+          "field": "booking_url",
+          "value": "https://yubt.net/koe-4",
+          "quote": "予約",
+          "source_url": "https://yubt.net/news/3025.html",
+          "channel": "website",
+          "source_date": "",
+          "checked_at": "2026-12-12T12:10:27+09:00",
+          "last_seen": "2026-12-12T12:10:27+09:00"
+        },
+        {
+          "field": "booking_url",
+          "value": "https://yubt.net/koe-4",
+          "quote": "WEB予約",
+          "source_url": "https://yubt.net/news/3025.html",
+          "channel": "website",
+          "source_date": "",
+          "checked_at": "2026-12-12T12:10:27+09:00",
+          "last_seen": "2026-12-12T12:10:27+09:00"
+        },
+        {
+          "field": "booking_url",
+          "value": "https://yubt.net/koe-4",
+          "quote": "予約",
+          "source_url": "https://yubt.net/news/9950.html",
+          "channel": "website",
+          "source_date": "",
+          "checked_at": "2026-12-12T12:10:27+09:00",
+          "last_seen": "2026-12-12T12:10:27+09:00"
+        },
+        {
+          "field": "booking_url",
+          "value": "https://yubt.net/koe-4",
+          "quote": "WEB予約",
+          "source_url": "https://yubt.net/news/9950.html",
+          "channel": "website",
+          "source_date": "",
+          "checked_at": "2026-12-12T12:10:27+09:00",
+          "last_seen": "2026-12-12T12:10:27+09:00"
         }
       ],
       "legacy_conditions": {
@@ -92313,7 +92334,7 @@
               "channel": "website",
               "source_date": "",
               "checked_at": "2026-12-10T16:08:09+09:00",
-              "last_seen": "2026-12-12T09:58:23+09:00"
+              "last_seen": "2026-12-12T12:10:27+09:00"
             },
             {
               "field": "booking_url",
@@ -92323,7 +92344,7 @@
               "channel": "website",
               "source_date": "",
               "checked_at": "2026-12-10T16:08:09+09:00",
-              "last_seen": "2026-12-12T09:58:23+09:00"
+              "last_seen": "2026-12-12T12:10:27+09:00"
             },
             {
               "field": "booking_url",
@@ -92333,7 +92354,7 @@
               "channel": "website",
               "source_date": "",
               "checked_at": "2026-12-10T16:08:09+09:00",
-              "last_seen": "2026-12-12T09:58:23+09:00"
+              "last_seen": "2026-12-12T12:10:27+09:00"
             },
             {
               "field": "booking_url",
@@ -92343,7 +92364,7 @@
               "channel": "website",
               "source_date": "",
               "checked_at": "2026-12-10T16:08:09+09:00",
-              "last_seen": "2026-12-12T09:58:23+09:00"
+              "last_seen": "2026-12-12T12:10:27+09:00"
             },
             {
               "field": "booking_url",
@@ -92353,7 +92374,7 @@
               "channel": "website",
               "source_date": "",
               "checked_at": "2026-12-10T16:08:09+09:00",
-              "last_seen": "2026-12-12T09:58:23+09:00"
+              "last_seen": "2026-12-12T12:10:27+09:00"
             },
             {
               "field": "booking_url",
@@ -92363,7 +92384,7 @@
               "channel": "website",
               "source_date": "",
               "checked_at": "2026-12-10T16:08:09+09:00",
-              "last_seen": "2026-12-12T09:58:23+09:00"
+              "last_seen": "2026-12-12T12:10:27+09:00"
             },
             {
               "field": "booking_url",
@@ -92373,7 +92394,7 @@
               "channel": "website",
               "source_date": "",
               "checked_at": "2026-12-11T00:12:50+09:00",
-              "last_seen": "2026-12-12T09:58:23+09:00"
+              "last_seen": "2026-12-12T12:10:27+09:00"
             },
             {
               "field": "booking_url",
@@ -92383,7 +92404,7 @@
               "channel": "website",
               "source_date": "",
               "checked_at": "2026-12-11T00:12:50+09:00",
-              "last_seen": "2026-12-12T09:58:23+09:00"
+              "last_seen": "2026-12-12T12:10:27+09:00"
             },
             {
               "field": "booking_url",
@@ -92393,7 +92414,7 @@
               "channel": "website",
               "source_date": "",
               "checked_at": "2026-12-11T00:12:50+09:00",
-              "last_seen": "2026-12-12T09:58:23+09:00"
+              "last_seen": "2026-12-12T12:10:27+09:00"
             },
             {
               "field": "booking_url",
@@ -92403,7 +92424,7 @@
               "channel": "website",
               "source_date": "",
               "checked_at": "2026-12-11T00:12:50+09:00",
-              "last_seen": "2026-12-12T09:58:23+09:00"
+              "last_seen": "2026-12-12T12:10:27+09:00"
             },
             {
               "field": "booking_url",
@@ -92413,7 +92434,7 @@
               "channel": "website",
               "source_date": "",
               "checked_at": "2026-12-11T00:12:50+09:00",
-              "last_seen": "2026-12-12T09:58:23+09:00"
+              "last_seen": "2026-12-12T12:10:27+09:00"
             },
             {
               "field": "booking_url",
@@ -92423,7 +92444,7 @@
               "channel": "website",
               "source_date": "",
               "checked_at": "2026-12-11T00:12:50+09:00",
-              "last_seen": "2026-12-12T09:58:23+09:00"
+              "last_seen": "2026-12-12T12:10:27+09:00"
             },
             {
               "field": "booking_url",
@@ -92433,7 +92454,7 @@
               "channel": "website",
               "source_date": "",
               "checked_at": "2026-12-12T00:12:11+09:00",
-              "last_seen": "2026-12-12T09:58:23+09:00"
+              "last_seen": "2026-12-12T12:10:27+09:00"
             },
             {
               "field": "booking_url",
@@ -92443,7 +92464,7 @@
               "channel": "website",
               "source_date": "",
               "checked_at": "2026-12-12T00:12:11+09:00",
-              "last_seen": "2026-12-12T09:58:23+09:00"
+              "last_seen": "2026-12-12T12:10:27+09:00"
             },
             {
               "field": "booking_url",
@@ -92453,7 +92474,7 @@
               "channel": "website",
               "source_date": "",
               "checked_at": "2026-12-12T00:12:11+09:00",
-              "last_seen": "2026-12-12T09:58:23+09:00"
+              "last_seen": "2026-12-12T12:10:27+09:00"
             },
             {
               "field": "booking_url",
@@ -92463,7 +92484,7 @@
               "channel": "website",
               "source_date": "",
               "checked_at": "2026-12-12T00:12:11+09:00",
-              "last_seen": "2026-12-12T09:58:23+09:00"
+              "last_seen": "2026-12-12T12:10:27+09:00"
             },
             {
               "field": "booking_url",
@@ -92473,7 +92494,7 @@
               "channel": "website",
               "source_date": "",
               "checked_at": "2026-12-12T00:12:11+09:00",
-              "last_seen": "2026-12-12T09:58:23+09:00"
+              "last_seen": "2026-12-12T12:10:27+09:00"
             },
             {
               "field": "booking_url",
@@ -92483,7 +92504,7 @@
               "channel": "website",
               "source_date": "",
               "checked_at": "2026-12-12T00:12:11+09:00",
-              "last_seen": "2026-12-12T09:58:23+09:00"
+              "last_seen": "2026-12-12T12:10:27+09:00"
             },
             {
               "field": "booking_url",
@@ -92493,7 +92514,7 @@
               "channel": "website",
               "source_date": "",
               "checked_at": "2026-12-12T00:12:11+09:00",
-              "last_seen": "2026-12-12T09:58:23+09:00"
+              "last_seen": "2026-12-12T12:10:27+09:00"
             },
             {
               "field": "booking_url",
@@ -92503,7 +92524,7 @@
               "channel": "website",
               "source_date": "",
               "checked_at": "2026-12-12T00:12:11+09:00",
-              "last_seen": "2026-12-12T09:58:23+09:00"
+              "last_seen": "2026-12-12T12:10:27+09:00"
             },
             {
               "field": "booking_url",
@@ -92513,7 +92534,7 @@
               "channel": "website",
               "source_date": "",
               "checked_at": "2026-12-12T00:12:11+09:00",
-              "last_seen": "2026-12-12T09:58:23+09:00"
+              "last_seen": "2026-12-12T12:10:27+09:00"
             },
             {
               "field": "booking_url",
@@ -92523,7 +92544,7 @@
               "channel": "website",
               "source_date": "",
               "checked_at": "2026-12-12T00:12:11+09:00",
-              "last_seen": "2026-12-12T09:58:23+09:00"
+              "last_seen": "2026-12-12T12:10:27+09:00"
             },
             {
               "field": "booking_url",
@@ -92533,7 +92554,7 @@
               "channel": "website",
               "source_date": "",
               "checked_at": "2026-12-12T00:12:11+09:00",
-              "last_seen": "2026-12-12T09:58:23+09:00"
+              "last_seen": "2026-12-12T12:10:27+09:00"
             },
             {
               "field": "booking_url",
@@ -92543,7 +92564,7 @@
               "channel": "website",
               "source_date": "",
               "checked_at": "2026-12-12T00:12:11+09:00",
-              "last_seen": "2026-12-12T09:58:23+09:00"
+              "last_seen": "2026-12-12T12:10:27+09:00"
             },
             {
               "field": "booking_url",
@@ -92573,7 +92594,7 @@
               "channel": "website",
               "source_date": "",
               "checked_at": "2026-12-12T00:12:11+09:00",
-              "last_seen": "2026-12-12T00:12:11+09:00"
+              "last_seen": "2026-12-12T12:10:27+09:00"
             },
             {
               "field": "booking_url",
@@ -92583,7 +92604,7 @@
               "channel": "website",
               "source_date": "",
               "checked_at": "2026-12-12T00:12:11+09:00",
-              "last_seen": "2026-12-12T00:12:11+09:00"
+              "last_seen": "2026-12-12T12:10:27+09:00"
             },
             {
               "field": "booking_url",
@@ -92593,7 +92614,7 @@
               "channel": "website",
               "source_date": "",
               "checked_at": "2026-12-12T00:12:11+09:00",
-              "last_seen": "2026-12-12T09:58:23+09:00"
+              "last_seen": "2026-12-12T12:10:27+09:00"
             },
             {
               "field": "booking_url",
@@ -92603,7 +92624,7 @@
               "channel": "website",
               "source_date": "",
               "checked_at": "2026-12-12T00:12:11+09:00",
-              "last_seen": "2026-12-12T09:58:23+09:00"
+              "last_seen": "2026-12-12T12:10:27+09:00"
             },
             {
               "field": "booking_url",
@@ -92613,7 +92634,7 @@
               "channel": "website",
               "source_date": "",
               "checked_at": "2026-12-12T00:12:11+09:00",
-              "last_seen": "2026-12-12T09:58:23+09:00"
+              "last_seen": "2026-12-12T12:10:27+09:00"
             },
             {
               "field": "booking_url",
@@ -92623,7 +92644,7 @@
               "channel": "website",
               "source_date": "",
               "checked_at": "2026-12-12T00:12:11+09:00",
-              "last_seen": "2026-12-12T09:58:23+09:00"
+              "last_seen": "2026-12-12T12:10:27+09:00"
             },
             {
               "field": "booking_url",
@@ -92753,7 +92774,7 @@
               "channel": "website",
               "source_date": "",
               "checked_at": "2026-12-12T00:12:11+09:00",
-              "last_seen": "2026-12-12T09:58:23+09:00"
+              "last_seen": "2026-12-12T12:10:27+09:00"
             },
             {
               "field": "booking_url",
@@ -92763,7 +92784,7 @@
               "channel": "website",
               "source_date": "",
               "checked_at": "2026-12-12T00:12:11+09:00",
-              "last_seen": "2026-12-12T09:58:23+09:00"
+              "last_seen": "2026-12-12T12:10:27+09:00"
             },
             {
               "field": "booking_url",
@@ -92793,7 +92814,7 @@
               "channel": "website",
               "source_date": "",
               "checked_at": "2026-12-12T00:12:11+09:00",
-              "last_seen": "2026-12-12T09:58:23+09:00"
+              "last_seen": "2026-12-12T12:10:27+09:00"
             },
             {
               "field": "booking_url",
@@ -92803,7 +92824,7 @@
               "channel": "website",
               "source_date": "",
               "checked_at": "2026-12-12T00:12:11+09:00",
-              "last_seen": "2026-12-12T09:58:23+09:00"
+              "last_seen": "2026-12-12T12:10:27+09:00"
             },
             {
               "field": "booking_url",
@@ -92873,7 +92894,7 @@
               "channel": "website",
               "source_date": "",
               "checked_at": "2026-12-12T00:12:11+09:00",
-              "last_seen": "2026-12-12T00:12:11+09:00"
+              "last_seen": "2026-12-12T12:10:27+09:00"
             },
             {
               "field": "booking_url",
@@ -92883,7 +92904,7 @@
               "channel": "website",
               "source_date": "",
               "checked_at": "2026-12-12T00:12:11+09:00",
-              "last_seen": "2026-12-12T00:12:11+09:00"
+              "last_seen": "2026-12-12T12:10:27+09:00"
             },
             {
               "field": "booking_url",
@@ -92893,7 +92914,7 @@
               "channel": "website",
               "source_date": "",
               "checked_at": "2026-12-12T00:12:11+09:00",
-              "last_seen": "2026-12-12T00:12:11+09:00"
+              "last_seen": "2026-12-12T12:10:27+09:00"
             },
             {
               "field": "booking_url",
@@ -92903,7 +92924,7 @@
               "channel": "website",
               "source_date": "",
               "checked_at": "2026-12-12T00:12:11+09:00",
-              "last_seen": "2026-12-12T00:12:11+09:00"
+              "last_seen": "2026-12-12T12:10:27+09:00"
             },
             {
               "field": "booking_url",
@@ -92933,7 +92954,7 @@
               "channel": "website",
               "source_date": "",
               "checked_at": "2026-12-12T00:12:11+09:00",
-              "last_seen": "2026-12-12T09:58:23+09:00"
+              "last_seen": "2026-12-12T12:10:27+09:00"
             },
             {
               "field": "booking_url",
@@ -92943,7 +92964,7 @@
               "channel": "website",
               "source_date": "",
               "checked_at": "2026-12-12T00:12:11+09:00",
-              "last_seen": "2026-12-12T09:58:23+09:00"
+              "last_seen": "2026-12-12T12:10:27+09:00"
             },
             {
               "field": "booking_url",
@@ -92993,7 +93014,7 @@
               "channel": "website",
               "source_date": "",
               "checked_at": "2026-12-12T00:12:11+09:00",
-              "last_seen": "2026-12-12T09:58:23+09:00"
+              "last_seen": "2026-12-12T12:10:27+09:00"
             },
             {
               "field": "booking_url",
@@ -93003,7 +93024,7 @@
               "channel": "website",
               "source_date": "",
               "checked_at": "2026-12-12T00:12:11+09:00",
-              "last_seen": "2026-12-12T09:58:23+09:00"
+              "last_seen": "2026-12-12T12:10:27+09:00"
             },
             {
               "field": "booking_url",
@@ -93013,7 +93034,7 @@
               "channel": "website",
               "source_date": "",
               "checked_at": "2026-12-12T00:12:11+09:00",
-              "last_seen": "2026-12-12T09:58:23+09:00"
+              "last_seen": "2026-12-12T12:10:27+09:00"
             },
             {
               "field": "booking_url",
@@ -93023,7 +93044,7 @@
               "channel": "website",
               "source_date": "",
               "checked_at": "2026-12-12T00:12:11+09:00",
-              "last_seen": "2026-12-12T09:58:23+09:00"
+              "last_seen": "2026-12-12T12:10:27+09:00"
             },
             {
               "field": "booking_url",
@@ -93053,7 +93074,7 @@
               "channel": "website",
               "source_date": "",
               "checked_at": "2026-12-12T00:12:11+09:00",
-              "last_seen": "2026-12-12T00:12:11+09:00"
+              "last_seen": "2026-12-12T12:10:27+09:00"
             },
             {
               "field": "booking_url",
@@ -93063,7 +93084,7 @@
               "channel": "website",
               "source_date": "",
               "checked_at": "2026-12-12T00:12:11+09:00",
-              "last_seen": "2026-12-12T00:12:11+09:00"
+              "last_seen": "2026-12-12T12:10:27+09:00"
             },
             {
               "field": "booking_url",
@@ -93073,7 +93094,7 @@
               "channel": "website",
               "source_date": "",
               "checked_at": "2026-12-12T00:12:11+09:00",
-              "last_seen": "2026-12-12T00:12:11+09:00"
+              "last_seen": "2026-12-12T12:10:27+09:00"
             },
             {
               "field": "booking_url",
@@ -93083,7 +93104,7 @@
               "channel": "website",
               "source_date": "",
               "checked_at": "2026-12-12T00:12:11+09:00",
-              "last_seen": "2026-12-12T00:12:11+09:00"
+              "last_seen": "2026-12-12T12:10:27+09:00"
             },
             {
               "field": "booking_url",
@@ -93093,7 +93114,7 @@
               "channel": "website",
               "source_date": "",
               "checked_at": "2026-12-12T09:58:23+09:00",
-              "last_seen": "2026-12-12T09:58:23+09:00"
+              "last_seen": "2026-12-12T12:10:27+09:00"
             },
             {
               "field": "booking_url",
@@ -93103,7 +93124,7 @@
               "channel": "website",
               "source_date": "",
               "checked_at": "2026-12-12T09:58:23+09:00",
-              "last_seen": "2026-12-12T09:58:23+09:00"
+              "last_seen": "2026-12-12T12:10:27+09:00"
             },
             {
               "field": "booking_url",
@@ -93113,7 +93134,7 @@
               "channel": "website",
               "source_date": "",
               "checked_at": "2026-12-12T09:58:23+09:00",
-              "last_seen": "2026-12-12T09:58:23+09:00"
+              "last_seen": "2026-12-12T12:10:27+09:00"
             },
             {
               "field": "booking_url",
@@ -93123,7 +93144,7 @@
               "channel": "website",
               "source_date": "",
               "checked_at": "2026-12-12T09:58:23+09:00",
-              "last_seen": "2026-12-12T09:58:23+09:00"
+              "last_seen": "2026-12-12T12:10:27+09:00"
             },
             {
               "field": "booking_url",
@@ -93173,7 +93194,7 @@
               "channel": "website",
               "source_date": "",
               "checked_at": "2026-12-12T09:58:23+09:00",
-              "last_seen": "2026-12-12T09:58:23+09:00"
+              "last_seen": "2026-12-12T12:10:27+09:00"
             },
             {
               "field": "booking_url",
@@ -93183,7 +93204,7 @@
               "channel": "website",
               "source_date": "",
               "checked_at": "2026-12-12T09:58:23+09:00",
-              "last_seen": "2026-12-12T09:58:23+09:00"
+              "last_seen": "2026-12-12T12:10:27+09:00"
             },
             {
               "field": "booking_url",
@@ -93213,7 +93234,7 @@
               "channel": "website",
               "source_date": "",
               "checked_at": "2026-12-12T09:58:23+09:00",
-              "last_seen": "2026-12-12T09:58:23+09:00"
+              "last_seen": "2026-12-12T12:10:27+09:00"
             },
             {
               "field": "booking_url",
@@ -93223,7 +93244,7 @@
               "channel": "website",
               "source_date": "",
               "checked_at": "2026-12-12T09:58:23+09:00",
-              "last_seen": "2026-12-12T09:58:23+09:00"
+              "last_seen": "2026-12-12T12:10:27+09:00"
             },
             {
               "field": "booking_url",
@@ -93233,7 +93254,7 @@
               "channel": "website",
               "source_date": "",
               "checked_at": "2026-12-12T09:58:23+09:00",
-              "last_seen": "2026-12-12T09:58:23+09:00"
+              "last_seen": "2026-12-12T12:10:27+09:00"
             },
             {
               "field": "booking_url",
@@ -93243,7 +93264,7 @@
               "channel": "website",
               "source_date": "",
               "checked_at": "2026-12-12T09:58:23+09:00",
-              "last_seen": "2026-12-12T09:58:23+09:00"
+              "last_seen": "2026-12-12T12:10:27+09:00"
             },
             {
               "field": "booking_url",
@@ -93273,7 +93294,7 @@
               "channel": "website",
               "source_date": "",
               "checked_at": "2026-12-12T09:58:23+09:00",
-              "last_seen": "2026-12-12T09:58:23+09:00"
+              "last_seen": "2026-12-12T12:10:27+09:00"
             },
             {
               "field": "booking_url",
@@ -93283,7 +93304,7 @@
               "channel": "website",
               "source_date": "",
               "checked_at": "2026-12-12T09:58:23+09:00",
-              "last_seen": "2026-12-12T09:58:23+09:00"
+              "last_seen": "2026-12-12T12:10:27+09:00"
             },
             {
               "field": "booking_url",
@@ -93293,7 +93314,7 @@
               "channel": "website",
               "source_date": "",
               "checked_at": "2026-12-12T09:58:23+09:00",
-              "last_seen": "2026-12-12T09:58:23+09:00"
+              "last_seen": "2026-12-12T12:10:27+09:00"
             },
             {
               "field": "booking_url",
@@ -93303,7 +93324,147 @@
               "channel": "website",
               "source_date": "",
               "checked_at": "2026-12-12T09:58:23+09:00",
-              "last_seen": "2026-12-12T09:58:23+09:00"
+              "last_seen": "2026-12-12T12:10:27+09:00"
+            },
+            {
+              "field": "booking_url",
+              "value": "https://yubt.net/koe-4",
+              "quote": "予約",
+              "source_url": "https://yubt.net/news/21710.html",
+              "channel": "website",
+              "source_date": "",
+              "checked_at": "2026-12-12T12:10:27+09:00",
+              "last_seen": "2026-12-12T12:10:27+09:00"
+            },
+            {
+              "field": "booking_url",
+              "value": "https://yubt.net/koe-4",
+              "quote": "WEB予約",
+              "source_url": "https://yubt.net/news/21710.html",
+              "channel": "website",
+              "source_date": "",
+              "checked_at": "2026-12-12T12:10:27+09:00",
+              "last_seen": "2026-12-12T12:10:27+09:00"
+            },
+            {
+              "field": "booking_url",
+              "value": "https://yubt.net/koe-4",
+              "quote": "予約",
+              "source_url": "https://yubt.net/news/21811.html",
+              "channel": "website",
+              "source_date": "",
+              "checked_at": "2026-12-12T12:10:27+09:00",
+              "last_seen": "2026-12-12T12:10:27+09:00"
+            },
+            {
+              "field": "booking_url",
+              "value": "https://yubt.net/koe-4",
+              "quote": "WEB予約",
+              "source_url": "https://yubt.net/news/21811.html",
+              "channel": "website",
+              "source_date": "",
+              "checked_at": "2026-12-12T12:10:27+09:00",
+              "last_seen": "2026-12-12T12:10:27+09:00"
+            },
+            {
+              "field": "booking_url",
+              "value": "https://yubt.net/koe-4",
+              "quote": "予約",
+              "source_url": "https://yubt.net/news/23610.html",
+              "channel": "website",
+              "source_date": "",
+              "checked_at": "2026-12-12T12:10:27+09:00",
+              "last_seen": "2026-12-12T12:10:27+09:00"
+            },
+            {
+              "field": "booking_url",
+              "value": "https://yubt.net/koe-4",
+              "quote": "WEB予約",
+              "source_url": "https://yubt.net/news/23610.html",
+              "channel": "website",
+              "source_date": "",
+              "checked_at": "2026-12-12T12:10:27+09:00",
+              "last_seen": "2026-12-12T12:10:27+09:00"
+            },
+            {
+              "field": "booking_url",
+              "value": "https://yubt.net/koe-4",
+              "quote": "予約",
+              "source_url": "https://yubt.net/news/25160.html",
+              "channel": "website",
+              "source_date": "",
+              "checked_at": "2026-12-12T12:10:27+09:00",
+              "last_seen": "2026-12-12T12:10:27+09:00"
+            },
+            {
+              "field": "booking_url",
+              "value": "https://yubt.net/koe-4",
+              "quote": "WEB予約",
+              "source_url": "https://yubt.net/news/25160.html",
+              "channel": "website",
+              "source_date": "",
+              "checked_at": "2026-12-12T12:10:27+09:00",
+              "last_seen": "2026-12-12T12:10:27+09:00"
+            },
+            {
+              "field": "booking_url",
+              "value": "https://yubt.net/koe-4",
+              "quote": "予約",
+              "source_url": "https://yubt.net/news/26348.html",
+              "channel": "website",
+              "source_date": "",
+              "checked_at": "2026-12-12T12:10:27+09:00",
+              "last_seen": "2026-12-12T12:10:27+09:00"
+            },
+            {
+              "field": "booking_url",
+              "value": "https://yubt.net/koe-4",
+              "quote": "WEB予約",
+              "source_url": "https://yubt.net/news/26348.html",
+              "channel": "website",
+              "source_date": "",
+              "checked_at": "2026-12-12T12:10:27+09:00",
+              "last_seen": "2026-12-12T12:10:27+09:00"
+            },
+            {
+              "field": "booking_url",
+              "value": "https://yubt.net/koe-4",
+              "quote": "予約",
+              "source_url": "https://yubt.net/news/3025.html",
+              "channel": "website",
+              "source_date": "",
+              "checked_at": "2026-12-12T12:10:27+09:00",
+              "last_seen": "2026-12-12T12:10:27+09:00"
+            },
+            {
+              "field": "booking_url",
+              "value": "https://yubt.net/koe-4",
+              "quote": "WEB予約",
+              "source_url": "https://yubt.net/news/3025.html",
+              "channel": "website",
+              "source_date": "",
+              "checked_at": "2026-12-12T12:10:27+09:00",
+              "last_seen": "2026-12-12T12:10:27+09:00"
+            },
+            {
+              "field": "booking_url",
+              "value": "https://yubt.net/koe-4",
+              "quote": "予約",
+              "source_url": "https://yubt.net/news/9950.html",
+              "channel": "website",
+              "source_date": "",
+              "checked_at": "2026-12-12T12:10:27+09:00",
+              "last_seen": "2026-12-12T12:10:27+09:00"
+            },
+            {
+              "field": "booking_url",
+              "value": "https://yubt.net/koe-4",
+              "quote": "WEB予約",
+              "source_url": "https://yubt.net/news/9950.html",
+              "channel": "website",
+              "source_date": "",
+              "checked_at": "2026-12-12T12:10:27+09:00",
+              "last_seen": "2026-12-12T12:10:27+09:00"
             }
           ],
           "conflict": false,
@@ -93314,10 +93475,10 @@
       "price_source_kind": "official_website",
       "price_source_verified_url": "https://yubt.net/ueno",
       "price_review_code": "table_format_unconfirmed",
-      "price_review_reason": "약명·용량·금액 단서는 있으나 가격/판매 단위 연결 미확인",
+      "price_review_reason": "약명·용량·금액 분산 표기",
       "website_collection": {
         "url": "https://yubt.net/ueno",
-        "checked_at": "2026-12-12T09:58:23+09:00",
+        "checked_at": "2026-12-12T12:10:27+09:00",
         "status": "checked",
         "extra_navigation_checked": 36,
         "page_errors": [
@@ -93396,31 +93557,7 @@
             "conflicts": []
           },
           {
-            "url": "https://yubt.net/news/2557.html",
-            "reason": "price_not_found",
-            "doses": [],
-            "conflicts": []
-          },
-          {
             "url": "https://yubt.net/news/3335.html",
-            "reason": "price_not_found",
-            "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://yubt.net/news/5056.html",
-            "reason": "price_not_found",
-            "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://yubt.net/news/5987.html",
-            "reason": "price_not_found",
-            "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://yubt.net/news/13859.html",
             "reason": "price_not_found",
             "doses": [],
             "conflicts": []
@@ -93432,49 +93569,73 @@
             "conflicts": []
           },
           {
-            "url": "https://yubt.net/news/21264.html",
+            "url": "https://yubt.net/news/19024.html",
             "reason": "price_not_found",
             "doses": [],
             "conflicts": []
           },
           {
-            "url": "https://yubt.net/news/21554.html",
+            "url": "https://yubt.net/news/21558.html",
             "reason": "price_not_found",
             "doses": [],
             "conflicts": []
           },
           {
-            "url": "https://yubt.net/news/21555.html",
+            "url": "https://yubt.net/news/21562.html",
             "reason": "price_not_found",
             "doses": [],
             "conflicts": []
           },
           {
-            "url": "https://yubt.net/news/21560.html",
+            "url": "https://yubt.net/news/21704.html",
             "reason": "price_not_found",
             "doses": [],
             "conflicts": []
           },
           {
-            "url": "https://yubt.net/news/21703.html",
+            "url": "https://yubt.net/news/21710.html",
             "reason": "price_not_found",
             "doses": [],
             "conflicts": []
           },
           {
-            "url": "https://yubt.net/news/22890.html",
+            "url": "https://yubt.net/news/21811.html",
             "reason": "price_not_found",
             "doses": [],
             "conflicts": []
           },
           {
-            "url": "https://yubt.net/news/24757.html",
+            "url": "https://yubt.net/news/23610.html",
             "reason": "price_not_found",
             "doses": [],
             "conflicts": []
           },
           {
-            "url": "https://yubt.net/news/3126.html",
+            "url": "https://yubt.net/news/25160.html",
+            "reason": "price_not_found",
+            "doses": [],
+            "conflicts": []
+          },
+          {
+            "url": "https://yubt.net/news/26348.html",
+            "reason": "price_not_found",
+            "doses": [],
+            "conflicts": []
+          },
+          {
+            "url": "https://yubt.net/news/2557.html",
+            "reason": "price_not_found",
+            "doses": [],
+            "conflicts": []
+          },
+          {
+            "url": "https://yubt.net/news/3025.html",
+            "reason": "price_not_found",
+            "doses": [],
+            "conflicts": []
+          },
+          {
+            "url": "https://yubt.net/news/5056.html",
             "reason": "price_not_found",
             "doses": [],
             "conflicts": []
@@ -93486,19 +93647,13 @@
             "conflicts": []
           },
           {
-            "url": "https://yubt.net/news/19024.html",
+            "url": "https://yubt.net/news/9950.html",
             "reason": "price_not_found",
             "doses": [],
             "conflicts": []
           },
           {
             "url": "https://yubt.net/news/19131.html",
-            "reason": "price_not_found",
-            "doses": [],
-            "conflicts": []
-          },
-          {
-            "url": "https://yubt.net/news/19151.html",
             "reason": "price_not_found",
             "doses": [],
             "conflicts": []
@@ -93516,31 +93671,31 @@
             "conflicts": []
           },
           {
-            "url": "https://yubt.net/news/21257.html",
+            "url": "https://yubt.net/news/21262.html",
             "reason": "price_not_found",
             "doses": [],
             "conflicts": []
           },
           {
-            "url": "https://yubt.net/news/21258.html",
+            "url": "https://yubt.net/news/21263.html",
             "reason": "price_not_found",
             "doses": [],
             "conflicts": []
           },
           {
-            "url": "https://yubt.net/news/21260.html",
+            "url": "https://yubt.net/news/21264.html",
             "reason": "price_not_found",
             "doses": [],
             "conflicts": []
           },
           {
-            "url": "https://yubt.net/news/21556.html",
+            "url": "https://yubt.net/news/21553.html",
             "reason": "price_not_found",
             "doses": [],
             "conflicts": []
           },
           {
-            "url": "https://yubt.net/news/21558.html",
+            "url": "https://yubt.net/news/21555.html",
             "reason": "price_not_found",
             "doses": [],
             "conflicts": []
@@ -93552,13 +93707,19 @@
             "conflicts": []
           },
           {
-            "url": "https://yubt.net/news/21562.html",
+            "url": "https://yubt.net/news/21560.html",
             "reason": "price_not_found",
             "doses": [],
             "conflicts": []
           },
           {
-            "url": "https://yubt.net/news/21701.html",
+            "url": "https://yubt.net/news/21702.html",
+            "reason": "price_not_found",
+            "doses": [],
+            "conflicts": []
+          },
+          {
+            "url": "https://yubt.net/news/21703.html",
             "reason": "price_not_found",
             "doses": [],
             "conflicts": []
@@ -93632,7 +93793,7 @@
         }
       ],
       "verified_source_host": "yubt.net",
-      "source_identity_checked_at": "2026-12-12T09:58:23+09:00",
+      "source_identity_checked_at": "2026-12-12T12:10:27+09:00",
       "official_identity_audit": {
         "registry": {
           "id": "1321310632505",
@@ -94296,14 +94457,14 @@
       "official_attempts": 5,
       "official_domain": "kugayama-medical.clinic",
       "official_price_audit_status": "checked",
-      "official_price_audited_at": "2026-12-12T09:58:23+09:00",
+      "official_price_audited_at": "2026-12-12T12:10:27+09:00",
       "price_integrity": "strict_v2",
       "price_evidence": {},
       "notice_channels": [
         "https://kugayama-medical.clinic/",
         "https://kugayama-medical.clinic/private.html"
       ],
-      "price_review_attempted_at": "2026-12-12T09:58:23+09:00",
+      "price_review_attempted_at": "2026-12-12T12:10:27+09:00",
       "last_checked_prices": {
         "2.5": 66000,
         "5": 92400,
@@ -94311,10 +94472,10 @@
       },
       "price_review_pending": true,
       "identity_verified": true,
-      "identity_checked_at": "2026-12-12T10:16:24+09:00",
+      "identity_checked_at": "2026-12-12T12:10:29+09:00",
       "partial_price_verification": false,
-      "notice_checked_at": "2026-12-12T09:58:23+09:00",
-      "website_attempted_at": "2026-12-12T09:58:23+09:00",
+      "notice_checked_at": "2026-12-12T12:10:27+09:00",
+      "website_attempted_at": "2026-12-12T12:10:27+09:00",
       "website_name_matched": true,
       "candidate_review_reason": "공식 기관 확인 완료; 가격 원문 및 판매 단위 별도 검증 대기",
       "condition_observations": [
@@ -94326,7 +94487,7 @@
           "channel": "website",
           "source_date": "",
           "checked_at": "2026-12-10T16:08:09+09:00",
-          "last_seen": "2026-12-12T09:58:23+09:00"
+          "last_seen": "2026-12-12T12:10:27+09:00"
         },
         {
           "field": "booking_url",
@@ -94336,7 +94497,7 @@
           "channel": "website",
           "source_date": "",
           "checked_at": "2026-12-10T16:08:09+09:00",
-          "last_seen": "2026-12-12T09:58:23+09:00"
+          "last_seen": "2026-12-12T12:10:27+09:00"
         },
         {
           "field": "booking_url",
@@ -94346,7 +94507,7 @@
           "channel": "website",
           "source_date": "",
           "checked_at": "2026-12-11T00:12:50+09:00",
-          "last_seen": "2026-12-12T09:58:23+09:00"
+          "last_seen": "2026-12-12T12:10:27+09:00"
         },
         {
           "field": "booking_url",
@@ -94356,7 +94517,7 @@
           "channel": "website",
           "source_date": "",
           "checked_at": "2026-12-11T00:12:50+09:00",
-          "last_seen": "2026-12-12T09:58:23+09:00"
+          "last_seen": "2026-12-12T12:10:27+09:00"
         }
       ],
       "legacy_conditions": {
@@ -94373,7 +94534,7 @@
               "channel": "website",
               "source_date": "",
               "checked_at": "2026-12-10T16:08:09+09:00",
-              "last_seen": "2026-12-12T09:58:23+09:00"
+              "last_seen": "2026-12-12T12:10:27+09:00"
             },
             {
               "field": "booking_url",
@@ -94383,7 +94544,7 @@
               "channel": "website",
               "source_date": "",
               "checked_at": "2026-12-10T16:08:09+09:00",
-              "last_seen": "2026-12-12T09:58:23+09:00"
+              "last_seen": "2026-12-12T12:10:27+09:00"
             },
             {
               "field": "booking_url",
@@ -94393,7 +94554,7 @@
               "channel": "website",
               "source_date": "",
               "checked_at": "2026-12-11T00:12:50+09:00",
-              "last_seen": "2026-12-12T09:58:23+09:00"
+              "last_seen": "2026-12-12T12:10:27+09:00"
             },
             {
               "field": "booking_url",
@@ -94403,7 +94564,7 @@
               "channel": "website",
               "source_date": "",
               "checked_at": "2026-12-11T00:12:50+09:00",
-              "last_seen": "2026-12-12T09:58:23+09:00"
+              "last_seen": "2026-12-12T12:10:27+09:00"
             }
           ],
           "conflict": false,
@@ -94414,7 +94575,7 @@
       "price_source_kind": "official_website",
       "price_source_verified_url": "https://kugayama-medical.clinic/private.html",
       "price_review_code": "table_format_unconfirmed",
-      "price_review_reason": "약명·용량·금액 단서는 있으나 가격/판매 단위 연결 미확인",
+      "price_review_reason": "판매 수량 누락 또는 복수 단위",
       "price_history": [
         {
           "observed_at": "2026-12-10T10:08:33+09:00",
@@ -94473,7 +94634,7 @@
       ],
       "website_collection": {
         "url": "https://kugayama-medical.clinic/private.html",
-        "checked_at": "2026-12-12T09:58:23+09:00",
+        "checked_at": "2026-12-12T12:10:27+09:00",
         "status": "checked",
         "extra_navigation_checked": 0,
         "page_errors": [],
@@ -94498,7 +94659,7 @@
         "price_review_code": "table_format_unconfirmed"
       },
       "verified_source_host": "kugayama-medical.clinic",
-      "source_identity_checked_at": "2026-12-12T09:58:23+09:00",
+      "source_identity_checked_at": "2026-12-12T12:10:27+09:00",
       "notices": []
     },
     {
@@ -134074,7 +134235,7 @@
       "official_price_audit_status": "checked",
       "price_integrity": "strict_v2",
       "price_evidence": {},
-      "official_price_audited_at": "2026-12-12T09:58:23+09:00",
+      "official_price_audited_at": "2026-12-12T12:10:27+09:00",
       "notice_channels": [
         "https://gutliverclinic.com/",
         "https://gutliverclinic.com/news/",
@@ -134085,8 +134246,8 @@
         "https://gutliverclinic.com/private-practice/",
         "https://gutliverclinic.com/treatment/"
       ],
-      "notice_checked_at": "2026-12-12T09:58:23+09:00",
-      "price_review_attempted_at": "2026-12-12T09:58:23+09:00",
+      "notice_checked_at": "2026-12-12T12:10:27+09:00",
+      "price_review_attempted_at": "2026-12-12T12:10:27+09:00",
       "price_review_pending": true,
       "partial_price_verification": false,
       "last_checked_prices": {
@@ -134094,9 +134255,9 @@
         "5": 99000,
         "7.5": 132000
       },
-      "website_attempted_at": "2026-12-12T09:58:23+09:00",
+      "website_attempted_at": "2026-12-12T12:10:27+09:00",
       "website_name_matched": true,
-      "identity_checked_at": "2026-12-12T10:06:05+09:00",
+      "identity_checked_at": "2026-12-12T12:10:28+09:00",
       "identity_verified": true,
       "candidate_review_reason": "공식 기관 확인 완료; 가격 원문 및 판매 단위 별도 검증 대기",
       "condition_observations": [
@@ -134108,7 +134269,7 @@
           "channel": "website",
           "source_date": "",
           "checked_at": "2026-12-10T16:08:09+09:00",
-          "last_seen": "2026-12-12T09:58:23+09:00"
+          "last_seen": "2026-12-12T12:10:27+09:00"
         },
         {
           "field": "booking_url",
@@ -134118,7 +134279,7 @@
           "channel": "website",
           "source_date": "",
           "checked_at": "2026-12-10T16:08:09+09:00",
-          "last_seen": "2026-12-12T09:58:23+09:00"
+          "last_seen": "2026-12-12T12:10:27+09:00"
         },
         {
           "field": "booking_url",
@@ -134128,7 +134289,7 @@
           "channel": "website",
           "source_date": "",
           "checked_at": "2026-12-11T00:12:50+09:00",
-          "last_seen": "2026-12-12T09:58:23+09:00"
+          "last_seen": "2026-12-12T12:10:27+09:00"
         },
         {
           "field": "booking_url",
@@ -134138,7 +134299,7 @@
           "channel": "website",
           "source_date": "",
           "checked_at": "2026-12-11T00:12:50+09:00",
-          "last_seen": "2026-12-12T09:58:23+09:00"
+          "last_seen": "2026-12-12T12:10:27+09:00"
         }
       ],
       "legacy_conditions": {
@@ -134155,7 +134316,7 @@
               "channel": "website",
               "source_date": "",
               "checked_at": "2026-12-10T16:08:09+09:00",
-              "last_seen": "2026-12-12T09:58:23+09:00"
+              "last_seen": "2026-12-12T12:10:27+09:00"
             },
             {
               "field": "booking_url",
@@ -134165,7 +134326,7 @@
               "channel": "website",
               "source_date": "",
               "checked_at": "2026-12-10T16:08:09+09:00",
-              "last_seen": "2026-12-12T09:58:23+09:00"
+              "last_seen": "2026-12-12T12:10:27+09:00"
             },
             {
               "field": "booking_url",
@@ -134175,7 +134336,7 @@
               "channel": "website",
               "source_date": "",
               "checked_at": "2026-12-11T00:12:50+09:00",
-              "last_seen": "2026-12-12T09:58:23+09:00"
+              "last_seen": "2026-12-12T12:10:27+09:00"
             },
             {
               "field": "booking_url",
@@ -134185,7 +134346,7 @@
               "channel": "website",
               "source_date": "",
               "checked_at": "2026-12-11T00:12:50+09:00",
-              "last_seen": "2026-12-12T09:58:23+09:00"
+              "last_seen": "2026-12-12T12:10:27+09:00"
             }
           ],
           "conflict": false,
@@ -134196,7 +134357,7 @@
       "price_source_kind": "official_website",
       "price_source_verified_url": "https://gutliverclinic.com/",
       "price_review_code": "table_format_unconfirmed",
-      "price_review_reason": "약명·용량·금액 단서는 있으나 가격/판매 단위 연결 미확인",
+      "price_review_reason": "약명·용량·금액 분산 표기",
       "price_history": [
         {
           "observed_at": "2026-12-10T10:08:33+09:00",
@@ -134258,7 +134419,7 @@
       ],
       "website_collection": {
         "url": "https://gutliverclinic.com/",
-        "checked_at": "2026-12-12T09:58:23+09:00",
+        "checked_at": "2026-12-12T12:10:27+09:00",
         "status": "checked",
         "extra_navigation_checked": 0,
         "page_errors": [],
@@ -134319,7 +134480,7 @@
         }
       ],
       "verified_source_host": "gutliverclinic.com",
-      "source_identity_checked_at": "2026-12-12T09:58:23+09:00"
+      "source_identity_checked_at": "2026-12-12T12:10:27+09:00"
     },
     {
       "id": "national-2dbf045de4beef",
@@ -447891,7 +448052,7 @@
       "official_checked_at": "2026-12-03T14:03:16+09:00",
       "official_attempts": 5,
       "official_price_audit_status": "checked",
-      "official_price_audited_at": "2026-12-12T09:58:23+09:00",
+      "official_price_audited_at": "2026-12-12T12:10:27+09:00",
       "price_integrity": "strict_v2",
       "price_evidence": {},
       "notice_channels": [
@@ -447907,7 +448068,7 @@
         "https://www.hiroodc.com/pricelist/",
         "https://www.hiroodc.com/shibou/"
       ],
-      "price_review_attempted_at": "2026-12-12T09:58:23+09:00",
+      "price_review_attempted_at": "2026-12-12T12:10:27+09:00",
       "last_checked_prices": {
         "2.5": 57420,
         "5": 69300
@@ -447916,8 +448077,8 @@
       "identity_verified": true,
       "identity_checked_at": "2026-12-11T11:22:52+09:00",
       "partial_price_verification": false,
-      "notice_checked_at": "2026-12-12T09:58:23+09:00",
-      "website_attempted_at": "2026-12-12T09:58:23+09:00",
+      "notice_checked_at": "2026-12-12T12:10:27+09:00",
+      "website_attempted_at": "2026-12-12T12:10:27+09:00",
       "website_name_matched": true,
       "candidate_review_reason": "공식 기관 확인 완료; 가격 원문 및 판매 단위 별도 검증 대기",
       "condition_observations": [
@@ -447929,7 +448090,7 @@
           "channel": "website",
           "source_date": "",
           "checked_at": "2026-12-10T16:08:09+09:00",
-          "last_seen": "2026-12-12T09:58:23+09:00"
+          "last_seen": "2026-12-12T12:10:27+09:00"
         },
         {
           "field": "booking_url",
@@ -447939,7 +448100,7 @@
           "channel": "website",
           "source_date": "",
           "checked_at": "2026-12-10T16:08:09+09:00",
-          "last_seen": "2026-12-12T09:58:23+09:00"
+          "last_seen": "2026-12-12T12:10:27+09:00"
         },
         {
           "field": "booking_url",
@@ -447949,7 +448110,7 @@
           "channel": "website",
           "source_date": "",
           "checked_at": "2026-12-11T00:12:50+09:00",
-          "last_seen": "2026-12-12T09:58:23+09:00"
+          "last_seen": "2026-12-12T12:10:27+09:00"
         },
         {
           "field": "booking_url",
@@ -447959,7 +448120,7 @@
           "channel": "website",
           "source_date": "",
           "checked_at": "2026-12-11T00:12:50+09:00",
-          "last_seen": "2026-12-12T09:58:23+09:00"
+          "last_seen": "2026-12-12T12:10:27+09:00"
         },
         {
           "field": "booking_url",
@@ -447969,7 +448130,7 @@
           "channel": "website",
           "source_date": "",
           "checked_at": "2026-12-11T00:12:50+09:00",
-          "last_seen": "2026-12-12T09:58:23+09:00"
+          "last_seen": "2026-12-12T12:10:27+09:00"
         },
         {
           "field": "booking_url",
@@ -447979,7 +448140,7 @@
           "channel": "website",
           "source_date": "",
           "checked_at": "2026-12-11T00:12:50+09:00",
-          "last_seen": "2026-12-12T09:58:23+09:00"
+          "last_seen": "2026-12-12T12:10:27+09:00"
         },
         {
           "field": "booking_url",
@@ -447989,7 +448150,7 @@
           "channel": "website",
           "source_date": "",
           "checked_at": "2026-12-11T00:12:50+09:00",
-          "last_seen": "2026-12-12T09:58:23+09:00"
+          "last_seen": "2026-12-12T12:10:27+09:00"
         },
         {
           "field": "booking_url",
@@ -447999,7 +448160,7 @@
           "channel": "website",
           "source_date": "",
           "checked_at": "2026-12-11T00:12:50+09:00",
-          "last_seen": "2026-12-12T09:58:23+09:00"
+          "last_seen": "2026-12-12T12:10:27+09:00"
         },
         {
           "field": "booking_url",
@@ -448009,7 +448170,7 @@
           "channel": "website",
           "source_date": "",
           "checked_at": "2026-12-11T00:12:50+09:00",
-          "last_seen": "2026-12-12T09:58:23+09:00"
+          "last_seen": "2026-12-12T12:10:27+09:00"
         },
         {
           "field": "booking_url",
@@ -448019,7 +448180,7 @@
           "channel": "website",
           "source_date": "",
           "checked_at": "2026-12-11T00:12:50+09:00",
-          "last_seen": "2026-12-12T09:58:23+09:00"
+          "last_seen": "2026-12-12T12:10:27+09:00"
         },
         {
           "field": "booking_url",
@@ -448029,7 +448190,7 @@
           "channel": "website",
           "source_date": "",
           "checked_at": "2026-12-12T00:12:11+09:00",
-          "last_seen": "2026-12-12T09:58:23+09:00"
+          "last_seen": "2026-12-12T12:10:27+09:00"
         },
         {
           "field": "booking_url",
@@ -448039,7 +448200,7 @@
           "channel": "website",
           "source_date": "",
           "checked_at": "2026-12-12T00:12:11+09:00",
-          "last_seen": "2026-12-12T09:58:23+09:00"
+          "last_seen": "2026-12-12T12:10:27+09:00"
         },
         {
           "field": "booking_url",
@@ -448049,7 +448210,7 @@
           "channel": "website",
           "source_date": "",
           "checked_at": "2026-12-12T00:12:11+09:00",
-          "last_seen": "2026-12-12T09:58:23+09:00"
+          "last_seen": "2026-12-12T12:10:27+09:00"
         },
         {
           "field": "booking_url",
@@ -448059,7 +448220,7 @@
           "channel": "website",
           "source_date": "",
           "checked_at": "2026-12-12T00:12:11+09:00",
-          "last_seen": "2026-12-12T09:58:23+09:00"
+          "last_seen": "2026-12-12T12:10:27+09:00"
         },
         {
           "field": "booking_url",
@@ -448069,7 +448230,7 @@
           "channel": "website",
           "source_date": "",
           "checked_at": "2026-12-12T00:12:11+09:00",
-          "last_seen": "2026-12-12T09:58:23+09:00"
+          "last_seen": "2026-12-12T12:10:27+09:00"
         },
         {
           "field": "booking_url",
@@ -448079,7 +448240,7 @@
           "channel": "website",
           "source_date": "",
           "checked_at": "2026-12-12T00:12:11+09:00",
-          "last_seen": "2026-12-12T09:58:23+09:00"
+          "last_seen": "2026-12-12T12:10:27+09:00"
         },
         {
           "field": "booking_url",
@@ -448089,7 +448250,7 @@
           "channel": "website",
           "source_date": "",
           "checked_at": "2026-12-12T00:12:11+09:00",
-          "last_seen": "2026-12-12T09:58:23+09:00"
+          "last_seen": "2026-12-12T12:10:27+09:00"
         },
         {
           "field": "booking_url",
@@ -448099,7 +448260,7 @@
           "channel": "website",
           "source_date": "",
           "checked_at": "2026-12-12T00:12:11+09:00",
-          "last_seen": "2026-12-12T09:58:23+09:00"
+          "last_seen": "2026-12-12T12:10:27+09:00"
         }
       ],
       "legacy_conditions": {
@@ -448116,7 +448277,7 @@
               "channel": "website",
               "source_date": "",
               "checked_at": "2026-12-10T16:08:09+09:00",
-              "last_seen": "2026-12-12T09:58:23+09:00"
+              "last_seen": "2026-12-12T12:10:27+09:00"
             },
             {
               "field": "booking_url",
@@ -448126,7 +448287,7 @@
               "channel": "website",
               "source_date": "",
               "checked_at": "2026-12-10T16:08:09+09:00",
-              "last_seen": "2026-12-12T09:58:23+09:00"
+              "last_seen": "2026-12-12T12:10:27+09:00"
             },
             {
               "field": "booking_url",
@@ -448136,7 +448297,7 @@
               "channel": "website",
               "source_date": "",
               "checked_at": "2026-12-11T00:12:50+09:00",
-              "last_seen": "2026-12-12T09:58:23+09:00"
+              "last_seen": "2026-12-12T12:10:27+09:00"
             },
             {
               "field": "booking_url",
@@ -448146,7 +448307,7 @@
               "channel": "website",
               "source_date": "",
               "checked_at": "2026-12-11T00:12:50+09:00",
-              "last_seen": "2026-12-12T09:58:23+09:00"
+              "last_seen": "2026-12-12T12:10:27+09:00"
             },
             {
               "field": "booking_url",
@@ -448156,7 +448317,7 @@
               "channel": "website",
               "source_date": "",
               "checked_at": "2026-12-11T00:12:50+09:00",
-              "last_seen": "2026-12-12T09:58:23+09:00"
+              "last_seen": "2026-12-12T12:10:27+09:00"
             },
             {
               "field": "booking_url",
@@ -448166,7 +448327,7 @@
               "channel": "website",
               "source_date": "",
               "checked_at": "2026-12-11T00:12:50+09:00",
-              "last_seen": "2026-12-12T09:58:23+09:00"
+              "last_seen": "2026-12-12T12:10:27+09:00"
             },
             {
               "field": "booking_url",
@@ -448176,7 +448337,7 @@
               "channel": "website",
               "source_date": "",
               "checked_at": "2026-12-11T00:12:50+09:00",
-              "last_seen": "2026-12-12T09:58:23+09:00"
+              "last_seen": "2026-12-12T12:10:27+09:00"
             },
             {
               "field": "booking_url",
@@ -448186,7 +448347,7 @@
               "channel": "website",
               "source_date": "",
               "checked_at": "2026-12-11T00:12:50+09:00",
-              "last_seen": "2026-12-12T09:58:23+09:00"
+              "last_seen": "2026-12-12T12:10:27+09:00"
             },
             {
               "field": "booking_url",
@@ -448196,7 +448357,7 @@
               "channel": "website",
               "source_date": "",
               "checked_at": "2026-12-11T00:12:50+09:00",
-              "last_seen": "2026-12-12T09:58:23+09:00"
+              "last_seen": "2026-12-12T12:10:27+09:00"
             },
             {
               "field": "booking_url",
@@ -448206,7 +448367,7 @@
               "channel": "website",
               "source_date": "",
               "checked_at": "2026-12-11T00:12:50+09:00",
-              "last_seen": "2026-12-12T09:58:23+09:00"
+              "last_seen": "2026-12-12T12:10:27+09:00"
             },
             {
               "field": "booking_url",
@@ -448216,7 +448377,7 @@
               "channel": "website",
               "source_date": "",
               "checked_at": "2026-12-12T00:12:11+09:00",
-              "last_seen": "2026-12-12T09:58:23+09:00"
+              "last_seen": "2026-12-12T12:10:27+09:00"
             },
             {
               "field": "booking_url",
@@ -448226,7 +448387,7 @@
               "channel": "website",
               "source_date": "",
               "checked_at": "2026-12-12T00:12:11+09:00",
-              "last_seen": "2026-12-12T09:58:23+09:00"
+              "last_seen": "2026-12-12T12:10:27+09:00"
             },
             {
               "field": "booking_url",
@@ -448236,7 +448397,7 @@
               "channel": "website",
               "source_date": "",
               "checked_at": "2026-12-12T00:12:11+09:00",
-              "last_seen": "2026-12-12T09:58:23+09:00"
+              "last_seen": "2026-12-12T12:10:27+09:00"
             },
             {
               "field": "booking_url",
@@ -448246,7 +448407,7 @@
               "channel": "website",
               "source_date": "",
               "checked_at": "2026-12-12T00:12:11+09:00",
-              "last_seen": "2026-12-12T09:58:23+09:00"
+              "last_seen": "2026-12-12T12:10:27+09:00"
             },
             {
               "field": "booking_url",
@@ -448256,7 +448417,7 @@
               "channel": "website",
               "source_date": "",
               "checked_at": "2026-12-12T00:12:11+09:00",
-              "last_seen": "2026-12-12T09:58:23+09:00"
+              "last_seen": "2026-12-12T12:10:27+09:00"
             },
             {
               "field": "booking_url",
@@ -448266,7 +448427,7 @@
               "channel": "website",
               "source_date": "",
               "checked_at": "2026-12-12T00:12:11+09:00",
-              "last_seen": "2026-12-12T09:58:23+09:00"
+              "last_seen": "2026-12-12T12:10:27+09:00"
             },
             {
               "field": "booking_url",
@@ -448276,7 +448437,7 @@
               "channel": "website",
               "source_date": "",
               "checked_at": "2026-12-12T00:12:11+09:00",
-              "last_seen": "2026-12-12T09:58:23+09:00"
+              "last_seen": "2026-12-12T12:10:27+09:00"
             },
             {
               "field": "booking_url",
@@ -448286,7 +448447,7 @@
               "channel": "website",
               "source_date": "",
               "checked_at": "2026-12-12T00:12:11+09:00",
-              "last_seen": "2026-12-12T09:58:23+09:00"
+              "last_seen": "2026-12-12T12:10:27+09:00"
             }
           ],
           "conflict": true
@@ -448296,7 +448457,7 @@
       "price_source_kind": "official_website",
       "price_source_verified_url": "https://www.hiroodc.com/",
       "price_review_code": "table_format_unconfirmed",
-      "price_review_reason": "약명·용량·금액 단서는 있으나 가격/판매 단위 연결 미확인",
+      "price_review_reason": "판매 수량 누락 또는 복수 단위",
       "price_history": [
         {
           "observed_at": "2026-12-10T10:08:33+09:00",
@@ -448343,7 +448504,7 @@
       ],
       "website_collection": {
         "url": "https://www.hiroodc.com/",
-        "checked_at": "2026-12-12T09:58:23+09:00",
+        "checked_at": "2026-12-12T12:10:27+09:00",
         "status": "checked",
         "extra_navigation_checked": 4,
         "page_errors": [],
@@ -448416,7 +448577,7 @@
         "price_review_code": "table_format_unconfirmed"
       },
       "verified_source_host": "hiroodc.com",
-      "source_identity_checked_at": "2026-12-12T09:58:23+09:00",
+      "source_identity_checked_at": "2026-12-12T12:10:27+09:00",
       "official_identity_audit": {
         "registry": {
           "id": "1322133258400",
@@ -486709,7 +486870,7 @@
       "official_attempts": 1,
       "official_domain": "wizclinic.jp",
       "official_price_audit_status": "checked",
-      "official_price_audited_at": "2026-12-12T09:58:23+09:00",
+      "official_price_audited_at": "2026-12-12T12:10:27+09:00",
       "price_integrity": "strict_v2",
       "price_evidence": {},
       "notice_channels": [
@@ -486744,17 +486905,17 @@
         "https://wizclinic.jp/menu/exosome/",
         "https://wizclinic.jp/menu/eyes/"
       ],
-      "notice_checked_at": "2026-12-12T09:58:23+09:00",
-      "price_review_attempted_at": "2026-12-12T09:58:23+09:00",
+      "notice_checked_at": "2026-12-12T12:10:27+09:00",
+      "price_review_attempted_at": "2026-12-12T12:10:27+09:00",
       "price_review_pending": true,
       "partial_price_verification": false,
       "last_checked_prices": {
         "2.5": 66000,
         "5": 132000
       },
-      "website_attempted_at": "2026-12-12T09:58:23+09:00",
+      "website_attempted_at": "2026-12-12T12:10:27+09:00",
       "website_name_matched": true,
-      "identity_checked_at": "2026-12-12T10:09:08+09:00",
+      "identity_checked_at": "2026-12-12T12:10:29+09:00",
       "identity_verified": true,
       "candidate_review_reason": "공식 기관 확인 완료; 가격 원문 및 판매 단위 별도 검증 대기",
       "condition_observations": [],
@@ -486763,10 +486924,10 @@
       "price_source_kind": "official_website",
       "price_source_verified_url": "https://wizclinic.jp/price/",
       "price_review_code": "table_format_unconfirmed",
-      "price_review_reason": "약명·용량·금액 단서는 있으나 가격/판매 단위 연결 미확인",
+      "price_review_reason": "여러 약품이 함께 표기됨",
       "website_collection": {
         "url": "https://wizclinic.jp/price/",
-        "checked_at": "2026-12-12T09:58:23+09:00",
+        "checked_at": "2026-12-12T12:10:27+09:00",
         "status": "checked",
         "extra_navigation_checked": 36,
         "page_errors": [
@@ -487187,7 +487348,7 @@
         }
       ],
       "verified_source_host": "wizclinic.jp",
-      "source_identity_checked_at": "2026-12-12T09:58:23+09:00",
+      "source_identity_checked_at": "2026-12-12T12:10:27+09:00",
       "notices": []
     },
     {
@@ -515324,7 +515485,7 @@
       "official_attempts": 1,
       "official_domain": "eclinic-toyama.jp",
       "official_price_audit_status": "checked",
-      "official_price_audited_at": "2026-12-12T09:58:23+09:00",
+      "official_price_audited_at": "2026-12-12T12:10:27+09:00",
       "price_integrity": "strict_v2",
       "price_evidence": {},
       "notice_channels": [
@@ -515359,16 +515520,16 @@
         "https://eclinic-toyama.jp/menu/hyalu/volite/",
         "https://eclinic-toyama.jp/menu/hyalu/voluma/"
       ],
-      "notice_checked_at": "2026-12-12T09:58:23+09:00",
-      "price_review_attempted_at": "2026-12-12T09:58:23+09:00",
+      "notice_checked_at": "2026-12-12T12:10:27+09:00",
+      "price_review_attempted_at": "2026-12-12T12:10:27+09:00",
       "price_review_pending": true,
       "partial_price_verification": false,
       "last_checked_prices": {
         "5": 165000
       },
-      "website_attempted_at": "2026-12-12T09:58:23+09:00",
+      "website_attempted_at": "2026-12-12T12:10:27+09:00",
       "website_name_matched": true,
-      "identity_checked_at": "2026-12-12T10:09:56+09:00",
+      "identity_checked_at": "2026-12-12T12:10:33+09:00",
       "identity_verified": true,
       "candidate_review_reason": "공식 기관 확인 완료; 가격 원문 및 판매 단위 별도 검증 대기",
       "condition_observations": [],
@@ -515377,10 +515538,10 @@
       "price_source_kind": "official_website",
       "price_source_verified_url": "https://eclinic-toyama.jp/price/",
       "price_review_code": "table_format_unconfirmed",
-      "price_review_reason": "약명·용량·금액 단서는 있으나 가격/판매 단위 연결 미확인",
+      "price_review_reason": "수량 표기와 금액 연결 확인 필요",
       "website_collection": {
         "url": "https://eclinic-toyama.jp/price/",
-        "checked_at": "2026-12-12T09:58:23+09:00",
+        "checked_at": "2026-12-12T12:10:27+09:00",
         "status": "checked",
         "extra_navigation_checked": 36,
         "page_errors": [],
@@ -515795,7 +515956,7 @@
         }
       ],
       "verified_source_host": "eclinic-toyama.jp",
-      "source_identity_checked_at": "2026-12-12T09:58:23+09:00",
+      "source_identity_checked_at": "2026-12-12T12:10:27+09:00",
       "notices": []
     },
     {
@@ -515843,7 +516004,7 @@
       "price_integrity": "strict_v2",
       "price_evidence": {},
       "official_price_audit_status": "checked",
-      "official_price_audited_at": "2026-12-12T09:58:23+09:00",
+      "official_price_audited_at": "2026-12-12T12:10:27+09:00",
       "official_domain": "eclinic-kanazawa.jp",
       "notice_channels": [
         "https://eclinic-kanazawa.jp/",
@@ -515877,16 +516038,16 @@
         "https://eclinic-kanazawa.jp/menu/eye/sagging-eye/",
         "https://eclinic-kanazawa.jp/menu/eye/sekkai/"
       ],
-      "notice_checked_at": "2026-12-12T09:58:23+09:00",
-      "price_review_attempted_at": "2026-12-12T09:58:23+09:00",
+      "notice_checked_at": "2026-12-12T12:10:27+09:00",
+      "price_review_attempted_at": "2026-12-12T12:10:27+09:00",
       "price_review_pending": true,
       "partial_price_verification": false,
       "last_checked_prices": {
         "5": 165000
       },
-      "website_attempted_at": "2026-12-12T09:58:23+09:00",
+      "website_attempted_at": "2026-12-12T12:10:27+09:00",
       "website_name_matched": true,
-      "identity_checked_at": "2026-12-12T10:14:16+09:00",
+      "identity_checked_at": "2026-12-12T12:10:41+09:00",
       "identity_verified": true,
       "candidate_review_reason": "공식 기관 확인 완료; 가격 원문 및 판매 단위 별도 검증 대기",
       "condition_observations": [],
@@ -515895,10 +516056,10 @@
       "price_source_kind": "official_website",
       "price_source_verified_url": "https://eclinic-kanazawa.jp/price/",
       "price_review_code": "table_format_unconfirmed",
-      "price_review_reason": "약명·용량·금액 단서는 있으나 가격/판매 단위 연결 미확인",
+      "price_review_reason": "수량 표기와 금액 연결 확인 필요 · 여러 약품이 함께 표기됨",
       "website_collection": {
         "url": "https://eclinic-kanazawa.jp/price/",
-        "checked_at": "2026-12-12T09:58:23+09:00",
+        "checked_at": "2026-12-12T12:10:27+09:00",
         "status": "checked",
         "extra_navigation_checked": 36,
         "page_errors": [],
@@ -516319,7 +516480,7 @@
         }
       ],
       "verified_source_host": "eclinic-kanazawa.jp",
-      "source_identity_checked_at": "2026-12-12T09:58:23+09:00",
+      "source_identity_checked_at": "2026-12-12T12:10:27+09:00",
       "notices": []
     },
     {
