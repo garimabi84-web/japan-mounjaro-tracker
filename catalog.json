@@ -40748,14 +40748,14 @@
       "online": "yes",
       "ship": "unknown",
       "prices": {
-        "2.5": null,
-        "5": null,
-        "7.5": null,
-        "10": null,
-        "12.5": null,
+        "2.5": 48000,
+        "5": 84000,
+        "7.5": 120000,
+        "10": 156000,
+        "12.5": 192000,
         "15": null
       },
-      "basis": "공식 가격 재확인 필요",
+      "basis": "공식 원문 용량별 판매 단위의 12펜 환산",
       "url": "https://sushijaro.app/ja/clinic/one-clinic-umeda",
       "official_url_hint": "https://one-clinic-umeda.com/",
       "notes": "공개 검색에서 발견된 이름으로 실제 의료기관 여부부터 확인해야 합니다.",
@@ -40763,9 +40763,9 @@
       "status": "candidate",
       "address": "大阪府大阪市北区堂山町１８－２　若杉東梅田ビル５Ｆ",
       "channel": "비교 사이트·웹 검색 후보",
-      "updated": "2026-11-21",
+      "updated": "2026-12-12",
       "discovery": "auto",
-      "price_verified": false,
+      "price_verified": true,
       "candidate_quality": "name_unverified",
       "identity_conflict": false,
       "directory_slug": "one-clinic-umeda",
@@ -40820,17 +40820,17 @@
               "channel": "website",
               "source_date": "",
               "checked_at": "2026-12-11T18:06:10+09:00",
-              "last_seen": "2026-12-12T18:40:55+09:00"
+              "last_seen": "2026-12-12T18:46:38+09:00"
             }
           ],
           "conflict": false,
           "value": "yes"
         }
       },
-      "website_attempted_at": "2026-12-12T18:40:55+09:00",
+      "website_attempted_at": "2026-12-12T18:46:38+09:00",
       "website_collection": {
         "url": "https://one-clinic-umeda.com/",
-        "checked_at": "2026-12-12T18:40:55+09:00",
+        "checked_at": "2026-12-12T18:46:38+09:00",
         "status": "checked",
         "page_errors": [
           {
@@ -40959,22 +40959,98 @@
             "layout_issues": []
           }
         ],
-        "price_review_code": "table_format_unconfirmed"
+        "price_review_code": ""
       },
-      "price_evidence": {},
+      "price_evidence": {
+        "2.5": {
+          "dose": "2.5",
+          "raw_yen": 16000,
+          "pens": 4,
+          "equivalent_12": 48000,
+          "unit_label": "명시된 펜·주수/기간",
+          "source_kind": "official_table",
+          "quote": "マンジャロ2.5mg | 1ヶ月4本  | 16,000円",
+          "tax": "세금 포함",
+          "source_url": "https://one-clinic-umeda.com/manjaro/",
+          "source_type": "명시된 펜·주수/기간",
+          "method": "같은 행의 포장별 환산액 일치",
+          "matched_pack_quote": "マンジャロ2.5mg | 8,000円/2本",
+          "checked_at": "2026-12-12T18:46:38+09:00"
+        },
+        "5": {
+          "dose": "5",
+          "raw_yen": 28000,
+          "pens": 4,
+          "equivalent_12": 84000,
+          "unit_label": "명시된 펜·주수/기간",
+          "source_kind": "official_table",
+          "quote": "マンジャロ5.0mg | 1ヶ月4本  | 28,000円",
+          "tax": "세금 포함",
+          "source_url": "https://one-clinic-umeda.com/manjaro/",
+          "source_type": "명시된 펜·주수/기간",
+          "method": "같은 행의 포장별 환산액 일치",
+          "matched_pack_quote": "マンジャロ5.0mg | 14,000円/2本",
+          "checked_at": "2026-12-12T18:46:38+09:00"
+        },
+        "7.5": {
+          "dose": "7.5",
+          "raw_yen": 40000,
+          "pens": 4,
+          "equivalent_12": 120000,
+          "unit_label": "명시된 펜·주수/기간",
+          "source_kind": "official_table",
+          "quote": "マンジャロ7.5mg | 1ヶ月4本  | 40,000円",
+          "tax": "세금 포함",
+          "source_url": "https://one-clinic-umeda.com/manjaro/",
+          "source_type": "명시된 펜·주수/기간",
+          "method": "같은 행의 포장별 환산액 일치",
+          "matched_pack_quote": "マンジャロ7.5mg | 20,000円/2本",
+          "checked_at": "2026-12-12T18:46:38+09:00"
+        },
+        "10": {
+          "dose": "10",
+          "raw_yen": 52000,
+          "pens": 4,
+          "equivalent_12": 156000,
+          "unit_label": "명시된 펜·주수/기간",
+          "source_kind": "official_table",
+          "quote": "マンジャロ10mg | 1ヶ月4本  | 52,000円",
+          "tax": "세금 포함",
+          "source_url": "https://one-clinic-umeda.com/manjaro/",
+          "source_type": "명시된 펜·주수/기간",
+          "method": "같은 행의 포장별 환산액 일치",
+          "matched_pack_quote": "マンジャロ10mg | 26,000円/2本",
+          "checked_at": "2026-12-12T18:46:38+09:00"
+        },
+        "12.5": {
+          "dose": "12.5",
+          "raw_yen": 64000,
+          "pens": 4,
+          "equivalent_12": 192000,
+          "unit_label": "명시된 펜·주수/기간",
+          "source_kind": "official_table",
+          "quote": "マンジャロ12.5mg | 1ヶ月4本  | 64,000円",
+          "tax": "세금 포함",
+          "source_url": "https://one-clinic-umeda.com/manjaro/",
+          "source_type": "명시된 펜·주수/기간",
+          "method": "같은 행의 포장별 환산액 일치",
+          "matched_pack_quote": "マンジャロ12.5mg | 32,000円/2本",
+          "checked_at": "2026-12-12T18:46:38+09:00"
+        }
+      },
       "price_integrity": "strict_v2",
       "official_price_audit_status": "checked",
-      "price_review_pending": true,
+      "price_review_pending": false,
       "price_conflicts": {},
-      "price_review_attempted_at": "2026-12-12T18:40:55+09:00",
-      "official_price_audited_at": "2026-12-12T18:40:55+09:00",
+      "price_review_attempted_at": "2026-12-12T18:46:38+09:00",
+      "official_price_audited_at": "2026-12-12T18:46:38+09:00",
       "partial_price_verification": false,
       "price_source_kind": "official_website",
-      "price_source_verified_url": "https://one-clinic-umeda.com/",
-      "price_review_code": "table_format_unconfirmed",
-      "price_review_reason": "가격 추출 후 원문·수량·환산 검증 실패 · 2.5, 5, 7.5, 10, 12.5mg",
+      "price_source_verified_url": "https://one-clinic-umeda.com/manjaro/",
+      "price_review_code": "",
+      "price_review_reason": "",
       "verified_source_host": "one-clinic-umeda.com",
-      "source_identity_checked_at": "2026-12-12T18:40:55+09:00",
+      "source_identity_checked_at": "2026-12-12T18:46:38+09:00",
       "official_identity_audit": {
         "registry": {
           "id": "2722270158170",
@@ -40994,7 +41070,7 @@
       "mhlw_identity_matched": true,
       "official_domain": "one-clinic-umeda.com",
       "notices": [],
-      "notice_checked_at": "2026-12-12T18:40:55+09:00",
+      "notice_checked_at": "2026-12-12T18:46:38+09:00",
       "condition_observations": [
         {
           "field": "online",
@@ -41004,12 +41080,34 @@
           "channel": "website",
           "source_date": "",
           "checked_at": "2026-12-11T18:06:10+09:00",
-          "last_seen": "2026-12-12T18:40:55+09:00"
+          "last_seen": "2026-12-12T18:46:38+09:00"
         }
       ],
       "legacy_conditions": {
         "online": "unknown"
-      }
+      },
+      "price_history": [
+        {
+          "observed_at": "2026-12-12T18:40:55+09:00",
+          "archived_at": "2026-12-12T18:46:38+09:00",
+          "source_url": "https://one-clinic-umeda.com/",
+          "fields": {
+            "prices": {
+              "2.5": null,
+              "5": null,
+              "7.5": null,
+              "10": null,
+              "12.5": null,
+              "15": null
+            },
+            "price_evidence": {},
+            "price_conflicts": {},
+            "basis": "공식 가격 재확인 필요",
+            "price_source_verified_url": "https://one-clinic-umeda.com/"
+          }
+        }
+      ],
+      "last_checked_prices": {}
     },
     {
       "id": "found-04553c1de0b8",
