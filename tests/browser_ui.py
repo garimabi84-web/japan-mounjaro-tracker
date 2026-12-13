@@ -38,7 +38,7 @@ def main():
         current=page.evaluate("JSON.parse(document.querySelector('#seed').textContent)")
         post=dict(url='https://x.com/example/status/123',posted_date='2026-01-01',attributed_account=True,
                   offers=[dict(dose='10',pens=4,price_yen=28000,equivalent_12=84000)])
-        base=dict(item,id='fixture',name='가격검증',status='active',prescribing_state='active',
+        base=dict(item,id='fixture',name='가격검증',status='active',prescribing_state='active',prescription_notice=None,
                   identity_conflict=False,purchase_limit_pens=None,discovery='national',prices={},promotions=[post],price_conflicts={})
         second=dict(post,url='https://x.com/example/status/456',
                         offers=[dict(dose='10',pens=4,price_yen=31000,equivalent_12=93000)])

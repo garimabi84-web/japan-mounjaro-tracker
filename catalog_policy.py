@@ -57,6 +57,74 @@ def clinic_hosts(row):
 def has_price(row):
     return any(isinstance(v,(int,float)) and not isinstance(v,bool) and v>0 for v in (row.get('prices') or {}).values())
 
+def same_priced_provider(kept, alias, domain):
+    """Require independent identity evidence in addition to matching tariffs."""
+    from registry_price_scope import has_audit, registry_key, norm, host, route
+    if alias.get('discovery')!='auto' or kept.get('discovery') not in ('national','prior_web','korean_official'):
+        return False
+    key=registry_key(alias)
+    if not key or key[1]!=domain or not has_audit(alias):
+        return False
+    if any(r.get('address') and norm(r['address'])!=key[2] for r in (alias,kept)):
+        return False
+    if any(r.get('identity_conflict') or not r.get('price_verified') or r.get('price_conflicts')
+           or r.get('events') or r.get('promotions') or r.get('price_variants')
+           or r.get('website_collection',{}).get('status')!='checked' for r in (alias,kept)):
+        return False
+    source=kept.get('price_source_verified_url','')
+    if not source.startswith('https://') or host(source)!=domain or source!=alias.get('price_source_verified_url'):
+        return False
+    prices=kept.get('prices') or {}
+    if prices!=alias.get('prices') or not any(prices.values()):
+        return False
+    for dose,amount in prices.items():
+        if not amount:
+            continue
+        a,b=[r.get('price_evidence',{}).get(dose,{}) for r in (kept,alias)]
+        if not a.get('quote') or a['quote']!=b.get('quote') or any(e.get('source_url')!=source for e in (a,b)):
+            return False
+    for k in ('foreign','online','ship','booking_url','booking_type','price_effective_scope','price_effective_from'):
+        if alias.get(k) not in (None,'','none','unknown','미확인') and alias[k]!=kept.get(k):
+            return False
+    for k in ('prescribing_state','purchase_limit_pens','limited_supply_prices','price_total_inclusive'):
+        if alias.get(k)!=kept.get(k):
+            return False
+    if alias.get('prescription_notice') and alias['prescription_notice']!=kept.get('prescription_notice'):
+        return False
+    if route(alias) not in ('unknown',route(kept)):
+        return False
+    if kept.get('mhlw_id'):
+        return (registry_key(kept)==key and norm(kept.get('name'))==norm(alias.get('name'))
+                and kept.get('fees')==alias.get('fees') and route(kept)==route(alias))
+    # For a translated listing require the registered Japanese name as the
+    # subject of a first-party statement on the exact price page.
+    if (kept.get('discovery')=='national' or kept.get('status')!='active'
+            or alias.get('status')!='candidate' or route(kept)!='online'):
+        return False
+    name=norm(alias['official_identity_audit']['registry'].get('name'))
+    if not name or norm(alias.get('name'))!=name:
+        return False
+    return any(f.get('channel')=='website' and f.get('source_url')==source
+               and norm(f.get('quote')).startswith(name+'のマンジャロ')
+               for f in kept.get('current_conditions',{}).get('fees',{}).get('sources',[]))
+
+
+def priced_aliases(rows):
+    from registry_price_scope import priced_aliases as reviewed_online_aliases
+    result=reviewed_online_aliases(rows)
+    by_host=defaultdict(list)
+    for r in rows:
+        if r.get('id') and r.get('verified_source_host'):
+            by_host[r['verified_source_host']].append(r)
+    for domain,group in by_host.items():
+        if len(group)!=2:
+            continue
+        kept,alias=sorted(group,key=lambda r:r.get('discovery')=='auto')
+        if same_priced_provider(kept,alias,domain):
+            result[alias['id']]=[kept['id']]
+    return result
+
+
 def duplicate_targets(cat):
     rows=[r for r in cat.get('clinics',[]) if not should_retire(r)]
     by_id={r['id']:r for r in rows if r.get('id')}
@@ -101,7 +169,7 @@ def duplicate_targets(cat):
                 if len(candidates)==1:
                     result[rid]=[candidates[0]['id']]
                     break
-    from registry_price_scope import registry_duplicates, priced_aliases
+    from registry_price_scope import registry_duplicates
     result.update(priced_aliases(rows))
     result.update(registry_duplicates(rows,has_price,result))
     return result
@@ -121,7 +189,6 @@ def quarantine(cat, at, *, priced_only=False):
     archive=cat.setdefault('retired_social_leads',{})
     duplicates=duplicate_targets(cat)
     if priced_only:
-        from registry_price_scope import priced_aliases
         duplicates=priced_aliases(cat['clinics'])
     duplicate_archive=cat.setdefault('retired_duplicate_leads',{})
     by_id={r.get('id'):r for r in cat.get('clinics',[])}
@@ -132,8 +199,17 @@ def quarantine(cat, at, *, priced_only=False):
         elif row.get('id') in duplicates:
             if has_price(row):
                 for target in duplicates[row['id']]:
-                    aliases=by_id[target].setdefault('search_aliases',[])
-                    if row['name'] not in aliases:aliases.append(row['name'])
+                    kept=by_id[target]
+                    aliases=kept.setdefault('search_aliases',[])
+                    for name in [row['name'],*row.get('search_aliases',[])]:
+                        if name!=kept['name'] and name not in aliases:
+                            aliases.append(name)
+                    from registry_price_scope import registry_key, has_audit
+                    if registry_key(row) and has_audit(row) and kept.get('mhlw_id') in (None,'',row['mhlw_id']):
+                        for field in ('address','mhlw_id','official_identity_audit','official_url_hint'):
+                            if not kept.get(field) and row.get(field):
+                                kept[field]=row[field]
+                        kept['mhlw_identity_matched']=True
             duplicate_archive.setdefault(row['id'],{'retired_at':at,'reason':'duplicate_identity','retained_ids':duplicates[row['id']],'row':row})
         else:
             active.append(row)

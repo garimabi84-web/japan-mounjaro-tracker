@@ -648,6 +648,7 @@ def mention_publisher(url):
 
 def merge_into_catalog(cat, rawhits, archive):
     ids = {x["id"] for x in cat["clinics"]}
+    ids.update(cat.get("retired_duplicate_leads",{}))
     seen = {norm_name(x["name"]) for x in cat["clinics"]}
     # Domain identity prevents re-adding known clinics on every daily
     # official search, while a same-name clinic on a DIFFERENT official
@@ -664,6 +665,10 @@ def merge_into_catalog(cat, rawhits, archive):
         (hostname(x.get("official_url_hint", "")), norm_name(x["name"]))
         for x in cat["clinics"] if x.get("official_url_hint")
     }
+    for row in cat["clinics"]:
+        domain=row.get("verified_source_host")
+        if domain:
+            seen_official_pairs.update((domain,norm_name(alias)) for alias in row.get("search_aliases",[]))
     seen_directory_slugs = set()
     for existing in cat["clinics"]:
         existing_path = urllib.parse.urlsplit(existing.get("url", "")).path
