@@ -121,6 +121,9 @@ def public_catalog(cat):
         c['promotions']=[]
         c.pop('website_claims',None)
         c['notices']=[n for n in c.get('notices',[]) if source_ok(c,n.get('url'))]
+        if c.get('prescription_notice') and not source_ok(c,c['prescription_notice'].get('url')):
+            c.pop('prescription_notice')
+            c['prescribing_state']='unknown'
         # A comparison article or unverified domain is not a price source.
         root=c.get('verified_source_host') or host(REGISTRY.get(c.get('id'),{}).get('website'))
         if not root:

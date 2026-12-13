@@ -419,6 +419,8 @@ def collect(row, at, shared, owners, review_url=None):
                                         layout_issues=diag.get('layout_issues',[]),
                                         **{k:diag[k] for k in ('dynamic_options','dynamic_status') if k in diag}) for (p,_,diag),page in zip(parsed,pages)]
         project_conditions(row)
+        from prescription import project
+        project(row,at)
         if not prices and not conflicts:
             assets=list(dict.fromkeys(u for page_url,_,doc in pages for u in image_links(doc,page_url)))
             result['image_candidates']=[]

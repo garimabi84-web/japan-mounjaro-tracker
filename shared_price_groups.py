@@ -78,6 +78,9 @@ def group_public_rows(rows, groups=None):
             observed=[r.get(field) for r in members]
             if any(v!=observed[0] for v in observed[1:]):
                 item[field]=None if field=='purchase_limit_pens' else ''
+        if any(r.get('prescription_notice')!=item.get('prescription_notice') for r in members):
+            item.pop('prescription_notice',None)
+            item['prescribing_state']='unknown'
         item['notes']=' / '.join(filter(None,[item.get('notes',''),item['shared_price_scope']]))
         replacements[primary['id']]=item
         suppressed.update(r['id'] for r in members if r['id']!=primary['id'])

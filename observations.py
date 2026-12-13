@@ -45,6 +45,9 @@ def value_for(field, quote):
         return None
     if field == 'supply':
         from clinic_notices import supply_transition
+        from prescription import EXCLUDE, LIMIT
+        if LIMIT.search(quote) or EXCLUDE.search(quote):
+            return None
         # A subgroup, dose, booking rule or shipment disruption cannot close a clinic.
         if re.search(r'\d\s*mg|外国|旅行|新規|配送|予約|외국|신규|예약|배송', quote, re.I):
             return None

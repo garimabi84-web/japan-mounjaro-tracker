@@ -15,7 +15,7 @@ SUMMARY = set("""
 id name region regions city notes address channel discovery official_domain official_url_hint common_guide_url shared_price_scope
 website_claims search_aliases candidate_quality status identity_conflict identity_verified
 mhlw_identity_matched website_name_matched x_discovered x_discovery_sources
-last_checked_prices candidate_review_reason prescribing_state foreign online ship
+last_checked_prices candidate_review_reason prescribing_state prescription_notice foreign online ship
 price_review_pending limited_supply_prices events promotions prices price_integrity price_verified
 official_price_audit_status price_evidence price_conflicts price_effective_from
 management_tier purchase_limit_pens updated url review_state layout_category layout_screening server_revision basis fees

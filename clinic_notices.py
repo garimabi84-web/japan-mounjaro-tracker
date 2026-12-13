@@ -15,7 +15,7 @@ from price_engine_v2 import OTHER
 ROOT=Path(__file__).resolve().parent
 CAT=ROOT/'catalog.json'
 TERM=re.compile(r'マンジャロ|マウンジャロ|マウ?ンジャロ|마운자로|만자로|mounjaro|ゼップバウンド|젭바운드',re.I)
-NOTICE=re.compile(r'入荷|出荷|供給|品切|在庫|予約|休止|停止|再開|返金|取消|改定|受付|臨時|품절|재고|공급|배송|출하|예약|취소|환불|중단|재개|인상|진료',re.I)
+NOTICE=re.compile(r'中止|受注|制限|終了|入荷|出荷|供給|品切|在庫|予約|休止|停止|再開|返金|取消|改定|受付|臨時|품절|재고|공급|배송|출하|예약|취소|환불|중단|재개|인상|진료',re.I)
 NEWS=re.compile(r'news|notice|information|お知らせ|공지|重要|新着',re.I)
 SOCIAL=('x.com','twitter.com','instagram.com','facebook.com','line.me','lin.ee','pf.kakao.com','open.kakao.com')
 REGISTRY=json.loads((ROOT/'data/source_registry.json').read_text(encoding='utf-8'))
@@ -36,6 +36,12 @@ def add(c,n):
 def inspect_page(c,html,url,at):
     if not safe(url):return
     soup=BeautifulSoup(html,'html.parser')
+    from prescription import article_facts
+    # Replace body excerpts only after successfully reading this exact page.
+    c['notices']=[n for n in c.get('notices',[]) if not (
+        n.get('url')==url and n.get('kind')=='처방 근거')]
+    for evidence in article_facts(soup,url,at):
+        add(c,evidence)
     channels=set(c.get('notice_channels',[]))|set(REGISTRY.get(c['id'],{}).get('channels',[]))
     channels.add(url)
     for a in soup.select('a[href]'):

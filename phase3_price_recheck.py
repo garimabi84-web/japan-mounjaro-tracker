@@ -162,6 +162,9 @@ def main():
         last=ROOT/'phase3_price_audit.json'
         if last.exists():
             previous=json.loads(last.read_text()).get('phase')
+            if previous=='conflict_review':
+                from notice_recheck import main as review_notices
+                return review_notices()
             if previous=='tariff_history':
                 from conflict_recheck import main as review_conflicts
                 return review_conflicts()
