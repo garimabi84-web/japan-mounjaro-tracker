@@ -1,796 +1,844 @@
 {
   "schema": 2,
   "latest": {
-    "at": "2026-12-13T20:12:31.821520+09:00",
-    "total": 37,
+    "at": "2026-12-13T22:29:35.371438+09:00",
+    "total": 21,
     "counts": {
       "new": 0,
       "verified": 0,
-      "price": 19,
-      "evidence": 5,
+      "price": 0,
+      "evidence": 0,
       "promotion": 0,
-      "info": 13,
+      "info": 21,
       "status": 0,
       "source": 0
     },
     "clinic_ids": [
+      "baba",
+      "now",
+      "aurelia",
+      "light-visit",
+      "light-online",
+      "nagoya-joy",
       "mbcf",
-      "found-16345a0a3c33",
-      "found-d660cd2d3807",
-      "found-4f329b0344a4",
-      "found-4b057da3a3c6",
-      "national-d828bda79bad78",
-      "national-7e1dea79e89612",
-      "national-a63fccdd48a52a",
-      "national-a0083c830199db",
-      "found-ec6561f2b597"
+      "sio",
+      "koyomi",
+      "origami",
+      "okachi",
+      "found-95b66ed12786",
+      "found-c985dfced3fa",
+      "found-0c4aa1e9f1ea",
+      "national-5e2f4e1d7a3873",
+      "national-d138e8c03b3dc7",
+      "national-e705c0713c76fa",
+      "national-1b3e87d8de682d",
+      "national-b01b9647df2735",
+      "national-04267dadb4a4c2",
+      "found-dbc5e829202d"
     ],
     "by_clinic": {
+      "baba": [
+        {
+          "type": "info",
+          "clinic_id": "baba",
+          "clinic": "바바 토털케어 클리닉",
+          "label": "처방 상태 변경",
+          "before": "",
+          "after": "limited"
+        }
+      ],
+      "now": [
+        {
+          "type": "info",
+          "clinic_id": "now",
+          "clinic": "now! 클리닉",
+          "label": "처방 상태 변경",
+          "before": "",
+          "after": "new_paused"
+        }
+      ],
+      "aurelia": [
+        {
+          "type": "info",
+          "clinic_id": "aurelia",
+          "clinic": "AURELIA ONLINE / Chiaro 클리닉",
+          "label": "처방 상태 변경",
+          "before": "",
+          "after": "foreign_paused"
+        }
+      ],
+      "light-visit": [
+        {
+          "type": "info",
+          "clinic_id": "light-visit",
+          "clinic": "라이트 멘탈 클리닉 · 방문",
+          "label": "처방 상태 변경",
+          "before": "",
+          "after": "limited"
+        }
+      ],
+      "light-online": [
+        {
+          "type": "info",
+          "clinic_id": "light-online",
+          "clinic": "라이트 멘탈 클리닉 · 온라인",
+          "label": "처방 상태 변경",
+          "before": "",
+          "after": "limited"
+        }
+      ],
+      "nagoya-joy": [
+        {
+          "type": "info",
+          "clinic_id": "nagoya-joy",
+          "clinic": "나고야 조이 클리닉",
+          "label": "처방 상태 변경",
+          "before": "paused",
+          "after": "foreign_paused"
+        }
+      ],
       "mbcf": [
         {
-          "type": "evidence",
-          "clinic_id": "mbcf",
-          "clinic": "메디컬 미용 클리닉 후쿠오카",
-          "dose": "2.5",
-          "before": {
-            "pens": 1,
-            "raw_yen": 3750,
-            "source_url": "https://www.mbcf.jp/pricemenu/",
-            "tax": "세전 가격에 소비세 10% 가산"
-          },
-          "after": {
-            "pens": 4,
-            "raw_yen": 16500,
-            "source_url": "https://www.mbcf.jp/pricemenu/",
-            "tax": "원문 확인"
-          },
-          "label": "2.5mg 공식 가격 근거 변경"
-        },
-        {
-          "type": "price",
-          "clinic_id": "mbcf",
-          "clinic": "메디컬 미용 클리닉 후쿠오카",
-          "dose": "5",
-          "before": null,
-          "after": 81000,
-          "label": "5mg 12펜 비교가 변경"
-        },
-        {
-          "type": "price",
-          "clinic_id": "mbcf",
-          "clinic": "메디컬 미용 클리닉 후쿠오카",
-          "dose": "7.5",
-          "before": null,
-          "after": 112500,
-          "label": "7.5mg 12펜 비교가 변경"
-        },
-        {
-          "type": "price",
-          "clinic_id": "mbcf",
-          "clinic": "메디컬 미용 클리닉 후쿠오카",
-          "dose": "10",
-          "before": null,
-          "after": 132000,
-          "label": "10mg 12펜 비교가 변경"
-        },
-        {
-          "type": "price",
-          "clinic_id": "mbcf",
-          "clinic": "메디컬 미용 클리닉 후쿠오카",
-          "dose": "12.5",
-          "before": null,
-          "after": 165000,
-          "label": "12.5mg 12펜 비교가 변경"
-        },
-        {
           "type": "info",
           "clinic_id": "mbcf",
           "clinic": "메디컬 미용 클리닉 후쿠오카",
-          "label": "가격 검증 사유 변경",
-          "before": "conflict",
-          "after": ""
+          "label": "처방 상태 변경",
+          "before": "",
+          "after": "foreign_paused"
         }
       ],
-      "found-16345a0a3c33": [
-        {
-          "type": "price",
-          "clinic_id": "found-16345a0a3c33",
-          "clinic": "渋谷駅前おおしま皮膚科",
-          "dose": "2.5",
-          "before": null,
-          "after": 42240,
-          "label": "2.5mg 12펜 비교가 변경"
-        },
+      "sio": [
         {
           "type": "info",
-          "clinic_id": "found-16345a0a3c33",
-          "clinic": "渋谷駅前おおしま皮膚科",
-          "label": "가격 검증 사유 변경",
-          "before": "conflict",
-          "after": ""
+          "clinic_id": "sio",
+          "clinic": "SIO 클리닉",
+          "label": "처방 상태 변경",
+          "before": "paused",
+          "after": "unknown"
         }
       ],
-      "found-d660cd2d3807": [
-        {
-          "type": "price",
-          "clinic_id": "found-d660cd2d3807",
-          "clinic": "まめクリニック",
-          "dose": "5",
-          "before": 99000,
-          "after": null,
-          "label": "5mg 12펜 비교가 변경"
-        },
+      "koyomi": [
         {
           "type": "info",
-          "clinic_id": "found-d660cd2d3807",
-          "clinic": "まめクリニック",
-          "label": "가격 검증 상태 변경",
-          "before": true,
-          "after": false
-        },
-        {
-          "type": "info",
-          "clinic_id": "found-d660cd2d3807",
-          "clinic": "まめクリニック",
-          "label": "가격 산정 근거 변경",
-          "before": "공식 원문 용량별 판매 단위의 12펜 환산",
-          "after": "공식 가격 재확인 필요"
-        },
-        {
-          "type": "info",
-          "clinic_id": "found-d660cd2d3807",
-          "clinic": "まめクリニック",
-          "label": "가격 재검증 보류 상태 변경",
-          "before": false,
-          "after": true
-        },
-        {
-          "type": "info",
-          "clinic_id": "found-d660cd2d3807",
-          "clinic": "まめクリニック",
-          "label": "가격 검증 사유 변경",
-          "before": "conflict",
-          "after": "external_clinic_comparison"
+          "clinic_id": "koyomi",
+          "clinic": "코요미 클리닉",
+          "label": "처방 상태 변경",
+          "before": "",
+          "after": "new_paused"
         }
       ],
-      "found-4f329b0344a4": [
-        {
-          "type": "price",
-          "clinic_id": "found-4f329b0344a4",
-          "clinic": "北千住セブンデイズクリニック",
-          "dose": "2.5",
-          "before": null,
-          "after": 52000,
-          "label": "2.5mg 12펜 비교가 변경"
-        },
-        {
-          "type": "price",
-          "clinic_id": "found-4f329b0344a4",
-          "clinic": "北千住セブンデイズクリニック",
-          "dose": "5",
-          "before": null,
-          "after": 88000,
-          "label": "5mg 12펜 비교가 변경"
-        },
+      "origami": [
         {
           "type": "info",
-          "clinic_id": "found-4f329b0344a4",
-          "clinic": "北千住セブンデイズクリニック",
-          "label": "가격 검증 사유 변경",
-          "before": "conflict",
-          "after": ""
+          "clinic_id": "origami",
+          "clinic": "ORIGAMI CLINIC",
+          "label": "처방 상태 변경",
+          "before": "",
+          "after": "limited"
         }
       ],
-      "found-4b057da3a3c6": [
-        {
-          "type": "price",
-          "clinic_id": "found-4b057da3a3c6",
-          "clinic": "すみだブレインハートクリニック",
-          "dose": "7.5",
-          "before": null,
-          "after": 150000,
-          "label": "7.5mg 12펜 비교가 변경"
-        },
+      "okachi": [
         {
           "type": "info",
-          "clinic_id": "found-4b057da3a3c6",
-          "clinic": "すみだブレインハートクリニック",
-          "label": "가격 검증 사유 변경",
-          "before": "conflict",
-          "after": ""
+          "clinic_id": "okachi",
+          "clinic": "오카치 클리닉",
+          "label": "처방 상태 변경",
+          "before": "",
+          "after": "active"
         }
       ],
-      "national-d828bda79bad78": [
-        {
-          "type": "price",
-          "clinic_id": "national-d828bda79bad78",
-          "clinic": "一般社団法人ＭＡＲＣＨ　マーチクリニック",
-          "dose": "2.5",
-          "before": null,
-          "after": 59400,
-          "label": "2.5mg 12펜 비교가 변경"
-        },
-        {
-          "type": "price",
-          "clinic_id": "national-d828bda79bad78",
-          "clinic": "一般社団法人ＭＡＲＣＨ　マーチクリニック",
-          "dose": "5",
-          "before": null,
-          "after": 83400,
-          "label": "5mg 12펜 비교가 변경"
-        },
+      "found-95b66ed12786": [
         {
           "type": "info",
-          "clinic_id": "national-d828bda79bad78",
-          "clinic": "一般社団法人ＭＡＲＣＨ　マーチクリニック",
-          "label": "가격 검증 사유 변경",
-          "before": "conflict",
-          "after": ""
+          "clinic_id": "found-95b66ed12786",
+          "clinic": "広島ウェルネスクリニック",
+          "label": "처방 상태 변경",
+          "before": "paused",
+          "after": "limited"
         }
       ],
-      "national-7e1dea79e89612": [
-        {
-          "type": "price",
-          "clinic_id": "national-7e1dea79e89612",
-          "clinic": "春日駅前あべファミリークリニック",
-          "dose": "2.5",
-          "before": null,
-          "after": 54000,
-          "label": "2.5mg 12펜 비교가 변경"
-        },
-        {
-          "type": "price",
-          "clinic_id": "national-7e1dea79e89612",
-          "clinic": "春日駅前あべファミリークリニック",
-          "dose": "5",
-          "before": null,
-          "after": 72000,
-          "label": "5mg 12펜 비교가 변경"
-        },
-        {
-          "type": "price",
-          "clinic_id": "national-7e1dea79e89612",
-          "clinic": "春日駅前あべファミリークリニック",
-          "dose": "10",
-          "before": null,
-          "after": 108000,
-          "label": "10mg 12펜 비교가 변경"
-        },
+      "found-c985dfced3fa": [
         {
           "type": "info",
-          "clinic_id": "national-7e1dea79e89612",
-          "clinic": "春日駅前あべファミリークリニック",
-          "label": "가격 검증 사유 변경",
-          "before": "conflict",
-          "after": ""
+          "clinic_id": "found-c985dfced3fa",
+          "clinic": "若松河田クリニック",
+          "label": "처방 상태 변경",
+          "before": "paused",
+          "after": "new_paused"
         }
       ],
-      "national-a63fccdd48a52a": [
-        {
-          "type": "price",
-          "clinic_id": "national-a63fccdd48a52a",
-          "clinic": "東海 内科・ 内視鏡 クリニック 岐阜各務原院",
-          "dose": "2.5",
-          "before": null,
-          "after": 58080,
-          "label": "2.5mg 12펜 비교가 변경"
-        },
-        {
-          "type": "price",
-          "clinic_id": "national-a63fccdd48a52a",
-          "clinic": "東海 内科・ 内視鏡 クリニック 岐阜各務原院",
-          "dose": "5",
-          "before": 105600,
-          "after": 110880,
-          "label": "5mg 12펜 비교가 변경"
-        },
+      "found-0c4aa1e9f1ea": [
         {
           "type": "info",
-          "clinic_id": "national-a63fccdd48a52a",
-          "clinic": "東海 内科・ 内視鏡 クリニック 岐阜各務原院",
-          "label": "가격 검증 사유 변경",
-          "before": "conflict",
-          "after": ""
+          "clinic_id": "found-0c4aa1e9f1ea",
+          "clinic": "名古屋ジョイクリニック",
+          "label": "처방 상태 변경",
+          "before": "paused",
+          "after": "foreign_paused"
         }
       ],
-      "national-a0083c830199db": [
-        {
-          "type": "price",
-          "clinic_id": "national-a0083c830199db",
-          "clinic": "橋野 循環器科・ 内科",
-          "dose": "5",
-          "before": null,
-          "after": 78000,
-          "label": "5mg 12펜 비교가 변경"
-        },
+      "national-5e2f4e1d7a3873": [
         {
           "type": "info",
-          "clinic_id": "national-a0083c830199db",
-          "clinic": "橋野 循環器科・ 内科",
-          "label": "가격 검증 사유 변경",
-          "before": "conflict",
-          "after": ""
+          "clinic_id": "national-5e2f4e1d7a3873",
+          "clinic": "スマルナクリニック",
+          "label": "처방 상태 변경",
+          "before": "",
+          "after": "new_paused"
         }
       ],
-      "found-ec6561f2b597": [
-        {
-          "type": "price",
-          "clinic_id": "found-ec6561f2b597",
-          "clinic": "品川イーストクリニック",
-          "dose": "2.5",
-          "before": null,
-          "after": 53400,
-          "label": "2.5mg 12펜 비교가 변경"
-        },
-        {
-          "type": "price",
-          "clinic_id": "found-ec6561f2b597",
-          "clinic": "品川イーストクリニック",
-          "dose": "5",
-          "before": null,
-          "after": 99000,
-          "label": "5mg 12펜 비교가 변경"
-        },
-        {
-          "type": "evidence",
-          "clinic_id": "found-ec6561f2b597",
-          "clinic": "品川イーストクリニック",
-          "dose": "7.5",
-          "before": {
-            "pens": 4,
-            "raw_yen": 44000,
-            "source_url": "https://e-clinic.gr.jp/medical_diet/column-mounjaro3/",
-            "tax": "세금 포함"
-          },
-          "after": {
-            "pens": 4,
-            "raw_yen": 44000,
-            "source_url": "https://e-clinic.gr.jp/medical_diet/",
-            "tax": "세금 포함"
-          },
-          "label": "7.5mg 공식 가격 근거 변경"
-        },
-        {
-          "type": "evidence",
-          "clinic_id": "found-ec6561f2b597",
-          "clinic": "品川イーストクリニック",
-          "dose": "10",
-          "before": {
-            "pens": 4,
-            "raw_yen": 55000,
-            "source_url": "https://e-clinic.gr.jp/medical_diet/column-mounjaro3/",
-            "tax": "세금 포함"
-          },
-          "after": {
-            "pens": 4,
-            "raw_yen": 55000,
-            "source_url": "https://e-clinic.gr.jp/medical_diet/",
-            "tax": "세금 포함"
-          },
-          "label": "10mg 공식 가격 근거 변경"
-        },
-        {
-          "type": "evidence",
-          "clinic_id": "found-ec6561f2b597",
-          "clinic": "品川イーストクリニック",
-          "dose": "12.5",
-          "before": {
-            "pens": 4,
-            "raw_yen": 66000,
-            "source_url": "https://e-clinic.gr.jp/medical_diet/column-mounjaro3/",
-            "tax": "세금 포함"
-          },
-          "after": {
-            "pens": 4,
-            "raw_yen": 66000,
-            "source_url": "https://e-clinic.gr.jp/medical_diet/",
-            "tax": "세금 포함"
-          },
-          "label": "12.5mg 공식 가격 근거 변경"
-        },
-        {
-          "type": "evidence",
-          "clinic_id": "found-ec6561f2b597",
-          "clinic": "品川イーストクリニック",
-          "dose": "15",
-          "before": {
-            "pens": 4,
-            "raw_yen": 77000,
-            "source_url": "https://e-clinic.gr.jp/medical_diet/column-mounjaro3/",
-            "tax": "세금 포함"
-          },
-          "after": {
-            "pens": 4,
-            "raw_yen": 77000,
-            "source_url": "https://e-clinic.gr.jp/medical_diet/",
-            "tax": "세금 포함"
-          },
-          "label": "15mg 공식 가격 근거 변경"
-        },
+      "national-d138e8c03b3dc7": [
         {
           "type": "info",
-          "clinic_id": "found-ec6561f2b597",
-          "clinic": "品川イーストクリニック",
-          "label": "가격 검증 사유 변경",
-          "before": "conflict",
-          "after": ""
+          "clinic_id": "national-d138e8c03b3dc7",
+          "clinic": "五藤医院",
+          "label": "처방 상태 변경",
+          "before": "paused",
+          "after": "limited"
+        }
+      ],
+      "national-e705c0713c76fa": [
+        {
+          "type": "info",
+          "clinic_id": "national-e705c0713c76fa",
+          "clinic": "医療法人　秀晄会　コムロ美容外科",
+          "label": "처방 상태 변경",
+          "before": "",
+          "after": "limited"
+        }
+      ],
+      "national-1b3e87d8de682d": [
+        {
+          "type": "info",
+          "clinic_id": "national-1b3e87d8de682d",
+          "clinic": "ＬＩＧＨＴ　ＣＬＩＮＩＣ",
+          "label": "처방 상태 변경",
+          "before": "paused",
+          "after": "new_paused"
+        }
+      ],
+      "national-b01b9647df2735": [
+        {
+          "type": "info",
+          "clinic_id": "national-b01b9647df2735",
+          "clinic": "ふくろう アイ クリニック",
+          "label": "처방 상태 변경",
+          "before": "",
+          "after": "paused"
+        }
+      ],
+      "national-04267dadb4a4c2": [
+        {
+          "type": "info",
+          "clinic_id": "national-04267dadb4a4c2",
+          "clinic": "鹿児島ラミュー 美容形成外科 クリニック",
+          "label": "처방 상태 변경",
+          "before": "paused",
+          "after": "unknown"
+        }
+      ],
+      "found-dbc5e829202d": [
+        {
+          "type": "info",
+          "clinic_id": "found-dbc5e829202d",
+          "clinic": "LIGHT CLINIC",
+          "label": "처방 상태 변경",
+          "before": "paused",
+          "after": "new_paused"
         }
       ]
     },
     "items": [
       {
-        "type": "evidence",
-        "clinic_id": "mbcf",
-        "clinic": "메디컬 미용 클리닉 후쿠오카",
-        "dose": "2.5",
-        "before": {
-          "pens": 1,
-          "raw_yen": 3750,
-          "source_url": "https://www.mbcf.jp/pricemenu/",
-          "tax": "세전 가격에 소비세 10% 가산"
-        },
-        "after": {
-          "pens": 4,
-          "raw_yen": 16500,
-          "source_url": "https://www.mbcf.jp/pricemenu/",
-          "tax": "원문 확인"
-        },
-        "label": "2.5mg 공식 가격 근거 변경"
+        "type": "info",
+        "clinic_id": "baba",
+        "clinic": "바바 토털케어 클리닉",
+        "label": "처방 상태 변경",
+        "before": "",
+        "after": "limited"
       },
       {
-        "type": "price",
-        "clinic_id": "mbcf",
-        "clinic": "메디컬 미용 클리닉 후쿠오카",
-        "dose": "5",
-        "before": null,
-        "after": 81000,
-        "label": "5mg 12펜 비교가 변경"
+        "type": "info",
+        "clinic_id": "now",
+        "clinic": "now! 클리닉",
+        "label": "처방 상태 변경",
+        "before": "",
+        "after": "new_paused"
       },
       {
-        "type": "price",
-        "clinic_id": "mbcf",
-        "clinic": "메디컬 미용 클리닉 후쿠오카",
-        "dose": "7.5",
-        "before": null,
-        "after": 112500,
-        "label": "7.5mg 12펜 비교가 변경"
+        "type": "info",
+        "clinic_id": "aurelia",
+        "clinic": "AURELIA ONLINE / Chiaro 클리닉",
+        "label": "처방 상태 변경",
+        "before": "",
+        "after": "foreign_paused"
       },
       {
-        "type": "price",
-        "clinic_id": "mbcf",
-        "clinic": "메디컬 미용 클리닉 후쿠오카",
-        "dose": "10",
-        "before": null,
-        "after": 132000,
-        "label": "10mg 12펜 비교가 변경"
+        "type": "info",
+        "clinic_id": "light-visit",
+        "clinic": "라이트 멘탈 클리닉 · 방문",
+        "label": "처방 상태 변경",
+        "before": "",
+        "after": "limited"
       },
       {
-        "type": "price",
-        "clinic_id": "mbcf",
-        "clinic": "메디컬 미용 클리닉 후쿠오카",
-        "dose": "12.5",
-        "before": null,
-        "after": 165000,
-        "label": "12.5mg 12펜 비교가 변경"
+        "type": "info",
+        "clinic_id": "light-online",
+        "clinic": "라이트 멘탈 클리닉 · 온라인",
+        "label": "처방 상태 변경",
+        "before": "",
+        "after": "limited"
+      },
+      {
+        "type": "info",
+        "clinic_id": "nagoya-joy",
+        "clinic": "나고야 조이 클리닉",
+        "label": "처방 상태 변경",
+        "before": "paused",
+        "after": "foreign_paused"
       },
       {
         "type": "info",
         "clinic_id": "mbcf",
         "clinic": "메디컬 미용 클리닉 후쿠오카",
-        "label": "가격 검증 사유 변경",
-        "before": "conflict",
-        "after": ""
-      },
-      {
-        "type": "price",
-        "clinic_id": "found-16345a0a3c33",
-        "clinic": "渋谷駅前おおしま皮膚科",
-        "dose": "2.5",
-        "before": null,
-        "after": 42240,
-        "label": "2.5mg 12펜 비교가 변경"
+        "label": "처방 상태 변경",
+        "before": "",
+        "after": "foreign_paused"
       },
       {
         "type": "info",
-        "clinic_id": "found-16345a0a3c33",
-        "clinic": "渋谷駅前おおしま皮膚科",
-        "label": "가격 검증 사유 변경",
-        "before": "conflict",
-        "after": ""
-      },
-      {
-        "type": "price",
-        "clinic_id": "found-d660cd2d3807",
-        "clinic": "まめクリニック",
-        "dose": "5",
-        "before": 99000,
-        "after": null,
-        "label": "5mg 12펜 비교가 변경"
+        "clinic_id": "sio",
+        "clinic": "SIO 클리닉",
+        "label": "처방 상태 변경",
+        "before": "paused",
+        "after": "unknown"
       },
       {
         "type": "info",
-        "clinic_id": "found-d660cd2d3807",
-        "clinic": "まめクリニック",
-        "label": "가격 검증 상태 변경",
-        "before": true,
-        "after": false
+        "clinic_id": "koyomi",
+        "clinic": "코요미 클리닉",
+        "label": "처방 상태 변경",
+        "before": "",
+        "after": "new_paused"
       },
       {
         "type": "info",
-        "clinic_id": "found-d660cd2d3807",
-        "clinic": "まめクリニック",
-        "label": "가격 산정 근거 변경",
-        "before": "공식 원문 용량별 판매 단위의 12펜 환산",
-        "after": "공식 가격 재확인 필요"
+        "clinic_id": "origami",
+        "clinic": "ORIGAMI CLINIC",
+        "label": "처방 상태 변경",
+        "before": "",
+        "after": "limited"
       },
       {
         "type": "info",
-        "clinic_id": "found-d660cd2d3807",
-        "clinic": "まめクリニック",
-        "label": "가격 재검증 보류 상태 변경",
-        "before": false,
-        "after": true
+        "clinic_id": "okachi",
+        "clinic": "오카치 클리닉",
+        "label": "처방 상태 변경",
+        "before": "",
+        "after": "active"
       },
       {
         "type": "info",
-        "clinic_id": "found-d660cd2d3807",
-        "clinic": "まめクリニック",
-        "label": "가격 검증 사유 변경",
-        "before": "conflict",
-        "after": "external_clinic_comparison"
-      },
-      {
-        "type": "price",
-        "clinic_id": "found-4f329b0344a4",
-        "clinic": "北千住セブンデイズクリニック",
-        "dose": "2.5",
-        "before": null,
-        "after": 52000,
-        "label": "2.5mg 12펜 비교가 변경"
-      },
-      {
-        "type": "price",
-        "clinic_id": "found-4f329b0344a4",
-        "clinic": "北千住セブンデイズクリニック",
-        "dose": "5",
-        "before": null,
-        "after": 88000,
-        "label": "5mg 12펜 비교가 변경"
+        "clinic_id": "found-95b66ed12786",
+        "clinic": "広島ウェルネスクリニック",
+        "label": "처방 상태 변경",
+        "before": "paused",
+        "after": "limited"
       },
       {
         "type": "info",
-        "clinic_id": "found-4f329b0344a4",
-        "clinic": "北千住セブンデイズクリニック",
-        "label": "가격 검증 사유 변경",
-        "before": "conflict",
-        "after": ""
-      },
-      {
-        "type": "price",
-        "clinic_id": "found-4b057da3a3c6",
-        "clinic": "すみだブレインハートクリニック",
-        "dose": "7.5",
-        "before": null,
-        "after": 150000,
-        "label": "7.5mg 12펜 비교가 변경"
+        "clinic_id": "found-c985dfced3fa",
+        "clinic": "若松河田クリニック",
+        "label": "처방 상태 변경",
+        "before": "paused",
+        "after": "new_paused"
       },
       {
         "type": "info",
-        "clinic_id": "found-4b057da3a3c6",
-        "clinic": "すみだブレインハートクリニック",
-        "label": "가격 검증 사유 변경",
-        "before": "conflict",
-        "after": ""
-      },
-      {
-        "type": "price",
-        "clinic_id": "national-d828bda79bad78",
-        "clinic": "一般社団法人ＭＡＲＣＨ　マーチクリニック",
-        "dose": "2.5",
-        "before": null,
-        "after": 59400,
-        "label": "2.5mg 12펜 비교가 변경"
-      },
-      {
-        "type": "price",
-        "clinic_id": "national-d828bda79bad78",
-        "clinic": "一般社団法人ＭＡＲＣＨ　マーチクリニック",
-        "dose": "5",
-        "before": null,
-        "after": 83400,
-        "label": "5mg 12펜 비교가 변경"
+        "clinic_id": "found-0c4aa1e9f1ea",
+        "clinic": "名古屋ジョイクリニック",
+        "label": "처방 상태 변경",
+        "before": "paused",
+        "after": "foreign_paused"
       },
       {
         "type": "info",
-        "clinic_id": "national-d828bda79bad78",
-        "clinic": "一般社団法人ＭＡＲＣＨ　マーチクリニック",
-        "label": "가격 검증 사유 변경",
-        "before": "conflict",
-        "after": ""
-      },
-      {
-        "type": "price",
-        "clinic_id": "national-7e1dea79e89612",
-        "clinic": "春日駅前あべファミリークリニック",
-        "dose": "2.5",
-        "before": null,
-        "after": 54000,
-        "label": "2.5mg 12펜 비교가 변경"
-      },
-      {
-        "type": "price",
-        "clinic_id": "national-7e1dea79e89612",
-        "clinic": "春日駅前あべファミリークリニック",
-        "dose": "5",
-        "before": null,
-        "after": 72000,
-        "label": "5mg 12펜 비교가 변경"
-      },
-      {
-        "type": "price",
-        "clinic_id": "national-7e1dea79e89612",
-        "clinic": "春日駅前あべファミリークリニック",
-        "dose": "10",
-        "before": null,
-        "after": 108000,
-        "label": "10mg 12펜 비교가 변경"
+        "clinic_id": "national-5e2f4e1d7a3873",
+        "clinic": "スマルナクリニック",
+        "label": "처방 상태 변경",
+        "before": "",
+        "after": "new_paused"
       },
       {
         "type": "info",
-        "clinic_id": "national-7e1dea79e89612",
-        "clinic": "春日駅前あべファミリークリニック",
-        "label": "가격 검증 사유 변경",
-        "before": "conflict",
-        "after": ""
-      },
-      {
-        "type": "price",
-        "clinic_id": "national-a63fccdd48a52a",
-        "clinic": "東海 内科・ 内視鏡 クリニック 岐阜各務原院",
-        "dose": "2.5",
-        "before": null,
-        "after": 58080,
-        "label": "2.5mg 12펜 비교가 변경"
-      },
-      {
-        "type": "price",
-        "clinic_id": "national-a63fccdd48a52a",
-        "clinic": "東海 内科・ 内視鏡 クリニック 岐阜各務原院",
-        "dose": "5",
-        "before": 105600,
-        "after": 110880,
-        "label": "5mg 12펜 비교가 변경"
+        "clinic_id": "national-d138e8c03b3dc7",
+        "clinic": "五藤医院",
+        "label": "처방 상태 변경",
+        "before": "paused",
+        "after": "limited"
       },
       {
         "type": "info",
-        "clinic_id": "national-a63fccdd48a52a",
-        "clinic": "東海 内科・ 内視鏡 クリニック 岐阜各務原院",
-        "label": "가격 검증 사유 변경",
-        "before": "conflict",
-        "after": ""
-      },
-      {
-        "type": "price",
-        "clinic_id": "national-a0083c830199db",
-        "clinic": "橋野 循環器科・ 内科",
-        "dose": "5",
-        "before": null,
-        "after": 78000,
-        "label": "5mg 12펜 비교가 변경"
+        "clinic_id": "national-e705c0713c76fa",
+        "clinic": "医療法人　秀晄会　コムロ美容外科",
+        "label": "처방 상태 변경",
+        "before": "",
+        "after": "limited"
       },
       {
         "type": "info",
-        "clinic_id": "national-a0083c830199db",
-        "clinic": "橋野 循環器科・ 内科",
-        "label": "가격 검증 사유 변경",
-        "before": "conflict",
-        "after": ""
-      },
-      {
-        "type": "price",
-        "clinic_id": "found-ec6561f2b597",
-        "clinic": "品川イーストクリニック",
-        "dose": "2.5",
-        "before": null,
-        "after": 53400,
-        "label": "2.5mg 12펜 비교가 변경"
-      },
-      {
-        "type": "price",
-        "clinic_id": "found-ec6561f2b597",
-        "clinic": "品川イーストクリニック",
-        "dose": "5",
-        "before": null,
-        "after": 99000,
-        "label": "5mg 12펜 비교가 변경"
-      },
-      {
-        "type": "evidence",
-        "clinic_id": "found-ec6561f2b597",
-        "clinic": "品川イーストクリニック",
-        "dose": "7.5",
-        "before": {
-          "pens": 4,
-          "raw_yen": 44000,
-          "source_url": "https://e-clinic.gr.jp/medical_diet/column-mounjaro3/",
-          "tax": "세금 포함"
-        },
-        "after": {
-          "pens": 4,
-          "raw_yen": 44000,
-          "source_url": "https://e-clinic.gr.jp/medical_diet/",
-          "tax": "세금 포함"
-        },
-        "label": "7.5mg 공식 가격 근거 변경"
-      },
-      {
-        "type": "evidence",
-        "clinic_id": "found-ec6561f2b597",
-        "clinic": "品川イーストクリニック",
-        "dose": "10",
-        "before": {
-          "pens": 4,
-          "raw_yen": 55000,
-          "source_url": "https://e-clinic.gr.jp/medical_diet/column-mounjaro3/",
-          "tax": "세금 포함"
-        },
-        "after": {
-          "pens": 4,
-          "raw_yen": 55000,
-          "source_url": "https://e-clinic.gr.jp/medical_diet/",
-          "tax": "세금 포함"
-        },
-        "label": "10mg 공식 가격 근거 변경"
-      },
-      {
-        "type": "evidence",
-        "clinic_id": "found-ec6561f2b597",
-        "clinic": "品川イーストクリニック",
-        "dose": "12.5",
-        "before": {
-          "pens": 4,
-          "raw_yen": 66000,
-          "source_url": "https://e-clinic.gr.jp/medical_diet/column-mounjaro3/",
-          "tax": "세금 포함"
-        },
-        "after": {
-          "pens": 4,
-          "raw_yen": 66000,
-          "source_url": "https://e-clinic.gr.jp/medical_diet/",
-          "tax": "세금 포함"
-        },
-        "label": "12.5mg 공식 가격 근거 변경"
-      },
-      {
-        "type": "evidence",
-        "clinic_id": "found-ec6561f2b597",
-        "clinic": "品川イーストクリニック",
-        "dose": "15",
-        "before": {
-          "pens": 4,
-          "raw_yen": 77000,
-          "source_url": "https://e-clinic.gr.jp/medical_diet/column-mounjaro3/",
-          "tax": "세금 포함"
-        },
-        "after": {
-          "pens": 4,
-          "raw_yen": 77000,
-          "source_url": "https://e-clinic.gr.jp/medical_diet/",
-          "tax": "세금 포함"
-        },
-        "label": "15mg 공식 가격 근거 변경"
+        "clinic_id": "national-1b3e87d8de682d",
+        "clinic": "ＬＩＧＨＴ　ＣＬＩＮＩＣ",
+        "label": "처방 상태 변경",
+        "before": "paused",
+        "after": "new_paused"
       },
       {
         "type": "info",
-        "clinic_id": "found-ec6561f2b597",
-        "clinic": "品川イーストクリニック",
-        "label": "가격 검증 사유 변경",
-        "before": "conflict",
-        "after": ""
+        "clinic_id": "national-b01b9647df2735",
+        "clinic": "ふくろう アイ クリニック",
+        "label": "처방 상태 변경",
+        "before": "",
+        "after": "paused"
+      },
+      {
+        "type": "info",
+        "clinic_id": "national-04267dadb4a4c2",
+        "clinic": "鹿児島ラミュー 美容形成外科 クリニック",
+        "label": "처방 상태 변경",
+        "before": "paused",
+        "after": "unknown"
+      },
+      {
+        "type": "info",
+        "clinic_id": "found-dbc5e829202d",
+        "clinic": "LIGHT CLINIC",
+        "label": "처방 상태 변경",
+        "before": "paused",
+        "after": "new_paused"
       }
     ]
   },
   "runs": [
+    {
+      "at": "2026-12-13T22:29:35.371438+09:00",
+      "total": 21,
+      "counts": {
+        "new": 0,
+        "verified": 0,
+        "price": 0,
+        "evidence": 0,
+        "promotion": 0,
+        "info": 21,
+        "status": 0,
+        "source": 0
+      },
+      "clinic_ids": [
+        "baba",
+        "now",
+        "aurelia",
+        "light-visit",
+        "light-online",
+        "nagoya-joy",
+        "mbcf",
+        "sio",
+        "koyomi",
+        "origami",
+        "okachi",
+        "found-95b66ed12786",
+        "found-c985dfced3fa",
+        "found-0c4aa1e9f1ea",
+        "national-5e2f4e1d7a3873",
+        "national-d138e8c03b3dc7",
+        "national-e705c0713c76fa",
+        "national-1b3e87d8de682d",
+        "national-b01b9647df2735",
+        "national-04267dadb4a4c2",
+        "found-dbc5e829202d"
+      ],
+      "by_clinic": {
+        "baba": [
+          {
+            "type": "info",
+            "clinic_id": "baba",
+            "clinic": "바바 토털케어 클리닉",
+            "label": "처방 상태 변경",
+            "before": "",
+            "after": "limited"
+          }
+        ],
+        "now": [
+          {
+            "type": "info",
+            "clinic_id": "now",
+            "clinic": "now! 클리닉",
+            "label": "처방 상태 변경",
+            "before": "",
+            "after": "new_paused"
+          }
+        ],
+        "aurelia": [
+          {
+            "type": "info",
+            "clinic_id": "aurelia",
+            "clinic": "AURELIA ONLINE / Chiaro 클리닉",
+            "label": "처방 상태 변경",
+            "before": "",
+            "after": "foreign_paused"
+          }
+        ],
+        "light-visit": [
+          {
+            "type": "info",
+            "clinic_id": "light-visit",
+            "clinic": "라이트 멘탈 클리닉 · 방문",
+            "label": "처방 상태 변경",
+            "before": "",
+            "after": "limited"
+          }
+        ],
+        "light-online": [
+          {
+            "type": "info",
+            "clinic_id": "light-online",
+            "clinic": "라이트 멘탈 클리닉 · 온라인",
+            "label": "처방 상태 변경",
+            "before": "",
+            "after": "limited"
+          }
+        ],
+        "nagoya-joy": [
+          {
+            "type": "info",
+            "clinic_id": "nagoya-joy",
+            "clinic": "나고야 조이 클리닉",
+            "label": "처방 상태 변경",
+            "before": "paused",
+            "after": "foreign_paused"
+          }
+        ],
+        "mbcf": [
+          {
+            "type": "info",
+            "clinic_id": "mbcf",
+            "clinic": "메디컬 미용 클리닉 후쿠오카",
+            "label": "처방 상태 변경",
+            "before": "",
+            "after": "foreign_paused"
+          }
+        ],
+        "sio": [
+          {
+            "type": "info",
+            "clinic_id": "sio",
+            "clinic": "SIO 클리닉",
+            "label": "처방 상태 변경",
+            "before": "paused",
+            "after": "unknown"
+          }
+        ],
+        "koyomi": [
+          {
+            "type": "info",
+            "clinic_id": "koyomi",
+            "clinic": "코요미 클리닉",
+            "label": "처방 상태 변경",
+            "before": "",
+            "after": "new_paused"
+          }
+        ],
+        "origami": [
+          {
+            "type": "info",
+            "clinic_id": "origami",
+            "clinic": "ORIGAMI CLINIC",
+            "label": "처방 상태 변경",
+            "before": "",
+            "after": "limited"
+          }
+        ],
+        "okachi": [
+          {
+            "type": "info",
+            "clinic_id": "okachi",
+            "clinic": "오카치 클리닉",
+            "label": "처방 상태 변경",
+            "before": "",
+            "after": "active"
+          }
+        ],
+        "found-95b66ed12786": [
+          {
+            "type": "info",
+            "clinic_id": "found-95b66ed12786",
+            "clinic": "広島ウェルネスクリニック",
+            "label": "처방 상태 변경",
+            "before": "paused",
+            "after": "limited"
+          }
+        ],
+        "found-c985dfced3fa": [
+          {
+            "type": "info",
+            "clinic_id": "found-c985dfced3fa",
+            "clinic": "若松河田クリニック",
+            "label": "처방 상태 변경",
+            "before": "paused",
+            "after": "new_paused"
+          }
+        ],
+        "found-0c4aa1e9f1ea": [
+          {
+            "type": "info",
+            "clinic_id": "found-0c4aa1e9f1ea",
+            "clinic": "名古屋ジョイクリニック",
+            "label": "처방 상태 변경",
+            "before": "paused",
+            "after": "foreign_paused"
+          }
+        ],
+        "national-5e2f4e1d7a3873": [
+          {
+            "type": "info",
+            "clinic_id": "national-5e2f4e1d7a3873",
+            "clinic": "スマルナクリニック",
+            "label": "처방 상태 변경",
+            "before": "",
+            "after": "new_paused"
+          }
+        ],
+        "national-d138e8c03b3dc7": [
+          {
+            "type": "info",
+            "clinic_id": "national-d138e8c03b3dc7",
+            "clinic": "五藤医院",
+            "label": "처방 상태 변경",
+            "before": "paused",
+            "after": "limited"
+          }
+        ],
+        "national-e705c0713c76fa": [
+          {
+            "type": "info",
+            "clinic_id": "national-e705c0713c76fa",
+            "clinic": "医療法人　秀晄会　コムロ美容外科",
+            "label": "처방 상태 변경",
+            "before": "",
+            "after": "limited"
+          }
+        ],
+        "national-1b3e87d8de682d": [
+          {
+            "type": "info",
+            "clinic_id": "national-1b3e87d8de682d",
+            "clinic": "ＬＩＧＨＴ　ＣＬＩＮＩＣ",
+            "label": "처방 상태 변경",
+            "before": "paused",
+            "after": "new_paused"
+          }
+        ],
+        "national-b01b9647df2735": [
+          {
+            "type": "info",
+            "clinic_id": "national-b01b9647df2735",
+            "clinic": "ふくろう アイ クリニック",
+            "label": "처방 상태 변경",
+            "before": "",
+            "after": "paused"
+          }
+        ],
+        "national-04267dadb4a4c2": [
+          {
+            "type": "info",
+            "clinic_id": "national-04267dadb4a4c2",
+            "clinic": "鹿児島ラミュー 美容形成外科 クリニック",
+            "label": "처방 상태 변경",
+            "before": "paused",
+            "after": "unknown"
+          }
+        ],
+        "found-dbc5e829202d": [
+          {
+            "type": "info",
+            "clinic_id": "found-dbc5e829202d",
+            "clinic": "LIGHT CLINIC",
+            "label": "처방 상태 변경",
+            "before": "paused",
+            "after": "new_paused"
+          }
+        ]
+      },
+      "items": [
+        {
+          "type": "info",
+          "clinic_id": "baba",
+          "clinic": "바바 토털케어 클리닉",
+          "label": "처방 상태 변경",
+          "before": "",
+          "after": "limited"
+        },
+        {
+          "type": "info",
+          "clinic_id": "now",
+          "clinic": "now! 클리닉",
+          "label": "처방 상태 변경",
+          "before": "",
+          "after": "new_paused"
+        },
+        {
+          "type": "info",
+          "clinic_id": "aurelia",
+          "clinic": "AURELIA ONLINE / Chiaro 클리닉",
+          "label": "처방 상태 변경",
+          "before": "",
+          "after": "foreign_paused"
+        },
+        {
+          "type": "info",
+          "clinic_id": "light-visit",
+          "clinic": "라이트 멘탈 클리닉 · 방문",
+          "label": "처방 상태 변경",
+          "before": "",
+          "after": "limited"
+        },
+        {
+          "type": "info",
+          "clinic_id": "light-online",
+          "clinic": "라이트 멘탈 클리닉 · 온라인",
+          "label": "처방 상태 변경",
+          "before": "",
+          "after": "limited"
+        },
+        {
+          "type": "info",
+          "clinic_id": "nagoya-joy",
+          "clinic": "나고야 조이 클리닉",
+          "label": "처방 상태 변경",
+          "before": "paused",
+          "after": "foreign_paused"
+        },
+        {
+          "type": "info",
+          "clinic_id": "mbcf",
+          "clinic": "메디컬 미용 클리닉 후쿠오카",
+          "label": "처방 상태 변경",
+          "before": "",
+          "after": "foreign_paused"
+        },
+        {
+          "type": "info",
+          "clinic_id": "sio",
+          "clinic": "SIO 클리닉",
+          "label": "처방 상태 변경",
+          "before": "paused",
+          "after": "unknown"
+        },
+        {
+          "type": "info",
+          "clinic_id": "koyomi",
+          "clinic": "코요미 클리닉",
+          "label": "처방 상태 변경",
+          "before": "",
+          "after": "new_paused"
+        },
+        {
+          "type": "info",
+          "clinic_id": "origami",
+          "clinic": "ORIGAMI CLINIC",
+          "label": "처방 상태 변경",
+          "before": "",
+          "after": "limited"
+        },
+        {
+          "type": "info",
+          "clinic_id": "okachi",
+          "clinic": "오카치 클리닉",
+          "label": "처방 상태 변경",
+          "before": "",
+          "after": "active"
+        },
+        {
+          "type": "info",
+          "clinic_id": "found-95b66ed12786",
+          "clinic": "広島ウェルネスクリニック",
+          "label": "처방 상태 변경",
+          "before": "paused",
+          "after": "limited"
+        },
+        {
+          "type": "info",
+          "clinic_id": "found-c985dfced3fa",
+          "clinic": "若松河田クリニック",
+          "label": "처방 상태 변경",
+          "before": "paused",
+          "after": "new_paused"
+        },
+        {
+          "type": "info",
+          "clinic_id": "found-0c4aa1e9f1ea",
+          "clinic": "名古屋ジョイクリニック",
+          "label": "처방 상태 변경",
+          "before": "paused",
+          "after": "foreign_paused"
+        },
+        {
+          "type": "info",
+          "clinic_id": "national-5e2f4e1d7a3873",
+          "clinic": "スマルナクリニック",
+          "label": "처방 상태 변경",
+          "before": "",
+          "after": "new_paused"
+        },
+        {
+          "type": "info",
+          "clinic_id": "national-d138e8c03b3dc7",
+          "clinic": "五藤医院",
+          "label": "처방 상태 변경",
+          "before": "paused",
+          "after": "limited"
+        },
+        {
+          "type": "info",
+          "clinic_id": "national-e705c0713c76fa",
+          "clinic": "医療法人　秀晄会　コムロ美容外科",
+          "label": "처방 상태 변경",
+          "before": "",
+          "after": "limited"
+        },
+        {
+          "type": "info",
+          "clinic_id": "national-1b3e87d8de682d",
+          "clinic": "ＬＩＧＨＴ　ＣＬＩＮＩＣ",
+          "label": "처방 상태 변경",
+          "before": "paused",
+          "after": "new_paused"
+        },
+        {
+          "type": "info",
+          "clinic_id": "national-b01b9647df2735",
+          "clinic": "ふくろう アイ クリニック",
+          "label": "처방 상태 변경",
+          "before": "",
+          "after": "paused"
+        },
+        {
+          "type": "info",
+          "clinic_id": "national-04267dadb4a4c2",
+          "clinic": "鹿児島ラミュー 美容形成外科 クリニック",
+          "label": "처방 상태 변경",
+          "before": "paused",
+          "after": "unknown"
+        },
+        {
+          "type": "info",
+          "clinic_id": "found-dbc5e829202d",
+          "clinic": "LIGHT CLINIC",
+          "label": "처방 상태 변경",
+          "before": "paused",
+          "after": "new_paused"
+        }
+      ]
+    },
     {
       "at": "2026-12-13T20:12:31.821520+09:00",
       "total": 37,
