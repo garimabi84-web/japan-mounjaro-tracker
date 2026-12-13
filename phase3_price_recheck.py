@@ -162,6 +162,9 @@ def main():
         last=ROOT/'phase3_price_audit.json'
         if last.exists():
             previous=json.loads(last.read_text()).get('phase')
+            if previous=='tariff_history':
+                from conflict_recheck import main as review_conflicts
+                return review_conflicts()
             scope={'price_layouts':'packs','reviewed_packs':'terms','conditional_tariffs':'screened','screened_layouts':'remaining','remaining_layouts':'history'}.get(previous,'layouts')
     retired=set()
     approved={}

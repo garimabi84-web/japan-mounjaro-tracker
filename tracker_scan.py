@@ -413,38 +413,12 @@ def collect(row, at, shared, owners, review_url=None):
         result['navigation_truncated']=truncated
         result['navigation_remaining']=len(pending)
         result['navigation_new_pages']=sum(p[0] not in previous for p in pages) if previous else None
+        prices,proof,conflicts,by_dose,conflict_proofs=combine_tariffs(pages,parsed,at)
         result['page_diagnostics']=[dict(url=page[0],reason=diag.get('reason',''),doses=sorted(p),
                                         conflicts=diag.get('conflicts',[]),
                                         layout_issues=diag.get('layout_issues',[]),
                                         **{k:diag[k] for k in ('dynamic_options','dynamic_status') if k in diag}) for (p,_,diag),page in zip(parsed,pages)]
         project_conditions(row)
-        by_dose=defaultdict(dict)
-        blocked=set()
-        conflicts=defaultdict(set)
-        conflict_proofs=defaultdict(list)
-        for (p,ev,diag),(page_url,_,doc) in zip(parsed,pages):
-            for d,v in p.items():
-                by_dose[d][page_url]=dict(ev[d],checked_at=at)
-            blocked.update(diag.get('conflicts',[]))
-            for d,vs in diag.get('conflict_prices',{}).items():
-                conflicts[d].update(vs)
-            for d,entries in diag.get('conflict_evidence',{}).items():
-                conflict_proofs[d].extend(dict(e,checked_at=at) for e in entries)
-        prices,proof={},{}
-        for d,urls in by_dose.items():
-            observations=list(urls.values())
-            if all(e.get('source_date') for e in observations):
-                latest=max(e['source_date'] for e in observations)
-                observations=[e for e in observations if e['source_date']==latest]
-            largest=max(e['pens'] for e in observations)
-            observations=[e for e in observations if e['pens']==largest]
-            values={e['equivalent_12'] for e in observations}
-            if len(values)==1 and d not in blocked:
-                prices[d]=observations[0]['equivalent_12']
-                proof[d]=observations[0]
-            else:
-                conflicts[d].update(values)
-                conflict_proofs[d].extend(observations)
         if not prices and not conflicts:
             assets=list(dict.fromkeys(u for page_url,_,doc in pages for u in image_links(doc,page_url)))
             result['image_candidates']=[]
@@ -490,6 +464,39 @@ def collect(row, at, shared, owners, review_url=None):
         result['price_refresh']='verified' if row['price_verified'] else 'pending'
         result['hash']=hashlib.sha256('\n'.join(doc.get_text(' ',strip=True) for _,_,doc in pages).encode()).hexdigest()
         return result
+
+def combine_tariffs(pages,parsed,at):
+    from conflict_rules import refine
+    refine(pages,parsed,at)
+    by_dose=defaultdict(dict)
+    blocked=set()
+    conflicts=defaultdict(set)
+    conflict_proofs=defaultdict(list)
+    for (p,ev,diag),(page_url,_,doc) in zip(parsed,pages):
+        for d,v in p.items():
+            by_dose[d][page_url]=dict(ev[d],checked_at=at)
+        blocked.update(diag.get('conflicts',[]))
+        for d,vs in diag.get('conflict_prices',{}).items():
+            conflicts[d].update(vs)
+        for d,entries in diag.get('conflict_evidence',{}).items():
+            conflict_proofs[d].extend(dict(e,checked_at=at) for e in entries)
+    prices,proof={},{}
+    for d,urls in by_dose.items():
+        observations=list(urls.values())
+        if all(e.get('source_date') for e in observations):
+            latest=max(e['source_date'] for e in observations)
+            observations=[e for e in observations if e['source_date']==latest]
+        largest=max(e['pens'] for e in observations)
+        observations=[e for e in observations if e['pens']==largest]
+        values={e['equivalent_12'] for e in observations}
+        if len(values)==1 and d not in blocked:
+            prices[d]=observations[0]['equivalent_12']
+            proof[d]=observations[0]
+        else:
+            conflicts[d].update(values)
+            conflict_proofs[d].extend(observations)
+    return prices,proof,conflicts,by_dose,conflict_proofs
+
 
 def store_prices(row,prices,proof,conflicts,by_dose,url,at,conflict_proofs=None):
     before={key:deepcopy(row[key]) for key in SNAPSHOT_FIELDS if key in row}
@@ -590,6 +597,8 @@ def main():
     args=ap.parse_args()
     from catalog_policy import quarantine
     cat=json.loads(CATALOG.read_text()); at=now()
+    from conflict_recheck import consolidate
+    consolidate(cat,at)
     print('Quarantined unverified social leads:',quarantine(cat,at),flush=True)
     rows=cat['clinics']
     batch=([r for r in rows if r['id'] in args.only] if args.only else queue(rows,args.candidates,args.verified,at))
