@@ -1,19 +1,11 @@
 {
-  "ran_at": "2026-12-19T09:25:10+09:00",
+  "ran_at": "2026-12-20T09:17:02+09:00",
   "source_status": [
-    {
-      "source": "bing_rss",
-      "query": "韓国人 観光客 マンジャロ クリニック 予約",
-      "ok": true,
-      "items": 10,
-      "qualified": 0,
-      "fallback": false
-    },
     {
       "source": "bing_html",
       "query": "韓国人 観光客 マンジャロ クリニック 予約",
       "ok": true,
-      "items": 10,
+      "items": 0,
       "qualified": 0,
       "fallback": true
     },
@@ -21,17 +13,9 @@
       "source": "bing_html",
       "query": "訪日韓国人 マンジャロ 処方 価格",
       "ok": true,
-      "items": 10,
+      "items": 0,
       "qualified": 0,
       "fallback": true
-    },
-    {
-      "source": "bing_rss",
-      "query": "マウンジャロ 韓国人 旅行者 ホテル 配送 クリニック",
-      "ok": true,
-      "items": 10,
-      "qualified": 0,
-      "fallback": false
     },
     {
       "source": "bing_html",
@@ -58,18 +42,26 @@
       "fallback": true
     },
     {
-      "source": "bing_rss",
+      "source": "bing_html",
       "query": "마운자로 일본 병원 예약 할인 3개월",
       "ok": true,
+      "items": 0,
+      "qualified": 0,
+      "fallback": true
+    },
+    {
+      "source": "bing_rss",
+      "query": "일본 마운자로 한국인 처방 클리닉 호텔 배송",
+      "ok": true,
       "items": 10,
-      "qualified": 3,
+      "qualified": 0,
       "fallback": false
     },
     {
       "source": "bing_html",
       "query": "일본 마운자로 한국인 처방 클리닉 호텔 배송",
       "ok": true,
-      "items": 0,
+      "items": 10,
       "qualified": 0,
       "fallback": true
     },
@@ -90,10 +82,18 @@
       "fallback": true
     },
     {
+      "source": "bing_rss",
+      "query": "일본 마운자로 신규 클리닉 개원",
+      "ok": true,
+      "items": 10,
+      "qualified": 0,
+      "fallback": false
+    },
+    {
       "source": "bing_html",
       "query": "일본 마운자로 신규 클리닉 개원",
       "ok": true,
-      "items": 0,
+      "items": 10,
       "qualified": 0,
       "fallback": true
     },
@@ -106,16 +106,24 @@
       "fallback": true
     },
     {
+      "source": "bing_rss",
+      "query": "일본 마운자로 병원 신규 예약",
+      "ok": true,
+      "items": 10,
+      "qualified": 0,
+      "fallback": false
+    },
+    {
       "source": "bing_html",
       "query": "일본 마운자로 병원 신규 예약",
       "ok": true,
-      "items": 1,
+      "items": 10,
       "qualified": 0,
       "fallback": true
     },
     {
       "source": "bing_html",
-      "query": "マンジャロ 韓国人 旅行者 クリニック 横浜 予約",
+      "query": "マンジャロ 韓国人 旅行者 クリニック 北海道 予約",
       "ok": true,
       "items": 0,
       "qualified": 0,
@@ -123,15 +131,7 @@
     },
     {
       "source": "bing_html",
-      "query": "マンジャロ 韓国人 旅行者 クリニック 金沢 予約",
-      "ok": true,
-      "items": 1,
-      "qualified": 0,
-      "fallback": true
-    },
-    {
-      "source": "bing_html",
-      "query": "マンジャロ 韓国人 旅行者 クリニック 米子 予約",
+      "query": "マンジャロ 韓国人 旅行者 クリニック 青森 予約",
       "ok": true,
       "items": 0,
       "qualified": 0,
@@ -139,7 +139,15 @@
     },
     {
       "source": "bing_html",
-      "query": "マンジャロ 韓国人 旅行者 クリニック 高松 予約",
+      "query": "マンジャロ 韓国人 旅行者 クリニック 岩手 予約",
+      "ok": true,
+      "items": 0,
+      "qualified": 0,
+      "fallback": true
+    },
+    {
+      "source": "bing_html",
+      "query": "マンジャロ 韓国人 旅行者 クリニック 宮城 予約",
       "ok": true,
       "items": 0,
       "qualified": 0,
@@ -157,7 +165,7 @@
       "source": "official_site_search",
       "query": "マンジャロ 12本 3ヶ月 料金 クリニック",
       "ok": true,
-      "items": 10,
+      "items": 0,
       "qualified": 0,
       "fallback": true
     },
@@ -173,14 +181,6 @@
       "source": "official_site_search",
       "query": "マンジャロ 2.5mg 5mg 7.5mg 10mg 料金表",
       "ok": true,
-      "items": 10,
-      "qualified": 0,
-      "fallback": false
-    },
-    {
-      "source": "official_site_search",
-      "query": "マンジャロ 2.5mg 5mg 7.5mg 10mg 料金表",
-      "ok": true,
       "items": 0,
       "qualified": 0,
       "fallback": true
@@ -189,7 +189,7 @@
       "source": "official_site_search",
       "query": "マンジャロ 外国人 処方 料金 クリニック",
       "ok": true,
-      "items": 10,
+      "items": 0,
       "qualified": 0,
       "fallback": true
     },
@@ -205,7 +205,7 @@
       "source": "official_site_search",
       "query": "マンジャロ 10mg 価格 月額 医療ダイエット",
       "ok": true,
-      "items": 10,
+      "items": 0,
       "qualified": 0,
       "fallback": true
     },
@@ -213,7 +213,15 @@
       "source": "official_site_search",
       "query": "일본 마운자로 클리닉 가격 공식 홈페이지",
       "ok": true,
-      "items": 0,
+      "items": 10,
+      "qualified": 0,
+      "fallback": false
+    },
+    {
+      "source": "official_site_search",
+      "query": "일본 마운자로 클리닉 가격 공식 홈페이지",
+      "ok": true,
+      "items": 10,
       "qualified": 0,
       "fallback": true
     },
@@ -227,7 +235,7 @@
     },
     {
       "source": "official_site_search",
-      "query": "マンジャロ 料金表 千葉 クリニック",
+      "query": "マンジャロ 料金表 新潟 クリニック",
       "ok": true,
       "items": 0,
       "qualified": 0,
@@ -235,7 +243,7 @@
     },
     {
       "source": "official_site_search",
-      "query": "マンジャロ 10mg 価格 東京 医院",
+      "query": "マンジャロ 10mg 価格 富山 医院",
       "ok": true,
       "items": 0,
       "qualified": 0,
@@ -243,7 +251,7 @@
     },
     {
       "source": "official_site_search",
-      "query": "マンジャロ 料金表 神奈川 クリニック",
+      "query": "マンジャロ 料金表 石川 クリニック",
       "ok": true,
       "items": 0,
       "qualified": 0,
@@ -254,7 +262,7 @@
       "query": "マンジャロ 10mg 料金 4本 クリニック",
       "ok": true,
       "items": 11,
-      "qualified": 0,
+      "qualified": 1,
       "fallback": true
     },
     {
@@ -269,8 +277,8 @@
       "source": "official_site_search_yahoo",
       "query": "マンジャロ 外国人 処方 料金 クリニック",
       "ok": true,
-      "items": 11,
-      "qualified": 1,
+      "items": 10,
+      "qualified": 2,
       "fallback": true
     },
     {
@@ -278,14 +286,14 @@
       "query": "マンジャロ 10mg 価格 月額 医療ダイエット",
       "ok": true,
       "items": 11,
-      "qualified": 1,
+      "qualified": 2,
       "fallback": true
     },
     {
       "source": "official_site_search_yahoo",
       "query": "일본 마운자로 클리닉 가격 공식 홈페이지",
       "ok": true,
-      "items": 10,
+      "items": 7,
       "qualified": 1,
       "fallback": true
     },
@@ -309,7 +317,7 @@
       "source": "google_news",
       "query": "マンジャロ 訪日外国人 クリニック 新規 価格",
       "ok": true,
-      "items": 11,
+      "items": 12,
       "qualified": 0,
       "fallback": false
     },
@@ -367,13 +375,13 @@
       "source": "public_directory_lead",
       "query": "https://sushijaro.app/",
       "ok": true,
-      "items": 130
+      "items": 131
     },
     {
       "source": "public_directory_lead",
       "query": "https://sushijaro.app/city/tokyo",
       "ok": true,
-      "items": 35
+      "items": 36
     },
     {
       "source": "public_directory_lead",
@@ -408,23 +416,16 @@
   ],
   "hits_this_run": 214,
   "channel_counts": {
-    "official": 4,
+    "official": 7,
     "sns": 0,
-    "web": 210
+    "web": 207
   },
   "new_candidates": [
     {
-      "id": "found-b90f7c8846ac",
-      "name": "次世代の脂肪吸引専門クリニック",
-      "source_url": "https://lipolab.tokyo/mounjaro/",
-      "source": "official_site_search",
-      "channel": "official"
-    },
-    {
-      "id": "found-eb578743bc4d",
-      "name": "도쿄 실크 클리닉",
-      "source_url": "https://tokyosilkclinic.com/mounjaro/ko",
-      "source": "bing_rss",
+      "id": "found-d72f51105f8a",
+      "name": "대마도에서 받기 · 전용 창구 대마도클리닉 ›",
+      "source_url": "https://sushijaro.app/clinic/daemado-clinic",
+      "source": "public_directory_lead",
       "channel": "web"
     }
   ],
@@ -5531,24 +5532,6 @@
       }
     },
     {
-      "key": "e7efbedaf9bb0f1142d5",
-      "hit": {
-        "url": "https://beans-mc.jp/news/mounjaro-price/",
-        "title": "マンジャロの価格改定｜2.5mg 1本3,450円~・診察料なし・オンライン診療対応 - 池袋東口まめクリニック",
-        "snippet": "Official-site page branding: 池袋東口まめクリニック",
-        "clinic_names": [
-          "池袋東口まめクリニック"
-        ],
-        "channel": "official",
-        "source": "official_site_search",
-        "official_url_hint": "https://beans-mc.jp/news/mounjaro-price/",
-        "query": "マンジャロ 自由診療 料金表 クリニック",
-        "event": null,
-        "first_seen": "2026-12-11T11:00:36+09:00",
-        "last_seen": "2026-12-13T10:09:15+09:00"
-      }
-    },
-    {
       "key": "66400b83b51ed65a31ce",
       "hit": {
         "url": "https://fujigaoka-mcl.com/menu/self_pay/",
@@ -5564,24 +5547,6 @@
         "event": null,
         "first_seen": "2026-12-12T09:58:21+09:00",
         "last_seen": "2026-12-13T10:09:15+09:00"
-      }
-    },
-    {
-      "key": "fc1fdee7b6b2aa519852",
-      "hit": {
-        "url": "https://nagoya-maruclinic.com/ownexpense/",
-        "title": "自由診療｜MARUクリニック｜名古屋市中区",
-        "snippet": "Official-site page branding: MARUクリニック",
-        "clinic_names": [
-          "MARUクリニック"
-        ],
-        "channel": "official",
-        "source": "official_site_search",
-        "official_url_hint": "https://nagoya-maruclinic.com/ownexpense/",
-        "query": "マンジャロ 外国人 処方 料金 クリニック",
-        "event": null,
-        "first_seen": "2026-12-09T15:55:44+09:00",
-        "last_seen": "2026-12-15T10:03:02+09:00"
       }
     },
     {
@@ -5729,24 +5694,6 @@
       }
     },
     {
-      "key": "786704aa2669792a9983",
-      "hit": {
-        "url": "https://e-clinic.gr.jp/medical_diet/column-mounjaro3/",
-        "title": "マンジャロ 価格22,000円/月〜｜品川イーストクリニック メディカルダイエット ｜品川の内科・眼科なら品川イーストクリニック",
-        "snippet": "Official-site page branding: 品川イーストクリニック",
-        "clinic_names": [
-          "品川イーストクリニック"
-        ],
-        "channel": "official",
-        "source": "official_site_search",
-        "official_url_hint": "https://e-clinic.gr.jp/medical_diet/column-mounjaro3/",
-        "query": "マンジャロ 10mg 価格 月額 医療ダイエット",
-        "event": null,
-        "first_seen": "2026-12-10T21:49:05+09:00",
-        "last_seen": "2026-12-18T09:25:17+09:00"
-      }
-    },
-    {
       "key": "94c1fb1b3409947f53d2",
       "hit": {
         "url": "https://www.miraimedical.com/treatment/online/diet",
@@ -5817,6 +5764,77 @@
       }
     },
     {
+      "key": "bace58c34a73ca66e6b2",
+      "hit": {
+        "url": "https://tokyosilkclinic.com/mounjaro/ko",
+        "title": "메디컬 다이어트(마운자로) | 도쿄 온라인 진료·신주쿠·간다 | 도쿄 실크 클리닉",
+        "snippet": "메디컬 다이어트(마운자로) | 도쿄 온라인 진료·신주쿠·간다 | 도쿄 실크 클리닉 마운자로는 주 1회 직접 놓는 주사약입니다. 식욕을 억제하는 작용이 강해 변화를 느끼기 쉬운 것이 특징입니다. 식사량이 자연스럽게 줄어 무리 없이 계속할 수 있는 상태를 만드는 것이 목적이며, 약만으로 살이 빠지는 것은 아닙니다. 의사가 병력과 현재 상태를 확인한 후 처방합니다. 약값과는 별도로 배송비 2,000엔(쿨 택배・주문 1회당)이 부과됩니다. 내원하여 수령하시는 경우 배송비는 없습니다. 처방 가능 기간 (몇 개월분까지)은 재고 상황에 따라 수시로 변경됩니다. 당일 접수·진료 시 안내해 드립니다. 가격 구간은 모든 용량을 합친 총 개월 수로 정해집니다. 온라인 가격에는 진료비가 포함되어 있습니다 (세금 포함).",
+        "clinic_names": [
+          "도쿄 실크 클리닉"
+        ],
+        "channel": "web",
+        "source": "bing_rss",
+        "query": "마운자로 일본 병원 예약 할인 3개월",
+        "event": null,
+        "first_seen": "2026-12-19T09:25:09+09:00",
+        "last_seen": "2026-12-19T09:25:09+09:00"
+      }
+    },
+    {
+      "key": "e7efbedaf9bb0f1142d5",
+      "hit": {
+        "url": "https://beans-mc.jp/news/mounjaro-price/",
+        "title": "マンジャロの価格改定｜2.5mg 1本3,450円~・診察料なし・オンライン診療対応 - 池袋東口まめクリニック",
+        "snippet": "Official-site page branding: 池袋東口まめクリニック",
+        "clinic_names": [
+          "池袋東口まめクリニック"
+        ],
+        "channel": "official",
+        "source": "official_site_search",
+        "official_url_hint": "https://beans-mc.jp/news/mounjaro-price/",
+        "query": "マンジャロ 自由診療 料金表 クリニック",
+        "event": null,
+        "first_seen": "2026-12-11T11:00:36+09:00",
+        "last_seen": "2026-12-20T09:17:01+09:00"
+      }
+    },
+    {
+      "key": "fc1fdee7b6b2aa519852",
+      "hit": {
+        "url": "https://nagoya-maruclinic.com/ownexpense/",
+        "title": "自由診療｜MARUクリニック｜名古屋市中区",
+        "snippet": "Official-site page branding: MARUクリニック",
+        "clinic_names": [
+          "MARUクリニック"
+        ],
+        "channel": "official",
+        "source": "official_site_search",
+        "official_url_hint": "https://nagoya-maruclinic.com/ownexpense/",
+        "query": "マンジャロ 外国人 処方 料金 クリニック",
+        "event": null,
+        "first_seen": "2026-12-09T15:55:44+09:00",
+        "last_seen": "2026-12-20T09:17:01+09:00"
+      }
+    },
+    {
+      "key": "786704aa2669792a9983",
+      "hit": {
+        "url": "https://e-clinic.gr.jp/medical_diet/column-mounjaro3/",
+        "title": "マンジャロ 価格22,000円/月〜｜品川イーストクリニック メディカルダイエット ｜品川の内科・眼科なら品川イーストクリニック",
+        "snippet": "Official-site page branding: 品川イーストクリニック",
+        "clinic_names": [
+          "品川イーストクリニック"
+        ],
+        "channel": "official",
+        "source": "official_site_search",
+        "official_url_hint": "https://e-clinic.gr.jp/medical_diet/column-mounjaro3/",
+        "query": "マンジャロ 10mg 価格 月額 医療ダイエット",
+        "event": null,
+        "first_seen": "2026-12-10T21:49:05+09:00",
+        "last_seen": "2026-12-20T09:17:01+09:00"
+      }
+    },
+    {
       "key": "f5869a028b6c729ceb56",
       "hit": {
         "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE1Cdzh2MU44Zzl1cmZUbkY3MWVLYnFlTUFPMGllUHc4cnBzdlM4M09kdTgwX1lUdHFRTWlRdlFDM3dzQ24wZ0pTMkt5a25HOUwwQU9xZ0x0QzVKckNhTXQ4?oc=5",
@@ -5831,7 +5849,7 @@
         "query": "マンジャロ 韓国人 クリニック 値段 予約",
         "event": null,
         "first_seen": "2026-12-10T23:08:21+09:00",
-        "last_seen": "2026-12-19T09:25:09+09:00"
+        "last_seen": "2026-12-20T09:17:01+09:00"
       }
     },
     {
@@ -5848,7 +5866,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-11-25T12:55:19+09:00",
-        "last_seen": "2026-12-19T09:25:09+09:00"
+        "last_seen": "2026-12-20T09:17:01+09:00"
       }
     },
     {
@@ -5865,7 +5883,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-11-21T11:14:01+09:00",
-        "last_seen": "2026-12-19T09:25:09+09:00"
+        "last_seen": "2026-12-20T09:17:01+09:00"
       }
     },
     {
@@ -5882,7 +5900,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-11-21T11:14:01+09:00",
-        "last_seen": "2026-12-19T09:25:09+09:00"
+        "last_seen": "2026-12-20T09:17:01+09:00"
       }
     },
     {
@@ -5901,7 +5919,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-11-21T11:14:01+09:00",
-        "last_seen": "2026-12-19T09:25:09+09:00"
+        "last_seen": "2026-12-20T09:17:01+09:00"
       }
     },
     {
@@ -5920,7 +5938,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-11-21T11:14:01+09:00",
-        "last_seen": "2026-12-19T09:25:09+09:00"
+        "last_seen": "2026-12-20T09:17:01+09:00"
       }
     },
     {
@@ -5939,7 +5957,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-11-21T11:14:01+09:00",
-        "last_seen": "2026-12-19T09:25:09+09:00"
+        "last_seen": "2026-12-20T09:17:01+09:00"
       }
     },
     {
@@ -5958,7 +5976,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-11-21T11:14:01+09:00",
-        "last_seen": "2026-12-19T09:25:09+09:00"
+        "last_seen": "2026-12-20T09:17:01+09:00"
       }
     },
     {
@@ -5977,7 +5995,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-11-21T11:14:01+09:00",
-        "last_seen": "2026-12-19T09:25:09+09:00"
+        "last_seen": "2026-12-20T09:17:01+09:00"
       }
     },
     {
@@ -5996,7 +6014,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-11-21T11:14:01+09:00",
-        "last_seen": "2026-12-19T09:25:09+09:00"
+        "last_seen": "2026-12-20T09:17:01+09:00"
       }
     },
     {
@@ -6013,7 +6031,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-11-21T11:14:01+09:00",
-        "last_seen": "2026-12-19T09:25:09+09:00"
+        "last_seen": "2026-12-20T09:17:01+09:00"
       }
     },
     {
@@ -6032,7 +6050,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-11-21T11:14:01+09:00",
-        "last_seen": "2026-12-19T09:25:09+09:00"
+        "last_seen": "2026-12-20T09:17:01+09:00"
       }
     },
     {
@@ -6050,7 +6068,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-11-21T11:14:01+09:00",
-        "last_seen": "2026-12-19T09:25:09+09:00"
+        "last_seen": "2026-12-20T09:17:01+09:00"
       }
     },
     {
@@ -6069,7 +6087,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-11-21T11:14:01+09:00",
-        "last_seen": "2026-12-19T09:25:09+09:00"
+        "last_seen": "2026-12-20T09:17:01+09:00"
       }
     },
     {
@@ -6088,7 +6106,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-11-21T11:14:01+09:00",
-        "last_seen": "2026-12-19T09:25:09+09:00"
+        "last_seen": "2026-12-20T09:17:01+09:00"
       }
     },
     {
@@ -6107,7 +6125,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-11-21T11:14:01+09:00",
-        "last_seen": "2026-12-19T09:25:09+09:00"
+        "last_seen": "2026-12-20T09:17:01+09:00"
       }
     },
     {
@@ -6125,7 +6143,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-11-21T11:14:01+09:00",
-        "last_seen": "2026-12-19T09:25:09+09:00"
+        "last_seen": "2026-12-20T09:17:01+09:00"
       }
     },
     {
@@ -6142,7 +6160,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-11-30T17:19:02+09:00",
-        "last_seen": "2026-12-19T09:25:09+09:00"
+        "last_seen": "2026-12-20T09:17:01+09:00"
       }
     },
     {
@@ -6159,7 +6177,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-19T09:25:09+09:00"
+        "last_seen": "2026-12-20T09:17:01+09:00"
       }
     },
     {
@@ -6176,7 +6194,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-19T09:25:09+09:00"
+        "last_seen": "2026-12-20T09:17:01+09:00"
       }
     },
     {
@@ -6193,7 +6211,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-19T09:25:09+09:00"
+        "last_seen": "2026-12-20T09:17:01+09:00"
       }
     },
     {
@@ -6210,7 +6228,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-19T09:25:09+09:00"
+        "last_seen": "2026-12-20T09:17:01+09:00"
       }
     },
     {
@@ -6227,7 +6245,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-19T09:25:09+09:00"
+        "last_seen": "2026-12-20T09:17:01+09:00"
       }
     },
     {
@@ -6244,7 +6262,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-19T09:25:09+09:00"
+        "last_seen": "2026-12-20T09:17:01+09:00"
       }
     },
     {
@@ -6261,7 +6279,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-19T09:25:09+09:00"
+        "last_seen": "2026-12-20T09:17:01+09:00"
       }
     },
     {
@@ -6278,7 +6296,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-19T09:25:09+09:00"
+        "last_seen": "2026-12-20T09:17:01+09:00"
       }
     },
     {
@@ -6296,7 +6314,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-19T09:25:09+09:00"
+        "last_seen": "2026-12-20T09:17:01+09:00"
       }
     },
     {
@@ -6314,7 +6332,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-19T09:25:09+09:00"
+        "last_seen": "2026-12-20T09:17:01+09:00"
       }
     },
     {
@@ -6331,25 +6349,25 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-19T09:25:09+09:00"
+        "last_seen": "2026-12-20T09:17:01+09:00"
       }
     },
     {
       "key": "91044ca8cbc9481f8282",
       "hit": {
         "url": "https://shibuya-hifuka.jp/chiryou/detail/glp1.html",
-        "title": "渋谷駅前おおしま皮膚科",
-        "snippet": "Comparison directory clinic name lead only; no price copied.",
+        "title": "マンジャロ／ゼップバウンド2.5mg 1か月分4本13,970円～｜GLP-1オンライン診療で処方可 - 渋谷駅前おおしま皮膚科",
+        "snippet": "Official-site page branding: 渋谷駅前おおしま皮膚科",
         "clinic_names": [
           "渋谷駅前おおしま皮膚科"
         ],
-        "channel": "web",
-        "source": "public_directory_lead",
+        "channel": "official",
+        "source": "official_site_search",
         "official_url_hint": "https://shibuya-hifuka.jp/chiryou/detail/glp1.html",
-        "query": "https://kusurigo.vercel.app/mounjaro-ja.html",
+        "query": "マンジャロ 10mg 料金 4本 クリニック",
         "event": null,
         "first_seen": "2026-11-30T12:59:39+09:00",
-        "last_seen": "2026-12-19T09:25:09+09:00"
+        "last_seen": "2026-12-20T09:17:01+09:00"
       }
     },
     {
@@ -6366,7 +6384,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-19T09:25:09+09:00"
+        "last_seen": "2026-12-20T09:17:01+09:00"
       }
     },
     {
@@ -6383,7 +6401,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-19T09:25:09+09:00"
+        "last_seen": "2026-12-20T09:17:01+09:00"
       }
     },
     {
@@ -6402,7 +6420,7 @@
         "event": null,
         "official_url_hint": "",
         "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-19T09:25:09+09:00"
+        "last_seen": "2026-12-20T09:17:01+09:00"
       }
     },
     {
@@ -6420,7 +6438,7 @@
         "event": null,
         "official_url_hint": "",
         "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-19T09:25:09+09:00"
+        "last_seen": "2026-12-20T09:17:01+09:00"
       }
     },
     {
@@ -6438,7 +6456,7 @@
         "event": null,
         "official_url_hint": "",
         "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-19T09:25:09+09:00"
+        "last_seen": "2026-12-20T09:17:01+09:00"
       }
     },
     {
@@ -6456,7 +6474,7 @@
         "event": null,
         "official_url_hint": "",
         "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-19T09:25:09+09:00"
+        "last_seen": "2026-12-20T09:17:01+09:00"
       }
     },
     {
@@ -6474,7 +6492,7 @@
         "event": null,
         "official_url_hint": "",
         "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-19T09:25:09+09:00"
+        "last_seen": "2026-12-20T09:17:01+09:00"
       }
     },
     {
@@ -6492,7 +6510,7 @@
         "event": null,
         "official_url_hint": "",
         "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-19T09:25:09+09:00"
+        "last_seen": "2026-12-20T09:17:01+09:00"
       }
     },
     {
@@ -6510,7 +6528,7 @@
         "event": null,
         "official_url_hint": "",
         "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-19T09:25:09+09:00"
+        "last_seen": "2026-12-20T09:17:01+09:00"
       }
     },
     {
@@ -6528,7 +6546,7 @@
         "event": null,
         "official_url_hint": "",
         "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-19T09:25:09+09:00"
+        "last_seen": "2026-12-20T09:17:01+09:00"
       }
     },
     {
@@ -6546,7 +6564,7 @@
         "event": null,
         "official_url_hint": "",
         "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-19T09:25:09+09:00"
+        "last_seen": "2026-12-20T09:17:01+09:00"
       }
     },
     {
@@ -6564,7 +6582,7 @@
         "event": null,
         "official_url_hint": "",
         "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-19T09:25:09+09:00"
+        "last_seen": "2026-12-20T09:17:01+09:00"
       }
     },
     {
@@ -6582,7 +6600,7 @@
         "event": null,
         "official_url_hint": "",
         "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-19T09:25:09+09:00"
+        "last_seen": "2026-12-20T09:17:01+09:00"
       }
     },
     {
@@ -6600,7 +6618,7 @@
         "event": null,
         "official_url_hint": "",
         "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-19T09:25:09+09:00"
+        "last_seen": "2026-12-20T09:17:01+09:00"
       }
     },
     {
@@ -6618,7 +6636,7 @@
         "event": null,
         "official_url_hint": "",
         "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-19T09:25:09+09:00"
+        "last_seen": "2026-12-20T09:17:01+09:00"
       }
     },
     {
@@ -6636,7 +6654,7 @@
         "event": null,
         "official_url_hint": "",
         "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-19T09:25:09+09:00"
+        "last_seen": "2026-12-20T09:17:01+09:00"
       }
     },
     {
@@ -6654,7 +6672,7 @@
         "event": null,
         "official_url_hint": "",
         "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-19T09:25:09+09:00"
+        "last_seen": "2026-12-20T09:17:01+09:00"
       }
     },
     {
@@ -6672,7 +6690,7 @@
         "event": null,
         "official_url_hint": "",
         "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-19T09:25:09+09:00"
+        "last_seen": "2026-12-20T09:17:01+09:00"
       }
     },
     {
@@ -6690,7 +6708,7 @@
         "event": null,
         "official_url_hint": "",
         "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-19T09:25:09+09:00"
+        "last_seen": "2026-12-20T09:17:01+09:00"
       }
     },
     {
@@ -6708,7 +6726,7 @@
         "event": null,
         "official_url_hint": "",
         "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-19T09:25:09+09:00"
+        "last_seen": "2026-12-20T09:17:01+09:00"
       }
     },
     {
@@ -6726,7 +6744,7 @@
         "event": null,
         "official_url_hint": "",
         "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-19T09:25:09+09:00"
+        "last_seen": "2026-12-20T09:17:01+09:00"
       }
     },
     {
@@ -6744,7 +6762,7 @@
         "event": null,
         "official_url_hint": "",
         "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-19T09:25:09+09:00"
+        "last_seen": "2026-12-20T09:17:01+09:00"
       }
     },
     {
@@ -6762,7 +6780,7 @@
         "event": null,
         "official_url_hint": "",
         "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-19T09:25:09+09:00"
+        "last_seen": "2026-12-20T09:17:01+09:00"
       }
     },
     {
@@ -6780,7 +6798,7 @@
         "event": null,
         "official_url_hint": "",
         "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-19T09:25:09+09:00"
+        "last_seen": "2026-12-20T09:17:01+09:00"
       }
     },
     {
@@ -6798,7 +6816,7 @@
         "event": null,
         "official_url_hint": "",
         "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-19T09:25:09+09:00"
+        "last_seen": "2026-12-20T09:17:01+09:00"
       }
     },
     {
@@ -6816,7 +6834,7 @@
         "event": null,
         "official_url_hint": "",
         "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-19T09:25:09+09:00"
+        "last_seen": "2026-12-20T09:17:01+09:00"
       }
     },
     {
@@ -6834,7 +6852,7 @@
         "event": null,
         "official_url_hint": "",
         "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-19T09:25:09+09:00"
+        "last_seen": "2026-12-20T09:17:01+09:00"
       }
     },
     {
@@ -6852,7 +6870,7 @@
         "event": null,
         "official_url_hint": "",
         "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-19T09:25:09+09:00"
+        "last_seen": "2026-12-20T09:17:01+09:00"
       }
     },
     {
@@ -6870,7 +6888,7 @@
         "event": null,
         "official_url_hint": "",
         "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-19T09:25:09+09:00"
+        "last_seen": "2026-12-20T09:17:01+09:00"
       }
     },
     {
@@ -6888,7 +6906,7 @@
         "event": null,
         "official_url_hint": "",
         "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-19T09:25:09+09:00"
+        "last_seen": "2026-12-20T09:17:01+09:00"
       }
     },
     {
@@ -6906,7 +6924,7 @@
         "event": null,
         "official_url_hint": "",
         "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-19T09:25:09+09:00"
+        "last_seen": "2026-12-20T09:17:01+09:00"
       }
     },
     {
@@ -6924,7 +6942,7 @@
         "event": null,
         "official_url_hint": "",
         "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-19T09:25:09+09:00"
+        "last_seen": "2026-12-20T09:17:01+09:00"
       }
     },
     {
@@ -6942,7 +6960,7 @@
         "event": null,
         "official_url_hint": "",
         "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-19T09:25:09+09:00"
+        "last_seen": "2026-12-20T09:17:01+09:00"
       }
     },
     {
@@ -6960,7 +6978,7 @@
         "event": null,
         "official_url_hint": "",
         "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-19T09:25:09+09:00"
+        "last_seen": "2026-12-20T09:17:01+09:00"
       }
     },
     {
@@ -6978,7 +6996,7 @@
         "event": null,
         "official_url_hint": "",
         "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-19T09:25:09+09:00"
+        "last_seen": "2026-12-20T09:17:01+09:00"
       }
     },
     {
@@ -6996,7 +7014,7 @@
         "event": null,
         "official_url_hint": "",
         "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-19T09:25:09+09:00"
+        "last_seen": "2026-12-20T09:17:01+09:00"
       }
     },
     {
@@ -7014,7 +7032,7 @@
         "event": null,
         "official_url_hint": "",
         "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-19T09:25:09+09:00"
+        "last_seen": "2026-12-20T09:17:01+09:00"
       }
     },
     {
@@ -7032,7 +7050,7 @@
         "event": null,
         "official_url_hint": "",
         "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-19T09:25:09+09:00"
+        "last_seen": "2026-12-20T09:17:01+09:00"
       }
     },
     {
@@ -7050,7 +7068,7 @@
         "event": null,
         "official_url_hint": "",
         "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-19T09:25:09+09:00"
+        "last_seen": "2026-12-20T09:17:01+09:00"
       }
     },
     {
@@ -7068,7 +7086,7 @@
         "event": null,
         "official_url_hint": "",
         "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-19T09:25:09+09:00"
+        "last_seen": "2026-12-20T09:17:01+09:00"
       }
     },
     {
@@ -7086,7 +7104,7 @@
         "event": null,
         "official_url_hint": "",
         "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-19T09:25:09+09:00"
+        "last_seen": "2026-12-20T09:17:01+09:00"
       }
     },
     {
@@ -7104,7 +7122,7 @@
         "event": null,
         "official_url_hint": "",
         "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-19T09:25:09+09:00"
+        "last_seen": "2026-12-20T09:17:01+09:00"
       }
     },
     {
@@ -7122,7 +7140,7 @@
         "event": null,
         "official_url_hint": "",
         "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-19T09:25:09+09:00"
+        "last_seen": "2026-12-20T09:17:01+09:00"
       }
     },
     {
@@ -7140,7 +7158,7 @@
         "event": null,
         "official_url_hint": "",
         "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-19T09:25:09+09:00"
+        "last_seen": "2026-12-20T09:17:01+09:00"
       }
     },
     {
@@ -7158,7 +7176,7 @@
         "event": null,
         "official_url_hint": "",
         "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-19T09:25:09+09:00"
+        "last_seen": "2026-12-20T09:17:01+09:00"
       }
     },
     {
@@ -7176,7 +7194,7 @@
         "event": null,
         "official_url_hint": "",
         "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-19T09:25:09+09:00"
+        "last_seen": "2026-12-20T09:17:01+09:00"
       }
     },
     {
@@ -7194,7 +7212,7 @@
         "event": null,
         "official_url_hint": "",
         "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-19T09:25:09+09:00"
+        "last_seen": "2026-12-20T09:17:01+09:00"
       }
     },
     {
@@ -7212,7 +7230,7 @@
         "event": null,
         "official_url_hint": "",
         "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-19T09:25:09+09:00"
+        "last_seen": "2026-12-20T09:17:01+09:00"
       }
     },
     {
@@ -7230,7 +7248,7 @@
         "event": null,
         "official_url_hint": "",
         "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-19T09:25:09+09:00"
+        "last_seen": "2026-12-20T09:17:01+09:00"
       }
     },
     {
@@ -7248,7 +7266,7 @@
         "event": null,
         "official_url_hint": "",
         "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-19T09:25:09+09:00"
+        "last_seen": "2026-12-20T09:17:01+09:00"
       }
     },
     {
@@ -7266,7 +7284,7 @@
         "event": null,
         "official_url_hint": "",
         "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-19T09:25:09+09:00"
+        "last_seen": "2026-12-20T09:17:01+09:00"
       }
     },
     {
@@ -7284,7 +7302,7 @@
         "event": null,
         "official_url_hint": "",
         "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-19T09:25:09+09:00"
+        "last_seen": "2026-12-20T09:17:01+09:00"
       }
     },
     {
@@ -7302,7 +7320,7 @@
         "event": null,
         "official_url_hint": "",
         "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-19T09:25:09+09:00"
+        "last_seen": "2026-12-20T09:17:01+09:00"
       }
     },
     {
@@ -7320,7 +7338,7 @@
         "event": null,
         "official_url_hint": "https://ubikebukuro.com/price",
         "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-19T09:25:09+09:00"
+        "last_seen": "2026-12-20T09:17:01+09:00"
       }
     },
     {
@@ -7338,7 +7356,7 @@
         "event": null,
         "official_url_hint": "https://aurelia-online.jp/",
         "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-19T09:25:09+09:00"
+        "last_seen": "2026-12-20T09:17:01+09:00"
       }
     },
     {
@@ -7356,7 +7374,7 @@
         "event": null,
         "official_url_hint": "https://kichijojiclinic.com/price/",
         "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-19T09:25:09+09:00"
+        "last_seen": "2026-12-20T09:17:01+09:00"
       }
     },
     {
@@ -7374,7 +7392,7 @@
         "event": null,
         "official_url_hint": "https://www.glp1online.jp/index.html",
         "first_seen": "2026-12-04T20:50:39+09:00",
-        "last_seen": "2026-12-19T09:25:09+09:00"
+        "last_seen": "2026-12-20T09:17:01+09:00"
       }
     },
     {
@@ -7392,7 +7410,7 @@
         "event": null,
         "official_url_hint": "",
         "first_seen": "2026-12-05T09:52:36+09:00",
-        "last_seen": "2026-12-19T09:25:09+09:00"
+        "last_seen": "2026-12-20T09:17:01+09:00"
       }
     },
     {
@@ -7409,7 +7427,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-10T21:09:07+09:00",
-        "last_seen": "2026-12-19T09:25:09+09:00"
+        "last_seen": "2026-12-20T09:17:01+09:00"
       }
     },
     {
@@ -7426,7 +7444,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-10T21:09:07+09:00",
-        "last_seen": "2026-12-19T09:25:09+09:00"
+        "last_seen": "2026-12-20T09:17:01+09:00"
       }
     },
     {
@@ -7443,7 +7461,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-10T21:09:07+09:00",
-        "last_seen": "2026-12-19T09:25:09+09:00"
+        "last_seen": "2026-12-20T09:17:01+09:00"
       }
     },
     {
@@ -7460,7 +7478,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-10T21:09:07+09:00",
-        "last_seen": "2026-12-19T09:25:09+09:00"
+        "last_seen": "2026-12-20T09:17:01+09:00"
       }
     },
     {
@@ -7478,7 +7496,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-10T21:09:07+09:00",
-        "last_seen": "2026-12-19T09:25:09+09:00"
+        "last_seen": "2026-12-20T09:17:01+09:00"
       }
     },
     {
@@ -7495,7 +7513,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-10T21:09:07+09:00",
-        "last_seen": "2026-12-19T09:25:09+09:00"
+        "last_seen": "2026-12-20T09:17:01+09:00"
       }
     },
     {
@@ -7512,7 +7530,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-10T21:09:07+09:00",
-        "last_seen": "2026-12-19T09:25:09+09:00"
+        "last_seen": "2026-12-20T09:17:01+09:00"
       }
     },
     {
@@ -7529,7 +7547,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-10T21:09:07+09:00",
-        "last_seen": "2026-12-19T09:25:09+09:00"
+        "last_seen": "2026-12-20T09:17:01+09:00"
       }
     },
     {
@@ -7546,7 +7564,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-10T21:09:07+09:00",
-        "last_seen": "2026-12-19T09:25:09+09:00"
+        "last_seen": "2026-12-20T09:17:01+09:00"
       }
     },
     {
@@ -7563,7 +7581,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-10T21:09:07+09:00",
-        "last_seen": "2026-12-19T09:25:09+09:00"
+        "last_seen": "2026-12-20T09:17:01+09:00"
       }
     },
     {
@@ -7580,7 +7598,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-10T21:09:07+09:00",
-        "last_seen": "2026-12-19T09:25:09+09:00"
+        "last_seen": "2026-12-20T09:17:01+09:00"
       }
     },
     {
@@ -7597,7 +7615,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-10T21:09:07+09:00",
-        "last_seen": "2026-12-19T09:25:09+09:00"
+        "last_seen": "2026-12-20T09:17:01+09:00"
       }
     },
     {
@@ -7614,7 +7632,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-10T21:09:07+09:00",
-        "last_seen": "2026-12-19T09:25:09+09:00"
+        "last_seen": "2026-12-20T09:17:01+09:00"
       }
     },
     {
@@ -7631,7 +7649,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-10T21:09:07+09:00",
-        "last_seen": "2026-12-19T09:25:09+09:00"
+        "last_seen": "2026-12-20T09:17:01+09:00"
       }
     },
     {
@@ -7648,7 +7666,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-10T21:09:07+09:00",
-        "last_seen": "2026-12-19T09:25:09+09:00"
+        "last_seen": "2026-12-20T09:17:01+09:00"
       }
     },
     {
@@ -7665,7 +7683,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-10T21:09:07+09:00",
-        "last_seen": "2026-12-19T09:25:09+09:00"
+        "last_seen": "2026-12-20T09:17:01+09:00"
       }
     },
     {
@@ -7682,7 +7700,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-10T21:09:07+09:00",
-        "last_seen": "2026-12-19T09:25:09+09:00"
+        "last_seen": "2026-12-20T09:17:01+09:00"
       }
     },
     {
@@ -7699,7 +7717,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-10T21:09:07+09:00",
-        "last_seen": "2026-12-19T09:25:09+09:00"
+        "last_seen": "2026-12-20T09:17:01+09:00"
       }
     },
     {
@@ -7717,7 +7735,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-10T21:09:07+09:00",
-        "last_seen": "2026-12-19T09:25:09+09:00"
+        "last_seen": "2026-12-20T09:17:01+09:00"
       }
     },
     {
@@ -7734,7 +7752,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-10T21:09:07+09:00",
-        "last_seen": "2026-12-19T09:25:09+09:00"
+        "last_seen": "2026-12-20T09:17:01+09:00"
       }
     },
     {
@@ -7751,7 +7769,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-10T21:09:07+09:00",
-        "last_seen": "2026-12-19T09:25:09+09:00"
+        "last_seen": "2026-12-20T09:17:01+09:00"
       }
     },
     {
@@ -7768,7 +7786,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-10T21:09:07+09:00",
-        "last_seen": "2026-12-19T09:25:09+09:00"
+        "last_seen": "2026-12-20T09:17:01+09:00"
       }
     },
     {
@@ -7785,7 +7803,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-10T21:09:07+09:00",
-        "last_seen": "2026-12-19T09:25:09+09:00"
+        "last_seen": "2026-12-20T09:17:01+09:00"
       }
     },
     {
@@ -7803,7 +7821,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-10T21:09:07+09:00",
-        "last_seen": "2026-12-19T09:25:09+09:00"
+        "last_seen": "2026-12-20T09:17:01+09:00"
       }
     },
     {
@@ -7820,7 +7838,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-10T21:09:07+09:00",
-        "last_seen": "2026-12-19T09:25:09+09:00"
+        "last_seen": "2026-12-20T09:17:01+09:00"
       }
     },
     {
@@ -7837,7 +7855,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-10T21:09:07+09:00",
-        "last_seen": "2026-12-19T09:25:09+09:00"
+        "last_seen": "2026-12-20T09:17:01+09:00"
       }
     },
     {
@@ -7855,7 +7873,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-10T21:09:07+09:00",
-        "last_seen": "2026-12-19T09:25:09+09:00"
+        "last_seen": "2026-12-20T09:17:01+09:00"
       }
     },
     {
@@ -7872,7 +7890,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-10T21:09:07+09:00",
-        "last_seen": "2026-12-19T09:25:09+09:00"
+        "last_seen": "2026-12-20T09:17:01+09:00"
       }
     },
     {
@@ -7890,7 +7908,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-10T21:09:07+09:00",
-        "last_seen": "2026-12-19T09:25:09+09:00"
+        "last_seen": "2026-12-20T09:17:01+09:00"
       }
     },
     {
@@ -7908,7 +7926,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-10T21:09:07+09:00",
-        "last_seen": "2026-12-19T09:25:09+09:00"
+        "last_seen": "2026-12-20T09:17:01+09:00"
       }
     },
     {
@@ -7925,7 +7943,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-10T21:09:07+09:00",
-        "last_seen": "2026-12-19T09:25:09+09:00"
+        "last_seen": "2026-12-20T09:17:01+09:00"
       }
     },
     {
@@ -7942,7 +7960,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-10T21:09:07+09:00",
-        "last_seen": "2026-12-19T09:25:09+09:00"
+        "last_seen": "2026-12-20T09:17:01+09:00"
       }
     },
     {
@@ -7959,7 +7977,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-10T21:09:07+09:00",
-        "last_seen": "2026-12-19T09:25:09+09:00"
+        "last_seen": "2026-12-20T09:17:01+09:00"
       }
     },
     {
@@ -7977,7 +7995,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-10T21:09:07+09:00",
-        "last_seen": "2026-12-19T09:25:09+09:00"
+        "last_seen": "2026-12-20T09:17:01+09:00"
       }
     },
     {
@@ -7994,7 +8012,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-10T21:09:07+09:00",
-        "last_seen": "2026-12-19T09:25:09+09:00"
+        "last_seen": "2026-12-20T09:17:01+09:00"
       }
     },
     {
@@ -8011,7 +8029,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-10T21:09:07+09:00",
-        "last_seen": "2026-12-19T09:25:09+09:00"
+        "last_seen": "2026-12-20T09:17:01+09:00"
       }
     },
     {
@@ -8028,7 +8046,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-10T21:09:07+09:00",
-        "last_seen": "2026-12-19T09:25:09+09:00"
+        "last_seen": "2026-12-20T09:17:01+09:00"
       }
     },
     {
@@ -8045,7 +8063,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-10T21:09:07+09:00",
-        "last_seen": "2026-12-19T09:25:09+09:00"
+        "last_seen": "2026-12-20T09:17:01+09:00"
       }
     },
     {
@@ -8062,7 +8080,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-10T21:09:07+09:00",
-        "last_seen": "2026-12-19T09:25:09+09:00"
+        "last_seen": "2026-12-20T09:17:01+09:00"
       }
     },
     {
@@ -8079,7 +8097,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-10T21:09:07+09:00",
-        "last_seen": "2026-12-19T09:25:09+09:00"
+        "last_seen": "2026-12-20T09:17:01+09:00"
       }
     },
     {
@@ -8097,7 +8115,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-10T21:09:07+09:00",
-        "last_seen": "2026-12-19T09:25:09+09:00"
+        "last_seen": "2026-12-20T09:17:01+09:00"
       }
     },
     {
@@ -8114,7 +8132,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-10T21:09:07+09:00",
-        "last_seen": "2026-12-19T09:25:09+09:00"
+        "last_seen": "2026-12-20T09:17:01+09:00"
       }
     },
     {
@@ -8131,7 +8149,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-10T21:09:07+09:00",
-        "last_seen": "2026-12-19T09:25:09+09:00"
+        "last_seen": "2026-12-20T09:17:01+09:00"
       }
     },
     {
@@ -8148,7 +8166,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-10T21:09:07+09:00",
-        "last_seen": "2026-12-19T09:25:09+09:00"
+        "last_seen": "2026-12-20T09:17:01+09:00"
       }
     },
     {
@@ -8165,7 +8183,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-10T21:09:07+09:00",
-        "last_seen": "2026-12-19T09:25:09+09:00"
+        "last_seen": "2026-12-20T09:17:01+09:00"
       }
     },
     {
@@ -8182,7 +8200,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-10T21:09:07+09:00",
-        "last_seen": "2026-12-19T09:25:09+09:00"
+        "last_seen": "2026-12-20T09:17:01+09:00"
       }
     },
     {
@@ -8199,7 +8217,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-10T21:09:07+09:00",
-        "last_seen": "2026-12-19T09:25:09+09:00"
+        "last_seen": "2026-12-20T09:17:01+09:00"
       }
     },
     {
@@ -8216,7 +8234,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-10T21:09:07+09:00",
-        "last_seen": "2026-12-19T09:25:09+09:00"
+        "last_seen": "2026-12-20T09:17:01+09:00"
       }
     },
     {
@@ -8234,7 +8252,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-10T21:09:07+09:00",
-        "last_seen": "2026-12-19T09:25:09+09:00"
+        "last_seen": "2026-12-20T09:17:01+09:00"
       }
     },
     {
@@ -8251,7 +8269,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-10T21:09:07+09:00",
-        "last_seen": "2026-12-19T09:25:09+09:00"
+        "last_seen": "2026-12-20T09:17:01+09:00"
       }
     },
     {
@@ -8269,7 +8287,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-10T21:09:07+09:00",
-        "last_seen": "2026-12-19T09:25:09+09:00"
+        "last_seen": "2026-12-20T09:17:01+09:00"
       }
     },
     {
@@ -8286,7 +8304,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-10T21:09:07+09:00",
-        "last_seen": "2026-12-19T09:25:09+09:00"
+        "last_seen": "2026-12-20T09:17:01+09:00"
       }
     },
     {
@@ -8303,7 +8321,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-10T21:09:07+09:00",
-        "last_seen": "2026-12-19T09:25:09+09:00"
+        "last_seen": "2026-12-20T09:17:01+09:00"
       }
     },
     {
@@ -8320,7 +8338,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-10T21:09:07+09:00",
-        "last_seen": "2026-12-19T09:25:09+09:00"
+        "last_seen": "2026-12-20T09:17:01+09:00"
       }
     },
     {
@@ -8337,7 +8355,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-10T21:09:07+09:00",
-        "last_seen": "2026-12-19T09:25:09+09:00"
+        "last_seen": "2026-12-20T09:17:01+09:00"
       }
     },
     {
@@ -8354,7 +8372,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-10T21:09:07+09:00",
-        "last_seen": "2026-12-19T09:25:09+09:00"
+        "last_seen": "2026-12-20T09:17:01+09:00"
       }
     },
     {
@@ -8371,7 +8389,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-10T21:09:07+09:00",
-        "last_seen": "2026-12-19T09:25:09+09:00"
+        "last_seen": "2026-12-20T09:17:01+09:00"
       }
     },
     {
@@ -8388,7 +8406,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-10T21:09:07+09:00",
-        "last_seen": "2026-12-19T09:25:09+09:00"
+        "last_seen": "2026-12-20T09:17:01+09:00"
       }
     },
     {
@@ -8405,7 +8423,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-10T21:09:07+09:00",
-        "last_seen": "2026-12-19T09:25:09+09:00"
+        "last_seen": "2026-12-20T09:17:01+09:00"
       }
     },
     {
@@ -8422,7 +8440,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-10T21:09:07+09:00",
-        "last_seen": "2026-12-19T09:25:09+09:00"
+        "last_seen": "2026-12-20T09:17:01+09:00"
       }
     },
     {
@@ -8439,7 +8457,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-10T21:09:07+09:00",
-        "last_seen": "2026-12-19T09:25:09+09:00"
+        "last_seen": "2026-12-20T09:17:01+09:00"
       }
     },
     {
@@ -8456,7 +8474,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-10T21:09:07+09:00",
-        "last_seen": "2026-12-19T09:25:09+09:00"
+        "last_seen": "2026-12-20T09:17:01+09:00"
       }
     },
     {
@@ -8473,7 +8491,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-10T21:09:07+09:00",
-        "last_seen": "2026-12-19T09:25:09+09:00"
+        "last_seen": "2026-12-20T09:17:01+09:00"
       }
     },
     {
@@ -8490,7 +8508,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-10T21:09:07+09:00",
-        "last_seen": "2026-12-19T09:25:09+09:00"
+        "last_seen": "2026-12-20T09:17:01+09:00"
       }
     },
     {
@@ -8507,7 +8525,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-10T21:09:07+09:00",
-        "last_seen": "2026-12-19T09:25:09+09:00"
+        "last_seen": "2026-12-20T09:17:01+09:00"
       }
     },
     {
@@ -8524,7 +8542,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-10T21:09:07+09:00",
-        "last_seen": "2026-12-19T09:25:09+09:00"
+        "last_seen": "2026-12-20T09:17:01+09:00"
       }
     },
     {
@@ -8541,7 +8559,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-10T21:09:07+09:00",
-        "last_seen": "2026-12-19T09:25:09+09:00"
+        "last_seen": "2026-12-20T09:17:01+09:00"
       }
     },
     {
@@ -8558,7 +8576,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-10T21:09:07+09:00",
-        "last_seen": "2026-12-19T09:25:09+09:00"
+        "last_seen": "2026-12-20T09:17:01+09:00"
       }
     },
     {
@@ -8575,7 +8593,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-10T21:09:07+09:00",
-        "last_seen": "2026-12-19T09:25:09+09:00"
+        "last_seen": "2026-12-20T09:17:01+09:00"
       }
     },
     {
@@ -8592,7 +8610,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-10T21:09:07+09:00",
-        "last_seen": "2026-12-19T09:25:09+09:00"
+        "last_seen": "2026-12-20T09:17:01+09:00"
       }
     },
     {
@@ -8609,7 +8627,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-10T21:09:07+09:00",
-        "last_seen": "2026-12-19T09:25:09+09:00"
+        "last_seen": "2026-12-20T09:17:01+09:00"
       }
     },
     {
@@ -8626,7 +8644,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-10T21:09:07+09:00",
-        "last_seen": "2026-12-19T09:25:09+09:00"
+        "last_seen": "2026-12-20T09:17:01+09:00"
       }
     },
     {
@@ -8643,7 +8661,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-10T21:09:07+09:00",
-        "last_seen": "2026-12-19T09:25:09+09:00"
+        "last_seen": "2026-12-20T09:17:01+09:00"
       }
     },
     {
@@ -8660,7 +8678,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-10T21:09:07+09:00",
-        "last_seen": "2026-12-19T09:25:09+09:00"
+        "last_seen": "2026-12-20T09:17:01+09:00"
       }
     },
     {
@@ -8677,7 +8695,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-10T21:09:07+09:00",
-        "last_seen": "2026-12-19T09:25:09+09:00"
+        "last_seen": "2026-12-20T09:17:01+09:00"
       }
     },
     {
@@ -8694,7 +8712,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-10T21:09:07+09:00",
-        "last_seen": "2026-12-19T09:25:09+09:00"
+        "last_seen": "2026-12-20T09:17:01+09:00"
       }
     },
     {
@@ -8711,7 +8729,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-10T21:09:07+09:00",
-        "last_seen": "2026-12-19T09:25:09+09:00"
+        "last_seen": "2026-12-20T09:17:01+09:00"
       }
     },
     {
@@ -8729,7 +8747,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-10T21:09:07+09:00",
-        "last_seen": "2026-12-19T09:25:09+09:00"
+        "last_seen": "2026-12-20T09:17:01+09:00"
       }
     },
     {
@@ -8746,7 +8764,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-10T21:09:07+09:00",
-        "last_seen": "2026-12-19T09:25:09+09:00"
+        "last_seen": "2026-12-20T09:17:01+09:00"
       }
     },
     {
@@ -8763,7 +8781,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-10T21:09:07+09:00",
-        "last_seen": "2026-12-19T09:25:09+09:00"
+        "last_seen": "2026-12-20T09:17:01+09:00"
       }
     },
     {
@@ -8781,7 +8799,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-10T21:09:07+09:00",
-        "last_seen": "2026-12-19T09:25:09+09:00"
+        "last_seen": "2026-12-20T09:17:01+09:00"
       }
     },
     {
@@ -8798,7 +8816,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-10T21:09:07+09:00",
-        "last_seen": "2026-12-19T09:25:09+09:00"
+        "last_seen": "2026-12-20T09:17:01+09:00"
       }
     },
     {
@@ -8815,7 +8833,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-10T21:09:07+09:00",
-        "last_seen": "2026-12-19T09:25:09+09:00"
+        "last_seen": "2026-12-20T09:17:01+09:00"
       }
     },
     {
@@ -8832,7 +8850,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-10T21:09:07+09:00",
-        "last_seen": "2026-12-19T09:25:09+09:00"
+        "last_seen": "2026-12-20T09:17:01+09:00"
       }
     },
     {
@@ -8849,7 +8867,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-10T21:09:07+09:00",
-        "last_seen": "2026-12-19T09:25:09+09:00"
+        "last_seen": "2026-12-20T09:17:01+09:00"
       }
     },
     {
@@ -8866,7 +8884,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-10T21:09:07+09:00",
-        "last_seen": "2026-12-19T09:25:09+09:00"
+        "last_seen": "2026-12-20T09:17:01+09:00"
       }
     },
     {
@@ -8883,7 +8901,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-10T21:09:07+09:00",
-        "last_seen": "2026-12-19T09:25:09+09:00"
+        "last_seen": "2026-12-20T09:17:01+09:00"
       }
     },
     {
@@ -8901,7 +8919,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-10T21:09:07+09:00",
-        "last_seen": "2026-12-19T09:25:09+09:00"
+        "last_seen": "2026-12-20T09:17:01+09:00"
       }
     },
     {
@@ -8919,7 +8937,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-10T21:09:07+09:00",
-        "last_seen": "2026-12-19T09:25:09+09:00"
+        "last_seen": "2026-12-20T09:17:01+09:00"
       }
     },
     {
@@ -8936,7 +8954,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-10T21:09:07+09:00",
-        "last_seen": "2026-12-19T09:25:09+09:00"
+        "last_seen": "2026-12-20T09:17:01+09:00"
       }
     },
     {
@@ -8953,7 +8971,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-10T21:09:07+09:00",
-        "last_seen": "2026-12-19T09:25:09+09:00"
+        "last_seen": "2026-12-20T09:17:01+09:00"
       }
     },
     {
@@ -8970,7 +8988,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-10T21:09:07+09:00",
-        "last_seen": "2026-12-19T09:25:09+09:00"
+        "last_seen": "2026-12-20T09:17:01+09:00"
       }
     },
     {
@@ -8988,7 +9006,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-10T21:09:07+09:00",
-        "last_seen": "2026-12-19T09:25:09+09:00"
+        "last_seen": "2026-12-20T09:17:01+09:00"
       }
     },
     {
@@ -9005,7 +9023,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-10T21:09:07+09:00",
-        "last_seen": "2026-12-19T09:25:09+09:00"
+        "last_seen": "2026-12-20T09:17:01+09:00"
       }
     },
     {
@@ -9022,7 +9040,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-10T21:09:07+09:00",
-        "last_seen": "2026-12-19T09:25:09+09:00"
+        "last_seen": "2026-12-20T09:17:01+09:00"
       }
     },
     {
@@ -9039,7 +9057,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-10T21:09:07+09:00",
-        "last_seen": "2026-12-19T09:25:09+09:00"
+        "last_seen": "2026-12-20T09:17:01+09:00"
       }
     },
     {
@@ -9056,7 +9074,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-10T21:09:07+09:00",
-        "last_seen": "2026-12-19T09:25:09+09:00"
+        "last_seen": "2026-12-20T09:17:01+09:00"
       }
     },
     {
@@ -9073,7 +9091,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-10T21:09:07+09:00",
-        "last_seen": "2026-12-19T09:25:09+09:00"
+        "last_seen": "2026-12-20T09:17:01+09:00"
       }
     },
     {
@@ -9090,7 +9108,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-10T21:09:07+09:00",
-        "last_seen": "2026-12-19T09:25:09+09:00"
+        "last_seen": "2026-12-20T09:17:01+09:00"
       }
     },
     {
@@ -9107,7 +9125,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-10T21:09:07+09:00",
-        "last_seen": "2026-12-19T09:25:09+09:00"
+        "last_seen": "2026-12-20T09:17:01+09:00"
       }
     },
     {
@@ -9124,7 +9142,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-10T21:09:07+09:00",
-        "last_seen": "2026-12-19T09:25:09+09:00"
+        "last_seen": "2026-12-20T09:17:01+09:00"
       }
     },
     {
@@ -9141,7 +9159,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-10T21:09:07+09:00",
-        "last_seen": "2026-12-19T09:25:09+09:00"
+        "last_seen": "2026-12-20T09:17:01+09:00"
       }
     },
     {
@@ -9158,7 +9176,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-10T21:09:07+09:00",
-        "last_seen": "2026-12-19T09:25:09+09:00"
+        "last_seen": "2026-12-20T09:17:01+09:00"
       }
     },
     {
@@ -9175,7 +9193,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-10T21:09:07+09:00",
-        "last_seen": "2026-12-19T09:25:09+09:00"
+        "last_seen": "2026-12-20T09:17:01+09:00"
       }
     },
     {
@@ -9192,7 +9210,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-10T21:09:07+09:00",
-        "last_seen": "2026-12-19T09:25:09+09:00"
+        "last_seen": "2026-12-20T09:17:01+09:00"
       }
     },
     {
@@ -9209,7 +9227,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-10T21:09:07+09:00",
-        "last_seen": "2026-12-19T09:25:09+09:00"
+        "last_seen": "2026-12-20T09:17:01+09:00"
       }
     },
     {
@@ -9226,7 +9244,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-10T21:09:07+09:00",
-        "last_seen": "2026-12-19T09:25:09+09:00"
+        "last_seen": "2026-12-20T09:17:01+09:00"
       }
     },
     {
@@ -9243,7 +9261,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-10T21:09:07+09:00",
-        "last_seen": "2026-12-19T09:25:09+09:00"
+        "last_seen": "2026-12-20T09:17:01+09:00"
       }
     },
     {
@@ -9261,7 +9279,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-10T21:09:07+09:00",
-        "last_seen": "2026-12-19T09:25:09+09:00"
+        "last_seen": "2026-12-20T09:17:01+09:00"
       }
     },
     {
@@ -9278,7 +9296,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-12T09:58:21+09:00",
-        "last_seen": "2026-12-19T09:25:09+09:00"
+        "last_seen": "2026-12-20T09:17:01+09:00"
       }
     },
     {
@@ -9295,7 +9313,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-12T09:58:21+09:00",
-        "last_seen": "2026-12-19T09:25:09+09:00"
+        "last_seen": "2026-12-20T09:17:01+09:00"
       }
     },
     {
@@ -9312,7 +9330,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-12T09:58:21+09:00",
-        "last_seen": "2026-12-19T09:25:09+09:00"
+        "last_seen": "2026-12-20T09:17:01+09:00"
       }
     },
     {
@@ -9329,7 +9347,7 @@
         "query": "マンジャロ 韓国人 クリニック 値段 予約",
         "event": null,
         "first_seen": "2026-12-14T10:00:46+09:00",
-        "last_seen": "2026-12-19T09:25:09+09:00"
+        "last_seen": "2026-12-20T09:17:01+09:00"
       }
     },
     {
@@ -9346,7 +9364,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-15T10:03:02+09:00",
-        "last_seen": "2026-12-19T09:25:09+09:00"
+        "last_seen": "2026-12-20T09:17:01+09:00"
       }
     },
     {
@@ -9364,7 +9382,7 @@
         "query": "マンジャロ 10mg 価格 月額 医療ダイエット",
         "event": null,
         "first_seen": "2026-12-17T09:26:32+09:00",
-        "last_seen": "2026-12-19T09:25:09+09:00"
+        "last_seen": "2026-12-20T09:17:01+09:00"
       }
     },
     {
@@ -9382,7 +9400,7 @@
         "query": "일본 마운자로 클리닉 가격 공식 홈페이지",
         "event": null,
         "first_seen": "2026-12-17T09:26:32+09:00",
-        "last_seen": "2026-12-19T09:25:09+09:00"
+        "last_seen": "2026-12-20T09:17:01+09:00"
       }
     },
     {
@@ -9399,7 +9417,7 @@
         "query": "マンジャロ 韓国人 クリニック 値段 予約",
         "event": null,
         "first_seen": "2026-12-17T09:26:32+09:00",
-        "last_seen": "2026-12-19T09:25:09+09:00"
+        "last_seen": "2026-12-20T09:17:01+09:00"
       }
     },
     {
@@ -9416,7 +9434,7 @@
         "query": "マンジャロ クリニック 韓国語 ホテル 配送",
         "event": null,
         "first_seen": "2026-12-17T09:26:32+09:00",
-        "last_seen": "2026-12-19T09:25:09+09:00"
+        "last_seen": "2026-12-20T09:17:01+09:00"
       }
     },
     {
@@ -9433,7 +9451,7 @@
         "query": "マンジャロ 韓国人 クリニック 値段 予約",
         "event": null,
         "first_seen": "2026-12-18T09:25:17+09:00",
-        "last_seen": "2026-12-19T09:25:09+09:00"
+        "last_seen": "2026-12-20T09:17:01+09:00"
       }
     },
     {
@@ -9450,7 +9468,7 @@
         "query": "foreign-traveler clinic directory",
         "event": null,
         "first_seen": "2026-12-18T09:25:17+09:00",
-        "last_seen": "2026-12-19T09:25:09+09:00"
+        "last_seen": "2026-12-20T09:17:01+09:00"
       }
     },
     {
@@ -9468,24 +9486,24 @@
         "query": "マンジャロ 外国人 処方 料金 クリニック",
         "event": null,
         "first_seen": "2026-12-19T09:25:09+09:00",
-        "last_seen": "2026-12-19T09:25:09+09:00"
+        "last_seen": "2026-12-20T09:17:01+09:00"
       }
     },
     {
-      "key": "bace58c34a73ca66e6b2",
+      "key": "2f76466f37edb6c4eb0c",
       "hit": {
-        "url": "https://tokyosilkclinic.com/mounjaro/ko",
-        "title": "메디컬 다이어트(마운자로) | 도쿄 온라인 진료·신주쿠·간다 | 도쿄 실크 클리닉",
-        "snippet": "메디컬 다이어트(마운자로) | 도쿄 온라인 진료·신주쿠·간다 | 도쿄 실크 클리닉 마운자로는 주 1회 직접 놓는 주사약입니다. 식욕을 억제하는 작용이 강해 변화를 느끼기 쉬운 것이 특징입니다. 식사량이 자연스럽게 줄어 무리 없이 계속할 수 있는 상태를 만드는 것이 목적이며, 약만으로 살이 빠지는 것은 아닙니다. 의사가 병력과 현재 상태를 확인한 후 처방합니다. 약값과는 별도로 배송비 2,000엔(쿨 택배・주문 1회당)이 부과됩니다. 내원하여 수령하시는 경우 배송비는 없습니다. 처방 가능 기간 (몇 개월분까지)은 재고 상황에 따라 수시로 변경됩니다. 당일 접수·진료 시 안내해 드립니다. 가격 구간은 모든 용량을 합친 총 개월 수로 정해집니다. 온라인 가격에는 진료비가 포함되어 있습니다 (세금 포함).",
+        "url": "https://sushijaro.app/clinic/daemado-clinic",
+        "title": "대마도에서 받기 · 전용 창구 대마도클리닉 ›",
+        "snippet": "Mounjaro clinic listing (name lead only)",
         "clinic_names": [
-          "도쿄 실크 클리닉"
+          "대마도에서 받기 · 전용 창구 대마도클리닉 ›"
         ],
         "channel": "web",
-        "source": "bing_rss",
-        "query": "마운자로 일본 병원 예약 할인 3개월",
+        "source": "public_directory_lead",
+        "query": "foreign-traveler clinic directory",
         "event": null,
-        "first_seen": "2026-12-19T09:25:09+09:00",
-        "last_seen": "2026-12-19T09:25:09+09:00"
+        "first_seen": "2026-12-20T09:17:01+09:00",
+        "last_seen": "2026-12-20T09:17:01+09:00"
       }
     }
   ],
